@@ -145,6 +145,7 @@
                 <button type="button" id="radio-add" aria-haspopup="dialog">+ Add Frequency</button>
                 <button type="button" id="radio-remove" hidden>Remove Frequency</button>
               </div>
+              <div id="radio-feed" class="radio-feed" hidden><h2>Signal Feed</h2><div id="radio-player"></div></div>
             </div>
           </div>
         </section>
@@ -162,7 +163,7 @@
       <input id="radio-custom-name" maxlength="80" required autofocus>
       <label for="radio-custom-freq">Frequency in MHz (optional)</label>
       <input id="radio-custom-freq" maxlength="20" placeholder="e.g. 107.5">
-      <label for="radio-custom-url">Direct HTTPS audio stream URL</label>
+      <label for="radio-custom-url">HTTPS audio stream or YouTube URL</label>
       <input type="url" id="radio-custom-url" maxlength="2048" placeholder="https://" required>
       <div class="radio-actions">
         <button type="submit" class="secondary">Save Frequency</button>

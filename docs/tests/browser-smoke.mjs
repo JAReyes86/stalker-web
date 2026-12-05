@@ -10,7 +10,7 @@ import assert from 'node:assert/strict';
 
 const root=fileURLToPath(new URL('../',import.meta.url));
 const presets=JSON.parse(await readFile(join(root,'data/radio_stations.json'),'utf8'));
-const streams=presets.filter(station=>station.url);
+const streams=presets.filter(station=>station.url && !station.url.includes('youtube.com'));
 const tables=JSON.parse(await readFile(join(root,'data/loot_tables.json'),'utf8'));
 const iconMap=JSON.parse(await readFile(join(root,'data/item_icons.json'),'utf8'));
 const unassigned=Object.entries(tables.items).flatMap(([category,items])=>items.map(({id})=>({category,id})))
@@ -289,6 +289,32 @@ try{
   await selectStation(streams[1].id);
   await waitFor(`${radioStatus}==='ON AIR' && testRadioMedia.currentTime>0`);
   assert.deepEqual([...new Set(requested)],streams.slice(0,2).map(station=>station.url));
+  await evaluate(`(()=>{
+    window.youtubeCalls=[];
+    window.YT={Player:class {
+      constructor(id,options) {
+        this.options=options;
+        const frame=document.createElement('iframe');
+        frame.id=id;
+        document.getElementById(id).replaceWith(frame);
+        setTimeout(()=>options.events.onReady({target:this}),0);
+      }
+      setVolume(value){youtubeCalls.push(['volume',value]);}
+      loadVideoById(id){youtubeCalls.push(['play',id]);this.options.events.onStateChange({data:1});}
+      stopVideo(){youtubeCalls.push(['stop']);}
+      destroy(){document.querySelector('#radio-player')?.remove();}
+    }};
+  })()`);
+  await selectStation('zone-campfire');
+  await waitFor(`${radioStatus}==='ON AIR' && youtubeCalls.some(call=>call[0]==='play')`);
+  const feed=await evaluate(`(()=>{
+    const r=document.querySelector('#radio-player').getBoundingClientRect();
+    return {width:r.width,height:r.height, audioPaused:testRadioMedia.paused};
+  })()`);
+  assert.ok(feed.width>=200 && feed.height>=200 && feed.audioPaused);
+  await selectStation(streams[1].id);
+  await waitFor(`${radioStatus}==='ON AIR' && testRadioMedia.currentTime>0`);
+  assert.ok(await evaluate("youtubeCalls.some(call=>call[0]==='stop')"));
   await evaluate(`(()=>{
     const volume=document.querySelector('#radio-volume');
     volume.value='20';volume.dispatchEvent(new Event('input'));

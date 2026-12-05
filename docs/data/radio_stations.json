@@ -21,6 +21,13 @@
     "tag": "LEFT-FIELD AMBIENT"
   },
   {
+    "id": "zone-campfire",
+    "name": "Zone Campfire",
+    "freq": "98.4",
+    "url": "https://www.youtube.com/watch?v=yPAIcBYqzcE",
+    "tag": "CAMPFIRE MUSIC"
+  },
+  {
     "id": "party-vibe-ambient",
     "name": "Party Vibe Ambient",
     "freq": "104.6",

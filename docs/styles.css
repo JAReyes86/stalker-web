@@ -202,6 +202,10 @@ nav button:active { transform: none; }
 .radio-level input { display: block; accent-color: var(--amber); margin: 6px 0 0; padding: 0; }
 .radio-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 .radio-actions button { padding: 8px 10px; }
+.radio-feed { margin-top: 18px; overflow-x: auto; }
+.radio-feed h2 { margin-bottom: 8px; color: var(--amber); }
+.radio-feed iframe, .radio-feed #radio-player { display: block; width: 100%; min-width: 200px; height: 240px; border: 0; }
+.screen:has(#radio:not([hidden])):after { display: none; }
 #radio-dialog {
   width: min(400px, 90vw);
   max-height: 85dvh;

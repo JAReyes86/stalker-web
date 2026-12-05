@@ -3,11 +3,45 @@ import {bundledRadioStations} from './loot-fallback.js';
 const radioStorageKey = 'stalkerweb.radio.custom.v1';
 const deadFrequency = bundledRadioStations.find(item => item.url === null);
 
+export function radioYouTubeId(value) {
+  try {
+    const url = new URL(value);
+    const host = url.hostname.toLowerCase();
+    if (url.protocol !== 'https:' || url.username || url.password) return null;
+    let id;
+    if (host === 'youtu.be') id = url.pathname.split('/')[1];
+    else if (['youtube.com', 'www.youtube.com', 'm.youtube.com'].includes(host)) {
+      const parts = url.pathname.split('/');
+      if (url.pathname === '/watch') id = url.searchParams.get('v');
+      else if (parts[1] === 'live' || parts[1] === 'embed') id = parts[2];
+    }
+    return /^[a-zA-Z0-9_-]{11}$/.test(id || '') ? id : null;
+  } catch { return null; }
+}
+
+let youtubeApi;
+function loadYouTube() {
+  if (window.YT?.Player) return Promise.resolve();
+  if (youtubeApi) return youtubeApi;
+  youtubeApi = new Promise((resolve, reject) => {
+    const previous = window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady = () => { previous?.(); resolve(); };
+    const script = document.createElement('script');
+    script.src = 'https://www.youtube.com/iframe_api';
+    script.async = true;
+    script.onerror = () => { script.remove(); reject(new Error('YouTube unavailable')); };
+    document.head.append(script);
+  }).catch(error => { youtubeApi = null; throw error; });
+  return youtubeApi;
+}
+
 function radioStreamUrl(value) {
   if (typeof value !== 'string' || !/^https:\/\//i.test(value)) return null;
   try {
     const url = new URL(value);
-    return url.protocol === 'https:' && !url.username && !url.password ? url.href : null;
+    if (url.protocol !== 'https:' || url.username || url.password) return null;
+    if (['youtube.com', 'www.youtube.com', 'm.youtube.com', 'youtu.be'].includes(url.hostname.toLowerCase()) && !radioYouTubeId(value)) return null;
+    return url.href;
   } catch { return null; }
 }
 
@@ -87,6 +121,7 @@ export function initPdaRadio(feedback, toast) {
     get('name').textContent = station.name;
     get('tag').textContent = station.tag;
     remove.hidden = !custom.includes(station);
+    get('feed').hidden = !radioYouTubeId(station.url);
   }
 
   function stop(value = 'STANDBY') {
@@ -117,6 +152,44 @@ export function initPdaRadio(feedback, toast) {
     wait(12000);
 
     try {
+      const videoId = radioYouTubeId(station.url);
+      if (videoId) {
+        let player;
+        let ready = false;
+        current.setVolume = value => { if (ready) player.setVolume(value * 100); };
+        current.stop = () => {
+          if (player) {
+            try { if (ready) player.stopVideo(); player.destroy(); } catch {}
+          }
+          get('feed').replaceChildren(Object.assign(document.createElement('h2'), {textContent: 'Signal Feed'}), Object.assign(document.createElement('div'), {id: 'radio-player'}));
+        };
+        loadYouTube().then(() => {
+          if (attempt !== current) return;
+          try {
+            player = new window.YT.Player('radio-player', {
+              height: '240', width: '100%', videoId,
+              playerVars: {playsinline: 1, origin: location.origin === 'null' ? undefined : location.origin},
+              events: {
+                onReady: event => {
+                  if (attempt !== current) return;
+                  ready = true;
+                  event.target.setVolume(level() * 100);
+                  event.target.loadVideoById(videoId);
+                },
+                onStateChange: event => {
+                  if (attempt !== current) return;
+                  if (event.data === 1) onAir();
+                  else if (event.data === 2 || event.data === 0) stop();
+                  else if (event.data === 3) wait(12000);
+                },
+                onError: () => { if (attempt === current) stop('SIGNAL BLOCKED'); },
+                onAutoplayBlocked: () => { if (attempt === current) stop('SIGNAL BLOCKED'); }
+              }
+            });
+          } catch { if (attempt === current) stop('SIGNAL BLOCKED'); }
+        }).catch(() => { if (attempt === current) stop('SIGNAL BLOCKED'); });
+        return;
+      }
       if (station.url === null) {
         const Context = window.AudioContext || window.webkitAudioContext;
         staticContext ??= new Context();
@@ -188,7 +261,7 @@ export function initPdaRadio(feedback, toast) {
     event.preventDefault();
     const streamUrl = radioStreamUrl(url.value.trim());
     name.setCustomValidity(name.value.trim() ? '' : 'Enter a station name.');
-    url.setCustomValidity(streamUrl ? '' : 'Enter a direct https:// audio stream URL without credentials.');
+    url.setCustomValidity(streamUrl ? '' : 'Enter a valid HTTPS stream or YouTube video URL.');
     if (!form.reportValidity()) return;
     const item = {
       id: `custom-${Date.now()}-${Math.random().toString(36).slice(2)}`,
