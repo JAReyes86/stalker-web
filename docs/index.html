@@ -123,29 +123,47 @@
         </section>
         <section id="radio" role="tabpanel" aria-labelledby="tab-radio" hidden>
           <div class="page-heading"><h1>PDA Radio</h1></div>
-          <div class="panel radio-panel">
-            <div class="panel-body radio-body">
-              <div class="radio-display">
-                <div class="radio-frequency" id="radio-frequency"></div>
-                <div class="radio-signal" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-                <h2 id="radio-name"></h2>
-                <small id="radio-tag"></small>
-                <span id="radio-status" role="status">STANDBY</span>
-              </div>
-              <label for="radio-station">Frequency</label>
-              <select id="radio-station"></select>
-              <div class="radio-controls">
-                <button type="button" id="radio-play" class="secondary">Play</button>
+          <div class="radio-layout">
+            <div class="panel radio-tuner">
+              <div class="panel-body">
+                <div class="radio-display">
+                  <div class="radio-frequency" id="radio-frequency"></div>
+                  <div class="radio-signal" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+                  <h2 id="radio-name"></h2>
+                  <small id="radio-tag"></small>
+                  <span id="radio-status" role="status">STANDBY</span>
+                </div>
+                <label for="radio-station">Frequency</label>
+                <select id="radio-station"></select>
                 <div class="radio-level">
                   <label for="radio-volume">Radio volume</label>
                   <input type="range" id="radio-volume" min="0" max="100" value="35">
                 </div>
+                <div class="radio-actions">
+                  <button type="button" id="radio-add" aria-haspopup="dialog">+ Add Frequency</button>
+                  <button type="button" id="radio-remove" hidden>Remove Frequency</button>
+                </div>
               </div>
-              <div class="radio-actions">
-                <button type="button" id="radio-add" aria-haspopup="dialog">+ Add Frequency</button>
-                <button type="button" id="radio-remove" hidden>Remove Frequency</button>
+            </div>
+            <div class="radio-monitor">
+              <section class="panel radio-feed" aria-labelledby="radio-feed-title">
+                <div class="panel-bar">
+                  <h2 id="radio-feed-title">Signal Feed</h2>
+                  <button type="button" id="radio-interference" class="radio-switch" role="switch" aria-checked="true">Zone interference</button>
+                </div>
+                <div class="radio-feed-stage">
+                  <div id="radio-player-slot"></div>
+                  <p id="radio-feed-message"></p>
+                </div>
+              </section>
+              <div class="radio-transport" role="group" aria-label="Radio transport">
+                <button type="button" id="radio-play" class="secondary">Play</button>
+                <button type="button" id="radio-stop" disabled>Stop</button>
+                <button type="button" id="radio-back" disabled>−10s</button>
+                <button type="button" id="radio-forward" disabled>+10s</button>
+                <button type="button" id="radio-previous" disabled>Previous Track</button>
+                <button type="button" id="radio-next" disabled>Next Track</button>
               </div>
-              <div id="radio-feed" class="radio-feed" hidden><h2>Signal Feed</h2><div id="radio-player"></div></div>
             </div>
           </div>
         </section>
@@ -163,7 +181,7 @@
       <input id="radio-custom-name" maxlength="80" required autofocus>
       <label for="radio-custom-freq">Frequency in MHz (optional)</label>
       <input id="radio-custom-freq" maxlength="20" placeholder="e.g. 107.5">
-      <label for="radio-custom-url">HTTPS audio stream or YouTube URL</label>
+      <label for="radio-custom-url">HTTPS audio stream, YouTube video or playlist URL</label>
       <input type="url" id="radio-custom-url" maxlength="2048" placeholder="https://" required>
       <div class="radio-actions">
         <button type="submit" class="secondary">Save Frequency</button>

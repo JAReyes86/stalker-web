@@ -11,6 +11,10 @@ import assert from 'node:assert/strict';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const presets=JSON.parse(await readFile(join(root,'data/radio_stations.json'),'utf8'));
 const streams=presets.filter(station=>station.url && !station.url.includes('youtube.com'));
+presets.push(
+  {id:'test-playlist',name:'Playlist',freq:'101',tag:'TEST',url:'https://www.youtube.com/playlist?list=PLtest'},
+  {id:'test-live',name:'Live',freq:'102',tag:'TEST',url:'https://www.youtube.com/live/yPAIcBYqzcE'}
+);
 const tables=JSON.parse(await readFile(join(root,'data/loot_tables.json'),'utf8'));
 const iconMap=JSON.parse(await readFile(join(root,'data/item_icons.json'),'utf8'));
 const unassigned=Object.entries(tables.items).flatMap(([category,items])=>items.map(({id})=>({category,id})))
@@ -26,6 +30,10 @@ const server=createServer(async(req,res)=>{
     if(name==='/data/loot_tables.json'){
       res.setHeader('Content-Type','application/json');
       res.end(JSON.stringify(invalidLoot?{invalid:true}:viewerTables));return;
+    }
+    if(name==='/data/radio_stations.json'){
+      res.setHeader('Content-Type','application/json');
+      res.end(JSON.stringify(presets));return;
     }
     const path=resolve(root,'.'+(name==='/'?'/index.html':name));
     if(relative(root,path).startsWith('..'))throw new Error('Outside web root');
@@ -252,7 +260,7 @@ try{
   const customUrl='https://radio.invalid/test';
   const requested=[];
   // Supply playable WAV bytes at the real HTTPS request URLs without depending on station uptime.
-  const wav=Buffer.alloc(44+8000*10,128);
+  const wav=Buffer.alloc(44+8000*36,128);
   wav.write('RIFF');wav.writeUInt32LE(wav.length-8,4);wav.write('WAVEfmt ',8);
   wav.writeUInt32LE(16,16);wav.writeUInt16LE(1,20);wav.writeUInt16LE(1,22);
   wav.writeUInt32LE(8000,24);wav.writeUInt32LE(8000,28);wav.writeUInt16LE(1,32);
@@ -260,11 +268,22 @@ try{
   ws.addEventListener('message',async event=>{
     const {method,params}=JSON.parse(event.data);
     if(method!=='Fetch.requestPaused')return;
-    requested.push(params.request.url);
-    const body=params.request.url===customUrl ? Buffer.from('invalid audio') : wav;
+    const {url,headers}=params.request;
+    requested.push(url);
+    const resource=url===customUrl ? Buffer.from('invalid audio') : wav;
+    const range=Object.entries(headers).find(([name])=>name.toLowerCase()==='range')?.[1];
+    const [,from,to]=range?.match(/^bytes=(\d+)-(\d*)$/) || [];
+    const start=Number(from ?? 0);
+    const end=Math.min(Number(to || resource.length-1),resource.length-1);
+    const body=resource.subarray(start,end+1);
+    const responseHeaders=[
+      {name:'Content-Type',value:'audio/wav'},
+      {name:'Accept-Ranges',value:'bytes'},
+      {name:'Content-Length',value:String(body.length)}
+    ];
+    if(from!==undefined)responseHeaders.push({name:'Content-Range',value:`bytes ${start}-${end}/${resource.length}`});
     await call('Fetch.fulfillRequest',{
-      requestId:params.requestId,responseCode:200,
-      responseHeaders:[{name:'Content-Type',value:'audio/wav'},{name:'Content-Length',value:String(body.length)}],
+      requestId:params.requestId,responseCode:from===undefined?200:206,responseHeaders,
       body:body.toString('base64')
     });
   });
@@ -276,16 +295,40 @@ try{
     selector.value=${JSON.stringify(id)};
     selector.dispatchEvent(new Event('change',{bubbles:true}));
   })()`,true);
+  const press=control=>evaluate(`document.getElementById('radio-${control}').click()`,true);
+  const disabled=control=>evaluate(`document.getElementById('radio-${control}').disabled`);
+  const measureRadio=`(()=>{
+    const rects=['.device','nav','.radio-tuner','.radio-feed','#radio-player-slot','.radio-transport','.radio-layout']
+      .map(selector=>document.querySelector(selector).getBoundingClientRect().toJSON());
+    return {rects,x:scrollX,y:scrollY,outer:document.documentElement.scrollHeight>innerHeight ||
+      document.documentElement.clientWidth!==innerWidth};
+  })()`;
   await waitFor(`${stationCount}===${presets.length}`);
+  await waitFor("document.getElementById('pda-boot').hidden");
   await evaluate(`(()=>{
     const NativeAudio=window.Audio;
     window.Audio=function(){return window.testRadioMedia=new NativeAudio();};
     document.querySelector('#tab-radio').click();
     document.querySelector('#sfx-toggle').click();
   })()`);
+  await call('Emulation.setDeviceMetricsOverride',{width:1240,height:820,deviceScaleFactor:1,mobile:false});
+  const radioBaseline=await evaluate(measureRadio);
+  assert.ok(radioBaseline.rects[3].left>=radioBaseline.rects[2].right);
+  assert.ok(radioBaseline.rects[5].top>=radioBaseline.rects[3].bottom);
+  assert.equal(radioBaseline.outer,false);
   await selectStation(streams[0].id);
-  await evaluate("document.querySelector('#radio-play').click()",true);
+  await press('play');
   await waitFor(`${radioStatus}==='ON AIR' && testRadioMedia.currentTime>0`);
+  await waitFor("!document.querySelector('#radio-forward').disabled");
+  await press('forward');
+  await waitFor('testRadioMedia.currentTime>=10 && !testRadioMedia.seeking');
+  await press('back');
+  await waitFor('testRadioMedia.currentTime<2 && !testRadioMedia.seeking');
+  assert.ok(await disabled('previous') && await disabled('next'));
+  await press('stop');
+  assert.ok(await evaluate('testRadioMedia.paused && !testRadioMedia.hasAttribute("src")'));
+  await press('play');
+  await waitFor(`${radioStatus}==='ON AIR'`);
   await selectStation(streams[1].id);
   await waitFor(`${radioStatus}==='ON AIR' && testRadioMedia.currentTime>0`);
   assert.deepEqual([...new Set(requested)],streams.slice(0,2).map(station=>station.url));
@@ -294,38 +337,117 @@ try{
     window.YT={Player:class {
       constructor(id,options) {
         this.options=options;
+        this.time=24;
+        this.index=-1;
+        window.testYouTube=this;
         const frame=document.createElement('iframe');
         frame.id=id;
         document.getElementById(id).replaceWith(frame);
         setTimeout(()=>options.events.onReady({target:this}),0);
       }
       setVolume(value){youtubeCalls.push(['volume',value]);}
-      loadVideoById(id){youtubeCalls.push(['play',id]);this.options.events.onStateChange({data:1});}
-      stopVideo(){youtubeCalls.push(['stop']);}
+      state(value){this.options.events.onStateChange({data:value});}
+      playVideo(){youtubeCalls.push(['play',this.options.videoId]);this.state(1);}
+      cueVideoById(){this.time=0;this.state(5);}
+      loadPlaylist({list,index=0}){this.list=list;this.index=index;this.playVideo();}
+      cuePlaylist({list,index=0}){this.list=list;this.index=index;this.time=0;this.state(5);}
+      getPlaylist(){return this.list ? ['video-one','video-two'] : undefined;}
+      getPlaylistIndex(){return this.index;}
+      previousVideo(){this.index--;this.playVideo();}
+      nextVideo(){this.index++;this.playVideo();}
+      getCurrentTime(){return this.time;}
+      getDuration(){return 90;}
+      seekTo(time){this.time=time;youtubeCalls.push(['seek',time]);}
+      stopVideo(){youtubeCalls.push(['stop']);this.state(0);}
       destroy(){document.querySelector('#radio-player')?.remove();}
     }};
   })()`);
+  await press('stop');
   await selectStation('zone-campfire');
+  await waitFor('window.testYouTube && document.querySelector("#radio-player")');
+  assert.equal(await evaluate(radioStatus),'STANDBY');
+  await press('play');
   await waitFor(`${radioStatus}==='ON AIR' && youtubeCalls.some(call=>call[0]==='play')`);
   const feed=await evaluate(`(()=>{
     const r=document.querySelector('#radio-player').getBoundingClientRect();
     return {width:r.width,height:r.height, audioPaused:testRadioMedia.paused};
   })()`);
   assert.ok(feed.width>=200 && feed.height>=200 && feed.audioPaused);
+  assert.deepEqual(await evaluate(measureRadio),radioBaseline);
+  await press('back');
+  assert.equal(await evaluate('testYouTube.time'),14);
+  await press('forward');
+  assert.equal(await evaluate('testYouTube.time'),24);
+  await evaluate('testYouTube.state(2)');
+  assert.equal(await evaluate(radioStatus),'PAUSED');
+  await press('play');
+  assert.equal(await evaluate('testYouTube.time'),24);
+  await press('stop');
+  assert.equal(await evaluate('testYouTube.time'),0);
+  assert.equal(await evaluate(radioStatus),'STANDBY');
+  assert.ok(await disabled('back') && await disabled('forward'));
+  assert.ok(await evaluate(`(()=>{
+    const player=document.querySelector('#radio-player'),r=player.getBoundingClientRect();
+    const texture=getComputedStyle(document.querySelector('.radio-feed-stage'),'::before');
+    return document.elementFromPoint(r.left+r.width/2,r.bottom-12)===player && texture.pointerEvents==='none';
+  })()`),'The player receives pointer input over its control area');
+  await press('interference');
+  assert.ok(await evaluate(`document.querySelector('#radio-interference').getAttribute('aria-checked')==='false' &&
+    getComputedStyle(document.querySelector('.radio-feed-stage'),'::before').display==='none'`),'The switch hides the interference layer');
+  assert.deepEqual(await evaluate(measureRadio),radioBaseline);
+  await press('interference');
+  await press('play');
+  await selectStation('test-playlist');
+  await waitFor("testYouTube.list==='PLtest' && !document.querySelector('#radio-next').disabled");
+  assert.ok(await disabled('previous'));
+  await press('next');
+  assert.equal(await evaluate('testYouTube.index'),1);
+  assert.ok(await disabled('next'));
+  await press('previous');
+  assert.equal(await evaluate('testYouTube.index'),0);
+  await selectStation('test-live');
+  await waitFor(`${radioStatus}==='ON AIR'`);
+  for(const control of ['back','forward','previous','next']) assert.ok(await disabled(control));
+  assert.deepEqual(await evaluate(measureRadio),radioBaseline);
+  await call('Emulation.setDeviceMetricsOverride',{width:360,height:640,deviceScaleFactor:1,mobile:false});
+  const mobileBaseline=await evaluate(measureRadio);
+  const playerRect=mobileBaseline.rects[4];
+  const transportRect=mobileBaseline.rects[5];
+  assert.ok(playerRect.width>=200 && playerRect.height>=200);
+  assert.ok(transportRect.top>=playerRect.bottom && transportRect.bottom<=mobileBaseline.rects[6].bottom,
+    JSON.stringify({playerRect,transportRect,layout:mobileBaseline.rects[6]}));
+  assert.equal(mobileBaseline.outer,false);
+  await selectStation('zone-campfire');
+  await waitFor(`${radioStatus}==='ON AIR'`);
+  assert.deepEqual(await evaluate(measureRadio),mobileBaseline);
+  await evaluate("document.getElementById('tab-dice').click();document.getElementById('tab-radio').click()");
+  assert.deepEqual(await evaluate(measureRadio),mobileBaseline);
+  await call('Emulation.setDeviceMetricsOverride',{width:1240,height:820,deviceScaleFactor:1,mobile:false});
   await selectStation(streams[1].id);
   await waitFor(`${radioStatus}==='ON AIR' && testRadioMedia.currentTime>0`);
+  assert.deepEqual(await evaluate(measureRadio),radioBaseline);
   assert.ok(await evaluate("youtubeCalls.some(call=>call[0]==='stop')"));
   await evaluate(`(()=>{
     const volume=document.querySelector('#radio-volume');
     volume.value='20';volume.dispatchEvent(new Event('input'));
     testRadioMedia.pause();
-    testRadioMedia.dispatchEvent(new Event('stalled'));
   })()`);
   assert.equal(await evaluate('testRadioMedia.volume'),0.2);
+  await waitFor(`${radioStatus}==='PAUSED'`);
+  await evaluate(`(()=>{
+    Object.defineProperty(testRadioMedia,'paused',{value:false});
+    testRadioMedia.dispatchEvent(new Event('stalled'));
+  })()`);
   await waitFor(`${radioStatus}==='SIGNAL LOST'`);
   await selectStation('dead-frequency');
   await call('Network.emulateNetworkConditions',{offline:true,latency:0,downloadThroughput:0,uploadThroughput:0});
-  await evaluate("document.querySelector('#radio-play').click()",true);
+  await press('play');
+  await waitFor(`${radioStatus}==='ON AIR'`);
+  for(const control of ['back','forward','previous','next']) assert.ok(await disabled(control));
+  assert.deepEqual(await evaluate(measureRadio),radioBaseline);
+  await press('stop');
+  assert.equal(await evaluate(radioStatus),'STANDBY');
+  await press('play');
   await waitFor(`${radioStatus}==='ON AIR'`);
   assert.equal(await evaluate("document.querySelector('#sfx-toggle').textContent"),'SFX OFF');
   await call('Network.emulateNetworkConditions',{offline:false,latency:0,downloadThroughput:-1,uploadThroughput:-1});
@@ -359,7 +481,7 @@ try{
   await call('Page.reload');
   await waitFor(`${stationCount}===${presets.length}`);
   assert.deepEqual(errors,[]);
-  console.log('PDA Radio: browser playback and station switching with HTTPS fixtures, stall and decode failures, offline static, persisted add/remove, zero console errors');
+  console.log('PDA Radio: stable desktop/mobile layout, video/playlist/live fixtures, audio transport, offline static, zero console errors');
 }finally{
   clearTimeout(deadline);ws?.close();chrome.kill();server.close();
   await new Promise(r=>setTimeout(r,500));
