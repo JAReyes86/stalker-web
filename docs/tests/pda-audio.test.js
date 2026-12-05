@@ -37,6 +37,8 @@ test('audio is lazy, defaults on, and schedules distinct bounded sounds after un
   audio.context.currentTime += 1;
   audio.play('generate');
   assert.equal(sources.length, 19);
+  audio.play('squelch');
+  assert.equal(sources.length, 22);
   for (const source of sources) assert.ok(source.stopTime > source.startTime);
 });
 
@@ -49,6 +51,7 @@ test('mute persists, stops scheduled voices, and survives a fresh instance', asy
   assert.equal(audio.sources.size, 0);
   const muted = new PdaAudio(host);
   muted.unlock();
+  muted.play('squelch');
   assert.equal(muted.context, undefined);
   audio.setEnabled(true);
   assert.equal(values.get('stalkerweb.sfx.v1'), 'on');

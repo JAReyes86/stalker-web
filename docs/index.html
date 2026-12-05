@@ -29,6 +29,7 @@
         <button role="tab" aria-selected="false" aria-controls="roster" id="tab-roster" tabindex="-1"><span>03</span> Stalker Roster</button>
         <button role="tab" aria-selected="false" aria-controls="items" id="tab-items" tabindex="-1"><span>04</span> Item viewer</button>
         <button role="tab" aria-selected="false" aria-controls="settings" id="tab-settings" tabindex="-1"><span>05</span> Settings</button>
+        <button role="tab" aria-selected="false" aria-controls="radio" id="tab-radio" tabindex="-1"><span>06</span> PDA Radio</button>
       </nav>
       <div class="workspace">
         <section id="loot" role="tabpanel" aria-labelledby="tab-loot">
@@ -120,6 +121,33 @@
             </div>
           </form>
         </section>
+        <section id="radio" role="tabpanel" aria-labelledby="tab-radio" hidden>
+          <div class="page-heading"><h1>PDA Radio</h1></div>
+          <div class="panel radio-panel">
+            <div class="panel-body radio-body">
+              <div class="radio-display">
+                <div class="radio-frequency" id="radio-frequency"></div>
+                <div class="radio-signal" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+                <h2 id="radio-name"></h2>
+                <small id="radio-tag"></small>
+                <span id="radio-status" role="status">STANDBY</span>
+              </div>
+              <label for="radio-station">Frequency</label>
+              <select id="radio-station"></select>
+              <div class="radio-controls">
+                <button type="button" id="radio-play" class="secondary">Play</button>
+                <div class="radio-level">
+                  <label for="radio-volume">Radio volume</label>
+                  <input type="range" id="radio-volume" min="0" max="100" value="35">
+                </div>
+              </div>
+              <div class="radio-actions">
+                <button type="button" id="radio-add" aria-haspopup="dialog">+ Add Frequency</button>
+                <button type="button" id="radio-remove" hidden>Remove Frequency</button>
+              </div>
+            </div>
+          </div>
+        </section>
       </div>
       <footer class="statusbar"><span><i class="pda-power" aria-hidden="true"></i> PDA LINK ESTABLISHED</span><span id="data-status">INITIALIZING DATA</span><span>PRIVATE PvE NETWORK</span></footer>
     </div>
@@ -127,6 +155,21 @@
   </main>
   <div class="under-device"><span>NO SIGNAL IS EVER TRULY SAFE.</span><span>ZONE FIELD EQUIPMENT / S.W.–01</span></div>
   <dialog id="item-dialog" aria-labelledby="item-dialog-title"><div class="item-dialog-header"><h2 id="item-dialog-title"></h2><button type="button" id="item-dialog-close" aria-label="Close item details">✕</button></div><div id="item-dialog-content"></div></dialog>
+  <dialog id="radio-dialog" aria-labelledby="radio-dialog-title">
+    <form id="radio-form">
+      <h2 id="radio-dialog-title">Add Frequency</h2>
+      <label for="radio-custom-name">Station name</label>
+      <input id="radio-custom-name" maxlength="80" required autofocus>
+      <label for="radio-custom-freq">Frequency in MHz (optional)</label>
+      <input id="radio-custom-freq" maxlength="20" placeholder="e.g. 107.5">
+      <label for="radio-custom-url">Direct HTTPS audio stream URL</label>
+      <input type="url" id="radio-custom-url" maxlength="2048" placeholder="https://" required>
+      <div class="radio-actions">
+        <button type="submit" class="secondary">Save Frequency</button>
+        <button type="button" id="radio-cancel">Cancel</button>
+      </div>
+    </form>
+  </dialog>
   <div id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>

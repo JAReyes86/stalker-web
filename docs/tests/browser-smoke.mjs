@@ -9,6 +9,8 @@ import {createServer} from 'node:http';
 import assert from 'node:assert/strict';
 
 const root=fileURLToPath(new URL('../',import.meta.url));
+const presets=JSON.parse(await readFile(join(root,'data/radio_stations.json'),'utf8'));
+const streams=presets.filter(station=>station.url);
 const tables=JSON.parse(await readFile(join(root,'data/loot_tables.json'),'utf8'));
 const iconMap=JSON.parse(await readFile(join(root,'data/item_icons.json'),'utf8'));
 const unassigned=Object.entries(tables.items).flatMap(([category,items])=>items.map(({id})=>({category,id})))
@@ -38,7 +40,7 @@ const chrome=spawn(process.env.CHROME_PATH||'C:/Program Files/Google/Chrome/Appl
   '--remote-debugging-port=0',`--user-data-dir=${profile}`,'about:blank'
 ],{windowsHide:true,stdio:['ignore','ignore','pipe']});
 let ws;
-const deadline=setTimeout(()=>{chrome.kill();server.close();console.error('Browser check timed out');process.exit(1);},30000);
+const deadline=setTimeout(()=>{chrome.kill();server.close();console.error('Browser check timed out');process.exit(1);},45000);
 try{
   const endpoint=await new Promise((resolve,reject)=>{
     let log='';chrome.stderr.on('data',chunk=>{log+=chunk;const m=log.match(/DevTools listening on (ws:\/\/[^\s]+)/);if(m)resolve(m[1]);});chrome.on('error',reject);
@@ -55,7 +57,7 @@ try{
     else if(m.method==='Runtime.consoleAPICalled'&&m.params.type==='error')errors.push(m.params.args);
   });
   const call=(method,params={})=>new Promise((resolve,reject)=>{const n=++id;pending.set(n,{resolve,reject});ws.send(JSON.stringify({id:n,method,params}));});
-  const evaluate=async expression=>{const r=await call('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});assert.ok(!r.exceptionDetails,JSON.stringify(r.exceptionDetails));return r.result.value;};
+  const evaluate=async(expression,userGesture=false)=>{const r=await call('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true,userGesture});assert.ok(!r.exceptionDetails,JSON.stringify(r.exceptionDetails));return r.result.value;};
   await call('Runtime.enable');await call('Log.enable');await call('Page.enable');
   for(const url of [`http://127.0.0.1:${server.address().port}/`,pathToFileURL(join(root,'index.html')).href]){
     await call('Page.navigate',{url});
@@ -140,8 +142,8 @@ try{
         });
         const baseline=measure(),samples=[];
         for(let i=0;i<24;i++){
-          if(i%2===0)tabs[i%5].click();
-          else tabs[(i-1)%5].dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true}));
+          if(i%2===0)tabs[i%tabs.length].click();
+          else tabs[(i-1)%tabs.length].dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true}));
           samples.push({geometry:measure(),x:scrollX,y:scrollY,
             htmlOverflow:getComputedStyle(document.documentElement).overflow,
             bodyOverflow:getComputedStyle(document.body).overflow,
@@ -238,6 +240,100 @@ try{
   assert.equal(await evaluate("document.getElementById('loot-type').options.length"),3);
   assert.deepEqual(errors,[]);
   console.log('Invalid JSON schema: full bundled fallback active, zero console errors');
+
+  const waitFor=async expression=>{
+    for(let i=0;i<140;i++){
+      if(await evaluate(expression))return;
+      await new Promise(r=>setTimeout(r,50));
+    }
+    const status=await evaluate("document.querySelector('#radio-status')?.textContent");
+    assert.fail(`Condition timed out (radio status ${status}): ${expression}`);
+  };
+  const customUrl='https://radio.invalid/test';
+  const requested=[];
+  // Supply playable WAV bytes at the real HTTPS request URLs without depending on station uptime.
+  const wav=Buffer.alloc(44+8000*10,128);
+  wav.write('RIFF');wav.writeUInt32LE(wav.length-8,4);wav.write('WAVEfmt ',8);
+  wav.writeUInt32LE(16,16);wav.writeUInt16LE(1,20);wav.writeUInt16LE(1,22);
+  wav.writeUInt32LE(8000,24);wav.writeUInt32LE(8000,28);wav.writeUInt16LE(1,32);
+  wav.writeUInt16LE(8,34);wav.write('data',36);wav.writeUInt32LE(wav.length-44,40);
+  ws.addEventListener('message',async event=>{
+    const {method,params}=JSON.parse(event.data);
+    if(method!=='Fetch.requestPaused')return;
+    requested.push(params.request.url);
+    const body=params.request.url===customUrl ? Buffer.from('invalid audio') : wav;
+    await call('Fetch.fulfillRequest',{
+      requestId:params.requestId,responseCode:200,
+      responseHeaders:[{name:'Content-Type',value:'audio/wav'},{name:'Content-Length',value:String(body.length)}],
+      body:body.toString('base64')
+    });
+  });
+  await call('Fetch.enable',{patterns:[...streams.map(station=>station.url),customUrl].map(urlPattern=>({urlPattern}))});
+  const stationCount=`document.querySelector('#radio-station').length`;
+  const radioStatus=`document.querySelector('#radio-status').textContent`;
+  const selectStation=id=>evaluate(`(()=>{
+    const selector=document.querySelector('#radio-station');
+    selector.value=${JSON.stringify(id)};
+    selector.dispatchEvent(new Event('change',{bubbles:true}));
+  })()`,true);
+  await waitFor(`${stationCount}===${presets.length}`);
+  await evaluate(`(()=>{
+    const NativeAudio=window.Audio;
+    window.Audio=function(){return window.testRadioMedia=new NativeAudio();};
+    document.querySelector('#tab-radio').click();
+    document.querySelector('#sfx-toggle').click();
+  })()`);
+  await selectStation(streams[0].id);
+  await evaluate("document.querySelector('#radio-play').click()",true);
+  await waitFor(`${radioStatus}==='ON AIR' && testRadioMedia.currentTime>0`);
+  await selectStation(streams[1].id);
+  await waitFor(`${radioStatus}==='ON AIR' && testRadioMedia.currentTime>0`);
+  assert.deepEqual([...new Set(requested)],streams.slice(0,2).map(station=>station.url));
+  await evaluate(`(()=>{
+    const volume=document.querySelector('#radio-volume');
+    volume.value='20';volume.dispatchEvent(new Event('input'));
+    testRadioMedia.pause();
+    testRadioMedia.dispatchEvent(new Event('stalled'));
+  })()`);
+  assert.equal(await evaluate('testRadioMedia.volume'),0.2);
+  await waitFor(`${radioStatus}==='SIGNAL LOST'`);
+  await selectStation('dead-frequency');
+  await call('Network.emulateNetworkConditions',{offline:true,latency:0,downloadThroughput:0,uploadThroughput:0});
+  await evaluate("document.querySelector('#radio-play').click()",true);
+  await waitFor(`${radioStatus}==='ON AIR'`);
+  assert.equal(await evaluate("document.querySelector('#sfx-toggle').textContent"),'SFX OFF');
+  await call('Network.emulateNetworkConditions',{offline:false,latency:0,downloadThroughput:-1,uploadThroughput:-1});
+
+  const geometry=await evaluate(`(()=>{
+    const measure=()=>[...document.querySelectorAll('.device, nav')].map(el=>el.getBoundingClientRect().toJSON());
+    const before=measure();
+    document.querySelector('#radio-add').click();
+    return {before,after:measure(),x:scrollX,y:scrollY};
+  })()`);
+  assert.deepEqual(geometry.after,geometry.before);
+  assert.equal(geometry.x,0);assert.equal(geometry.y,0);
+  const saveStation=url=>evaluate(`(()=>{
+    document.querySelector('#radio-custom-name').value='Test Signal';
+    const input=document.querySelector('#radio-custom-url');
+    input.value=${JSON.stringify(url)};input.dispatchEvent(new Event('input',{bubbles:true}));
+    document.querySelector('#radio-form').requestSubmit();
+    return document.querySelector('#radio-dialog').open;
+  })()`,true);
+  assert.equal(await saveStation('http://radio.invalid/test'),true);
+  assert.equal(await saveStation(customUrl),false);
+  await waitFor(`${radioStatus}==='SIGNAL LOST'`);
+  assert.ok(requested.includes(customUrl));
+  const savedId=await evaluate("document.querySelector('#radio-station').value");
+  await call('Page.reload');
+  await waitFor(`${stationCount}===${presets.length+1}`);
+  await evaluate("document.querySelector('#tab-radio').click()");
+  await selectStation(savedId);
+  assert.match(await evaluate("document.querySelector('#radio-name').textContent"),/Test Signal/);
+  await evaluate("document.querySelector('#radio-remove').click()");
+  await call('Page.reload');
+  await waitFor(`${stationCount}===${presets.length}`);
+  assert.deepEqual(errors,[]);
+  console.log('PDA Radio: browser playback and station switching with HTTPS fixtures, stall and decode failures, offline static, persisted add/remove, zero console errors');
 }finally{
   clearTimeout(deadline);ws?.close();chrome.kill();server.close();
   await new Promise(r=>setTimeout(r,500));

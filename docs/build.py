@@ -10,14 +10,14 @@ OUT = WEB.parent / "dist"
 OUT.mkdir(exist_ok=True)
 build_offline()
 for name in ("index.html", "styles.css", "bootstrap.js", "offline-app.js", "loot.js", "loot-fallback.js",
-             "item-viewer.js", "app.js", "pda-audio.js", "pda-feedback.js", "engine.js", "sample-data.js"):
+             "item-viewer.js", "app.js", "pda-audio.js", "pda-feedback.js", "pda-radio.js", "engine.js", "sample-data.js"):
     shutil.copyfile(WEB / name, OUT / name)
 (OUT / "data").mkdir(exist_ok=True)
 files = []
 # Remove obsolete feed data from an earlier package.
 (OUT / "data" / "pda_chatter.json").unlink(missing_ok=True)
 # Explicit allowlist: never publish SQLite files, bot state, or arbitrary data/ files.
-for name in ("loot_tables.json", "items.json", "npc_names.json", "item_icons.json"):
+for name in ("loot_tables.json", "items.json", "npc_names.json", "item_icons.json", "radio_stations.json"):
     source = WEB / "data" / name
     destination = OUT / "data" / name
     if source.exists():

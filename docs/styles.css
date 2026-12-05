@@ -144,7 +144,7 @@ input[readonly]{color:var(--muted)}
 }
 
 /* Keep all modules on one row, with horizontal access on very narrow screens. */
-nav { grid-template-columns: repeat(5, minmax(max-content, 1fr)); overflow-x: auto; }
+nav { grid-auto-flow: column; grid-auto-columns: minmax(max-content, 1fr); grid-template-columns: none; overflow-x: auto; }
 nav button { white-space: nowrap; }
 html, body { height: 100vh; height: 100dvh; overflow: hidden; }
 nav { overflow-y: hidden; scrollbar-width: none; overscroll-behavior: contain; }
@@ -170,3 +170,47 @@ nav button:active { transform: none; }
 @media(prefers-reduced-motion:reduce){.screen:has(.pda-boot:not([hidden])) > :not(.pda-boot){transition:none}}
 
 .settings-panel{flex:1}.settings-body{flex:1}.settings-body .hint{margin-bottom:10px}.settings-actions{display:flex;flex-wrap:wrap;gap:8px}.settings-actions .primary{margin:0}
+
+.radio-panel { width: min(100%, 520px); }
+.radio-body { overscroll-behavior: contain; }
+.radio-display {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 5px 12px;
+  margin-bottom: 16px;
+  padding: 14px;
+  border: 1px solid #424e39;
+  background: radial-gradient(ellipse at 8% 15%, #222d20, #131913 75%);
+  color: #c4cfae;
+}
+.radio-frequency { font-size: clamp(20px, 4vw, 34px); color: #d9ba7d; }
+.radio-display h2 { font-size: 14px; grid-column: 1 / -1; }
+#radio-status { color: #a8b199; font-size: 10px; white-space: nowrap; }
+#radio[data-radio-status="ON AIR"] #radio-status { color: #b7d28d; }
+#radio[data-radio-status="SIGNAL LOST"] #radio-status { color: #e3a08a; }
+.radio-signal { display: flex; align-items: end; gap: 3px; height: 18px; color: #a4bd7a; }
+.radio-signal i { width: 3px; height: 100%; background: currentColor; transform: scaleY(.2); transform-origin: bottom; opacity: .45; }
+#radio[data-radio-status="ON AIR"] .radio-signal i { opacity: .85; animation: radio-signal .85s var(--signal-delay, 0s) ease-in-out infinite alternate; }
+.radio-signal i:nth-child(even) { --signal-delay: -.4s; }
+.radio-signal i:nth-child(3) { --signal-delay: -.65s; }
+@keyframes radio-signal { from { transform: scaleY(.2); } to { transform: scaleY(.95); } }
+@media (prefers-reduced-motion: reduce) {
+  #radio[data-radio-status="ON AIR"] .radio-signal i { animation: none; transform: scaleY(.7); }
+}
+.radio-controls { display: grid; grid-template-columns: 76px minmax(0, 1fr); align-items: center; gap: 16px; }
+.radio-level input { display: block; accent-color: var(--amber); margin: 6px 0 0; padding: 0; }
+.radio-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.radio-actions button { padding: 8px 10px; }
+#radio-dialog {
+  width: min(400px, 90vw);
+  max-height: 85dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  color: var(--text);
+  background: #1b201b;
+  border: 1px solid #7e8759;
+  padding: 18px;
+}
+#radio-dialog::backdrop { background: #000b; }
+#radio-dialog h2 { font-size: 17px; margin-bottom: 16px; }

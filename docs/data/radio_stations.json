@@ -1,0 +1,30 @@
+[
+  {
+    "id": "dead-frequency",
+    "name": "Dead Frequency / Emission Static",
+    "freq": "66.6",
+    "url": null,
+    "tag": "OFFLINE STATIC"
+  },
+  {
+    "id": "9128-live",
+    "name": "9128.live",
+    "freq": "88.3",
+    "url": "https://streams.radio.co/s0aa1e6f4a/listen",
+    "tag": "AMBIENT / DRONE"
+  },
+  {
+    "id": "systrum-ssr1",
+    "name": "Systrum Sistum SSR1",
+    "freq": "93.7",
+    "url": "https://systrum.net:8443/SSR1",
+    "tag": "LEFT-FIELD AMBIENT"
+  },
+  {
+    "id": "party-vibe-ambient",
+    "name": "Party Vibe Ambient",
+    "freq": "104.6",
+    "url": "https://www.partyviberadio.com/radio/stream8056/stream",
+    "tag": "ATMOSPHERIC ELECTRONICA"
+  }
+]

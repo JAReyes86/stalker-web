@@ -48,11 +48,11 @@ export function initPdaFeedback(doc = document, win = window) {
   doc.addEventListener('click', event => {
     const button = event.target.closest('button');
     if (!button || button.disabled || button === toggle) return;
-    const action = button.matches('[role=tab], [data-dice], #generate-npc') || (button.form && button.type === 'submit');
+    const action = button.matches('[role=tab], [data-dice], #generate-npc, #radio-remove') || (button.form && button.type === 'submit');
     // Even an invalid form or a reselected tab registers a hardware light flash.
     feedback(action ? 'activity' : 'click');
   }, true);
-  doc.addEventListener('change', event => { if (event.target.matches('select')) feedback(); });
+  doc.addEventListener('change', event => { if (event.target.matches('select:not(#radio-station)')) feedback(); });
   sync();
   renderToggle();
   feedback.boot = () => audio.requestBoot();

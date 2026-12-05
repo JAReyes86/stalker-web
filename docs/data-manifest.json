@@ -2,6 +2,7 @@
   "files": [
     "npc_names.json",
     "loot_tables.json",
-    "item_icons.json"
+    "item_icons.json",
+    "radio_stations.json"
   ]
 }

@@ -110,13 +110,18 @@ export class PdaAudio {
     try {
       const now = this.context.currentTime;
       // Bound overlapping voices during rapid input.
-      if (now - (this.lastPlay ?? -1) < 0.045) return;
-      this.lastPlay = now;
+      const last = kind === 'squelch' ? 'lastSquelch' : 'lastPlay';
+      if (now - (this[last] ?? -1) < 0.045) return;
+      this[last] = now;
       const tick = (offset, gain = 0.12) => {
         this.voice(now + offset, 0.022, gain, 1100, true);
         this.voice(now + offset, 0.035, gain * 0.7, 135);
       };
-      if (kind === 'boot') {
+      if (kind === 'squelch') {
+        this.voice(now, 0.037, 0.2, 3600, true);
+        this.voice(now + 0.028, 0.04, 0.12, 2400, true);
+        this.voice(now + 0.062, 0.034, 0.08, 1300, true);
+      } else if (kind === 'boot') {
         // Warm, sustained chord with a soft upper shimmer.
         for (const [offset, duration, gain, frequency] of [
           [0, 1.05, 0.22, 261.63], [0.04, 1.1, 0.19, 329.63],
