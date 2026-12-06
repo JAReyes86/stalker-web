@@ -208,20 +208,40 @@
           </div>
         </section>
         <section id="settings" role="tabpanel" aria-labelledby="tab-settings" hidden>
-          <div class="page-heading"><div><p class="eyebrow">SYSTEM / BOT CONFIGURATION</p><h1>Settings</h1><p>Configure the bot and export its host settings.</p></div></div>
-          <form id="settings-form" class="panel settings-panel">
-            <div class="panel-bar"><h2>Dispatch &amp; clock parameters</h2></div>
-            <div class="panel-body settings-body">
-              <p class="hint">Independent newsfeed dispatch interval (seconds)</p>
-              <div class="field-row"><div><label for="dispatch-min">MINIMUM</label><input id="dispatch-min" type="number" min="1" max="86400" step="any" value="10" required></div><div><label for="dispatch-max">MAXIMUM</label><input id="dispatch-max" type="number" min="1" max="86400" step="any" value="300" required></div></div>
-              <p class="hint">Chained reply delay (seconds)</p>
-              <div class="field-row"><div><label for="reply-min">MINIMUM</label><input id="reply-min" type="number" min="1" max="3600" step="any" value="2" required></div><div><label for="reply-max">MAXIMUM</label><input id="reply-max" type="number" min="1" max="3600" step="any" value="4" required></div></div>
-              <label for="idle-minutes">ZONE CLOCK IDLE BUMP THRESHOLD (MINUTES)</label><input id="idle-minutes" type="number" min="1" max="10080" step="any" value="10" required>
-              <p class="hint">After this much idle time, the next scheduled dispatch bumps the Zone clock by one hour. Channel selection uses /setchannel; faction filters are not supported.</p>
-              <p class="hint">RATE LIMIT SAFEGUARD / Discord Retry-After delays and bounded retries remain active.</p>
-              <div class="settings-actions"><button type="button" id="settings-reset">Reset to Defaults</button><button type="button" id="settings-copy">Copy Config JSON</button><button type="submit" class="primary">Download bot_config.json</button></div>
+          <div class="page-heading"><h1>Settings</h1></div>
+          <div class="panel settings-panel">
+            <div class="panel-body settings-body" tabindex="0" role="region" aria-label="Settings controls">
+              <section aria-labelledby="loot-parameters-heading">
+                <h2 id="loot-parameters-heading">Loot Parameters</h2>
+                <label class="loot-parameter">
+                  <span>Toolkits on dead stalkers</span>
+                  <input type="checkbox" role="switch" data-loot-parameter="corpseToolkits">
+                  <span class="loot-switch-state" aria-hidden="true"><span>OFF</span><span>ON</span></span>
+                </label>
+                <label class="loot-parameter">
+                  <span>Toolkits in stashes</span>
+                  <input type="checkbox" role="switch" data-loot-parameter="stashToolkits" checked>
+                  <span class="loot-switch-state" aria-hidden="true"><span>OFF</span><span>ON</span></span>
+                </label>
+                <label class="loot-parameter">
+                  <span>Weapon drops on dead stalkers</span>
+                  <input type="checkbox" role="switch" data-loot-parameter="corpseWeapons" checked>
+                  <span class="loot-switch-state" aria-hidden="true"><span>OFF</span><span>ON</span></span>
+                </label>
+              </section>
+              <form id="settings-form" aria-labelledby="bot-configuration-heading">
+                <h2 id="bot-configuration-heading">Bot dispatch &amp; clock parameters</h2>
+                <p class="hint">Independent newsfeed dispatch interval (seconds)</p>
+                <div class="field-row"><div><label for="dispatch-min">MINIMUM</label><input id="dispatch-min" type="number" min="1" max="86400" step="any" value="10" required></div><div><label for="dispatch-max">MAXIMUM</label><input id="dispatch-max" type="number" min="1" max="86400" step="any" value="300" required></div></div>
+                <p class="hint">Chained reply delay (seconds)</p>
+                <div class="field-row"><div><label for="reply-min">MINIMUM</label><input id="reply-min" type="number" min="1" max="3600" step="any" value="2" required></div><div><label for="reply-max">MAXIMUM</label><input id="reply-max" type="number" min="1" max="3600" step="any" value="4" required></div></div>
+                <label for="idle-minutes">ZONE CLOCK IDLE BUMP THRESHOLD (MINUTES)</label><input id="idle-minutes" type="number" min="1" max="10080" step="any" value="10" required>
+                <p class="hint">After this much idle time, the next scheduled dispatch bumps the Zone clock by one hour. Channel selection uses /setchannel; faction filters are not supported.</p>
+                <p class="hint">RATE LIMIT SAFEGUARD / Discord Retry-After delays and bounded retries remain active.</p>
+                <div class="settings-actions"><button type="button" id="settings-reset">Reset to Defaults</button><button type="button" id="settings-copy">Copy Config JSON</button><button type="submit" class="primary">Download bot_config.json</button></div>
+              </form>
             </div>
-          </form>
+          </div>
         </section>
         <section id="radio" role="tabpanel" aria-labelledby="tab-radio" hidden>
           <div class="page-heading"><h1>PDA Radio</h1></div>

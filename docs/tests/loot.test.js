@@ -32,22 +32,73 @@ test('published category tables and full offline fallback match and validate',()
 });
 
 test('each source category follows category weights and item weight boundaries',()=>{
-  for(const [type,source] of Object.entries(tables.sources)){
+  const base = structuredClone(tables);
+  for(const [type,source] of Object.entries(base.sources)){
+    // Test the boundaries of the original weighted pools independently of the additions.
+    for(const category of Object.keys(source.category_weights)){
+      if(!base.items[category] || category === 'device') delete source.category_weights[category];
+    }
     const total=Object.values(source.category_weights).reduce((a,b)=>a+b,0);let start=0;
     for(const [category,weight] of Object.entries(source.category_weights)){
       const categoryTicket=(start+weight/2)/total;
       for(const [itemTicket,expected] of [[0,tables.items[category][0]],[.999999,tables.items[category].at(-1)]]){
         const draws=source.roll_count.min;
         const values=[0,...Array.from({length:draws},()=>[categoryTicket,itemTicket,...(expected.amount?[0]:[])]).flat()];
-        const report=generateCategoryLoot(tables,{source_type:type,source_key:'all'},1,sequence(...values));
+        const report=generateCategoryLoot(base,{source_type:type,source_key:'all',faction:'sin'},1,sequence(...values));
         assert.equal(report.items.length,1);assert.equal(report.items[0].id,expected.id);
         assert.equal(report.items[0].category,category);assert.equal(report.items[0].rarity,expected.rarity);
         assert.equal(report.items[0].quantity,draws*(expected.amount?.min??1));
-        assert.equal(report.totalWeight,report.items[0].quantity*expected.weight_kg);
+        assert.equal(report.totalWeight,report.items[0].quantity*(expected.weight_kg ?? 0));
       }
       start+=weight;
     }
   }
+});
+
+test('loot parameters apply to Item Viewer additions, including new toolkits and weapons',()=>{
+  const toolkit = tables.viewer_items.tool.find(item => item.id === 'toolkit_p');
+  const weapon = tables.viewer_items.weapons.find(item => item.id === 'wpn_ak74');
+  const device = tables.viewer_items.device.find(item => item.id === 'itm_pda_common');
+  const artifact = {id:'viewer-artefact',name:'Viewer artefact'};
+  const roll = (source_type, category, item, loot_parameters) => generateCategoryLoot({
+    sources:{[source_type]:{label:'Test',roll_count:{min:1,max:1},category_weights:{[category]:1}}},
+    items:{[category]:[item]}
+  },{source_type,loot_parameters},1,()=>0);
+  assert.deepEqual(roll('corpse','tool',toolkit).items,[]);
+  assert.equal(roll('corpse','tool',toolkit,{corpseToolkits:true}).items[0].id,toolkit.id);
+  assert.equal(roll('stash','tool',toolkit).items[0].id,toolkit.id);
+  assert.deepEqual(roll('stash','tool',toolkit,{stashToolkits:false}).items,[]);
+  const weaponReport = roll('corpse','weapons',weapon);
+  assert.equal(weaponReport.items[0].id,weapon.id);
+  assert.equal(weaponReport.items[0].totalWeight,null);
+  assert.equal(weaponReport.weightIncomplete,true);
+  assert.match(formatLootReport('Corpse',weaponReport),/Known haul weight: 0 kg/);
+  assert.deepEqual(roll('corpse','weapons',weapon,{corpseWeapons:false}).items,[]);
+  assert.equal(roll('stash','device',device).items[0].id,device.id);
+  assert.equal(roll('stash','artifacts',artifact).items[0].id,artifact.id);
+});
+
+test('corpse faction rules cover patches, scientific equipment, and explicit allowances',()=>{
+  const item = (group,id) => tables.items[group].find(entry => entry.id === id);
+  const patch = item('junk','patch_bandit');
+  const science = item('medical','medkit_scientic');
+  const scanner = tables.viewer_items.junk.find(entry => entry.id === 'nj_anomac_scanner');
+  const kit = {...item('tool','itm_repairkit_tier_1'),corpse_factions:['bandit']};
+  const source = {label:'Body',roll_count:{min:1,max:1},category_weights:{junk:10,medical:10,tool:10}};
+  const data = {sources:{corpse:source},items:{
+    junk:[patch,item('junk','patch_army'),scanner],medical:[science],tool:[kit]
+  }};
+  function roll(faction, ticket, loot_parameters) {
+    return generateCategoryLoot(data,{source_type:'corpse',faction,loot_parameters},1,sequence(0,ticket,0));
+  }
+  assert.equal(roll('bandit',.99).items[0].id,patch.id);
+  assert.equal(roll('military',.99).items[0].id,'patch_army');
+  assert.deepEqual(roll('',0).items,[]);
+  assert.equal(roll('ecologists',0).items[0].id,scanner.id);
+  assert.equal(roll('ecologists',.99).items[0].id,science.id);
+  assert.equal(roll('bandit',.99,{corpseToolkits:true}).items[0].id,kit.id);
+  data.items.medical = [{...science,corpse_factions:['bandit']}];
+  assert.equal(roll('bandit',.99).items[0].id,science.id);
 });
 
 test('all 17 species restrict every drop to that mutant; unknown species fail',()=>{

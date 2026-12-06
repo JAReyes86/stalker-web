@@ -12,7 +12,14 @@
         "parts": 20,
         "medical": 15,
         "tool": 13,
-        "money": 10
+        "money": 10,
+        "device": 4,
+        "artifacts": 2,
+        "food_and_drink": 6,
+        "outfit_attachments": 3,
+        "weapon_attachments": 3,
+        "explosives": 1,
+        "documents": 2
       }
     },
     "corpse": {
@@ -26,7 +33,11 @@
         "money": 24,
         "medical": 20,
         "parts": 10,
-        "tool": 8
+        "tool": 8,
+        "weapons": 5,
+        "device": 2,
+        "food_and_drink": 4,
+        "outfit_attachments": 1
       }
     },
     "mutant": {
@@ -2282,17 +2293,26 @@
       {
         "id": "af_aac",
         "name": "Artefact Application Module (AAC)",
-        "icon": "assets/items/generated/maid-af_aac.png"
+        "icon": "assets/items/generated/maid-af_aac.png",
+        "corpse_factions": [
+          "ecologists"
+        ]
       },
       {
         "id": "af_aam",
         "name": "Artefact Application Module (AAM)",
-        "icon": "assets/items/generated/maid-af_aam.png"
+        "icon": "assets/items/generated/maid-af_aam.png",
+        "corpse_factions": [
+          "ecologists"
+        ]
       },
       {
         "id": "af_iam",
         "name": "Artefact Application Module (IAM)",
-        "icon": "assets/items/generated/maid-af_iam.png"
+        "icon": "assets/items/generated/maid-af_iam.png",
+        "corpse_factions": [
+          "ecologists"
+        ]
       },
       {
         "id": "itm_guide_usb_1",
@@ -2920,7 +2940,10 @@
         "description": "This is a measurement device, widely used by ecologists in The Zone. It is rather heavy, but is staple for scientific analysis of anomalies - it can draw heatmaps of anomalous activity in anomaly fields, capture anomaly density and take various other measurements. Unfortunately, this is not of much use to any stalker in The Zone, however, Mobile Science Labs would gladly pay for recovery of these devices.\n \n\n\t\t\t%c[ui_gray_1]PROPERTIES:\n\n\t\t\t%c[d_blue] • %c[ui_gray_2] scientific equipment\n\n\t\t\t%c[d_cyan] • %c[ui_gray_2] valuable\n\n\t\t\t%c[d_orange] • %c[ui_gray_2] may be handed in to professors at mobile science labs for an increased reward.",
         "weight_kg": 5.2,
         "cost": 5200,
-        "tier": 4
+        "tier": 4,
+        "corpse_factions": [
+          "ecologists"
+        ]
       },
       {
         "id": "nj_beanie",
@@ -3114,7 +3137,10 @@
         "description": "This is a high-end psychic emission analyser. Not only can it measure the intensity of an intermittent psy-field and its' waves, but it can also calculate and measure various units, such as psychic energy per cubic meter (psi/m?). Unfortunately, this device is used for research, thus it is not of much use to any stalker in The Zone, however, Mobile Science Labs would gladly pay for recovery of these devices.\n \n\n\t\t\t%c[ui_gray_1]PROPERTIES:\n\n\t\t\t%c[d_blue] • %c[ui_gray_2] scientific equipment\n\n\t\t\t%c[d_cyan] • %c[ui_gray_2] valuable\n\n\t\t\t%c[d_orange] • %c[ui_gray_2] may be handed in to professors at mobile science labs for an increased reward.",
         "weight_kg": 0.75,
         "cost": 3000,
-        "tier": 3
+        "tier": 3,
+        "corpse_factions": [
+          "ecologists"
+        ]
       },
       {
         "id": "nj_pencil2",
@@ -3132,7 +3158,10 @@
         "description": "The SI-65A Oscillograph is an oscilloscope used in mobile science labs around The Zone. It is used for conducting various measurements and tests, specifically with electronic devices and certain anomalous phenomena. It operates by detecting electrical and gravitational oscillations caused by anomalous activity. Unfortunately, this is not of much use to any stalker in The Zone, however, Mobile Science Labs would gladly pay for recovery of these devices.\n \n\n\t\t\t%c[ui_gray_1]PROPERTIES:\n\n\t\t\t%c[d_blue] • %c[ui_gray_2] scientific equipment\n\n\t\t\t%c[d_cyan] • %c[ui_gray_2] valuable\n\n\t\t\t%c[d_orange] • %c[ui_gray_2] may be handed in to professors at mobile science labs for an increased reward.",
         "weight_kg": 14.0,
         "cost": 8000,
-        "tier": 4
+        "tier": 4,
+        "corpse_factions": [
+          "ecologists"
+        ]
       },
       {
         "id": "nj_scanner1",
@@ -3141,7 +3170,10 @@
         "description": "This is a stationary anomaly analyser used by various mobile science labs around The Zone. It is lighter than the anomalous activity analysis station, meaning it can be set up by a single individual and easily relocated, if needed.  Unfortunately, this is not of much use to any stalker in The Zone, however, Mobile Science Labs would gladly pay for recovery of these devices.\n \n\n\t\t\t%c[ui_gray_1]PROPERTIES:\n\n\t\t\t%c[d_blue] • %c[ui_gray_2] scientific equipment\n\n\t\t\t%c[d_cyan] • %c[ui_gray_2] valuable\n\n\t\t\t%c[d_orange] • %c[ui_gray_2] may be handed in to professors at mobile science labs for an increased reward.",
         "weight_kg": 3.2,
         "cost": 3000,
-        "tier": 3
+        "tier": 3,
+        "corpse_factions": [
+          "ecologists"
+        ]
       },
       {
         "id": "nj_toiletpaper",
@@ -3173,7 +3205,10 @@
       {
         "id": "isg_patch",
         "name": "UNISG Patch",
-        "icon": "assets/icons/junk/maid-isg_patch.png"
+        "icon": "assets/icons/junk/maid-isg_patch.png",
+        "corpse_factions": [
+          "unisg"
+        ]
       },
       {
         "id": "nj_isgdocuments1",
@@ -3323,7 +3358,8 @@
       {
         "id": "meat_bloodsucker",
         "name": "Bloodsucker Meat (Raw)",
-        "icon": "assets/items/generated/maid-meat_bloodsucker.png"
+        "icon": "assets/items/generated/maid-meat_bloodsucker.png",
+        "mutant": "Bloodsucker"
       },
       {
         "id": "meat_boar_a",
@@ -3338,7 +3374,8 @@
       {
         "id": "meat_boar",
         "name": "Boar Meat (Raw)",
-        "icon": "assets/items/generated/maid-meat_boar.png"
+        "icon": "assets/items/generated/maid-meat_boar.png",
+        "mutant": "Boar"
       },
       {
         "id": "meat_chimera_a",
@@ -3353,7 +3390,8 @@
       {
         "id": "meat_chimera",
         "name": "Chimera Meat (Raw)",
-        "icon": "assets/items/generated/maid-meat_chimera.png"
+        "icon": "assets/items/generated/maid-meat_chimera.png",
+        "mutant": "Chimera"
       },
       {
         "id": "meat_dog_a",
@@ -3368,7 +3406,8 @@
       {
         "id": "meat_dog",
         "name": "Dog Meat (Raw)",
-        "icon": "assets/items/generated/maid-meat_dog.png"
+        "icon": "assets/items/generated/maid-meat_dog.png",
+        "mutant": "Blind Dog"
       },
       {
         "id": "meat_flesh_a",
@@ -3383,12 +3422,14 @@
       {
         "id": "meat_flesh",
         "name": "Flesh Meat (Raw)",
-        "icon": "assets/items/generated/maid-meat_flesh.png"
+        "icon": "assets/items/generated/maid-meat_flesh.png",
+        "mutant": "Flesh"
       },
       {
         "id": "mutant_part_lurker_meat",
         "name": "Lurker Meat",
-        "icon": "assets/items/generated/maid-mutant_part_lurker_meat.png"
+        "icon": "assets/items/generated/maid-mutant_part_lurker_meat.png",
+        "mutant": "Lurker"
       },
       {
         "id": "meat_lurker_a",
@@ -3403,7 +3444,8 @@
       {
         "id": "meat_lurker",
         "name": "Lurker Meat (Raw)",
-        "icon": "assets/items/generated/maid-meat_lurker.png"
+        "icon": "assets/items/generated/maid-meat_lurker.png",
+        "mutant": "Lurker"
       },
       {
         "id": "meat_pseudodog_a",
@@ -3418,12 +3460,14 @@
       {
         "id": "meat_pseudodog",
         "name": "Pseudodog Meat (Raw)",
-        "icon": "assets/items/generated/maid-meat_pseudodog.png"
+        "icon": "assets/items/generated/maid-meat_pseudodog.png",
+        "mutant": "Pseudodog"
       },
       {
         "id": "mutant_part_psysucker_meat",
         "name": "Psysucker Meat",
-        "icon": "assets/items/generated/maid-mutant_part_psysucker_meat.png"
+        "icon": "assets/items/generated/maid-mutant_part_psysucker_meat.png",
+        "mutant": "Psysucker"
       },
       {
         "id": "meat_psysucker_a",
@@ -3438,7 +3482,8 @@
       {
         "id": "meat_psysucker",
         "name": "Psysucker Meat (Raw)",
-        "icon": "assets/items/generated/maid-meat_psysucker.png"
+        "icon": "assets/items/generated/maid-meat_psysucker.png",
+        "mutant": "Psysucker"
       },
       {
         "id": "meat_snork_a",
@@ -3453,12 +3498,14 @@
       {
         "id": "meat_snork",
         "name": "Snork Meat (Raw)",
-        "icon": "assets/items/generated/maid-meat_snork.png"
+        "icon": "assets/items/generated/maid-meat_snork.png",
+        "mutant": "Snork"
       },
       {
         "id": "mutant_part_tushkano_meat",
         "name": "Tushkano Meat",
-        "icon": "assets/items/generated/maid-mutant_part_tushkano_meat.png"
+        "icon": "assets/items/generated/maid-mutant_part_tushkano_meat.png",
+        "mutant": "Tushkano"
       },
       {
         "id": "meat_tushkano_a",
@@ -3473,7 +3520,8 @@
       {
         "id": "meat_tushkano",
         "name": "Tushkano Meat (Raw)",
-        "icon": "assets/items/generated/maid-meat_tushkano.png"
+        "icon": "assets/items/generated/maid-meat_tushkano.png",
+        "mutant": "Tushkano"
       }
     ],
     "mutant_parts": [
@@ -3490,7 +3538,8 @@
       {
         "id": "mutant_part_snork_hand",
         "name": "Snork Hand",
-        "icon": "assets/items/generated/maid-mutant_part_snork_hand.png"
+        "icon": "assets/items/generated/maid-mutant_part_snork_hand.png",
+        "mutant": "Snork"
       }
     ],
     "outfit_attachments": [

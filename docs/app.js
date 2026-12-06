@@ -1,4 +1,4 @@
-import {validCategoryLoot, mutantSpecies, generateCategoryLoot, formatLootReport, rarityLabel, categoryLabel, kg, lootItemNotes} from './loot.js';
+import {validCategoryLoot, mutantSpecies, generateCategoryLoot, formatLootReport, rarityLabel, categoryLabel, kg, lootItemNotes, defaultLootParameters, haulWeightLabel} from './loot.js';
 import {bundledLoot, bundledItemIcons, bundledArtifacts, bundledJobs, bundledPortraits} from './loot-fallback.js';
 import {initItemViewer, validItemIcons, validArtifacts, validViewerItems} from './item-viewer.js';
 import {initPdaFeedback} from './pda-feedback.js';
@@ -45,6 +45,23 @@ let toastTimer;
 function toast(text) { $('toast').textContent=text; $('toast').classList.add('visible'); clearTimeout(toastTimer); toastTimer=setTimeout(()=>$('toast').classList.remove('visible'),3500); }
 function read(key) { try { const value=JSON.parse(localStorage.getItem(key)||'[]'); return Array.isArray(value)?value:[]; } catch { return []; } }
 function save(key,value) { try { localStorage.setItem(key,JSON.stringify(value)); } catch { toast('Browser storage unavailable. Changes last until refresh.'); } }
+const lootParameterKey = 'stalkerweb.loot-parameters.v1';
+const lootParameters = {...defaultLootParameters};
+try {
+  const stored = JSON.parse(localStorage.getItem(lootParameterKey));
+  for (const key of Object.keys(lootParameters)) {
+    if (typeof stored?.[key] === 'boolean') lootParameters[key] = stored[key];
+  }
+} catch {}
+for (const control of document.querySelectorAll('[data-loot-parameter]')) {
+  const key = control.dataset.lootParameter;
+  control.checked = lootParameters[key];
+  control.addEventListener('change', () => {
+    lootParameters[key] = control.checked;
+    save(lootParameterKey, lootParameters);
+    pdaFeedback('click');
+  });
+}
 const safeString = (value,max=3000) => typeof value==='string' && value.length<=max;
 let rolls=read('stalkerweb.rolls.v1').filter(r=>r&&safeString(r.label)&&safeString(r.detail)&&safeString(r.time,100)&&(typeof r.total==='number'||safeString(r.total))).slice(0,100);
 async function copy(text) {
@@ -94,6 +111,7 @@ function revealTab(tab) {
 tabs.forEach((tab,index)=>{tab.addEventListener('click',()=>activate(tab));tab.addEventListener('keydown',event=>{let next;if(event.key==='ArrowRight')next=(index+1)%tabs.length;if(event.key==='ArrowLeft')next=(index+tabs.length-1)%tabs.length;if(event.key==='Home')next=0;if(event.key==='End')next=tabs.length-1;if(next!==undefined){event.preventDefault();const target=tabs[next];activate(target);target.focus({preventScroll:true});revealTab(target);}});});
 for(const select of document.querySelectorAll('.faction-select')) {if(select.dataset.all)select.add(new Option(select.dataset.all,''));for(const [key,name]of Object.entries(factions))select.add(new Option(name,key));}
 $('loot-faction').querySelector('option[value=unisg]')?.remove();
+$('loot-faction').querySelector('option[value=""]').textContent = 'Unspecified faction';
 for(const [key,label] of [['merc','Mercenary'],['ecologists','Ecologist']])$('loot-faction').querySelector(`option[value="${key}"]`).textContent=label;
 
 const nonemptyStrings = a => Array.isArray(a)&&a.length>0&&a.every(v=>safeString(v,150)&&v.trim());
@@ -142,13 +160,14 @@ $('loot-source-status').textContent=data.loot.sample?'Bundled loot tables (offli
 $('data-status').textContent=(data.names.sample||data.loot.sample)?'DATA / SAMPLE POOLS ACTIVE':'DATA / IMPORTED POOLS';
 function nameFor(faction){let p=data.names.data.factions[faction];const groups=Object.values(p.groups||{}).filter(g=>nonemptyStrings(g.first)&&nonemptyStrings(g.last));if(groups.length)p=pick(groups);if(nonemptyStrings(p.first)&&nonemptyStrings(p.last))return `${pick(p.first)} ${pick(p.last)}`;return pick(p.monikers);}
 const categoryLoot=validCategoryLoot(data.loot.data);
+const recoveryTables = {...data.loot.data, items: itemViewer.items};
 const typeLabels={container:'Stashes & containers',stalker:'Dead stalkers & bodies',mutant:'Mutant skinning',stash:'Stashes & containers',corpse:'Dead stalkers & bodies'};
 const sourceTypes=categoryLoot?Object.keys(data.loot.data.sources):[...new Set(data.loot.data.pools.map(p=>p.source_type))];
 for(const type of sourceTypes)$('loot-type').add(new Option(typeLabels[type]||human(type),type));
 function sources(){
   const type=$('loot-type').value,select=$('loot-source');select.replaceChildren();
   if(categoryLoot){
-    const options=type==='mutant'?[['all','All Mutants'],...mutantSpecies(data.loot.data).map(s=>[s,s])]:[[type,typeLabels[type]]];
+    const options=type==='mutant'?[['all','All Mutants'],...mutantSpecies(recoveryTables).map(s=>[s,s])]:[[type,typeLabels[type]]];
     for(const [value,label] of options)select.add(new Option(label,value));
   }else for(const key of new Set(data.loot.data.pools.filter(p=>p.source_type===type).map(p=>p.source_key)))select.add(new Option(human(key),key));
   $('corpse-fields').hidden=type!==(categoryLoot?'corpse':'stalker');
@@ -157,7 +176,12 @@ function sources(){
   $('loot-skill').disabled=categoryLoot||type!=='mutant';
   $('loot-region').hidden=categoryLoot;
   document.querySelector('label[for="loot-region"]').hidden=categoryLoot;
-  $('loot-rules').textContent=categoryLoot?'Rank and tier shift the number and quality of drops. Faction favors its patch; skinning draws from the selected species.':'Matching base, faction, rank, region and tier pools stack. Skinning: d20 + modifier ≥ harvest DC.';
+  const rulesBySource = {
+    corpse: 'Rank and tier shape drops. Select a faction to recover its patch. Ecologist equipment requires a matching faction. Adjust toolkit and weapon drops in Settings.',
+    stash: 'Stash tier shapes drops. Adjust toolkit drops in Settings.',
+    mutant: 'Skinning draws from the selected species.'
+  };
+  $('loot-rules').textContent=categoryLoot?rulesBySource[type]:'Matching base, faction, rank, region and tier pools stack. Skinning: d20 + modifier ≥ harvest DC.';
 }
 $('loot-type').addEventListener('change',sources);sources();
 $('loot-form').addEventListener('submit',e=>{
@@ -169,12 +193,12 @@ $('loot-form').addEventListener('submit',e=>{
     if(context.source_type==='stash')context.stash_tier=$('stash-tier').value;
     const count=Number($('loot-count').value),skill=Number($('loot-skill').value);
     if(!Number.isInteger(count)||count<1||count>20||!Number.isInteger(skill)||Math.abs(skill)>20)throw new Error('Use 1–20 searches and a skinning modifier from −20 to +20.');
-    const report=categoryLoot?generateCategoryLoot(data.loot.data,context,count):generateLoot(data.loot.data,catalog,context,count,skill);
+    const report=categoryLoot?generateCategoryLoot(recoveryTables,{...context,loot_parameters:lootParameters},count):generateLoot(data.loot.data,catalog,context,count,skill);
     const details=context.source_type==='corpse'?[$('loot-faction').selectedOptions[0].textContent,$('loot-rank').selectedOptions[0].textContent,$('loot-tier').selectedOptions[0].textContent]:context.source_type==='stash'?[$('stash-tier').selectedOptions[0].textContent]:[];
     const heading=[ $('loot-source').selectedOptions[0].textContent, ...details, `${count} search${count===1?'':'es'}` ].join(' · ');
     state.lootText=formatLootReport(heading,report);
     const result=$('loot-result');result.replaceChildren(make('h3','report-heading',heading));
-    if(Number.isFinite(report.totalWeight))result.append(make('p','haul-weight',`Total haul weight: ${kg(report.totalWeight)}`));
+    if(Number.isFinite(report.totalWeight))result.append(make('p','haul-weight',`${haulWeightLabel(report)}: ${kg(report.totalWeight)}`));
     for(const check of report.checks)result.append(make('p','hint',check));
     for(const item of report.items){
       const row=make('div','drop-row'),info=make('div','drop-info'),title=make('div','drop-title',item.name);

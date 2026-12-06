@@ -1,4 +1,4 @@
-import {categoryLabel, isArtifactCategory, rarityLabel, kg} from './loot.js';
+import {categoryLabel, isArtifactCategory, rarityLabel, kg, validCorpseFactions} from './loot.js';
 
 const gmFields = {description:'Description', cost:'Cost', stats:'Stats', buffs:'Buffs', debuffs:'Debuffs'};
 
@@ -21,6 +21,8 @@ export function validViewerItems(items, additions) {
       if (typeof item?.id !== 'string' || !item.id.trim() || ids.has(item.id) ||
           typeof item.name !== 'string' || !item.name.trim() ||
           (item.icon != null && !isItemIcon(item.icon)) ||
+          (item.rarity != null && typeof item.rarity !== 'string') ||
+          !validCorpseFactions(item.corpse_factions) ||
           (item.description != null && typeof item.description !== 'string')) return false;
       ids.add(item.id);
     }
@@ -187,6 +189,7 @@ export function initItemViewer(items, icons, feedback, artifacts = [], additions
   render();
 
   return {
+    items: Object.fromEntries(groups),
     artifacts: [...groups].filter(([key]) => isArtifactCategory(key)).flatMap(([, entries]) =>
       entries.filter(item => item.name.trim())),
     getItem: id => itemIndex.get(id)?.item,

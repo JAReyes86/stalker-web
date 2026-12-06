@@ -429,7 +429,41 @@ nav button:active { transform: none; }
 .screen:has(.pda-boot:not([hidden])) > :not(.pda-boot){opacity:.55;transition:opacity .75s ease-in-out}.screen.boot-ready:has(.pda-boot:not([hidden])) > :not(.pda-boot){opacity:1}
 @media(prefers-reduced-motion:reduce){.screen:has(.pda-boot:not([hidden])) > :not(.pda-boot){transition:none}}
 
-.settings-panel{flex:1}.settings-body{flex:1}.settings-body .hint{margin-bottom:10px}.settings-actions{display:flex;flex-wrap:wrap;gap:8px}.settings-actions .primary{margin:0}
+.settings-panel { flex: 1; }
+.settings-body { flex: 1; }
+.settings-body h2 { margin-bottom: 10px; color: var(--amber); }
+.settings-body .hint { margin-bottom: 10px; }
+.loot-parameter {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 50px;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  border-bottom: 1px solid var(--line);
+  color: var(--text);
+  font-size: 12px;
+  letter-spacing: 0;
+  cursor: pointer;
+}
+.loot-parameter input, .loot-switch-state { grid-area: 1 / 2; }
+.loot-parameter input { opacity: 0; width: 100%; height: 30px; margin: 0; cursor: pointer; }
+.loot-switch-state {
+  display: grid;
+  place-items: center;
+  min-height: 28px;
+  border: 1px solid #515b42;
+  border-radius: 2px;
+  background: #212621;
+  color: #a8afa3;
+  pointer-events: none;
+}
+.loot-parameter input:checked + .loot-switch-state { background: #38482c; color: #e4ecd7; }
+.loot-parameter input:focus-visible + .loot-switch-state { outline: 2px solid var(--amber); outline-offset: 2px; }
+.loot-parameter input:checked + .loot-switch-state > :first-child,
+.loot-parameter input:not(:checked) + .loot-switch-state > :last-child { display: none; }
+#settings-form { margin-top: 20px; }
+.settings-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.settings-actions .primary { margin: 0; }
 
 .radio-layout {
   flex: 1;

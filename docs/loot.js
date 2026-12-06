@@ -6,23 +6,59 @@ export const isArtifactCategory = category => /^art[ei]facts?$/.test(category);
 export const kg = value => `${Number(value.toFixed(3))} kg`;
 const rangeOK = r => r && Number.isSafeInteger(r.min) && Number.isSafeInteger(r.max) && r.min >= 1 && r.max >= r.min && r.max <= 100000;
 const positive = n => Number.isFinite(n) && n > 0;
+
+export const defaultLootParameters = Object.freeze({
+  corpseToolkits: false,
+  stashToolkits: true,
+  corpseWeapons: true
+});
+
+const isToolkit = item => /\btool ?kits?\b/i.test(item.name) || item.id === 'itm_gunsmith_tools';
+const patchFactions = {
+  patch_stalker: 'loner', patch_bandit: 'bandit', patch_dolg: 'duty', patch_freedom: 'freedom',
+  patch_army: 'military', patch_killer: 'merc', patch_csky: 'clear_sky', patch_ecolog: 'ecologists',
+  patch_monolith: 'monolith', patch_renegade: 'renegade', patch_greh: 'sin'
+};
+const scientificEquipment = new Set([
+  'itm_scientific_calculator', 'itm_scientist_pda', 'detector_anomaly', 'detector_scientific',
+  'medkit_scientic', 'stimpack_scientic'
+]);
+export const validCorpseFactions = factions => factions == null ||
+  (Array.isArray(factions) && factions.every(faction => typeof faction === 'string' && faction.trim()));
+
+function eligibleDrop(item, category, context) {
+  const {source_type: source, source_key: species, faction, loot_parameters: rules} = context;
+  if (source === 'mutant') return Boolean(item.mutant) && (species === 'all' || !species || item.mutant === species);
+  if (source === 'stash') return (rules?.stashToolkits ?? defaultLootParameters.stashToolkits) || !isToolkit(item);
+  if (source !== 'corpse') return true;
+  if (category === 'weapons' && !(rules?.corpseWeapons ?? defaultLootParameters.corpseWeapons)) return false;
+  if (isToolkit(item) && !(rules?.corpseToolkits ?? defaultLootParameters.corpseToolkits)) return false;
+  if (item.id.startsWith('patch_')) return Boolean(faction) && patchFactions[item.id] === faction;
+  if (item.corpse_factions) return item.corpse_factions.includes(faction);
+  if (item.id.endsWith('_patch')) return false;
+  if (item.tag === 'Scientific Equipment' || scientificEquipment.has(item.id)) return faction === 'ecologists';
+  return true;
+}
+
 export function validCategoryLoot(data) {
   if (!data?.sources || !data?.items || Array.isArray(data.items)) return false;
   const sourceKeys = ['stash', 'corpse', 'mutant'];
-  const viewerOnlyDevices = sourceKeys.every(key => !Object.hasOwn(data.sources[key]?.category_weights || {}, 'device'));
   return sourceKeys.every(key => {
     const source = data.sources[key];
     return source && typeof source.label === 'string' && rangeOK(source.roll_count) && source.roll_count.max <= 100 &&
       source.category_weights && Object.keys(source.category_weights).length > 0 &&
-      Object.entries(source.category_weights).every(([category, weight]) => positive(weight) && Array.isArray(data.items[category]) && data.items[category].length > 0);
+      Object.entries(source.category_weights).every(([category, weight]) => positive(weight) &&
+        (isArtifactCategory(category) || [data.items[category], data.viewer_items?.[category]]
+          .some(entries => Array.isArray(entries) && entries.length > 0)));
   }) && Object.entries(data.items).every(([category, items]) => {
-    const optionalStats = category === 'device' && viewerOnlyDevices;
+    const optionalStats = category === 'device';
     return Array.isArray(items) && (items.length > 0 || isArtifactCategory(category)) && items.every(item =>
       item && typeof item.id === 'string' && typeof item.name === 'string' &&
       (positive(item.weight) || (optionalStats && item.weight == null)) &&
       ((Number.isFinite(item.weight_kg) && item.weight_kg >= 0) || (optionalStats && item.weight_kg == null)) &&
       (typeof item.rarity === 'string' || (optionalStats && item.rarity == null)) &&
       (item.amount == null || rangeOK(item.amount)) &&
+      validCorpseFactions(item.corpse_factions) &&
       (!['mutant_parts','mutant_meat'].includes(category) || typeof item.mutant === 'string'));
   });
 }
@@ -48,7 +84,7 @@ export function lootWeights(data, context) {
   const active = modifiers.filter(m => m && typeof m === 'object');
   const bonus = active.reduce((sum,m) => sum + (Number.isSafeInteger(m.roll_bonus) && m.roll_bonus >= 0 && m.roll_bonus <= 20 ? m.roll_bonus : 0),0);
   const categories = Object.entries(source.category_weights).map(([key,weight]) => [key,active.reduce((w,m)=>w*factor(m.category_multipliers?.[key]),weight)]);
-  const itemWeight = item => active.reduce((w,m)=>w*factor(m.rarity_multipliers?.[item.rarity])*factor(m.item_multipliers?.[item.id]),item.weight);
+  const itemWeight = item => active.reduce((w,m)=>w*factor(m.rarity_multipliers?.[item.rarity])*factor(m.item_multipliers?.[item.id]),factor(item.weight));
   return {bonus,categories,itemWeight};
 }
 export function generateCategoryLoot(data, context, searches, random = Math.random) {
@@ -59,11 +95,10 @@ export function generateCategoryLoot(data, context, searches, random = Math.rand
   const roll = (min, max) => Math.floor(random() * (max - min + 1)) + min;
   const weights = lootWeights(data, context);
   const candidatesByCategory = new Map(weights.categories.map(([category]) => [
-    category, data.items[category].filter(item =>
-      context.source_type !== 'mutant' || species === 'all' || !species || item.mutant === species)
+    category, (data.items[category] || []).filter(item => eligibleDrop(item, category, context))
   ]));
   const availableCategories = weights.categories.filter(([category]) => candidatesByCategory.get(category).length);
-  if (!availableCategories.length) throw new Error('No drops available for this species.');
+  if (!availableCategories.length) return {items: [], totalWeight: 0, checks: [], pools: [source.label]};
   const items = new Map();
   for (let search = 0; search < searches; search++) {
     const count = roll(source.roll_count.min, source.roll_count.max) + weights.bonus;
@@ -76,13 +111,19 @@ export function generateCategoryLoot(data, context, searches, random = Math.rand
       items.set(definition.id, item);
     }
   }
-  const drops = [...items.values()].map(item => ({...item, totalWeight: item.quantity * item.weight_kg}));
-  return {items: drops, totalWeight: drops.reduce((sum, item) => sum + item.totalWeight, 0), checks: [], pools: [source.label]};
+  const drops = [...items.values()].map(item => ({
+    ...item, totalWeight: Number.isFinite(item.weight_kg) ? item.quantity * item.weight_kg : null
+  }));
+  return {
+    items: drops, totalWeight: drops.reduce((sum, item) => sum + (item.totalWeight ?? 0), 0),
+    weightIncomplete: drops.some(item => item.totalWeight === null), checks: [], pools: [source.label]
+  };
 }
+export const haulWeightLabel = report => report.weightIncomplete ? 'Known haul weight' : 'Total haul weight';
 export function formatLootReport(heading, report) {
   const lines = report.items.map(item => {
     const details = [item.rarity && rarityLabel(item.rarity), Number.isFinite(item.weight_kg) && `${kg(item.weight_kg)} each; ${kg(item.totalWeight)} total`, ...lootItemNotes(item)].filter(Boolean);
     return `• [${categoryLabel(item.category)}] ${item.quantity} × ${item.name}${details.length ? ` — ${details.join(' · ')}` : ''}`;
   });
-  return [`PDA RECOVERY / ${heading}`, ...(Number.isFinite(report.totalWeight) ? [`Total haul weight: ${kg(report.totalWeight)}`] : []), ...report.checks, ...(lines.length ? lines : ['No usable items recovered.'])].join('\n');
+  return [`PDA RECOVERY / ${heading}`, ...(Number.isFinite(report.totalWeight) ? [`${haulWeightLabel(report)}: ${kg(report.totalWeight)}`] : []), ...report.checks, ...(lines.length ? lines : ['No usable items recovered.'])].join('\n');
 }
