@@ -1,6 +1,6 @@
 import {validCategoryLoot, mutantSpecies, generateCategoryLoot, formatLootReport, rarityLabel, categoryLabel, kg, lootItemNotes} from './loot.js';
 import {bundledLoot, bundledItemIcons, bundledArtifacts, bundledJobs, bundledPortraits} from './loot-fallback.js';
-import {initItemViewer, validItemIcons, validArtifacts} from './item-viewer.js';
+import {initItemViewer, validItemIcons, validArtifacts, validViewerItems} from './item-viewer.js';
 import {initPdaFeedback} from './pda-feedback.js';
 import {initEncyclopedia} from './encyclopedia.js';
 import {initPdaRadio} from './pda-radio.js';
@@ -100,7 +100,13 @@ const nonemptyStrings = a => Array.isArray(a)&&a.length>0&&a.every(v=>safeString
 function validNames(d){return d?.factions&&Object.keys(factions).every(f=>{const p=d.factions[f];return p&&((nonemptyStrings(p.first)&&nonemptyStrings(p.last))||nonemptyStrings(p.monikers));});}
 function validCatalog(d){return d&&typeof d==='object'&&!Array.isArray(d)&&Object.values(d).every(group=>group&&typeof group==='object'&&!Array.isArray(group)&&Object.values(group).every(item=>item&&safeString(item.name,200)));}
 async function loadLoot(){
-  try {const response=await fetch('data/loot_tables.json',{cache:'no-store'});if(response.ok){const tables=await response.json();if(validCategoryLoot(tables))return {data:tables,sample:false};}}catch{}
+  try {
+    const response = await fetch('data/loot_tables.json', {cache:'no-store'});
+    if (response.ok) {
+      const tables = await response.json();
+      if (validCategoryLoot(tables) && validViewerItems(tables.items, tables.viewer_items)) return {data:tables,sample:false};
+    }
+  } catch {}
   return {data:bundledLoot,sample:true};
 }
 // A manifest gives hosts without directory listings an explicit, reliable data location.
@@ -123,7 +129,8 @@ async function loadData(){
   return {names,loot,catalog,icons,artifacts,jobs,portraits};
 }
 const data=await loadData();
-const itemViewer = initItemViewer(data.loot.data.items, data.icons.data, pdaFeedback, data.artifacts.data);
+const itemViewer = initItemViewer(data.loot.data.items, data.icons.data, pdaFeedback,
+  data.artifacts.data, data.loot.data.viewer_items);
 initEncyclopedia(pdaFeedback, itemViewer, id => {
   const tab = $('tab-items');
   activate(tab, false);

@@ -32,20 +32,24 @@ for name in ("loot_tables.json", "items.json", "npc_names.json", "item_icons.jso
         files.append(name)
     elif destination.exists():
         destination.unlink()
+tables = json.loads((WEB / "data/loot_tables.json").read_text(encoding="utf-8"))
+item_paths = {item["icon"] for group in tables.get("viewer_items", {}).values()
+              for item in group if item.get("icon")}
 if "item_icons.json" in files:
     icons = json.loads((WEB / "data/item_icons.json").read_text(encoding="utf-8"))
-    for value in sorted(set(icons.values())):
-        path = PurePosixPath(value)
-        match = re.fullmatch(r"(assets/(?:items|icons/devices))/(?:[\w .-]+/)*[\w .-]+\.(png|webp)", value, re.I)
-        if not match or ".." in path.parts or path.as_posix() != value:
-            raise ValueError(f"Invalid item icon path: {value!r}")
-        asset_directory = WEB / match.group(1).lower()
-        source = (WEB / path).resolve()
-        if not source.is_relative_to(asset_directory):
-            raise ValueError(f"Item icon is outside {asset_directory.relative_to(WEB)}: {value!r}")
-        destination = OUT / path
-        destination.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(source, destination)
+    item_paths.update(icons.values())
+for value in sorted(item_paths):
+    path = PurePosixPath(value)
+    match = re.fullmatch(r"(assets/(?:items|icons/(?:devices|weapons|junk)))/(?:[\w .-]+/)*[\w .-]+\.(png|webp)", value, re.I)
+    if not match or ".." in path.parts or path.as_posix() != value:
+        raise ValueError(f"Invalid item icon path: {value!r}")
+    asset_directory = WEB / match.group(1).lower()
+    source = (WEB / path).resolve()
+    if not source.is_relative_to(asset_directory):
+        raise ValueError(f"Item icon is outside {asset_directory.relative_to(WEB)}: {value!r}")
+    destination = OUT / path
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(source, destination)
 # Copy the artwork indexed by the artifact guide.
 artifacts = json.loads((WEB / "data/artifacts.json").read_text(encoding="utf-8"))
 for entry in artifacts:

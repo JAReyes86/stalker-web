@@ -2,11 +2,30 @@ import {categoryLabel, isArtifactCategory, rarityLabel, kg} from './loot.js';
 
 const gmFields = {description:'Description', cost:'Cost', stats:'Stats', buffs:'Buffs', debuffs:'Debuffs'};
 
+const isItemIcon = path => typeof path === 'string' &&
+  /^assets\/(?:items|icons\/(?:devices|weapons|junk))\/(?:[\w .-]+\/)*[\w .-]+\.(png|webp)$/i.test(path) &&
+  !path.split('/').some(part => part === '..' || part === '.');
+
 export function validItemIcons(mapping) {
   return mapping && typeof mapping === 'object' && !Array.isArray(mapping) &&
-    Object.values(mapping).every(path => typeof path === 'string' &&
-      /^assets\/(?:items|icons\/devices)\/(?:[\w .-]+\/)*[\w .-]+\.(png|webp)$/i.test(path) &&
-      !path.split('/').some(part => part === '..' || part === '.'));
+    Object.values(mapping).every(isItemIcon);
+}
+
+export function validViewerItems(items, additions) {
+  if (additions === undefined) return true;
+  if (!additions || typeof additions !== 'object' || Array.isArray(additions)) return false;
+  const ids = new Set(Object.values(items).flatMap(entries => entries.map(item => item.id)));
+  for (const [category, entries] of Object.entries(additions)) {
+    if (!/^[a-z][a-z0-9_]*$/.test(category) || !Array.isArray(entries) || !entries.length) return false;
+    for (const item of entries) {
+      if (typeof item?.id !== 'string' || !item.id.trim() || ids.has(item.id) ||
+          typeof item.name !== 'string' || !item.name.trim() ||
+          (item.icon != null && !isItemIcon(item.icon)) ||
+          (item.description != null && typeof item.description !== 'string')) return false;
+      ids.add(item.id);
+    }
+  }
+  return true;
 }
 
 const isArtifactIcon = path => typeof path === 'string' &&
@@ -82,7 +101,7 @@ function itemCard(item, category, icon, open) {
   return card;
 }
 
-export function initItemViewer(items, icons, feedback, artifacts = []) {
+export function initItemViewer(items, icons, feedback, artifacts = [], additions = {}) {
   const dialog = document.getElementById('item-dialog');
   const content = document.getElementById('item-dialog-content');
   const closeButton = document.getElementById('item-dialog-close');
@@ -120,6 +139,9 @@ export function initItemViewer(items, icons, feedback, artifacts = []) {
   const groups = new Map(Object.keys(items).map(key => [key, []]));
   for (const [key, entries] of Object.entries(items)) {
     for (const item of entries) groups.get(groups.has(item.viewer_category) ? item.viewer_category : key).push(item);
+  }
+  for (const [key, entries] of Object.entries(additions)) {
+    groups.set(key, [...(groups.get(key) || []), ...entries]);
   }
   if (artifacts.length) {
     const key = [...groups.keys()].find(isArtifactCategory) || 'artifacts';

@@ -15,7 +15,7 @@
     "rarity": "uncommon",
     "weight_kg": 0.5,
     "cost": 8200,
-    "icon": "assets/icons/artifacts/fireball.png"
+    "icon": "assets/icons/artifacts/maid-fireball.png"
   },
   {
     "id": "XT-T1-F2",
@@ -32,7 +32,7 @@
     "rarity": "rare",
     "weight_kg": 0.5,
     "cost": 12400,
-    "icon": "assets/icons/artifacts/flame.png"
+    "icon": "assets/icons/artifacts/maid-fire.png"
   },
   {
     "id": "XT-T3-F3",
@@ -48,7 +48,7 @@
     "rarity": "very_rare",
     "weight_kg": 0.5,
     "cost": 18700,
-    "icon": "assets/icons/artifacts/itcher.png"
+    "icon": "assets/icons/artifacts/maid-itcher.png"
   },
   {
     "id": "XT-T4-H1",
@@ -65,7 +65,7 @@
     "rarity": "uncommon",
     "weight_kg": 0.5,
     "cost": 9000,
-    "icon": "assets/icons/artifacts/eye.png"
+    "icon": "assets/icons/artifacts/maid-eye.png"
   },
   {
     "id": "XT-T5-H2",
@@ -81,7 +81,7 @@
     "rarity": "rare",
     "weight_kg": 0.5,
     "cost": 12900,
-    "icon": "assets/icons/artifacts/flame.png"
+    "icon": "assets/icons/artifacts/maid-fire.png"
   },
   {
     "id": "XT-T6-H3",
@@ -97,7 +97,7 @@
     "rarity": "very_rare",
     "weight_kg": 0.5,
     "cost": 20000,
-    "icon": "assets/icons/artifacts/mamas-beads.png",
+    "icon": "assets/icons/artifacts/maid-dummy-glassbeads.png",
     "alternate_icons": [
       "assets/icons/artifacts/mamas-beads-2.png"
     ]
@@ -117,7 +117,7 @@
     "rarity": "common",
     "weight_kg": 0.5,
     "cost": 5000,
-    "icon": "assets/icons/artifacts/crystal.png"
+    "icon": "assets/icons/artifacts/maid-cristall.png"
   },
   {
     "id": "XT-T8-M2",
@@ -134,7 +134,7 @@
     "rarity": "uncommon",
     "weight_kg": 0.5,
     "cost": 8000,
-    "icon": "assets/icons/artifacts/pin.png"
+    "icon": "assets/icons/artifacts/maid-pin.png"
   },
   {
     "id": "XT-T9-M3",
@@ -168,7 +168,7 @@
     "rarity": "rare",
     "weight_kg": 0.5,
     "cost": 12000,
-    "icon": "assets/icons/artifacts/sun.png"
+    "icon": "assets/icons/artifacts/maid-sun.png"
   },
   {
     "id": "XT-T11-M5",
@@ -186,7 +186,7 @@
     "rarity": "uncommon",
     "weight_kg": 0.5,
     "cost": 8100,
-    "icon": "assets/icons/artifacts/heart.png"
+    "icon": "assets/icons/artifacts/maid-ear.png"
   },
   {
     "id": "XT-T12-M6",
@@ -203,7 +203,7 @@
     "rarity": "rare",
     "weight_kg": 0.5,
     "cost": 12300,
-    "icon": "assets/icons/artifacts/signet.png"
+    "icon": "assets/icons/artifacts/maid-signet.png"
   },
   {
     "id": "XT-T13-M7",
@@ -220,7 +220,7 @@
     "rarity": "common",
     "weight_kg": 0.5,
     "cost": 5000,
-    "icon": "assets/icons/artifacts/scar.png"
+    "icon": "assets/icons/artifacts/maid-zhelch.png"
   },
   {
     "id": "XT-E1-ESR1",
@@ -238,7 +238,7 @@
     "rarity": "uncommon",
     "weight_kg": 0.5,
     "cost": 8300,
-    "icon": "assets/icons/artifacts/sparkler.jpg"
+    "icon": "assets/icons/artifacts/maid-electra-sparkler.png"
   },
   {
     "id": "XT-E2-ESR2",
@@ -255,7 +255,7 @@
     "rarity": "rare",
     "weight_kg": 0.5,
     "cost": 12500,
-    "icon": "assets/icons/artifacts/battery.png"
+    "icon": "assets/icons/artifacts/maid-dummy-battery.png"
   },
   {
     "id": "XT-E3-ESR3",
@@ -273,7 +273,7 @@
     "rarity": "very_rare",
     "weight_kg": 0.5,
     "cost": 19400,
-    "icon": "assets/icons/artifacts/flash.jpg"
+    "icon": "assets/icons/artifacts/maid-electra-flash.png"
   },
   {
     "id": "XT-E4-PS1",
@@ -290,7 +290,7 @@
     "rarity": "uncommon",
     "weight_kg": 0.5,
     "cost": 9000,
-    "icon": "assets/icons/artifacts/snowflake.jpg"
+    "icon": "assets/icons/artifacts/maid-ice.png"
   },
   {
     "id": "XT-E5-PS2",
@@ -307,7 +307,7 @@
     "rarity": "rare",
     "weight_kg": 0.5,
     "cost": 12700,
-    "icon": "assets/icons/artifacts/moonlight.jpg"
+    "icon": "assets/icons/artifacts/maid-electra-moonlight.png"
   },
   {
     "id": "XT-E6-PS3",
@@ -323,7 +323,7 @@
     "rarity": "very_rare",
     "weight_kg": 0.5,
     "cost": 18600,
-    "icon": "assets/icons/artifacts/seraphim.png"
+    "icon": "assets/icons/artifacts/maid-serofim.png"
   },
   {
     "id": "XT-E7-M1",
@@ -342,7 +342,7 @@
     "rarity": "rare",
     "weight_kg": 0.5,
     "cost": 13000,
-    "icon": "assets/icons/artifacts/tapeworm.png"
+    "icon": "assets/icons/artifacts/maid-tapeworm.png"
   },
   {
     "id": "XT-E8-M2",
@@ -358,7 +358,7 @@
     "rarity": "common",
     "weight_kg": 0.5,
     "cost": 5000,
-    "icon": "assets/icons/artifacts/medal.png"
+    "icon": "assets/icons/artifacts/maid-medallion.png"
   },
   {
     "id": "XT-E9-M3",
@@ -376,7 +376,7 @@
     "rarity": "uncommon",
     "weight_kg": 0.5,
     "cost": 8000,
-    "icon": "assets/icons/artifacts/shell.png"
+    "icon": "assets/icons/artifacts/maid-dummy-dummy.png"
   },
   {
     "id": "XT-E10-M4",
@@ -393,7 +393,7 @@
     "rarity": "rare",
     "weight_kg": 2.5,
     "cost": 18000,
-    "icon": "assets/icons/artifacts/bat.png"
+    "icon": "assets/icons/artifacts/maid-bat.png"
   },
   {
     "id": "XT-E11-M5",
@@ -410,7 +410,7 @@
     "rarity": "uncommon",
     "weight_kg": 0.5,
     "cost": 8200,
-    "icon": "assets/icons/artifacts/generator.png"
+    "icon": "assets/icons/artifacts/maid-generator.png"
   },
   {
     "id": "XT-E12-M6",
@@ -427,7 +427,7 @@
     "rarity": "common",
     "weight_kg": 1.75,
     "cost": 5000,
-    "icon": "assets/icons/artifacts/electron.png"
+    "icon": "assets/icons/artifacts/maid-elektron.png"
   },
   {
     "id": "XT-E13-M7",
@@ -444,7 +444,7 @@
     "rarity": "rare",
     "weight_kg": 0.5,
     "cost": 11500,
-    "icon": "assets/icons/artifacts/ring.png"
+    "icon": "assets/icons/artifacts/maid-ring.png"
   },
   {
     "id": "XT-E14-M8",
@@ -462,7 +462,7 @@
     "rarity": "rare",
     "weight_kg": 0.5,
     "cost": 12500,
-    "icon": "assets/icons/artifacts/moon.png"
+    "icon": "assets/icons/artifacts/maid-peas.png"
   },
   {
     "id": "XT-C1-CH1",
@@ -479,7 +479,7 @@
     "rarity": "uncommon",
     "weight_kg": 0.5,
     "cost": 8000,
-    "icon": "assets/icons/artifacts/kolobok.jpg"
+    "icon": "assets/icons/artifacts/maid-fuzz-kolobok.png"
   },
   {
     "id": "XT-C2-CH2",
@@ -496,7 +496,7 @@
     "rarity": "rare",
     "weight_kg": 0.5,
     "cost": 12800,
-    "icon": "assets/icons/artifacts/sandstone.png"
+    "icon": "assets/icons/artifacts/maid-sandstone.png"
   },
   {
     "id": "XT-C3-CH3",
@@ -513,7 +513,7 @@
     "rarity": "very_rare",
     "weight_kg": 0.5,
     "cost": 19000,
-    "icon": "assets/icons/artifacts/sourpuss.png"
+    "icon": "assets/icons/artifacts/maid-kislushka.png"
   },
   {
     "id": "XT-C4-RA1",
@@ -529,7 +529,7 @@
     "rarity": "uncommon",
     "weight_kg": 0.5,
     "cost": 4900,
-    "icon": "assets/icons/artifacts/thistle-thorn.jpg"
+    "icon": "assets/icons/artifacts/maid-repei.png"
   },
   {
     "id": "XT-C5-RA2",
@@ -545,7 +545,7 @@
     "rarity": "rare",
     "weight_kg": 0.45,
     "cost": 12400,
-    "icon": "assets/icons/artifacts/black-angel.png"
+    "icon": "assets/icons/artifacts/maid-black-angel.png"
   },
   {
     "id": "XT-C6-RA3",
@@ -561,7 +561,7 @@
     "rarity": "very_rare",
     "weight_kg": 0.45,
     "cost": 20000,
-    "icon": "assets/icons/artifacts/bubble.jpg"
+    "icon": "assets/icons/artifacts/maid-baloon.png"
   },
   {
     "id": "XT-C7-M1",
@@ -578,7 +578,7 @@
     "rarity": "rare",
     "weight_kg": 0.75,
     "cost": 11400,
-    "icon": "assets/icons/artifacts/atom.png"
+    "icon": "assets/icons/artifacts/maid-atom.png"
   },
   {
     "id": "XT-C8-M2",
@@ -594,7 +594,7 @@
     "rarity": "common",
     "weight_kg": 0.45,
     "cost": 5000,
-    "icon": "assets/icons/artifacts/bracalet.png"
+    "icon": "assets/icons/artifacts/maid-bracelet.png"
   },
   {
     "id": "XT-C9-M3",
@@ -610,7 +610,7 @@
     "rarity": "uncommon",
     "weight_kg": 0.45,
     "cost": 8000,
-    "icon": "assets/icons/artifacts/cell.png"
+    "icon": "assets/icons/artifacts/maid-cell.png"
   },
   {
     "id": "XT-C10-M4",
@@ -627,7 +627,7 @@
     "rarity": "rare",
     "weight_kg": 0.45,
     "cost": 12350,
-    "icon": "assets/icons/artifacts/lobster-eyes.png"
+    "icon": "assets/icons/artifacts/maid-lobster-eyes.png"
   },
   {
     "id": "XT-C11-M5",
@@ -677,7 +677,7 @@
     "rarity": "uncommon",
     "weight_kg": 0.45,
     "cost": 7600,
-    "icon": "assets/icons/artifacts/stone-blood.png"
+    "icon": "assets/icons/artifacts/maid-blood.png"
   },
   {
     "id": "XT-G1-WC1",
@@ -694,7 +694,7 @@
     "rarity": "uncommon",
     "weight_kg": 0.5,
     "cost": 8200,
-    "icon": "assets/icons/artifacts/fountain.png"
+    "icon": "assets/icons/artifacts/maid-fountain.png"
   },
   {
     "id": "XT-G2-WC2",
@@ -711,7 +711,7 @@
     "rarity": "rare",
     "weight_kg": 0.45,
     "cost": 12900,
-    "icon": "assets/icons/artifacts/night-star.jpg"
+    "icon": "assets/icons/artifacts/maid-night-star.png"
   },
   {
     "id": "XT-G3-WC3",
@@ -728,7 +728,7 @@
     "rarity": "very_rare",
     "weight_kg": 0.5,
     "cost": 20000,
-    "icon": "assets/icons/artifacts/gold-fish.jpg"
+    "icon": "assets/icons/artifacts/maid-gold-fish.png"
   },
   {
     "id": "XT-G4-OVP1",
@@ -762,7 +762,7 @@
     "rarity": "rare",
     "weight_kg": 0.6,
     "cost": 13500,
-    "icon": "assets/icons/artifacts/empty.png"
+    "icon": "assets/icons/artifacts/maid-empty.png"
   },
   {
     "id": "XT-G6-OVP3",
@@ -779,7 +779,7 @@
     "rarity": "very_rare",
     "weight_kg": 0.45,
     "cost": 20000,
-    "icon": "assets/icons/artifacts/full-empty.png"
+    "icon": "assets/icons/artifacts/maid-full-empty.png"
   },
   {
     "id": "XT-G7-M1",
@@ -796,7 +796,7 @@
     "rarity": "uncommon",
     "weight_kg": 0.5,
     "cost": 7500,
-    "icon": "assets/icons/artifacts/wrenched.jpg"
+    "icon": "assets/icons/artifacts/maid-vyvert.png"
   },
   {
     "id": "XT-G8-M2",
@@ -813,7 +813,7 @@
     "rarity": "common",
     "weight_kg": 0.5,
     "cost": 4500,
-    "icon": "assets/icons/artifacts/jellyfish.jpg"
+    "icon": "assets/icons/artifacts/maid-medusa.png"
   },
   {
     "id": "XT-G9-M3",
@@ -830,7 +830,7 @@
     "rarity": "uncommon",
     "weight_kg": 0.55,
     "cost": 8000,
-    "icon": "assets/icons/artifacts/stone-flower.jpg",
+    "icon": "assets/icons/artifacts/maid-cristall-flower.png",
     "alternate_icons": [
       "assets/icons/artifacts/stone-flower-2.jpg"
     ]
@@ -850,7 +850,7 @@
     "rarity": "rare",
     "weight_kg": 1.25,
     "cost": 12400,
-    "icon": "assets/icons/artifacts/phantom-star.png"
+    "icon": "assets/icons/artifacts/maid-star-phantom.png"
   },
   {
     "id": "XT-G11-M5",
@@ -867,7 +867,7 @@
     "rarity": "common",
     "weight_kg": 0.45,
     "cost": 4700,
-    "icon": "assets/icons/artifacts/spike.png"
+    "icon": "assets/icons/artifacts/maid-spaika.png"
   },
   {
     "id": "XT-G12-M6",
@@ -884,7 +884,7 @@
     "rarity": "rare",
     "weight_kg": 0.65,
     "cost": 13000,
-    "icon": "assets/icons/artifacts/lamp.png"
+    "icon": "assets/icons/artifacts/maid-fonar.png"
   },
   {
     "id": "XT-G13-M7",
@@ -901,7 +901,7 @@
     "rarity": "rare",
     "weight_kg": 0.45,
     "cost": 12000,
-    "icon": "assets/icons/artifacts/sponge.png"
+    "icon": "assets/icons/artifacts/maid-sponge.png"
   },
   {
     "id": "XT-G14-M8",
@@ -918,7 +918,7 @@
     "rarity": "common",
     "weight_kg": 0.45,
     "cost": 5000,
-    "icon": "assets/icons/artifacts/gravi.png"
+    "icon": "assets/icons/artifacts/maid-gravi.png"
   },
   {
     "id": "XT-G15-M9",
@@ -936,7 +936,7 @@
     "rarity": "rare",
     "weight_kg": 0.5,
     "cost": 13000,
-    "icon": "assets/icons/artifacts/black-spray.png"
+    "icon": "assets/icons/artifacts/maid-black-spray.png"
   },
   {
     "id": "artifact-the-heart-of-oasis",
@@ -948,7 +948,7 @@
     ],
     "description": "“It appears that the Heart is a crystallized plant, which has acquired the healing properties of the Oasis. Unlike the Oasis itself, however, this artifact is extremely radioactive.”\n\nA well known artifact that is often described among the Zone's legendaries. Even then, there are many Stalkers who wish to find this stone - believing it to be real. One rumor says that this artifact was brought to the Ecologist’s mobile lab at Jupiter, by an unknown stalker, although the current location of said artifact is unknown. But it is believed the Heart of the Oasis “regenerates” and that there are more than just one.\n\nIt is speculated that one Heart of Oasis is under the possession of a Monolith 'supersoldier' known as Eidolon, The Champion of Monolith.",
     "weight_kg": 0.5,
-    "icon": "assets/icons/artifacts/the-heart-of-oasis.png"
+    "icon": "assets/icons/artifacts/maid-oasis-heart.png"
   },
   {
     "id": "artifact-compass",
@@ -961,7 +961,7 @@
     ],
     "description": "“A rare artifact - it's been several years since one was found. The artifact can locate gaps in anomaly fields, effectively acting as a compass. It is believed that it can help one traverse the most complex anomaly fields completely unharmed. However, very few know how to handle it properly.”\n\nCreated rarely in the Space Anomaly, only one Compass is known to exist. Forester claimed that this artifact was given to him by the zone itself which allowed him to traverse out of a Space Anomaly. He is also the only known person who learned to tap the Compass' true power of navigation.",
     "weight_kg": 0.5,
-    "icon": "assets/icons/artifacts/compass.png"
+    "icon": "assets/icons/artifacts/maid-compass.png"
   },
   {
     "id": "artifact-scarlet-flower",
@@ -995,7 +995,7 @@
     ],
     "description": "“Big, Red, Cursed” are the words stalkers have described this artefact, this unlike the previous one before that are very difficult to find or have been some time without someone finding one, this one has actually been seeing somewhat recently, but no stalker picks it up, due to the histories surrounding this artefact, stalkers disappearing, going crazy just by touching it, when one is discovered, its left or in case of the most veteran stalkers. Shoot in the moment.",
     "weight_kg": 7.5,
-    "icon": "assets/icons/artifacts/death-lamp.png"
+    "icon": "assets/icons/artifacts/maid-death-lamp.png"
   },
   {
     "id": "artifact-firefly",
@@ -1007,7 +1007,7 @@
     ],
     "description": "Firefly emits an unknown type of energy which interacts with fields unknown to science, considerably speeding up regeneration of tissue and organs in living beings, as well as normalizing metabolic processes. This artifact can literally get a badly wounded stalker back on his feet in seconds. It is even rumored to have the power to bring a recently dead Stalker back to life. Unfortunately, Firefly is extremely rare",
     "weight_kg": 1.5,
-    "icon": "assets/icons/artifacts/firefly.jpg"
+    "icon": "assets/icons/artifacts/maid-glass.png"
   },
   {
     "id": "artifact-anomalous-bread",
@@ -1018,6 +1018,6 @@
     ],
     "description": "A joke by most stalkers, the anomalous bread is an incredible unique artefact, as it doesn’t give any of the usual “protections” or benefits an artefact has, this one, literally, maintains your body. This means, you don’t have to drink, you don’t have to eat, your body becomes self sufficient thanks to this artefact, started as a joke, became one of the most appreciated ones in the zone, extremely rare and we only know about their effects when they were “somewhat” common back in 2018.",
     "weight_kg": 0.2,
-    "icon": "assets/icons/artifacts/anomalous-bread.png"
+    "icon": "assets/icons/artifacts/maid-misery-bread.png"
   }
 ]

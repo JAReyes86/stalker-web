@@ -2195,5 +2195,3616 @@
         }
       }
     }
+  },
+  "viewer_items": {
+    "artifacts": [
+      {
+        "id": "af_ball",
+        "name": "Ball",
+        "icon": "assets/items/generated/maid-af_ball.png"
+      },
+      {
+        "id": "af_black",
+        "name": "Black Slug",
+        "icon": "assets/items/generated/maid-af_black.png"
+      },
+      {
+        "id": "af_death_lamp_lead_box",
+        "name": "Cased Death Lamp"
+      },
+      {
+        "id": "af_kogot",
+        "name": "Claw",
+        "icon": "assets/items/generated/maid-af_kogot.png"
+      },
+      {
+        "id": "af_cocoon",
+        "name": "Cocoon",
+        "icon": "assets/items/generated/maid-af_cocoon.png"
+      },
+      {
+        "id": "af_dragon_eye",
+        "name": "Dragon Eye",
+        "icon": "assets/items/generated/maid-af_dragon_eye.png"
+      },
+      {
+        "id": "af_fire_loop",
+        "name": "Fire Loop",
+        "icon": "assets/items/generated/maid-af_fire_loop.png"
+      },
+      {
+        "id": "af_grapes",
+        "name": "Grapes",
+        "icon": "assets/items/generated/maid-af_grapes.png"
+      },
+      {
+        "id": "af_chelust",
+        "name": "Jaw",
+        "icon": "assets/items/generated/maid-af_chelust.png"
+      },
+      {
+        "id": "af_lighthouse",
+        "name": "Lighthouse",
+        "icon": "assets/items/generated/maid-af_lighthouse.png"
+      },
+      {
+        "id": "af_mincer_meat",
+        "name": "Meat Chunk",
+        "icon": "assets/items/generated/maid-af_mincer_meat.png"
+      },
+      {
+        "id": "af_monolith",
+        "name": "Monolith",
+        "icon": "assets/items/generated/maid-af_monolith.png"
+      },
+      {
+        "id": "monolith_shard",
+        "name": "Monolith Shard",
+        "icon": "assets/items/generated/maid-monolith_shard.png"
+      },
+      {
+        "id": "af_moh",
+        "name": "Moss",
+        "icon": "assets/items/generated/maid-af_moh.png"
+      },
+      {
+        "id": "af_skull_miser",
+        "name": "Skull Miser",
+        "icon": "assets/items/generated/maid-af_skull_miser.png"
+      },
+      {
+        "id": "af_soul",
+        "name": "Soul",
+        "icon": "assets/items/generated/maid-af_soul.png"
+      }
+    ],
+    "device": [
+      {
+        "id": "af_aac",
+        "name": "Artefact Application Module (AAC)",
+        "icon": "assets/items/generated/maid-af_aac.png"
+      },
+      {
+        "id": "af_aam",
+        "name": "Artefact Application Module (AAM)",
+        "icon": "assets/items/generated/maid-af_aam.png"
+      },
+      {
+        "id": "af_iam",
+        "name": "Artefact Application Module (IAM)",
+        "icon": "assets/items/generated/maid-af_iam.png"
+      },
+      {
+        "id": "itm_guide_usb_1",
+        "name": "Guide USB 1",
+        "icon": "assets/items/generated/maid-itm_guide_usb_1.png"
+      },
+      {
+        "id": "itm_guide_usb_2",
+        "name": "Guide USB 2",
+        "icon": "assets/items/generated/maid-itm_guide_usb_2.png"
+      },
+      {
+        "id": "lead_box",
+        "name": "Lead Box",
+        "icon": "assets/items/generated/maid-lead_box.png"
+      },
+      {
+        "id": "lead_box_closed",
+        "name": "Lead Box Closed",
+        "icon": "assets/items/generated/maid-lead_box_closed.png"
+      },
+      {
+        "id": "itm_pda_common",
+        "name": "PDA Common",
+        "icon": "assets/items/generated/maid-itm_pda_common.png"
+      },
+      {
+        "id": "itm_pda_rare",
+        "name": "PDA Rare",
+        "icon": "assets/items/generated/maid-itm_pda_rare.png"
+      },
+      {
+        "id": "itm_pda_uncommon",
+        "name": "PDA Uncommon",
+        "icon": "assets/items/generated/maid-itm_pda_uncommon.png"
+      }
+    ],
+    "documents": [
+      {
+        "id": "letter_ecologist_report_1_of_3",
+        "name": "Letter Ecologist Report 1 Of 3",
+        "icon": "assets/items/generated/maid-letter_ecologist_report_1_of_3.png"
+      },
+      {
+        "id": "letter_ecologist_report_2_of_3",
+        "name": "Letter Ecologist Report 2 Of 3",
+        "icon": "assets/items/generated/maid-letter_ecologist_report_2_of_3.png"
+      },
+      {
+        "id": "letter_ecologist_report_3_of_3",
+        "name": "Letter Ecologist Report 3 Of 3",
+        "icon": "assets/items/generated/maid-letter_ecologist_report_3_of_3.png"
+      },
+      {
+        "id": "letter_freedom_manual_1_of_2",
+        "name": "Letter Freedom Manual 1 Of 2",
+        "icon": "assets/items/generated/maid-letter_freedom_manual_1_of_2.png"
+      },
+      {
+        "id": "letter_freedom_manual_2_of_2",
+        "name": "Letter Freedom Manual 2 Of 2",
+        "icon": "assets/items/generated/maid-letter_freedom_manual_2_of_2.png"
+      },
+      {
+        "id": "letter_letter_to_outside",
+        "name": "Letter Letter To Outside",
+        "icon": "assets/items/generated/maid-letter_letter_to_outside.png"
+      },
+      {
+        "id": "letter_memoirs_1_of_2",
+        "name": "Letter Memoirs 1 Of 2",
+        "icon": "assets/items/generated/maid-letter_memoirs_1_of_2.png"
+      },
+      {
+        "id": "letter_memoirs_2_of_2",
+        "name": "Letter Memoirs 2 Of 2",
+        "icon": "assets/items/generated/maid-letter_memoirs_2_of_2.png"
+      },
+      {
+        "id": "letter_mercenary",
+        "name": "Letter Mercenary",
+        "icon": "assets/items/generated/maid-letter_mercenary.png"
+      },
+      {
+        "id": "letter_military_log",
+        "name": "Letter Military Log",
+        "icon": "assets/items/generated/maid-letter_military_log.png"
+      },
+      {
+        "id": "letter_military_stalker",
+        "name": "Letter Military Stalker",
+        "icon": "assets/items/generated/maid-letter_military_stalker.png"
+      },
+      {
+        "id": "letter_monolith_prayer_1_of_3",
+        "name": "Letter Monolith Prayer 1 Of 3",
+        "icon": "assets/items/generated/maid-letter_monolith_prayer_1_of_3.png"
+      },
+      {
+        "id": "letter_monolith_prayer_2_of_3",
+        "name": "Letter Monolith Prayer 2 Of 3",
+        "icon": "assets/items/generated/maid-letter_monolith_prayer_2_of_3.png"
+      },
+      {
+        "id": "letter_monolith_prayer_3_of_3",
+        "name": "Letter Monolith Prayer 3 Of 3",
+        "icon": "assets/items/generated/maid-letter_monolith_prayer_3_of_3.png"
+      },
+      {
+        "id": "letter_monolithian_thoughts",
+        "name": "Letter Monolithian Thoughts",
+        "icon": "assets/items/generated/maid-letter_monolithian_thoughts.png"
+      },
+      {
+        "id": "letter_stalker_letter_1_of_2",
+        "name": "Letter Stalker Letter 1 Of 2",
+        "icon": "assets/items/generated/maid-letter_stalker_letter_1_of_2.png"
+      },
+      {
+        "id": "letter_stalker_letter_2_of_2",
+        "name": "Letter Stalker Letter 2 Of 2",
+        "icon": "assets/items/generated/maid-letter_stalker_letter_2_of_2.png"
+      },
+      {
+        "id": "letter_stalker_letter_3",
+        "name": "Letter Stalker Letter 3",
+        "icon": "assets/items/generated/maid-letter_stalker_letter_3.png"
+      },
+      {
+        "id": "recipe_advanced_1",
+        "name": "Recipe Advanced 1",
+        "icon": "assets/items/generated/maid-recipe_advanced_1.png"
+      },
+      {
+        "id": "recipe_advanced_2",
+        "name": "Recipe Advanced 2",
+        "icon": "assets/items/generated/maid-recipe_advanced_2.png"
+      },
+      {
+        "id": "recipe_advanced_3",
+        "name": "Recipe Advanced 3",
+        "icon": "assets/items/generated/maid-recipe_advanced_3.png"
+      },
+      {
+        "id": "recipe_advanced_4",
+        "name": "Recipe Advanced 4",
+        "icon": "assets/items/generated/maid-recipe_advanced_4.png"
+      },
+      {
+        "id": "recipe_ammo_1",
+        "name": "Recipe Ammo 1",
+        "icon": "assets/items/generated/maid-recipe_ammo_1.png"
+      },
+      {
+        "id": "recipe_ammo_2",
+        "name": "Recipe Ammo 2",
+        "icon": "assets/items/generated/maid-recipe_ammo_2.png"
+      },
+      {
+        "id": "recipe_ammo_3",
+        "name": "Recipe Ammo 3",
+        "icon": "assets/items/generated/maid-recipe_ammo_3.png"
+      },
+      {
+        "id": "recipe_ammo_4",
+        "name": "Recipe Ammo 4",
+        "icon": "assets/items/generated/maid-recipe_ammo_4.png"
+      },
+      {
+        "id": "recipe_basic_1",
+        "name": "Recipe Basic 1",
+        "icon": "assets/items/generated/maid-recipe_basic_1.png"
+      },
+      {
+        "id": "recipe_basic_2",
+        "name": "Recipe Basic 2",
+        "icon": "assets/items/generated/maid-recipe_basic_2.png"
+      },
+      {
+        "id": "recipe_basic_3",
+        "name": "Recipe Basic 3",
+        "icon": "assets/items/generated/maid-recipe_basic_3.png"
+      },
+      {
+        "id": "recipe_basic_4",
+        "name": "Recipe Basic 4",
+        "icon": "assets/items/generated/maid-recipe_basic_4.png"
+      },
+      {
+        "id": "recipe_cooking_1",
+        "name": "Recipe Cooking 1",
+        "icon": "assets/items/generated/maid-recipe_cooking_1.png"
+      },
+      {
+        "id": "recipe_drug_1",
+        "name": "Recipe Drug 1",
+        "icon": "assets/items/generated/maid-recipe_drug_1.png"
+      },
+      {
+        "id": "recipe_drug_2",
+        "name": "Recipe Drug 2",
+        "icon": "assets/items/generated/maid-recipe_drug_2.png"
+      },
+      {
+        "id": "recipe_drug_3",
+        "name": "Recipe Drug 3",
+        "icon": "assets/items/generated/maid-recipe_drug_3.png"
+      },
+      {
+        "id": "recipe_drug_4",
+        "name": "Recipe Drug 4",
+        "icon": "assets/items/generated/maid-recipe_drug_4.png"
+      },
+      {
+        "id": "recipe_expert_1",
+        "name": "Recipe Expert 1",
+        "icon": "assets/items/generated/maid-recipe_expert_1.png"
+      },
+      {
+        "id": "recipe_expert_2",
+        "name": "Recipe Expert 2",
+        "icon": "assets/items/generated/maid-recipe_expert_2.png"
+      },
+      {
+        "id": "recipe_expert_3",
+        "name": "Recipe Expert 3",
+        "icon": "assets/items/generated/maid-recipe_expert_3.png"
+      },
+      {
+        "id": "recipe_expert_4",
+        "name": "Recipe Expert 4",
+        "icon": "assets/items/generated/maid-recipe_expert_4.png"
+      }
+    ],
+    "explosives": [
+      {
+        "id": "grenade_f1",
+        "name": "F-1 Grenade",
+        "icon": "assets/icons/weapons/grenade_f1.png"
+      },
+      {
+        "id": "grenade_gd-05",
+        "name": "GD-05 Grenade",
+        "icon": "assets/icons/weapons/grenade_gd-05.png"
+      },
+      {
+        "id": "ied_new",
+        "name": "Improvised explosive",
+        "icon": "assets/icons/weapons/ied_new.png"
+      },
+      {
+        "id": "ied_rpg_new",
+        "name": "Improvised RPG explosive",
+        "icon": "assets/icons/weapons/ied_rpg_new.png"
+      },
+      {
+        "id": "mine_new",
+        "name": "Mine",
+        "icon": "assets/icons/weapons/mine_new.png"
+      },
+      {
+        "id": "grenade_rgd5",
+        "name": "RGD-5 Grenade",
+        "icon": "assets/icons/weapons/grenade_rgd5.png"
+      },
+      {
+        "id": "grenade_smoke",
+        "name": "Smoke Grenade",
+        "icon": "assets/icons/weapons/grenade_smoke.png"
+      }
+    ],
+    "food_and_drink": [
+      {
+        "id": "beans",
+        "name": "Beans",
+        "icon": "assets/items/generated/maid-beans.png"
+      },
+      {
+        "id": "beer",
+        "name": "Beer",
+        "icon": "assets/items/generated/maid-beer.png"
+      },
+      {
+        "id": "bottle_metal",
+        "name": "Bottle Metal",
+        "icon": "assets/items/generated/maid-bottle_metal.png"
+      },
+      {
+        "id": "bread",
+        "name": "Bread",
+        "icon": "assets/items/generated/maid-bread.png"
+      },
+      {
+        "id": "breadold",
+        "name": "Breadold",
+        "icon": "assets/items/generated/maid-breadold.png"
+      },
+      {
+        "id": "chili",
+        "name": "Chili",
+        "icon": "assets/items/generated/maid-chili.png"
+      },
+      {
+        "id": "chocolate",
+        "name": "Chocolate",
+        "icon": "assets/items/generated/maid-chocolate.png"
+      },
+      {
+        "id": "chocolate_p",
+        "name": "Chocolate P",
+        "icon": "assets/items/generated/maid-chocolate_p.png"
+      },
+      {
+        "id": "cigar",
+        "name": "Cigar",
+        "icon": "assets/items/generated/maid-cigar.png"
+      },
+      {
+        "id": "cigar1",
+        "name": "Cigar1",
+        "icon": "assets/items/generated/maid-cigar1.png"
+      },
+      {
+        "id": "cigar2",
+        "name": "Cigar2",
+        "icon": "assets/items/generated/maid-cigar2.png"
+      },
+      {
+        "id": "cigar3",
+        "name": "Cigar3",
+        "icon": "assets/items/generated/maid-cigar3.png"
+      },
+      {
+        "id": "cigarettes",
+        "name": "Cigarettes",
+        "icon": "assets/items/generated/maid-cigarettes.png"
+      },
+      {
+        "id": "cigarettes_lucky",
+        "name": "Cigarettes Lucky",
+        "icon": "assets/items/generated/maid-cigarettes_lucky.png"
+      },
+      {
+        "id": "cigarettes_russian",
+        "name": "Cigarettes Russian",
+        "icon": "assets/items/generated/maid-cigarettes_russian.png"
+      },
+      {
+        "id": "conserva",
+        "name": "Conserva",
+        "icon": "assets/items/generated/maid-conserva.png"
+      },
+      {
+        "id": "corn",
+        "name": "Corn",
+        "icon": "assets/items/generated/maid-corn.png"
+      },
+      {
+        "id": "drink_crow",
+        "name": "Drink Crow",
+        "icon": "assets/items/generated/maid-drink_crow.png"
+      },
+      {
+        "id": "energy_drink",
+        "name": "Energy Drink",
+        "icon": "assets/items/generated/maid-energy_drink.png"
+      },
+      {
+        "id": "flask",
+        "name": "Flask",
+        "icon": "assets/items/generated/maid-flask.png"
+      },
+      {
+        "id": "hand_rolling_tobacco",
+        "name": "Hand Rolling Tobacco",
+        "icon": "assets/items/generated/maid-hand_rolling_tobacco.png"
+      },
+      {
+        "id": "joint",
+        "name": "Joint",
+        "icon": "assets/items/generated/maid-joint.png"
+      },
+      {
+        "id": "kolbasa",
+        "name": "Kolbasa",
+        "icon": "assets/items/generated/maid-kolbasa.png"
+      },
+      {
+        "id": "marijuana",
+        "name": "Marijuana",
+        "icon": "assets/items/generated/maid-marijuana.png"
+      },
+      {
+        "id": "mineral_water",
+        "name": "Mineral Water",
+        "icon": "assets/items/generated/maid-mineral_water.png"
+      },
+      {
+        "id": "mint",
+        "name": "Mint",
+        "icon": "assets/items/generated/maid-mint.png"
+      },
+      {
+        "id": "mre",
+        "name": "Mre",
+        "icon": "assets/items/generated/maid-mre.png"
+      },
+      {
+        "id": "nj_mre_snack1",
+        "name": "MRE biscuits",
+        "icon": "assets/icons/junk/nj_mre_snack1.png",
+        "description": "A pack of biscuits from an MRE. These biscuits are very hard to chew and could be used as tank armor. Nonetheless, they are quite good.\n \n\n\t\t\t%c[ui_gray_1]PROPERTIES:\n\n\t\t\t%c[d_blue] • %c[ui_gray_2] clean source of nutrition\n\n\t\t\t%c[d_blue] • %c[ui_gray_2] part of a military ration\n\n\t\t\t%c[d_blue] • %c[ui_gray_2] high quality\n",
+        "weight_kg": 0.3,
+        "cost": 540,
+        "tier": 3
+      },
+      {
+        "id": "nj_mre_mc3",
+        "name": "MRE Main Course #2",
+        "icon": "assets/icons/junk/nj_mre_mc3.png",
+        "description": "A main course from an MRE. The packaging says it contains beef with potato bits and chickpeas in a sweet chili sauce.\n \n\n\t\t\t%c[ui_gray_1]PROPERTIES:\n\n\t\t\t%c[d_blue] • %c[ui_gray_2] clean source of nutrition\n\n\t\t\t%c[d_blue] • %c[ui_gray_2] part of a military ration\n\n\t\t\t%c[d_blue] • %c[ui_gray_2] high quality\n",
+        "weight_kg": 0.45,
+        "cost": 540,
+        "tier": 3
+      },
+      {
+        "id": "nj_mre_mc1",
+        "name": "MRE Main Course #4",
+        "icon": "assets/icons/junk/nj_mre_mc1.png",
+        "description": "A main course from an MRE. The packaging says it contains plain buckwheat porridge with some kind of sauce.\n \n\n\t\t\t%c[ui_gray_1]PROPERTIES:\n\n\t\t\t%c[d_blue] • %c[ui_gray_2] clean source of nutrition\n\n\t\t\t%c[d_blue] • %c[ui_gray_2] part of a military ration\n\n\t\t\t%c[d_blue] • %c[ui_gray_2] high quality\n",
+        "weight_kg": 0.4,
+        "cost": 540,
+        "tier": 3
+      },
+      {
+        "id": "nj_mre_mc2",
+        "name": "MRE Main Course #6",
+        "icon": "assets/icons/junk/nj_mre_mc2.png",
+        "description": "A main course from an MRE. The packaging says it contains rice with chicken, all covered in a chili sauce.\n \n\n\t\t\t%c[ui_gray_1]PROPERTIES:\n\n\t\t\t%c[d_blue] • %c[ui_gray_2] clean source of nutrition\n\n\t\t\t%c[d_blue] • %c[ui_gray_2] part of a military ration\n\n\t\t\t%c[d_blue] • %c[ui_gray_2] high quality\n",
+        "weight_kg": 0.4,
+        "cost": 540,
+        "tier": 3
+      },
+      {
+        "id": "nj_mre_snack2",
+        "name": "MRE Spicy Steak bar",
+        "icon": "assets/icons/junk/nj_mre_snack2.png",
+        "description": "A spicy beef bar from an MRE. It is not clear how these are made, however, they taste pretty good, despite being cold, compressed, spicy meat.\n \n\n\t\t\t%c[ui_gray_1]PROPERTIES:\n\n\t\t\t%c[d_blue] • %c[ui_gray_2] clean source of nutrition\n\n\t\t\t%c[d_blue] • %c[ui_gray_2] part of a military ration\n\n\t\t\t%c[d_blue] • %c[ui_gray_2] high quality\n",
+        "weight_kg": 0.25,
+        "cost": 540,
+        "tier": 3
+      },
+      {
+        "id": "nuts",
+        "name": "Nuts",
+        "icon": "assets/items/generated/maid-nuts.png"
+      },
+      {
+        "id": "protein",
+        "name": "Protein",
+        "icon": "assets/items/generated/maid-protein.png"
+      },
+      {
+        "id": "raisins",
+        "name": "Raisins",
+        "icon": "assets/items/generated/maid-raisins.png"
+      },
+      {
+        "id": "ration_ru",
+        "name": "Ration Ru",
+        "icon": "assets/items/generated/maid-ration_ru.png"
+      },
+      {
+        "id": "ration_ukr",
+        "name": "Ration Ukr",
+        "icon": "assets/items/generated/maid-ration_ukr.png"
+      },
+      {
+        "id": "salmon",
+        "name": "Salmon",
+        "icon": "assets/items/generated/maid-salmon.png"
+      },
+      {
+        "id": "sausage",
+        "name": "Sausage",
+        "icon": "assets/items/generated/maid-sausage.png"
+      },
+      {
+        "id": "tea",
+        "name": "Tea",
+        "icon": "assets/items/generated/maid-tea.png"
+      },
+      {
+        "id": "tobacco",
+        "name": "Tobacco",
+        "icon": "assets/items/generated/maid-tobacco.png"
+      },
+      {
+        "id": "tomato",
+        "name": "Tomato",
+        "icon": "assets/items/generated/maid-tomato.png"
+      },
+      {
+        "id": "tushonka",
+        "name": "Tushonka",
+        "icon": "assets/items/generated/maid-tushonka.png"
+      },
+      {
+        "id": "vodka",
+        "name": "Vodka",
+        "icon": "assets/items/generated/maid-vodka.png"
+      },
+      {
+        "id": "vodka_quality",
+        "name": "Vodka Quality",
+        "icon": "assets/items/generated/maid-vodka_quality.png"
+      },
+      {
+        "id": "vodka2",
+        "name": "Vodka2",
+        "icon": "assets/items/generated/maid-vodka2.png"
+      },
+      {
+        "id": "water_drink",
+        "name": "Water Drink",
+        "icon": "assets/items/generated/maid-water_drink.png"
+      }
+    ],
+    "junk": [
+      {
+        "id": "nj_dutydocuments3",
+        "name": "\"Duty\" communications log",
+        "icon": "assets/icons/junk/nj_dutydocuments3.png",
+        "description": "This is a small stack of papers with an order for a whole page of gear, various communication logs and agreement forms. It is clear that the stack of these papers was supposed to reach the Military. This stack of documents would be of great use to a big number of factions.\n \n\n\t\t\t%c[ui_gray_1]PROPERTIES:\n\n\t\t\t%c[d_blue] • %c[ui_gray_2] faction intelligence\n\n\t\t\t%c[d_cyan] • %c[ui_gray_2] valuable\n\n\t\t\t%c[d_orange] • %c[ui_gray_2] may be handed in to certain information brokers, faction leaders and traders for a reward.",
+        "weight_kg": 0.09,
+        "cost": 5,
+        "tier": 4
+      },
+      {
+        "id": "nj_dutydocuments2",
+        "name": "\"Duty\" mutant observations",
+        "icon": "assets/icons/junk/nj_dutydocuments2.png",
+        "description": "This is a small stack of papers with reports regarding local mutant lairs and movement of mutants. This also features Duty's future plans of clearing certain mutant nests. This stack of documents would be of great use to a big number of factions.\n \n\n\t\t\t%c[ui_gray_1]PROPERTIES:\n\n\t\t\t%c[d_blue] • %c[ui_gray_2] faction intelligence\n\n\t\t\t%c[d_cyan] • %c[ui_gray_2] valuable\n\n\t\t\t%c[d_orange] • %c[ui_gray_2] may be handed in to certain information brokers, faction leaders and traders for a reward.",
+        "weight_kg": 0.09,
+        "cost": 5,
+        "tier": 4
+      },
+      {
+        "id": "nj_dutydocuments1",
+        "name": "\"Duty\" reconnaisance report",
+        "icon": "assets/icons/junk/nj_dutydocuments1.png",
+        "description": "This is a small stack of papers with detailed reports of enemy presence in the area. It contains some battle plans, observations into the environment and other nuanses. This stack of documents would be of great use to a big number of factions.\n \n\n\t\t\t%c[ui_gray_1]PROPERTIES:\n\n\t\t\t%c[d_blue] • %c[ui_gray_2] faction intelligence\n\n\t\t\t%c[d_cyan] • %c[ui_gray_2] valuable\n\n\t\t\t%c[d_orange] • %c[ui_gray_2] may be handed in to certain information brokers, faction leaders and traders for a reward.",
+        "weight_kg": 0.09,
+        "cost": 5,
+        "tier": 4
+      },
+      {
+        "id": "nj_freedomdocuments3",
+        "name": "\"Freedom\" drug recipes",
+        "icon": "assets/icons/junk/nj_freedomdocuments3.png",
+        "description": "This is a couple of paper pages with some guides and recipes on how to manufacture certain makeshift medications which can be quite useful in The Zone. This stack of documents would be of great use to a big number of factions.\n \n\n\t\t\t%c[ui_gray_1]PROPERTIES:\n\n\t\t\t%c[d_blue] • %c[ui_gray_2] faction intelligence\n\n\t\t\t%c[d_cyan] • %c[ui_gray_2] valuable\n\n\t\t\t%c[d_orange] • %c[ui_gray_2] may be handed in to certain information brokers, faction leaders and traders for a reward.",
+        "weight_kg": 0.09,
+        "cost": 5,
+        "tier": 4
+      },
+      {
+        "id": "nj_freedomdocuments2",
+        "name": "\"Freedom\" meeting arrangement report",
+        "icon": "assets/icons/junk/nj_freedomdocuments2.png",
+        "description": "This is a couple of paper pages with some information about an arranged deal between Freedom and an unnamed stalker group. It is clear Freedom are buying firearms from groups of illegals in The Zone. This stack of documents would be of great use to a big number of factions.\n \n\n\t\t\t%c[ui_gray_1]PROPERTIES:\n\n\t\t\t%c[d_blue] • %c[ui_gray_2] faction intelligence\n\n\t\t\t%c[d_cyan] • %c[ui_gray_2] valuable\n\n\t\t\t%c[d_orange] • %c[ui_gray_2] may be handed in to certain information brokers, faction leaders and traders for a reward.",
+        "weight_kg": 0.09,
+        "cost": 5,
+        "tier": 4
+      },
+      {
+        "id": "nj_freedomdocuments1",
+        "name": "\"Freedom\" mutant observations",
+        "icon": "assets/icons/junk/nj_freedomdocuments1.png",
+        "description": "This is a couple of paper pages with some information about the local fauna noted down. There are clear plans of tracking the activities of the mutants mentioned in the paper for research purposes, making this stack of documents of great use to a big number of faction.\n \n\n\t\t\t%c[ui_gray_1]PROPERTIES:\n\n\t\t\t%c[d_blue] • %c[ui_gray_2] faction intelligence\n\n\t\t\t%c[d_cyan] • %c[ui_gray_2] valuable\n\n\t\t\t%c[d_orange] • %c[ui_gray_2] may be handed in to certain information brokers, faction leaders and traders for a reward.",
+        "weight_kg": 0.09,
+        "cost": 5,
+        "tier": 4
+      },
+      {
+        "id": "nj_book2",
+        "name": "A book (Variant 2)",
+        "icon": "assets/icons/junk/nj_book2.png",
+        "description": "A soviet-era novel. Was probably found here in The Zone. Great entertainment value for those who enjoy books.\n \n\n\t\t\t%c[ui_gray_1]PROPERTIES:\n\n\t\t\t%c[d_cyan] • %c[ui_gray_2] personal belonging\n",
+        "weight_kg": 0.88,
+        "cost": 685,
+        "tier": 3
+      },
+      {
+        "id": "porn",
+        "name": "Adult Magazine",
+        "icon": "assets/icons/junk/maid-porn.png"
+      },
+      {
+        "id": "porn2",
+        "name": "Adult Magazine (Variant 2)",
+        "icon": "assets/icons/junk/maid-porn2.png"
+      },
+      {
+        "id": "nj_cleankit",
+        "name": "AK cleaning kit",
+        "icon": "assets/icons/junk/nj_cleankit.png",
+        "description": "This is a cleaning kit that's stored in the stocks of AK series of rifles. Contains various tiny brushes and tools for disassembling the rifle in the field. Still in decent condition.\n \n\n\t\t\t%c[ui_gray_1]PROPERTIES:\n\n\t\t\t%c[d_blue] • %c[ui_gray_2] military item\n",
+        "weight_kg": 0.55,
+        "cost": 950,
+        "tier": 4
+      },
+      {
+        "id": "nj_akmparts",
+        "name": "AKM spare parts",
+        "icon": "assets/icons/junk/nj_akmparts.png",
+        "description": "Spare parts for what looks to be an AKM assault rifle. The wooden parts are not in a very good condition, and the same can be said of metal elements. Only novices would be interested in buying them. However, it seems that they may be useful for equipment repairs. Certain Zoners replace some parts when finding a new weapon out in the open in order to avoid being hunted for stealing from someone's stash.\n \n\n\t\t%c[ui_gray_3]PROPERTIES:\n\n\t\t%c[d_blue] • %c[ui_gray_2] military item\n",
+        "weight_kg": 1.11,
+        "cost": 650,
+        "tier": 3
+      },
+      {
+        "id": "nj_anomac_scanner",
+        "name": "Anomalous activity analysis station",
+        "icon": "assets/icons/junk/nj_anomac_scanner.png",
+        "description": "This is a measurement device, widely used by ecologists in The Zone. It is rather heavy, but is staple for scientific analysis of anomalies - it can draw heatmaps of anomalous activity in anomaly fields, capture anomaly density and take various other measurements. Unfortunately, this is not of much use to any stalker in The Zone, however, Mobile Science Labs would gladly pay for recovery of these devices.\n \n\n\t\t\t%c[ui_gray_1]PROPERTIES:\n\n\t\t\t%c[d_blue] • %c[ui_gray_2] scientific equipment\n\n\t\t\t%c[d_cyan] • %c[ui_gray_2] valuable\n\n\t\t\t%c[d_orange] • %c[ui_gray_2] may be handed in to professors at mobile science labs for an increased reward.",
+        "weight_kg": 5.2,
+        "cost": 5200,
+        "tier": 4
+      },
+      {
+        "id": "nj_beanie",
+        "name": "Beanie",
+        "icon": "assets/icons/junk/nj_beanie.png",
+        "description": "A warm handmade beanie. It's a wonderful choice for cold winters, especially to wear under helmets.\n \n\n\t\t\t%c[ui_gray_1]PROPERTIES:\n\n\t\t\t%c[d_blue] • %c[ui_gray_2] personal belonging\n",
+        "weight_kg": 0.45,
+        "cost": 500,
+        "tier": 2
+      },
+      {
+        "id": "nj_penbic",
+        "name": "BIC pen",
+        "icon": "assets/icons/junk/nj_penbic.png",
+        "description": "One of the most famous pens in the world, manufactured by BIC. It still has some ink left in it.\n \n\n\t\t\t%c[ui_gray_1]PROPERTIES:\n\n\t\t\t%c[d_cyan] • %c[ui_gray_2] personal belonging\n",
+        "weight_kg": 0.1,
+        "cost": 100,
+        "tier": 2
+      },
+      {
+        "id": "nj_tooth",
+        "name": "Bloody tooth",
+        "icon": "assets/icons/junk/nj_tooth.png",
+        "description": "A bloody tooth, taken off another human. These are often gathered as combat trophies in The Zone, especially by bandits. Some people make accessories out of these.\n \n\n\t\t\t%c[ui_gray_1]PROPERTIES:\n\n\t\t\t%c[d_blue] • %c[ui_gray_2] personal belonging\n\n\t\t\t%c[d_red] • %c[ui_gray_2] not sterile",
+        "weight_kg": 0.02,
+        "cost": 700,
+        "tier": 3
+      },
+      {
+        "id": "nj_bayonet",
+        "name": "Broken bayonet",
+        "icon": "assets/icons/junk/nj_bayonet.png",
+        "description": "Broken military bayonet. It is impossible to fix it without completely replacing the blade, however, it might be useful while repairing another knife or axe.\n \n\n\t\t%c[ui_gray_3]PROPERTIES:\n\n\t\t%c[d_blue] • %c[ui_gray_2] military item\n",
+        "weight_kg": 0.65,
+        "cost": 450,
+        "tier": 2
+      },
+      {
+        "id": "nj_sunglasses",
+        "name": "Broken sunglasses",
+        "icon": "assets/icons/junk/nj_sunglasses.png",
+        "description": "A pair of broken sunglasses. Not usable anymore due to the cracked lens and them being broken in general, so these are just dead weight.\n \n\n\t\t\t%c[ui_gray_1]PROPERTIES:\n\n\t\t\t%c[d_cyan] • %c[ui_gray_2] personal belonging\n",
+        "weight_kg": 0.25,
+        "cost": 320,
+        "tier": 3
+      },
+      {
+        "id": "nj_btrammo",
+        "name": "Crate of BTR ammo",
+        "icon": "assets/icons/junk/nj_btrammo.png",
+        "description": "This is a crate full of shells for a 30mm cannon for a BTR-80. Clearly this was unopened ever since it was taken off the truck it was transported in. In demand among bigger factions as well as stalkers for the potential to use as IEDs. Very heavy to carry.\n \n\n\t\t\t%c[ui_gray_1]PROPERTIES:\n\n\t\t\t%c[d_blue] • %c[ui_gray_2] military item\n\n\t\t\t%c[d_cyan] • %c[ui_gray_2] valuable",
+        "weight_kg": 20.0,
+        "cost": 8800,
+        "tier": 4
+      },
+      {
+        "id": "nj_landmines",
+        "name": "Crate of landmines",
+        "icon": "assets/icons/junk/nj_landmines.png",
+        "description": "This is a crate full of anti-tank landmines with some anti-personnel landmines mixed in. Clearly this was unopened ever since it was taken off the truck it was transported in. In demand among bigger factions as well as stalkers for the potential to use as IEDs. Very heavy to carry.\n \n\n\t\t\t%c[ui_gray_1]PROPERTIES:\n\n\t\t\t%c[d_blue] • %c[ui_gray_2] military item\n\n\t\t\t%c[d_cyan] • %c[ui_gray_2] valuable",
+        "weight_kg": 18.0,
+        "cost": 8000,
+        "tier": 4
+      },
+      {
+        "id": "nj_mortarammo",
+        "name": "Crate of mortar shells",
+        "icon": "assets/icons/junk/nj_mortarammo.png",
+        "description": "This is a crate full of mortar shells. Clearly this was unopened ever since it was taken off the truck it was transported in. In demand among bigger factions as well as stalkers for the potential to use as IEDs. Very heavy to carry.\n \n\n\t\t\t%c[ui_gray_1]PROPERTIES:\n\n\t\t\t%c[d_blue] • %c[ui_gray_2] military item\n\n\t\t\t%c[d_cyan] • %c[ui_gray_2] valuable",
+        "weight_kg": 22.0,
+        "cost": 9500,
+        "tier": 4
+      },
+      {
+        "id": "nj_flashdrive2",
+        "name": "Flash drive with sensitive data (Variant 2)",
+        "icon": "assets/icons/junk/nj_flashdrive2.png",
+        "description": "This is a flash drive full of sensitive information. Such flash drives are normally used when a lot of data needs to be transported securely. Normally these flash drives are protected with a password and require a computer to access, therefore only traders and information brokers would get any real use out of them.\n \n\n\t\t\t%c[ui_gray_1]PROPERTIES:\n\n\t\t\t%c[d_blue] • %c[ui_gray_2] intelligence\n\n\t\t\t%c[d_cyan] • %c[ui_gray_2] valuable\n\n\t\t\t%c[d_orange] • %c[ui_gray_2] may be handed in to certain information brokers, faction leaders and traders for a reward.",
+        "weight_kg": 0.1,
+        "cost": 5,
+        "tier": 4
+      },
+      {
+        "id": "nj_flashdrive3",
+        "name": "Flash drive with sensitive data (Variant 3)",
+        "icon": "assets/icons/junk/nj_flashdrive3.png",
+        "description": "This is a flash drive full of sensitive information. Such flash drives are normally used when a lot of data needs to be transported securely. Normally these flash drives are protected with a password and require a computer to access, therefore only traders and information brokers would get any real use out of them.\n \n\n\t\t\t%c[ui_gray_1]PROPERTIES:\n\n\t\t\t%c[d_blue] • %c[ui_gray_2] intelligence\n\n\t\t\t%c[d_cyan] • %c[ui_gray_2] valuable\n\n\t\t\t%c[d_orange] • %c[ui_gray_2] may be handed in to certain information brokers, faction leaders and traders for a reward.",
+        "weight_kg": 0.1,
+        "cost": 5,
+        "tier": 4
+      },
+      {
+        "id": "nj_maskpouch",
+        "name": "GP-5 gas mask pouch",
+        "icon": "assets/icons/junk/nj_maskpouch.png",
+        "description": "This is a pouch for a soviet gas mask. It is missing the gas mask, filter, cleaning kit, basically it is just an empty sack. It's made of a pretty durable material, perfect for repairing outfits or for attaching one to an artifact belt to carry more items.\n \n\n\t\t\t%c[ui_gray_1]PROPERTIES:\n\n\t\t\t%c[d_blue] • %c[ui_gray_2] military item\n\n\t\t\t%c[d_cyan] • %c[ui_gray_2] effectiveness of mult. units is stackable\n",
+        "weight_kg": 0.35,
+        "cost": 1000,
+        "tier": 4
+      },
+      {
+        "id": "nj_penink",
+        "name": "Ink pen",
+        "icon": "assets/icons/junk/nj_penink.png",
+        "description": "This is a high quality pen that requires an ink capsule to work. A sign of elegance in The Zone. More valuable than other pens.\n \n\n\t\t\t%c[ui_gray_1]PROPERTIES:\n\n\t\t\t%c[d_cyan] • %c[ui_gray_2] personal belonging\n",
+        "weight_kg": 0.21,
+        "cost": 350,
+        "tier": 3
+      },
+      {
+        "id": "nj_mp3player",
+        "name": "iPod Classic 5th Gen.",
+        "icon": "assets/icons/junk/nj_mp3player.png",
+        "description": "This is an old iPod Classic 5th generation, once a very popular device to play music, before smartphones becmae a thing. Some people prefer these over listening to music via PDAs. It likely has a dead battery as it won't turn on. \n \n\n\t\t\t%c[ui_gray_1]PROPERTIES:\n\n\t\t\t%c[d_blue] • %c[ui_gray_2] technological item\n\n\t\t\t%c[d_blue] • %c[ui_gray_2] everyday item\n",
+        "weight_kg": 0.4,
+        "cost": 1450,
+        "tier": 4
+      },
+      {
+        "id": "meinkampf",
+        "name": "Mein Kampf",
+        "icon": "assets/icons/junk/maid-meinkampf.png"
+      },
+      {
+        "id": "nj_mercdocuments2",
+        "name": "Mercenary client information",
+        "icon": "assets/icons/junk/nj_mercdocuments2.png",
+        "description": "This is a folder with various information about a client that hired the mercenary squad. It features a lot of personal information, contacts and other information, enough to prosecute the person for illegally employing unauthorized individuals in The Zone. This folder would be of great use to a big number of factions.\n \n\n\t\t\t%c[ui_gray_1]PROPERTIES:\n\n\t\t\t%c[d_blue] • %c[ui_gray_2] faction intelligence\n\n\t\t\t%c[d_cyan] • %c[ui_gray_2] valuable\n\n\t\t\t%c[d_orange] • %c[ui_gray_2] may be handed in to certain information brokers, faction leaders and traders for a reward.",
+        "weight_kg": 0.25,
+        "cost": 5,
+        "tier": 5
+      },
+      {
+        "id": "nj_mercdocuments1",
+        "name": "Mercenary contract guide",
+        "icon": "assets/icons/junk/nj_mercdocuments1.png",
+        "description": "This is a folder with the order of operations for a Mercenary squad, including exact instructions, goals and targets for the contract. This folder would be of great use to a big number of factions.\n \n\n\t\t\t%c[ui_gray_1]PROPERTIES:\n\n\t\t\t%c[d_blue] • %c[ui_gray_2] faction intelligence\n\n\t\t\t%c[d_cyan] • %c[ui_gray_2] valuable\n\n\t\t\t%c[d_orange] • %c[ui_gray_2] may be handed in to certain information brokers, faction leaders and traders for a reward.",
+        "weight_kg": 0.25,
+        "cost": 5,
+        "tier": 5
+      },
+      {
+        "id": "nj_mercdocuments3",
+        "name": "Mercenary contract report",
+        "icon": "assets/icons/junk/nj_mercdocuments3.png",
+        "description": "This is a folder with an update of an ongoing contract for an unknown client outside of The Zone. This folder would be of great use to a big number of factions.\n \n\n\t\t\t%c[ui_gray_1]PROPERTIES:\n\n\t\t\t%c[d_blue] • %c[ui_gray_2] faction intelligence\n\n\t\t\t%c[d_cyan] • %c[ui_gray_2] valuable\n\n\t\t\t%c[d_orange] • %c[ui_gray_2] may be handed in to certain information brokers, faction leaders and traders for a reward.",
+        "weight_kg": 0.25,
+        "cost": 5,
+        "tier": 5
+      },
+      {
+        "id": "nj_note2",
+        "name": "Paper note (Variant 2)",
+        "icon": "assets/icons/junk/nj_note2.png",
+        "description": "This is a piece of paper with some mentions of local events, probably noted down by a local stalker.\n \n\n\t\t\t%c[ui_gray_1]PROPERTIES:\n\n\t\t\t%c[d_blue] • %c[ui_gray_2] intelligence\n\n\t\t\t%c[d_cyan] • %c[ui_gray_2] personal belonging\n\n\t\t\t%c[d_orange] • %c[ui_gray_2] may be handed in to certain information brokers, faction leaders and traders for a reward.",
+        "weight_kg": 0.09,
+        "cost": 775,
+        "tier": 3
+      },
+      {
+        "id": "nj_pencil1",
+        "name": "Pencil",
+        "icon": "assets/icons/junk/nj_pencil1.png",
+        "description": "This is a black pencil with a rubber eraser on the opposite end. Still in good condition.\n \n\n\t\t\t%c[ui_gray_1]PROPERTIES:\n\n\t\t\t%c[d_cyan] • %c[ui_gray_2] personal belonging\n",
+        "weight_kg": 0.1,
+        "cost": 50,
+        "tier": 2
+      },
+      {
+        "id": "nj_pkmbelts",
+        "name": "PKM belts",
+        "icon": "assets/icons/junk/nj_pkmbelts.png",
+        "description": "This is a belt of a PKM box magazine. Not very useful to anyone in The Zone other than people who use PKM machine guns.\n \n\n\t\t\t%c[ui_gray_1]PROPERTIES:\n\n\t\t\t%c[d_blue] • %c[ui_gray_2] military item\n",
+        "weight_kg": 1.1,
+        "cost": 600,
+        "tier": 2
+      },
+      {
+        "id": "nj_power_inverter",
+        "name": "Power inverter",
+        "icon": "assets/icons/junk/nj_power_inverter.png",
+        "description": "A robust Soviet-era power inverter, once used to convert and regulate electrical currents in industrial or military equipment. Its heavy, weathered casing hints at years of use before being abandoned in the Zone. While outdated, it remains highly sought after by technicians and stalkers for powering makeshift electronics or repairing old machinery.\n \n\n\t\t\t%c[ui_gray_1]PROPERTIES:\n\n\t\t\t%c[d_blue] • %c[ui_gray_2] technological item\n\n\t\t\t%c[d_orange] • %c[ui_gray_2] may be handed in to certain handlers for an increased reward.",
+        "weight_kg": 1.75,
+        "cost": 2050,
+        "tier": 3
+      },
+      {
+        "id": "nj_psy_sensor",
+        "name": "Psy-emission analyser",
+        "icon": "assets/icons/junk/nj_psy_sensor.png",
+        "description": "This is a high-end psychic emission analyser. Not only can it measure the intensity of an intermittent psy-field and its' waves, but it can also calculate and measure various units, such as psychic energy per cubic meter (psi/m?). Unfortunately, this device is used for research, thus it is not of much use to any stalker in The Zone, however, Mobile Science Labs would gladly pay for recovery of these devices.\n \n\n\t\t\t%c[ui_gray_1]PROPERTIES:\n\n\t\t\t%c[d_blue] • %c[ui_gray_2] scientific equipment\n\n\t\t\t%c[d_cyan] • %c[ui_gray_2] valuable\n\n\t\t\t%c[d_orange] • %c[ui_gray_2] may be handed in to professors at mobile science labs for an increased reward.",
+        "weight_kg": 0.75,
+        "cost": 3000,
+        "tier": 3
+      },
+      {
+        "id": "nj_pencil2",
+        "name": "Red pencil",
+        "icon": "assets/icons/junk/nj_pencil2.png",
+        "description": "This is a red pencil, perfect for marking spots on a paper map. It's seen better days.\n \n\n\t\t\t%c[ui_gray_1]PROPERTIES:\n\n\t\t\t%c[d_cyan] • %c[ui_gray_2] personal belonging\n",
+        "weight_kg": 0.1,
+        "cost": 50,
+        "tier": 2
+      },
+      {
+        "id": "nj_oscillograph",
+        "name": "SI-65A Oscillograph",
+        "icon": "assets/icons/junk/nj_oscillograph.png",
+        "description": "The SI-65A Oscillograph is an oscilloscope used in mobile science labs around The Zone. It is used for conducting various measurements and tests, specifically with electronic devices and certain anomalous phenomena. It operates by detecting electrical and gravitational oscillations caused by anomalous activity. Unfortunately, this is not of much use to any stalker in The Zone, however, Mobile Science Labs would gladly pay for recovery of these devices.\n \n\n\t\t\t%c[ui_gray_1]PROPERTIES:\n\n\t\t\t%c[d_blue] • %c[ui_gray_2] scientific equipment\n\n\t\t\t%c[d_cyan] • %c[ui_gray_2] valuable\n\n\t\t\t%c[d_orange] • %c[ui_gray_2] may be handed in to professors at mobile science labs for an increased reward.",
+        "weight_kg": 14.0,
+        "cost": 8000,
+        "tier": 4
+      },
+      {
+        "id": "nj_scanner1",
+        "name": "Stationary anomaly analyzer",
+        "icon": "assets/icons/junk/nj_scanner1.png",
+        "description": "This is a stationary anomaly analyser used by various mobile science labs around The Zone. It is lighter than the anomalous activity analysis station, meaning it can be set up by a single individual and easily relocated, if needed.  Unfortunately, this is not of much use to any stalker in The Zone, however, Mobile Science Labs would gladly pay for recovery of these devices.\n \n\n\t\t\t%c[ui_gray_1]PROPERTIES:\n\n\t\t\t%c[d_blue] • %c[ui_gray_2] scientific equipment\n\n\t\t\t%c[d_cyan] • %c[ui_gray_2] valuable\n\n\t\t\t%c[d_orange] • %c[ui_gray_2] may be handed in to professors at mobile science labs for an increased reward.",
+        "weight_kg": 3.2,
+        "cost": 3000,
+        "tier": 3
+      },
+      {
+        "id": "nj_toiletpaper",
+        "name": "Toilet paper",
+        "icon": "assets/icons/junk/nj_toiletpaper.png",
+        "description": "A roll of toilet paper. Considered a sign of huge luxury in The Zone, as toilet paper is pretty difficult to obtain. Naturally, this makes it fairly valuable.\n \n\n\t\t\t%c[ui_gray_1]PROPERTIES:\n\n\t\t\t%c[d_cyan] • %c[ui_gray_2] personal belonging\n\n\t\t\t%c[d_cyan] • %c[ui_gray_2] semi-valuable in The Zone",
+        "weight_kg": 0.35,
+        "cost": 1250,
+        "tier": 3
+      },
+      {
+        "id": "nj_isgdocuments2",
+        "name": "UNISG cooperation agreements",
+        "icon": "assets/icons/junk/nj_isgdocuments2.png",
+        "description": "This is a folder filled with agreement forms between the Mercenaries and the UNISG, proving their cooperation within The Zone. This document would directly prove breach of international laws by a branch of the UN. This folder would be of great use to a big number of factions.\n \n\n\t\t\t%c[ui_gray_1]PROPERTIES:\n\n\t\t\t%c[d_blue] • %c[ui_gray_2] faction intelligence\n\n\t\t\t%c[d_cyan] • %c[ui_gray_2] very valuable\n\n\t\t\t%c[d_orange] • %c[ui_gray_2] may be handed in to certain information brokers, faction leaders and traders for a reward.",
+        "weight_kg": 0.25,
+        "cost": 5,
+        "tier": 5
+      },
+      {
+        "id": "nj_isgdocuments3",
+        "name": "UNISG order of operations",
+        "icon": "assets/icons/junk/nj_isgdocuments3.png",
+        "description": "This is a folder with some issued orders to a squad of the UNISG, featuring a paragraph that instructs UNISG troops to open fire on scientists of the Ukrainian government. This document would directly prove breach of international laws by a branch of the UN. This folder would be of great use to a big number of factions.\n \n\n\t\t\t%c[ui_gray_1]PROPERTIES:\n\n\t\t\t%c[d_blue] • %c[ui_gray_2] faction intelligence\n\n\t\t\t%c[d_cyan] • %c[ui_gray_2] very valuable\n\n\t\t\t%c[d_orange] • %c[ui_gray_2] may be handed in to certain information brokers, faction leaders and traders for a reward.",
+        "weight_kg": 0.25,
+        "cost": 5,
+        "tier": 5
+      },
+      {
+        "id": "isg_patch",
+        "name": "UNISG Patch",
+        "icon": "assets/icons/junk/maid-isg_patch.png"
+      },
+      {
+        "id": "nj_isgdocuments1",
+        "name": "UNISG research study documentation",
+        "icon": "assets/icons/junk/nj_isgdocuments1.png",
+        "description": "This is a folder filled with various documented research conducted by an ISG group operating within The Zone. This document would directly prove breach of international laws by a branch of the UN. This folder would be of great use to a big number of factions.\n \n\n\t\t\t%c[ui_gray_1]PROPERTIES:\n\n\t\t\t%c[d_blue] • %c[ui_gray_2] faction intelligence\n\n\t\t\t%c[d_cyan] • %c[ui_gray_2] very valuable\n\n\t\t\t%c[d_orange] • %c[ui_gray_2] may be handed in to certain information brokers, faction leaders and traders for a reward.",
+        "weight_kg": 0.25,
+        "cost": 5,
+        "tier": 5
+      }
+    ],
+    "medical": [
+      {
+        "id": "adrenalin",
+        "name": "Adrenalin",
+        "icon": "assets/items/generated/maid-adrenalin.png"
+      },
+      {
+        "id": "analgetic",
+        "name": "Analgetic",
+        "icon": "assets/items/generated/maid-analgetic.png"
+      },
+      {
+        "id": "cocaine",
+        "name": "Cocaine",
+        "icon": "assets/items/generated/maid-cocaine.png"
+      },
+      {
+        "id": "medkit_ai1",
+        "name": "Medkit Ai1",
+        "icon": "assets/items/generated/maid-medkit_ai1.png"
+      },
+      {
+        "id": "medkit_ai2",
+        "name": "Medkit Ai2",
+        "icon": "assets/items/generated/maid-medkit_ai2.png"
+      },
+      {
+        "id": "medkit_ai3",
+        "name": "Medkit Ai3",
+        "icon": "assets/items/generated/maid-medkit_ai3.png"
+      },
+      {
+        "id": "morphine",
+        "name": "Morphine",
+        "icon": "assets/items/generated/maid-morphine.png"
+      },
+      {
+        "id": "rebirth",
+        "name": "Rebirth",
+        "icon": "assets/items/generated/maid-rebirth.png"
+      },
+      {
+        "id": "salicidic_acid",
+        "name": "Salicidic Acid",
+        "icon": "assets/items/generated/maid-salicidic_acid.png"
+      },
+      {
+        "id": "survival_kit",
+        "name": "Survival Kit",
+        "icon": "assets/items/generated/maid-survival_kit.png"
+      },
+      {
+        "id": "tetanus",
+        "name": "Tetanus",
+        "icon": "assets/items/generated/maid-tetanus.png"
+      }
+    ],
+    "money": [
+      {
+        "id": "money_10_50",
+        "name": "Money 10 50",
+        "icon": "assets/items/generated/maid-money_10_50.png"
+      },
+      {
+        "id": "money_100_200",
+        "name": "Money 100 200",
+        "icon": "assets/items/generated/maid-money_100_200.png"
+      },
+      {
+        "id": "money_1000_5000",
+        "name": "Money 1000 5000",
+        "icon": "assets/items/generated/maid-money_1000_5000.png"
+      },
+      {
+        "id": "money_200_300",
+        "name": "Money 200 300",
+        "icon": "assets/items/generated/maid-money_200_300.png"
+      },
+      {
+        "id": "money_300_400",
+        "name": "Money 300 400",
+        "icon": "assets/items/generated/maid-money_300_400.png"
+      },
+      {
+        "id": "money_400_500",
+        "name": "Money 400 500",
+        "icon": "assets/items/generated/maid-money_400_500.png"
+      },
+      {
+        "id": "money_50_100",
+        "name": "Money 50 100",
+        "icon": "assets/items/generated/maid-money_50_100.png"
+      },
+      {
+        "id": "money_500_600",
+        "name": "Money 500 600",
+        "icon": "assets/items/generated/maid-money_500_600.png"
+      },
+      {
+        "id": "money_5000_end",
+        "name": "Money 5000 End",
+        "icon": "assets/items/generated/maid-money_5000_end.png"
+      },
+      {
+        "id": "money_600_700",
+        "name": "Money 600 700",
+        "icon": "assets/items/generated/maid-money_600_700.png"
+      },
+      {
+        "id": "money_700_800",
+        "name": "Money 700 800",
+        "icon": "assets/items/generated/maid-money_700_800.png"
+      },
+      {
+        "id": "money_800_900",
+        "name": "Money 800 900",
+        "icon": "assets/items/generated/maid-money_800_900.png"
+      },
+      {
+        "id": "money_900_1000",
+        "name": "Money 900 1000",
+        "icon": "assets/items/generated/maid-money_900_1000.png"
+      }
+    ],
+    "mutant_meat": [
+      {
+        "id": "meat_bloodsucker_a",
+        "name": "Bloodsucker Meat (A)",
+        "icon": "assets/items/generated/maid-meat_bloodsucker_a.png"
+      },
+      {
+        "id": "meat_bloodsucker_b",
+        "name": "Bloodsucker Meat (B)",
+        "icon": "assets/items/generated/maid-meat_bloodsucker_b.png"
+      },
+      {
+        "id": "meat_bloodsucker",
+        "name": "Bloodsucker Meat (Raw)",
+        "icon": "assets/items/generated/maid-meat_bloodsucker.png"
+      },
+      {
+        "id": "meat_boar_a",
+        "name": "Boar Meat (A)",
+        "icon": "assets/items/generated/maid-meat_boar_a.png"
+      },
+      {
+        "id": "meat_boar_b",
+        "name": "Boar Meat (B)",
+        "icon": "assets/items/generated/maid-meat_boar_b.png"
+      },
+      {
+        "id": "meat_boar",
+        "name": "Boar Meat (Raw)",
+        "icon": "assets/items/generated/maid-meat_boar.png"
+      },
+      {
+        "id": "meat_chimera_a",
+        "name": "Chimera Meat (A)",
+        "icon": "assets/items/generated/maid-meat_chimera_a.png"
+      },
+      {
+        "id": "meat_chimera_b",
+        "name": "Chimera Meat (B)",
+        "icon": "assets/items/generated/maid-meat_chimera_b.png"
+      },
+      {
+        "id": "meat_chimera",
+        "name": "Chimera Meat (Raw)",
+        "icon": "assets/items/generated/maid-meat_chimera.png"
+      },
+      {
+        "id": "meat_dog_a",
+        "name": "Dog Meat (A)",
+        "icon": "assets/items/generated/maid-meat_dog_a.png"
+      },
+      {
+        "id": "meat_dog_b",
+        "name": "Dog Meat (B)",
+        "icon": "assets/items/generated/maid-meat_dog_b.png"
+      },
+      {
+        "id": "meat_dog",
+        "name": "Dog Meat (Raw)",
+        "icon": "assets/items/generated/maid-meat_dog.png"
+      },
+      {
+        "id": "meat_flesh_a",
+        "name": "Flesh Meat (A)",
+        "icon": "assets/items/generated/maid-meat_flesh_a.png"
+      },
+      {
+        "id": "meat_flesh_b",
+        "name": "Flesh Meat (B)",
+        "icon": "assets/items/generated/maid-meat_flesh_b.png"
+      },
+      {
+        "id": "meat_flesh",
+        "name": "Flesh Meat (Raw)",
+        "icon": "assets/items/generated/maid-meat_flesh.png"
+      },
+      {
+        "id": "mutant_part_lurker_meat",
+        "name": "Lurker Meat",
+        "icon": "assets/items/generated/maid-mutant_part_lurker_meat.png"
+      },
+      {
+        "id": "meat_lurker_a",
+        "name": "Lurker Meat (A)",
+        "icon": "assets/items/generated/maid-meat_lurker_a.png"
+      },
+      {
+        "id": "meat_lurker_b",
+        "name": "Lurker Meat (B)",
+        "icon": "assets/items/generated/maid-meat_lurker_b.png"
+      },
+      {
+        "id": "meat_lurker",
+        "name": "Lurker Meat (Raw)",
+        "icon": "assets/items/generated/maid-meat_lurker.png"
+      },
+      {
+        "id": "meat_pseudodog_a",
+        "name": "Pseudodog Meat (A)",
+        "icon": "assets/items/generated/maid-meat_pseudodog_a.png"
+      },
+      {
+        "id": "meat_pseudodog_b",
+        "name": "Pseudodog Meat (B)",
+        "icon": "assets/items/generated/maid-meat_pseudodog_b.png"
+      },
+      {
+        "id": "meat_pseudodog",
+        "name": "Pseudodog Meat (Raw)",
+        "icon": "assets/items/generated/maid-meat_pseudodog.png"
+      },
+      {
+        "id": "mutant_part_psysucker_meat",
+        "name": "Psysucker Meat",
+        "icon": "assets/items/generated/maid-mutant_part_psysucker_meat.png"
+      },
+      {
+        "id": "meat_psysucker_a",
+        "name": "Psysucker Meat (A)",
+        "icon": "assets/items/generated/maid-meat_psysucker_a.png"
+      },
+      {
+        "id": "meat_psysucker_b",
+        "name": "Psysucker Meat (B)",
+        "icon": "assets/items/generated/maid-meat_psysucker_b.png"
+      },
+      {
+        "id": "meat_psysucker",
+        "name": "Psysucker Meat (Raw)",
+        "icon": "assets/items/generated/maid-meat_psysucker.png"
+      },
+      {
+        "id": "meat_snork_a",
+        "name": "Snork Meat (A)",
+        "icon": "assets/items/generated/maid-meat_snork_a.png"
+      },
+      {
+        "id": "meat_snork_b",
+        "name": "Snork Meat (B)",
+        "icon": "assets/items/generated/maid-meat_snork_b.png"
+      },
+      {
+        "id": "meat_snork",
+        "name": "Snork Meat (Raw)",
+        "icon": "assets/items/generated/maid-meat_snork.png"
+      },
+      {
+        "id": "mutant_part_tushkano_meat",
+        "name": "Tushkano Meat",
+        "icon": "assets/items/generated/maid-mutant_part_tushkano_meat.png"
+      },
+      {
+        "id": "meat_tushkano_a",
+        "name": "Tushkano Meat (A)",
+        "icon": "assets/items/generated/maid-meat_tushkano_a.png"
+      },
+      {
+        "id": "meat_tushkano_b",
+        "name": "Tushkano Meat (B)",
+        "icon": "assets/items/generated/maid-meat_tushkano_b.png"
+      },
+      {
+        "id": "meat_tushkano",
+        "name": "Tushkano Meat (Raw)",
+        "icon": "assets/items/generated/maid-meat_tushkano.png"
+      }
+    ],
+    "mutant_parts": [
+      {
+        "id": "mutant_part_crow_beak",
+        "name": "Crow Beak",
+        "icon": "assets/items/generated/maid-mutant_part_crow_beak.png"
+      },
+      {
+        "id": "powder_poltergeist",
+        "name": "Powder Poltergeist",
+        "icon": "assets/items/generated/maid-powder_poltergeist.png"
+      },
+      {
+        "id": "mutant_part_snork_hand",
+        "name": "Snork Hand",
+        "icon": "assets/items/generated/maid-mutant_part_snork_hand.png"
+      }
+    ],
+    "outfit_attachments": [
+      {
+        "id": "itm_backpack",
+        "name": "Backpack",
+        "icon": "assets/items/generated/maid-itm_backpack.png"
+      },
+      {
+        "id": "af_camelbak",
+        "name": "Camelbak",
+        "icon": "assets/items/generated/maid-af_camelbak.png"
+      },
+      {
+        "id": "af_camelbak_up",
+        "name": "Camelbak Upgraded",
+        "icon": "assets/items/generated/maid-af_camelbak_up.png"
+      },
+      {
+        "id": "af_cooler",
+        "name": "Cooler",
+        "icon": "assets/items/generated/maid-af_cooler.png"
+      },
+      {
+        "id": "af_cooler_up",
+        "name": "Cooler Upgraded",
+        "icon": "assets/items/generated/maid-af_cooler_up.png"
+      },
+      {
+        "id": "af_frames",
+        "name": "Frames",
+        "icon": "assets/items/generated/maid-af_frames.png"
+      },
+      {
+        "id": "af_frames_up",
+        "name": "Frames Upgraded",
+        "icon": "assets/items/generated/maid-af_frames_up.png"
+      },
+      {
+        "id": "af_freon",
+        "name": "Freon",
+        "icon": "assets/items/generated/maid-af_freon.png"
+      },
+      {
+        "id": "af_freon_up",
+        "name": "Freon Upgraded",
+        "icon": "assets/items/generated/maid-af_freon_up.png"
+      },
+      {
+        "id": "af_grid",
+        "name": "Grid",
+        "icon": "assets/items/generated/maid-af_grid.png"
+      },
+      {
+        "id": "af_grid_up",
+        "name": "Grid Upgraded",
+        "icon": "assets/items/generated/maid-af_grid_up.png"
+      },
+      {
+        "id": "kit_hunt",
+        "name": "Hunting Kit",
+        "icon": "assets/items/generated/maid-kit_hunt.png"
+      },
+      {
+        "id": "af_kevlar",
+        "name": "Kevlar",
+        "icon": "assets/items/generated/maid-af_kevlar.png"
+      },
+      {
+        "id": "af_kevlar_up",
+        "name": "Kevlar Upgraded",
+        "icon": "assets/items/generated/maid-af_kevlar_up.png"
+      },
+      {
+        "id": "equ_military_pack",
+        "name": "Military Pack",
+        "icon": "assets/items/generated/maid-equ_military_pack.png"
+      },
+      {
+        "id": "af_plates",
+        "name": "Plates",
+        "icon": "assets/items/generated/maid-af_plates.png"
+      },
+      {
+        "id": "af_plates_up",
+        "name": "Plates Upgraded",
+        "icon": "assets/items/generated/maid-af_plates_up.png"
+      },
+      {
+        "id": "equ_small_military_pack",
+        "name": "Small Military Pack",
+        "icon": "assets/items/generated/maid-equ_small_military_pack.png"
+      },
+      {
+        "id": "equ_small_pack",
+        "name": "Small Pack",
+        "icon": "assets/items/generated/maid-equ_small_pack.png"
+      },
+      {
+        "id": "af_surge",
+        "name": "Surge",
+        "icon": "assets/items/generated/maid-af_surge.png"
+      },
+      {
+        "id": "af_surge_up",
+        "name": "Surge Upgraded",
+        "icon": "assets/items/generated/maid-af_surge_up.png"
+      },
+      {
+        "id": "equ_tourist_pack",
+        "name": "Tourist Pack",
+        "icon": "assets/items/generated/maid-equ_tourist_pack.png"
+      }
+    ],
+    "parts": [
+      {
+        "id": "prt_i_ceramic",
+        "name": "Prt I Ceramic",
+        "icon": "assets/items/generated/maid-prt_i_ceramic.png"
+      },
+      {
+        "id": "prt_i_glass",
+        "name": "Prt I Glass",
+        "icon": "assets/items/generated/maid-prt_i_glass.png"
+      },
+      {
+        "id": "prt_i_leather",
+        "name": "Prt I Leather",
+        "icon": "assets/items/generated/maid-prt_i_leather.png"
+      },
+      {
+        "id": "prt_i_paper",
+        "name": "Prt I Paper",
+        "icon": "assets/items/generated/maid-prt_i_paper.png"
+      },
+      {
+        "id": "prt_i_plastic",
+        "name": "Prt I Plastic",
+        "icon": "assets/items/generated/maid-prt_i_plastic.png"
+      },
+      {
+        "id": "prt_i_rubber",
+        "name": "Prt I Rubber",
+        "icon": "assets/items/generated/maid-prt_i_rubber.png"
+      },
+      {
+        "id": "prt_i_textolite",
+        "name": "Prt I Textolite",
+        "icon": "assets/items/generated/maid-prt_i_textolite.png"
+      },
+      {
+        "id": "prt_i_wood",
+        "name": "Prt I Wood",
+        "icon": "assets/items/generated/maid-prt_i_wood.png"
+      }
+    ],
+    "quest_items": [
+      {
+        "id": "army_isg_spy_pendrive",
+        "name": "Army Isg Spy Pendrive",
+        "icon": "assets/items/generated/maid-army_isg_spy_pendrive.png"
+      },
+      {
+        "id": "attackers_pda",
+        "name": "Attackers PDA",
+        "icon": "assets/items/generated/maid-attackers_pda.png"
+      },
+      {
+        "id": "bad_psy_helmet",
+        "name": "Bad Psy Helmet",
+        "icon": "assets/items/generated/maid-bad_psy_helmet.png"
+      },
+      {
+        "id": "blackbox_mlr",
+        "name": "Blackbox Mlr",
+        "icon": "assets/items/generated/maid-blackbox_mlr.png"
+      },
+      {
+        "id": "cash",
+        "name": "Cash",
+        "icon": "assets/items/generated/maid-cash.png"
+      },
+      {
+        "id": "chernobog_notes",
+        "name": "Chernobog Notes",
+        "icon": "assets/items/generated/maid-chernobog_notes.png"
+      },
+      {
+        "id": "chimera_scan_device",
+        "name": "Chimera Scan Device",
+        "icon": "assets/items/generated/maid-chimera_scan_device.png"
+      },
+      {
+        "id": "cit_doctors_key",
+        "name": "Cit Doctors Key",
+        "icon": "assets/items/generated/maid-cit_doctors_key.png"
+      },
+      {
+        "id": "cit_doctors_pda",
+        "name": "Cit Doctors PDA",
+        "icon": "assets/items/generated/maid-cit_doctors_pda.png"
+      },
+      {
+        "id": "contact_lost_pda",
+        "name": "Contact Lost PDA",
+        "icon": "assets/items/generated/maid-contact_lost_pda.png"
+      },
+      {
+        "id": "decoder",
+        "name": "Decoder",
+        "icon": "assets/items/generated/maid-decoder.png"
+      },
+      {
+        "id": "decryption_radio",
+        "name": "Decryption Radio",
+        "icon": "assets/items/generated/maid-decryption_radio.png"
+      },
+      {
+        "id": "device_pda_zat_b5_dealer",
+        "name": "Device PDA Zat B5 Dealer",
+        "icon": "assets/items/generated/maid-device_pda_zat_b5_dealer.png"
+      },
+      {
+        "id": "drekavac_notes",
+        "name": "Drekavac Notes",
+        "icon": "assets/items/generated/maid-drekavac_notes.png"
+      },
+      {
+        "id": "drx_agr_u_documents",
+        "name": "Drx Agr U Documents",
+        "icon": "assets/items/generated/maid-drx_agr_u_documents.png"
+      },
+      {
+        "id": "drx_jup_u_documents",
+        "name": "Drx Jup U Documents",
+        "icon": "assets/items/generated/maid-drx_jup_u_documents.png"
+      },
+      {
+        "id": "drx_sl_quest_item_1",
+        "name": "Drx Sl Quest Item 1",
+        "icon": "assets/items/generated/maid-drx_sl_quest_item_1.png"
+      },
+      {
+        "id": "drx_sl_quest_item_2",
+        "name": "Drx Sl Quest Item 2",
+        "icon": "assets/items/generated/maid-drx_sl_quest_item_2.png"
+      },
+      {
+        "id": "drx_sl_quest_item_3",
+        "name": "Drx Sl Quest Item 3",
+        "icon": "assets/items/generated/maid-drx_sl_quest_item_3.png"
+      },
+      {
+        "id": "drx_x16_documents",
+        "name": "Drx X16 Documents",
+        "icon": "assets/items/generated/maid-drx_x16_documents.png"
+      },
+      {
+        "id": "drx_x18_documents",
+        "name": "Drx X18 Documents",
+        "icon": "assets/items/generated/maid-drx_x18_documents.png"
+      },
+      {
+        "id": "drx_x19_documents",
+        "name": "Drx X19 Documents",
+        "icon": "assets/items/generated/maid-drx_x19_documents.png"
+      },
+      {
+        "id": "drx_x8_documents",
+        "name": "Drx X8 Documents",
+        "icon": "assets/items/generated/maid-drx_x8_documents.png"
+      },
+      {
+        "id": "good_psy_helmet",
+        "name": "Good Psy Helmet",
+        "icon": "assets/items/generated/maid-good_psy_helmet.png"
+      },
+      {
+        "id": "hb_isg_dushman_intel",
+        "name": "Hb Isg Dushman Intel",
+        "icon": "assets/items/generated/maid-hb_isg_dushman_intel.png"
+      },
+      {
+        "id": "item_pda_map_mlr",
+        "name": "Item PDA Map Mlr",
+        "icon": "assets/items/generated/maid-item_pda_map_mlr.png"
+      },
+      {
+        "id": "jupiter_documents",
+        "name": "Jupiter Documents",
+        "icon": "assets/items/generated/maid-jupiter_documents.png"
+      },
+      {
+        "id": "lx8_history_2_documents",
+        "name": "Lx8 History 2 Documents",
+        "icon": "assets/items/generated/maid-lx8_history_2_documents.png"
+      },
+      {
+        "id": "lx8_history_3_documents",
+        "name": "Lx8 History 3 Documents",
+        "icon": "assets/items/generated/maid-lx8_history_3_documents.png"
+      },
+      {
+        "id": "lx8_history_documents",
+        "name": "Lx8 History Documents",
+        "icon": "assets/items/generated/maid-lx8_history_documents.png"
+      },
+      {
+        "id": "lx8_service_instruction",
+        "name": "Lx8 Service Instruction",
+        "icon": "assets/items/generated/maid-lx8_service_instruction.png"
+      },
+      {
+        "id": "main_story_1_quest_case",
+        "name": "Main Story 1 Quest Case",
+        "icon": "assets/items/generated/maid-main_story_1_quest_case.png"
+      },
+      {
+        "id": "main_story_2_lab_x18_documents",
+        "name": "Main Story 2 Lab X18 Documents",
+        "icon": "assets/items/generated/maid-main_story_2_lab_x18_documents.png"
+      },
+      {
+        "id": "main_story_3_lab_x16_documents",
+        "name": "Main Story 3 Lab X16 Documents",
+        "icon": "assets/items/generated/maid-main_story_3_lab_x16_documents.png"
+      },
+      {
+        "id": "main_story_4_lab_x10_documents",
+        "name": "Main Story 4 Lab X10 Documents",
+        "icon": "assets/items/generated/maid-main_story_4_lab_x10_documents.png"
+      },
+      {
+        "id": "main_story_5_lab_x8_documents",
+        "name": "Main Story 5 Lab X8 Documents",
+        "icon": "assets/items/generated/maid-main_story_5_lab_x8_documents.png"
+      },
+      {
+        "id": "main_story_6_jup_ug_documents",
+        "name": "Main Story 6 Jup Ug Documents",
+        "icon": "assets/items/generated/maid-main_story_6_jup_ug_documents.png"
+      },
+      {
+        "id": "main_story_7_mon_con_documents",
+        "name": "Main Story 7 Mon Con Documents",
+        "icon": "assets/items/generated/maid-main_story_7_mon_con_documents.png"
+      },
+      {
+        "id": "mlr_strelok_item_01",
+        "name": "Mlr Strelok Item 01",
+        "icon": "assets/items/generated/maid-mlr_strelok_item_01.png"
+      },
+      {
+        "id": "mlr_x8_copybook",
+        "name": "Mlr X8 Copybook",
+        "icon": "assets/items/generated/maid-mlr_x8_copybook.png"
+      },
+      {
+        "id": "mlr_x8_copybook_2",
+        "name": "Mlr X8 Copybook 2",
+        "icon": "assets/items/generated/maid-mlr_x8_copybook_2.png"
+      },
+      {
+        "id": "mlr_x8_documents",
+        "name": "Mlr X8 Documents",
+        "icon": "assets/items/generated/maid-mlr_x8_documents.png"
+      },
+      {
+        "id": "quest_package_1",
+        "name": "Quest Package 1",
+        "icon": "assets/items/generated/maid-quest_package_1.png"
+      },
+      {
+        "id": "quest_package_2",
+        "name": "Quest Package 2",
+        "icon": "assets/items/generated/maid-quest_package_2.png"
+      },
+      {
+        "id": "quest_package_3",
+        "name": "Quest Package 3",
+        "icon": "assets/items/generated/maid-quest_package_3.png"
+      },
+      {
+        "id": "quest_package_4",
+        "name": "Quest Package 4",
+        "icon": "assets/items/generated/maid-quest_package_4.png"
+      },
+      {
+        "id": "quest_package_5",
+        "name": "Quest Package 5",
+        "icon": "assets/items/generated/maid-quest_package_5.png"
+      },
+      {
+        "id": "quest_package_6",
+        "name": "Quest Package 6",
+        "icon": "assets/items/generated/maid-quest_package_6.png"
+      },
+      {
+        "id": "quest_package_7",
+        "name": "Quest Package 7",
+        "icon": "assets/items/generated/maid-quest_package_7.png"
+      },
+      {
+        "id": "quest_package_8",
+        "name": "Quest Package 8",
+        "icon": "assets/items/generated/maid-quest_package_8.png"
+      },
+      {
+        "id": "radio_connections_pda",
+        "name": "Radio Connections PDA",
+        "icon": "assets/items/generated/maid-radio_connections_pda.png"
+      },
+      {
+        "id": "recover_mutant_data_device",
+        "name": "Recover Mutant Data Device",
+        "icon": "assets/items/generated/maid-recover_mutant_data_device.png"
+      },
+      {
+        "id": "rioc_duty_item",
+        "name": "Rioc Duty Item",
+        "icon": "assets/items/generated/maid-rioc_duty_item.png"
+      },
+      {
+        "id": "rioc_ecolog_item",
+        "name": "Rioc Ecolog Item",
+        "icon": "assets/items/generated/maid-rioc_ecolog_item.png"
+      },
+      {
+        "id": "rioc_sid_item_1",
+        "name": "Rioc Sid Item 1",
+        "icon": "assets/items/generated/maid-rioc_sid_item_1.png"
+      },
+      {
+        "id": "rioc_sid_item_2",
+        "name": "Rioc Sid Item 2",
+        "icon": "assets/items/generated/maid-rioc_sid_item_2.png"
+      },
+      {
+        "id": "special_delivery_case",
+        "name": "Special Delivery Case",
+        "icon": "assets/items/generated/maid-special_delivery_case.png"
+      },
+      {
+        "id": "strelok_notes",
+        "name": "Strelok Notes",
+        "icon": "assets/items/generated/maid-strelok_notes.png"
+      },
+      {
+        "id": "strelok_pendrive",
+        "name": "Strelok Pendrive",
+        "icon": "assets/items/generated/maid-strelok_pendrive.png"
+      },
+      {
+        "id": "vodnik_notes",
+        "name": "Vodnik Notes",
+        "icon": "assets/items/generated/maid-vodnik_notes.png"
+      },
+      {
+        "id": "x8_documents",
+        "name": "X8 Documents",
+        "icon": "assets/items/generated/maid-x8_documents.png"
+      }
+    ],
+    "tool": [
+      {
+        "id": "itm_actor_backpack",
+        "name": "Actor Backpack",
+        "icon": "assets/items/generated/maid-itm_actor_backpack.png"
+      },
+      {
+        "id": "itm_ammokit",
+        "name": "Ammokit",
+        "icon": "assets/items/generated/maid-itm_ammokit.png"
+      },
+      {
+        "id": "armor_repair_fa",
+        "name": "Armor Repair Fa",
+        "icon": "assets/items/generated/maid-armor_repair_fa.png"
+      },
+      {
+        "id": "charcoal",
+        "name": "Charcoal",
+        "icon": "assets/items/generated/maid-charcoal.png"
+      },
+      {
+        "id": "cleaning_kit_p",
+        "name": "Cleaning Kit P",
+        "icon": "assets/items/generated/maid-cleaning_kit_p.png"
+      },
+      {
+        "id": "cleaning_kit_r5",
+        "name": "Cleaning Kit R5",
+        "icon": "assets/items/generated/maid-cleaning_kit_r5.png"
+      },
+      {
+        "id": "cleaning_kit_r7",
+        "name": "Cleaning Kit R7",
+        "icon": "assets/items/generated/maid-cleaning_kit_r7.png"
+      },
+      {
+        "id": "cleaning_kit_s",
+        "name": "Cleaning Kit S",
+        "icon": "assets/items/generated/maid-cleaning_kit_s.png"
+      },
+      {
+        "id": "cleaning_kit_u",
+        "name": "Cleaning Kit U",
+        "icon": "assets/items/generated/maid-cleaning_kit_u.png"
+      },
+      {
+        "id": "exo_repair_kit",
+        "name": "Exo Repair Kit",
+        "icon": "assets/items/generated/maid-exo_repair_kit.png"
+      },
+      {
+        "id": "explo_balon_gas",
+        "name": "Explo Balon Gas",
+        "icon": "assets/items/generated/maid-explo_balon_gas.png"
+      },
+      {
+        "id": "explo_balon_gas_empty",
+        "name": "Explo Balon Gas Empty",
+        "icon": "assets/items/generated/maid-explo_balon_gas_empty.png"
+      },
+      {
+        "id": "explo_jerrycan_fuel",
+        "name": "Explo Jerrycan Fuel",
+        "icon": "assets/items/generated/maid-explo_jerrycan_fuel.png"
+      },
+      {
+        "id": "explo_jerrycan_fuel_empty",
+        "name": "Explo Jerrycan Fuel Empty",
+        "icon": "assets/items/generated/maid-explo_jerrycan_fuel_empty.png"
+      },
+      {
+        "id": "explo_metalcan_powder",
+        "name": "Explo Metalcan Powder",
+        "icon": "assets/items/generated/maid-explo_metalcan_powder.png"
+      },
+      {
+        "id": "glue_a",
+        "name": "Glue A",
+        "icon": "assets/items/generated/maid-glue_a.png"
+      },
+      {
+        "id": "glue_b",
+        "name": "Glue B",
+        "icon": "assets/items/generated/maid-glue_b.png"
+      },
+      {
+        "id": "glue_e",
+        "name": "Glue E",
+        "icon": "assets/items/generated/maid-glue_e.png"
+      },
+      {
+        "id": "guitar_a",
+        "name": "Guitar A",
+        "icon": "assets/items/generated/maid-guitar_a.png"
+      },
+      {
+        "id": "gun_oil",
+        "name": "Gun Oil",
+        "icon": "assets/items/generated/maid-gun_oil.png"
+      },
+      {
+        "id": "gun_oil_ru",
+        "name": "Gun Oil Ru",
+        "icon": "assets/items/generated/maid-gun_oil_ru.png"
+      },
+      {
+        "id": "gun_oil_ru_d",
+        "name": "Gun Oil Ru D",
+        "icon": "assets/items/generated/maid-gun_oil_ru_d.png"
+      },
+      {
+        "id": "harmonica_a",
+        "name": "Harmonica A",
+        "icon": "assets/items/generated/maid-harmonica_a.png"
+      },
+      {
+        "id": "heavy_repair_kit",
+        "name": "Heavy Repair Kit",
+        "icon": "assets/items/generated/maid-heavy_repair_kit.png"
+      },
+      {
+        "id": "heavy_sewing_thread",
+        "name": "Heavy Sewing Thread",
+        "icon": "assets/items/generated/maid-heavy_sewing_thread.png"
+      },
+      {
+        "id": "helmet_repair_kit",
+        "name": "Helmet Repair Kit",
+        "icon": "assets/items/generated/maid-helmet_repair_kit.png"
+      },
+      {
+        "id": "kerosene",
+        "name": "Kerosene",
+        "icon": "assets/items/generated/maid-kerosene.png"
+      },
+      {
+        "id": "light_repair_kit",
+        "name": "Light Repair Kit",
+        "icon": "assets/items/generated/maid-light_repair_kit.png"
+      },
+      {
+        "id": "itm_mapkit_1",
+        "name": "Mapkit 1",
+        "icon": "assets/items/generated/maid-itm_mapkit_1.png"
+      },
+      {
+        "id": "itm_mapkit_2",
+        "name": "Mapkit 2",
+        "icon": "assets/items/generated/maid-itm_mapkit_2.png"
+      },
+      {
+        "id": "itm_mapkit_3",
+        "name": "Mapkit 3",
+        "icon": "assets/items/generated/maid-itm_mapkit_3.png"
+      },
+      {
+        "id": "itm_mapkit_4",
+        "name": "Mapkit 4",
+        "icon": "assets/items/generated/maid-itm_mapkit_4.png"
+      },
+      {
+        "id": "itm_mapkit_5",
+        "name": "Mapkit 5",
+        "icon": "assets/items/generated/maid-itm_mapkit_5.png"
+      },
+      {
+        "id": "itm_mapkit_6",
+        "name": "Mapkit 6",
+        "icon": "assets/items/generated/maid-itm_mapkit_6.png"
+      },
+      {
+        "id": "itm_mapkit_7",
+        "name": "Mapkit 7",
+        "icon": "assets/items/generated/maid-itm_mapkit_7.png"
+      },
+      {
+        "id": "itm_mapkit_8",
+        "name": "Mapkit 8",
+        "icon": "assets/items/generated/maid-itm_mapkit_8.png"
+      },
+      {
+        "id": "itm_mapkit_9",
+        "name": "Mapkit 9",
+        "icon": "assets/items/generated/maid-itm_mapkit_9.png"
+      },
+      {
+        "id": "medium_repair_kit",
+        "name": "Medium Repair Kit",
+        "icon": "assets/items/generated/maid-medium_repair_kit.png"
+      },
+      {
+        "id": "ramrod_tool",
+        "name": "Ramrod Tool",
+        "icon": "assets/items/generated/maid-ramrod_tool.png"
+      },
+      {
+        "id": "rasp_tool",
+        "name": "Rasp Tool",
+        "icon": "assets/items/generated/maid-rasp_tool.png"
+      },
+      {
+        "id": "sewing_kit_a",
+        "name": "Sewing Kit A",
+        "icon": "assets/items/generated/maid-sewing_kit_a.png"
+      },
+      {
+        "id": "sewing_kit_b",
+        "name": "Sewing Kit B",
+        "icon": "assets/items/generated/maid-sewing_kit_b.png"
+      },
+      {
+        "id": "sewing_kit_h",
+        "name": "Sewing Kit H",
+        "icon": "assets/items/generated/maid-sewing_kit_h.png"
+      },
+      {
+        "id": "sewing_thread",
+        "name": "Sewing Thread",
+        "icon": "assets/items/generated/maid-sewing_thread.png"
+      },
+      {
+        "id": "sharpening_stones",
+        "name": "Sharpening Stones",
+        "icon": "assets/items/generated/maid-sharpening_stones.png"
+      },
+      {
+        "id": "solvent",
+        "name": "Solvent",
+        "icon": "assets/items/generated/maid-solvent.png"
+      },
+      {
+        "id": "itm_tent",
+        "name": "Tent",
+        "icon": "assets/items/generated/maid-itm_tent.png"
+      },
+      {
+        "id": "itm_tent_bag",
+        "name": "Tent Bag",
+        "icon": "assets/items/generated/maid-itm_tent_bag.png"
+      },
+      {
+        "id": "toolkit_p",
+        "name": "Toolkit P",
+        "icon": "assets/items/generated/maid-toolkit_p.png"
+      },
+      {
+        "id": "toolkit_r5",
+        "name": "Toolkit R5",
+        "icon": "assets/items/generated/maid-toolkit_r5.png"
+      },
+      {
+        "id": "toolkit_r7",
+        "name": "Toolkit R7",
+        "icon": "assets/items/generated/maid-toolkit_r7.png"
+      },
+      {
+        "id": "toolkit_s",
+        "name": "Toolkit S",
+        "icon": "assets/items/generated/maid-toolkit_s.png"
+      }
+    ],
+    "weapon_attachments": [
+      {
+        "id": "1p29",
+        "name": "1P29 Scope",
+        "icon": "assets/icons/weapons/1p29.png"
+      },
+      {
+        "id": "wpn_sil_45",
+        "name": "45 Suppressor",
+        "icon": "assets/icons/weapons/wpn_sil_45.png"
+      },
+      {
+        "id": "wpn_sil_57",
+        "name": "57 Suppressor",
+        "icon": "assets/icons/weapons/wpn_sil_57.png"
+      },
+      {
+        "id": "wpn_sil_6p9",
+        "name": "6P9 Suppressor",
+        "icon": "assets/icons/weapons/wpn_sil_6p9.png"
+      },
+      {
+        "id": "wpn_sil_9a91",
+        "name": "9A91 Suppressor",
+        "icon": "assets/icons/weapons/wpn_sil_9a91.png"
+      },
+      {
+        "id": "wpn_sil_9mm",
+        "name": "9MM Suppressor",
+        "icon": "assets/icons/weapons/wpn_sil_9mm.png"
+      },
+      {
+        "id": "ac10632",
+        "name": "AC10632 Sight",
+        "icon": "assets/icons/weapons/ac10632.png"
+      },
+      {
+        "id": "ac11090",
+        "name": "AC11090 Sight",
+        "icon": "assets/icons/weapons/ac11090.png"
+      },
+      {
+        "id": "acog",
+        "name": "ACOG Scope",
+        "icon": "assets/icons/weapons/acog.png"
+      },
+      {
+        "id": "wpn_sil_aps",
+        "name": "APS Suppressor",
+        "icon": "assets/icons/weapons/wpn_sil_aps.png"
+      },
+      {
+        "id": "wpn_sil_atg",
+        "name": "ATG Suppressor",
+        "icon": "assets/icons/weapons/wpn_sil_atg.png"
+      },
+      {
+        "id": "wpn_binoc_inv",
+        "name": "Binoculars",
+        "icon": "assets/icons/weapons/wpn_binoc_inv.png"
+      },
+      {
+        "id": "bolt",
+        "name": "Bolt",
+        "icon": "assets/icons/weapons/bolt.png"
+      },
+      {
+        "id": "bolt_bullet",
+        "name": "Bolt Bullet",
+        "icon": "assets/icons/weapons/bolt_bullet.png"
+      },
+      {
+        "id": "c-more",
+        "name": "C-More Sight",
+        "icon": "assets/icons/weapons/c-more.png"
+      },
+      {
+        "id": "eot",
+        "name": "EOTech Sight",
+        "icon": "assets/icons/weapons/eot.png"
+      },
+      {
+        "id": "wpn_addon_scope_g43",
+        "name": "G43 Scope",
+        "icon": "assets/icons/weapons/wpn_addon_scope_g43.png"
+      },
+      {
+        "id": "wpn_addon_scope_galil",
+        "name": "GALIL Scope",
+        "icon": "assets/icons/weapons/wpn_addon_scope_galil.png"
+      },
+      {
+        "id": "wpn_sil_gemtech",
+        "name": "GEMTECH Suppressor",
+        "icon": "assets/icons/weapons/wpn_sil_gemtech.png"
+      },
+      {
+        "id": "wpn_addon_grenade_launcher",
+        "name": "GP-25 Grenade Launcher",
+        "icon": "assets/icons/weapons/wpn_addon_grenade_launcher.png"
+      },
+      {
+        "id": "kobra",
+        "name": "Kobra Sight",
+        "icon": "assets/icons/weapons/kobra.png"
+      },
+      {
+        "id": "wpn_sil_kzrzp",
+        "name": "KZRZP Suppressor",
+        "icon": "assets/icons/weapons/wpn_sil_kzrzp.png"
+      },
+      {
+        "id": "wpn_addon_grenade_launcher_m203",
+        "name": "M203 Grenade Launcher",
+        "icon": "assets/icons/weapons/wpn_addon_grenade_launcher_m203.png"
+      },
+      {
+        "id": "wpn_sil_nato",
+        "name": "NATO Suppressor",
+        "icon": "assets/icons/weapons/wpn_sil_nato.png"
+      },
+      {
+        "id": "wpn_sil_pbs1",
+        "name": "PBS1 Suppressor",
+        "icon": "assets/icons/weapons/wpn_sil_pbs1.png"
+      },
+      {
+        "id": "wpn_sil_pbs4",
+        "name": "PBS4 Suppressor",
+        "icon": "assets/icons/weapons/wpn_sil_pbs4.png"
+      },
+      {
+        "id": "wpn_addon_scope_po4x34",
+        "name": "PO4X34 Scope",
+        "icon": "assets/icons/weapons/wpn_addon_scope_po4x34.png"
+      },
+      {
+        "id": "ps01",
+        "name": "PSO-1 Scope",
+        "icon": "assets/icons/weapons/ps01.png"
+      },
+      {
+        "id": "pso1m21",
+        "name": "PSO-1M2-1 Scope",
+        "icon": "assets/icons/weapons/pso1m21.png"
+      },
+      {
+        "id": "wpn_addon_scope_pu",
+        "name": "PU Scope",
+        "icon": "assets/icons/weapons/wpn_addon_scope_pu.png"
+      },
+      {
+        "id": "wpn_sil_sr25",
+        "name": "SR25 Suppressor",
+        "icon": "assets/icons/weapons/wpn_sil_sr25.png"
+      },
+      {
+        "id": "wpn_sil_tgp-a",
+        "name": "TGP-A Suppressor",
+        "icon": "assets/icons/weapons/wpn_sil_tgp-a.png"
+      },
+      {
+        "id": "wpn_sil_vihr",
+        "name": "VIHR Suppressor",
+        "icon": "assets/icons/weapons/wpn_sil_vihr.png"
+      },
+      {
+        "id": "wpn_addon_scope",
+        "name": "Weapon Scope",
+        "icon": "assets/icons/weapons/wpn_addon_scope.png"
+      },
+      {
+        "id": "wpn_addon_silencer",
+        "name": "Wpn Addon Silencer",
+        "icon": "assets/icons/weapons/wpn_addon_silencer.png"
+      },
+      {
+        "id": "wpn_addon_scope_zf4",
+        "name": "ZF4 Scope",
+        "icon": "assets/icons/weapons/wpn_addon_scope_zf4.png"
+      }
+    ],
+    "weapons": [
+      {
+        "id": "wpn_9a91",
+        "name": "9A-91",
+        "icon": "assets/icons/weapons/wpn_9a91.png"
+      },
+      {
+        "id": "wpn_aek",
+        "name": "AEK",
+        "icon": "assets/icons/weapons/wpn_aek.png"
+      },
+      {
+        "id": "wpn_aek_camo",
+        "name": "AEK (Camouflage)",
+        "icon": "assets/icons/weapons/wpn_aek_camo.png"
+      },
+      {
+        "id": "wpn_aek_duty",
+        "name": "AEK (Duty)",
+        "icon": "assets/icons/weapons/wpn_aek_duty.png"
+      },
+      {
+        "id": "wpn_ak",
+        "name": "AK",
+        "icon": "assets/icons/weapons/wpn_ak.png"
+      },
+      {
+        "id": "wpn_ak101",
+        "name": "AK-101",
+        "icon": "assets/icons/weapons/wpn_ak101.png"
+      },
+      {
+        "id": "wpn_ak101_camo",
+        "name": "AK-101 (Camouflage)",
+        "icon": "assets/icons/weapons/wpn_ak101_camo.png"
+      },
+      {
+        "id": "wpn_ak102",
+        "name": "AK-102",
+        "icon": "assets/icons/weapons/wpn_ak102.png"
+      },
+      {
+        "id": "wpn_ak103",
+        "name": "AK-103",
+        "icon": "assets/icons/weapons/wpn_ak103.png"
+      },
+      {
+        "id": "wpn_ak103_camo",
+        "name": "AK-103 (Camouflage)",
+        "icon": "assets/icons/weapons/wpn_ak103_camo.png"
+      },
+      {
+        "id": "wpn_ak104",
+        "name": "AK-104",
+        "icon": "assets/icons/weapons/wpn_ak104.png"
+      },
+      {
+        "id": "wpn_ak105",
+        "name": "AK-105",
+        "icon": "assets/icons/weapons/wpn_ak105.png"
+      },
+      {
+        "id": "wpn_ak12",
+        "name": "AK-12",
+        "icon": "assets/icons/weapons/wpn_ak12.png"
+      },
+      {
+        "id": "wpn_ak74",
+        "name": "AK-74",
+        "icon": "assets/icons/weapons/wpn_ak74.png"
+      },
+      {
+        "id": "wpn_ak74_alt",
+        "name": "AK-74 (Alternate)",
+        "icon": "assets/icons/weapons/wpn_ak74_alt.png"
+      },
+      {
+        "id": "wpn_ak74_custom",
+        "name": "AK-74 (Custom)",
+        "icon": "assets/icons/weapons/wpn_ak74_custom.png"
+      },
+      {
+        "id": "wpn_ak74_modern",
+        "name": "AK-74 (Modern)",
+        "icon": "assets/icons/weapons/wpn_ak74_modern.png"
+      },
+      {
+        "id": "wpn_ak74_old",
+        "name": "AK-74 (Old)",
+        "icon": "assets/icons/weapons/wpn_ak74_old.png"
+      },
+      {
+        "id": "wpn_ak74_rpk",
+        "name": "AK-74 (RPK)",
+        "icon": "assets/icons/weapons/wpn_ak74_rpk.png"
+      },
+      {
+        "id": "wpn_ak74m",
+        "name": "AK-74M",
+        "icon": "assets/icons/weapons/wpn_ak74m.png"
+      },
+      {
+        "id": "wpn_ak74m_alt",
+        "name": "AK-74M (Alternate)",
+        "icon": "assets/icons/weapons/wpn_ak74m_alt.png"
+      },
+      {
+        "id": "wpn_ak74m_camo",
+        "name": "AK-74M (Camouflage)",
+        "icon": "assets/icons/weapons/wpn_ak74m_camo.png"
+      },
+      {
+        "id": "wpn_ak74m_custom",
+        "name": "AK-74M (Custom)",
+        "icon": "assets/icons/weapons/wpn_ak74m_custom.png"
+      },
+      {
+        "id": "wpn_ak74m_duty",
+        "name": "AK-74M (Duty)",
+        "icon": "assets/icons/weapons/wpn_ak74m_duty.png"
+      },
+      {
+        "id": "wpn_ak74m_pka",
+        "name": "AK-74M (PK-A)",
+        "icon": "assets/icons/weapons/wpn_ak74m_pka.png"
+      },
+      {
+        "id": "wpn_akm",
+        "name": "AKM",
+        "icon": "assets/icons/weapons/wpn_akm.png"
+      },
+      {
+        "id": "wpn_akms",
+        "name": "AKMS",
+        "icon": "assets/icons/weapons/wpn_akms.png"
+      },
+      {
+        "id": "wpn_akms_alt",
+        "name": "AKMS (Alternate)",
+        "icon": "assets/icons/weapons/wpn_akms_alt.png"
+      },
+      {
+        "id": "wpn_aks",
+        "name": "AKS",
+        "icon": "assets/icons/weapons/wpn_aks.png"
+      },
+      {
+        "id": "wpn_aks74",
+        "name": "AKS-74",
+        "icon": "assets/icons/weapons/wpn_aks74.png"
+      },
+      {
+        "id": "wpn_aks74_new",
+        "name": "AKS-74 (New)",
+        "icon": "assets/icons/weapons/wpn_aks74_new.png"
+      },
+      {
+        "id": "wpn_ak74u",
+        "name": "AKS-74U",
+        "icon": "assets/icons/weapons/wpn_ak74u.png"
+      },
+      {
+        "id": "wpn_ak74u_camo",
+        "name": "AKS-74U (Camouflage)",
+        "icon": "assets/icons/weapons/wpn_ak74u_camo.png"
+      },
+      {
+        "id": "wpn_ak74u_custom",
+        "name": "AKS-74U (Custom)",
+        "icon": "assets/icons/weapons/wpn_ak74u_custom.png"
+      },
+      {
+        "id": "wpn_ak74u_old",
+        "name": "AKS-74U (Old)",
+        "icon": "assets/icons/weapons/wpn_ak74u_old.png"
+      },
+      {
+        "id": "wpn_ak74u_snag",
+        "name": "AKS-74U (Snag)",
+        "icon": "assets/icons/weapons/wpn_ak74u_snag.png"
+      },
+      {
+        "id": "wpn_abakan",
+        "name": "AN-94 Abakan",
+        "icon": "assets/icons/weapons/wpn_abakan.png"
+      },
+      {
+        "id": "wpn_abakan_camo",
+        "name": "AN-94 Abakan (Camouflage)",
+        "icon": "assets/icons/weapons/wpn_abakan_camo.png"
+      },
+      {
+        "id": "wpn_aps",
+        "name": "APS",
+        "icon": "assets/icons/weapons/wpn_aps.png",
+        "summary": "Pistol"
+      },
+      {
+        "id": "wpn_val",
+        "name": "AS Val",
+        "icon": "assets/icons/weapons/wpn_val.png"
+      },
+      {
+        "id": "wpn_val_modern",
+        "name": "AS Val (Modern)",
+        "icon": "assets/icons/weapons/wpn_val_modern.png"
+      },
+      {
+        "id": "wpn_ash12",
+        "name": "ASh-12",
+        "icon": "assets/icons/weapons/wpn_ash12.png"
+      },
+      {
+        "id": "wpn_axe",
+        "name": "Axe",
+        "icon": "assets/icons/weapons/wpn_axe.png",
+        "summary": "Melee weapon"
+      },
+      {
+        "id": "wpn_axe2",
+        "name": "Axe (Variant 2)",
+        "icon": "assets/icons/weapons/wpn_axe2.png",
+        "summary": "Melee weapon"
+      },
+      {
+        "id": "wpn_axe3",
+        "name": "Axe (Variant 3)",
+        "icon": "assets/icons/weapons/wpn_axe3.png",
+        "summary": "Melee weapon"
+      },
+      {
+        "id": "wpn_beretta",
+        "name": "Beretta",
+        "icon": "assets/icons/weapons/wpn_beretta.png",
+        "summary": "Pistol"
+      },
+      {
+        "id": "wpn_beretta_alt",
+        "name": "Beretta (Alternate)",
+        "icon": "assets/icons/weapons/wpn_beretta_alt.png",
+        "summary": "Pistol"
+      },
+      {
+        "id": "wpn_beretta_camo",
+        "name": "Beretta (Camouflage)",
+        "icon": "assets/icons/weapons/wpn_beretta_camo.png",
+        "summary": "Pistol"
+      },
+      {
+        "id": "wpn_beretta_modern",
+        "name": "Beretta (Modern)",
+        "icon": "assets/icons/weapons/wpn_beretta_modern.png",
+        "summary": "Pistol"
+      },
+      {
+        "id": "wpn_bm16",
+        "name": "BM-16",
+        "icon": "assets/icons/weapons/wpn_bm16.png",
+        "summary": "Shotgun"
+      },
+      {
+        "id": "wpn_bm16_alt",
+        "name": "BM-16 (Alternate)",
+        "icon": "assets/icons/weapons/wpn_bm16_alt.png",
+        "summary": "Shotgun"
+      },
+      {
+        "id": "wpn_bm16_full",
+        "name": "BM-16 (Full Length)",
+        "icon": "assets/icons/weapons/wpn_bm16_full.png",
+        "summary": "Shotgun"
+      },
+      {
+        "id": "wpn_bm16_full_alt",
+        "name": "BM-16 (Full Length, Alternate)",
+        "icon": "assets/icons/weapons/wpn_bm16_full_alt.png",
+        "summary": "Shotgun"
+      },
+      {
+        "id": "wpn_hpsa",
+        "name": "Browning Hi-Power",
+        "icon": "assets/icons/weapons/wpn_hpsa.png",
+        "summary": "Pistol"
+      },
+      {
+        "id": "wpn_hpsa_alt",
+        "name": "Browning Hi-Power (Alternate)",
+        "icon": "assets/icons/weapons/wpn_hpsa_alt.png",
+        "summary": "Pistol"
+      },
+      {
+        "id": "wpn_colt_kimber",
+        "name": "Colt (Kimber)",
+        "icon": "assets/icons/weapons/wpn_colt_kimber.png",
+        "summary": "Pistol"
+      },
+      {
+        "id": "wpn_colt1911",
+        "name": "Colt M1911",
+        "icon": "assets/icons/weapons/wpn_colt1911.png",
+        "summary": "Pistol"
+      },
+      {
+        "id": "wpn_colt1911_alt",
+        "name": "Colt M1911 (Alternate)",
+        "icon": "assets/icons/weapons/wpn_colt1911_alt.png",
+        "summary": "Pistol"
+      },
+      {
+        "id": "wpn_colt1911_camo",
+        "name": "Colt M1911 (Camouflage)",
+        "icon": "assets/icons/weapons/wpn_colt1911_camo.png",
+        "summary": "Pistol"
+      },
+      {
+        "id": "wpn_colt1911_custom",
+        "name": "Colt M1911 (Custom)",
+        "icon": "assets/icons/weapons/wpn_colt1911_custom.png",
+        "summary": "Pistol"
+      },
+      {
+        "id": "wpn_colt1911_duty",
+        "name": "Colt M1911 (Duty)",
+        "icon": "assets/icons/weapons/wpn_colt1911_duty.png",
+        "summary": "Pistol"
+      },
+      {
+        "id": "wpn_colt1911_merc",
+        "name": "Colt M1911 (Mercenary)",
+        "icon": "assets/icons/weapons/wpn_colt1911_merc.png",
+        "summary": "Pistol"
+      },
+      {
+        "id": "wpn_colt1911_modern",
+        "name": "Colt M1911 (Modern)",
+        "icon": "assets/icons/weapons/wpn_colt1911_modern.png",
+        "summary": "Pistol"
+      },
+      {
+        "id": "wpn_colt1911_new",
+        "name": "Colt M1911 (New)",
+        "icon": "assets/icons/weapons/wpn_colt1911_new.png",
+        "summary": "Pistol"
+      },
+      {
+        "id": "wpn_cz52",
+        "name": "CZ 52",
+        "icon": "assets/icons/weapons/wpn_cz52.png",
+        "summary": "Pistol"
+      },
+      {
+        "id": "wpn_cz75",
+        "name": "CZ 75",
+        "icon": "assets/icons/weapons/wpn_cz75.png",
+        "summary": "Pistol"
+      },
+      {
+        "id": "wpn_cz75_auto",
+        "name": "CZ 75 (Auto)",
+        "icon": "assets/icons/weapons/wpn_cz75_auto.png",
+        "summary": "Pistol"
+      },
+      {
+        "id": "wpn_desert_eagle_custom",
+        "name": "Desert (Eagle Custom)",
+        "icon": "assets/icons/weapons/wpn_desert_eagle_custom.png",
+        "summary": "Pistol"
+      },
+      {
+        "id": "wpn_desert_eagle_modern",
+        "name": "Desert (Eagle Modern)",
+        "icon": "assets/icons/weapons/wpn_desert_eagle_modern.png",
+        "summary": "Pistol"
+      },
+      {
+        "id": "wpn_desert_eagle_nimble",
+        "name": "Desert (Eagle Nimble)",
+        "icon": "assets/icons/weapons/wpn_desert_eagle_nimble.png",
+        "summary": "Pistol"
+      },
+      {
+        "id": "wpn_desert_eagle",
+        "name": "Desert (Eagle)",
+        "icon": "assets/icons/weapons/wpn_desert_eagle.png",
+        "summary": "Pistol"
+      },
+      {
+        "id": "wpn_fal",
+        "name": "FAL",
+        "icon": "assets/icons/weapons/wpn_fal.png"
+      },
+      {
+        "id": "wpn_famas3",
+        "name": "FAMAS F3",
+        "icon": "assets/icons/weapons/wpn_famas3.png"
+      },
+      {
+        "id": "wpn_fn2000",
+        "name": "FN F2000",
+        "icon": "assets/icons/weapons/wpn_fn2000.png"
+      },
+      {
+        "id": "wpn_fn2000_camo",
+        "name": "FN F2000 (Camouflage)",
+        "icon": "assets/icons/weapons/wpn_fn2000_camo.png"
+      },
+      {
+        "id": "wpn_fn2000_custom",
+        "name": "FN F2000 (Custom)",
+        "icon": "assets/icons/weapons/wpn_fn2000_custom.png"
+      },
+      {
+        "id": "wpn_fn2000_nimble",
+        "name": "FN F2000 (Nimble)",
+        "icon": "assets/icons/weapons/wpn_fn2000_nimble.png"
+      },
+      {
+        "id": "wpn_fn57",
+        "name": "FN Five-seveN",
+        "icon": "assets/icons/weapons/wpn_fn57.png",
+        "summary": "Pistol"
+      },
+      {
+        "id": "wpn_fnp45",
+        "name": "FN FNP-45",
+        "icon": "assets/icons/weapons/wpn_fnp45.png",
+        "summary": "Pistol"
+      },
+      {
+        "id": "wpn_fnp45_custom",
+        "name": "FN FNP-45 (Custom)",
+        "icon": "assets/icons/weapons/wpn_fnp45_custom.png",
+        "summary": "Pistol"
+      },
+      {
+        "id": "wpn_fnx45",
+        "name": "FN FNX-45",
+        "icon": "assets/icons/weapons/wpn_fnx45.png",
+        "summary": "Pistol"
+      },
+      {
+        "id": "wpn_fnx45_alt",
+        "name": "FN FNX-45 (Alternate)",
+        "icon": "assets/icons/weapons/wpn_fnx45_alt.png",
+        "summary": "Pistol"
+      },
+      {
+        "id": "wpn_fnx45_custom",
+        "name": "FN FNX-45 (Custom)",
+        "icon": "assets/icons/weapons/wpn_fnx45_custom.png",
+        "summary": "Pistol"
+      },
+      {
+        "id": "wpn_scar",
+        "name": "FN SCAR",
+        "icon": "assets/icons/weapons/wpn_scar.png"
+      },
+      {
+        "id": "wpn_scar_custom",
+        "name": "FN SCAR (Custom)",
+        "icon": "assets/icons/weapons/wpn_scar_custom.png"
+      },
+      {
+        "id": "wpn_scar_new",
+        "name": "FN SCAR (New)",
+        "icon": "assets/icons/weapons/wpn_scar_new.png"
+      },
+      {
+        "id": "wpn_fnc",
+        "name": "FNC",
+        "icon": "assets/icons/weapons/wpn_fnc.png"
+      },
+      {
+        "id": "wpn_fort",
+        "name": "Fort-12",
+        "icon": "assets/icons/weapons/wpn_fort.png",
+        "summary": "Pistol"
+      },
+      {
+        "id": "wpn_fort_snag",
+        "name": "Fort-12 (Snag)",
+        "icon": "assets/icons/weapons/wpn_fort_snag.png",
+        "summary": "Pistol"
+      },
+      {
+        "id": "wpn_fort500",
+        "name": "Fort-500",
+        "icon": "assets/icons/weapons/wpn_fort500.png",
+        "summary": "Shotgun"
+      },
+      {
+        "id": "wpn_g3",
+        "name": "G3",
+        "icon": "assets/icons/weapons/wpn_g3.png"
+      },
+      {
+        "id": "wpn_g36",
+        "name": "G36",
+        "icon": "assets/icons/weapons/wpn_g36.png"
+      },
+      {
+        "id": "wpn_g36_camo",
+        "name": "G36 (Camouflage)",
+        "icon": "assets/icons/weapons/wpn_g36_camo.png"
+      },
+      {
+        "id": "wpn_g36_nimble",
+        "name": "G36 (Nimble)",
+        "icon": "assets/icons/weapons/wpn_g36_nimble.png"
+      },
+      {
+        "id": "wpn_g36k",
+        "name": "G36K",
+        "icon": "assets/icons/weapons/wpn_g36k.png"
+      },
+      {
+        "id": "wpn_g3sg1",
+        "name": "G3SG/1",
+        "icon": "assets/icons/weapons/wpn_g3sg1.png"
+      },
+      {
+        "id": "wpn_g43",
+        "name": "G43",
+        "icon": "assets/icons/weapons/wpn_g43.png"
+      },
+      {
+        "id": "wpn_galil",
+        "name": "Galil",
+        "icon": "assets/icons/weapons/wpn_galil.png"
+      },
+      {
+        "id": "wpn_galil_custom",
+        "name": "Galil (Custom)",
+        "icon": "assets/icons/weapons/wpn_galil_custom.png"
+      },
+      {
+        "id": "wpn_galil_modern",
+        "name": "Galil (Modern)",
+        "icon": "assets/icons/weapons/wpn_galil_modern.png"
+      },
+      {
+        "id": "wpn_ace21",
+        "name": "Galil ACE 21",
+        "icon": "assets/icons/weapons/wpn_ace21.png"
+      },
+      {
+        "id": "wpn_gauss",
+        "name": "Gauss",
+        "icon": "assets/icons/weapons/wpn_gauss.png"
+      },
+      {
+        "id": "wpn_gauss_quest",
+        "name": "Gauss (Quest)",
+        "icon": "assets/icons/weapons/wpn_gauss_quest.png"
+      },
+      {
+        "id": "wpn_glock",
+        "name": "Glock",
+        "icon": "assets/icons/weapons/wpn_glock.png",
+        "summary": "Pistol"
+      },
+      {
+        "id": "wpn_glock_custom",
+        "name": "Glock (Custom)",
+        "icon": "assets/icons/weapons/wpn_glock_custom.png",
+        "summary": "Pistol"
+      },
+      {
+        "id": "wpn_glock_modern",
+        "name": "Glock (Modern)",
+        "icon": "assets/icons/weapons/wpn_glock_modern.png",
+        "summary": "Pistol"
+      },
+      {
+        "id": "wpn_groza",
+        "name": "Groza",
+        "icon": "assets/icons/weapons/wpn_groza.png"
+      },
+      {
+        "id": "wpn_groza_nimble",
+        "name": "Groza (Nimble)",
+        "icon": "assets/icons/weapons/wpn_groza_nimble.png"
+      },
+      {
+        "id": "wpn_gsh18",
+        "name": "GSh-18",
+        "icon": "assets/icons/weapons/wpn_gsh18.png",
+        "summary": "Pistol"
+      },
+      {
+        "id": "wpn_gsh18_custom",
+        "name": "GSh-18 (Custom)",
+        "icon": "assets/icons/weapons/wpn_gsh18_custom.png",
+        "summary": "Pistol"
+      },
+      {
+        "id": "wpn_usp",
+        "name": "HK USP",
+        "icon": "assets/icons/weapons/wpn_usp.png",
+        "summary": "Pistol"
+      },
+      {
+        "id": "wpn_usp_custom",
+        "name": "HK USP (Custom)",
+        "icon": "assets/icons/weapons/wpn_usp_custom.png",
+        "summary": "Pistol"
+      },
+      {
+        "id": "wpn_usp_match",
+        "name": "HK USP (Match)",
+        "icon": "assets/icons/weapons/wpn_usp_match.png",
+        "summary": "Pistol"
+      },
+      {
+        "id": "wpn_usp_nimble",
+        "name": "HK USP (Nimble)",
+        "icon": "assets/icons/weapons/wpn_usp_nimble.png",
+        "summary": "Pistol"
+      },
+      {
+        "id": "wpn_hk416",
+        "name": "HK416",
+        "icon": "assets/icons/weapons/wpn_hk416.png"
+      },
+      {
+        "id": "wpn_hk417",
+        "name": "HK417",
+        "icon": "assets/icons/weapons/wpn_hk417.png"
+      },
+      {
+        "id": "wpn_k98",
+        "name": "K98",
+        "icon": "assets/icons/weapons/wpn_k98.png"
+      },
+      {
+        "id": "wpn_kiparis",
+        "name": "Kiparis",
+        "icon": "assets/icons/weapons/wpn_kiparis.png",
+        "summary": "Submachine gun"
+      },
+      {
+        "id": "wpn_knife",
+        "name": "Knife",
+        "icon": "assets/icons/weapons/wpn_knife.png",
+        "summary": "Melee weapon"
+      },
+      {
+        "id": "wpn_knife2",
+        "name": "Knife (Variant 2)",
+        "icon": "assets/icons/weapons/wpn_knife2.png",
+        "summary": "Melee weapon"
+      },
+      {
+        "id": "wpn_knife3",
+        "name": "Knife (Variant 3)",
+        "icon": "assets/icons/weapons/wpn_knife3.png",
+        "summary": "Melee weapon"
+      },
+      {
+        "id": "wpn_knife4",
+        "name": "Knife (Variant 4)",
+        "icon": "assets/icons/weapons/wpn_knife4.png",
+        "summary": "Melee weapon"
+      },
+      {
+        "id": "wpn_knife5",
+        "name": "Knife (Variant 5)",
+        "icon": "assets/icons/weapons/wpn_knife5.png",
+        "summary": "Melee weapon"
+      },
+      {
+        "id": "wpn_l85",
+        "name": "L85",
+        "icon": "assets/icons/weapons/wpn_l85.png"
+      },
+      {
+        "id": "wpn_l85_alt",
+        "name": "L85 (Alternate)",
+        "icon": "assets/icons/weapons/wpn_l85_alt.png"
+      },
+      {
+        "id": "wpn_l85_custom",
+        "name": "L85 (Custom)",
+        "icon": "assets/icons/weapons/wpn_l85_custom.png"
+      },
+      {
+        "id": "wpn_l85_modern",
+        "name": "L85 (Modern)",
+        "icon": "assets/icons/weapons/wpn_l85_modern.png"
+      },
+      {
+        "id": "wpn_l85a2",
+        "name": "L85A2",
+        "icon": "assets/icons/weapons/wpn_l85a2.png"
+      },
+      {
+        "id": "wpn_l85a2_alt",
+        "name": "L85A2 (Alternate)",
+        "icon": "assets/icons/weapons/wpn_l85a2_alt.png"
+      },
+      {
+        "id": "wpn_l85a2_custom",
+        "name": "L85A2 (Custom)",
+        "icon": "assets/icons/weapons/wpn_l85a2_custom.png"
+      },
+      {
+        "id": "wpn_l85a2_modern",
+        "name": "L85A2 (Modern)",
+        "icon": "assets/icons/weapons/wpn_l85a2_modern.png"
+      },
+      {
+        "id": "wpn_l96a1",
+        "name": "L96A1",
+        "icon": "assets/icons/weapons/wpn_l96a1.png"
+      },
+      {
+        "id": "wpn_l96a1m",
+        "name": "L96A1M",
+        "icon": "assets/icons/weapons/wpn_l96a1m.png"
+      },
+      {
+        "id": "wpn_lr300",
+        "name": "LR300",
+        "icon": "assets/icons/weapons/wpn_lr300.png"
+      },
+      {
+        "id": "wpn_lr300_camo",
+        "name": "LR300 (Camouflage)",
+        "icon": "assets/icons/weapons/wpn_lr300_camo.png"
+      },
+      {
+        "id": "wpn_lr300_custom",
+        "name": "LR300 (Custom)",
+        "icon": "assets/icons/weapons/wpn_lr300_custom.png"
+      },
+      {
+        "id": "wpn_m16",
+        "name": "M16",
+        "icon": "assets/icons/weapons/wpn_m16.png"
+      },
+      {
+        "id": "wpn_m16a2",
+        "name": "M16A2",
+        "icon": "assets/icons/weapons/wpn_m16a2.png"
+      },
+      {
+        "id": "wpn_m24",
+        "name": "M24",
+        "icon": "assets/icons/weapons/wpn_m24.png"
+      },
+      {
+        "id": "wpn_m249",
+        "name": "M249",
+        "icon": "assets/icons/weapons/wpn_m249.png"
+      },
+      {
+        "id": "wpn_m4",
+        "name": "M4",
+        "icon": "assets/icons/weapons/wpn_m4.png"
+      },
+      {
+        "id": "wpn_m4a1",
+        "name": "M4A1",
+        "icon": "assets/icons/weapons/wpn_m4a1.png"
+      },
+      {
+        "id": "wpn_m4a1_camo",
+        "name": "M4A1 (Camouflage)",
+        "icon": "assets/icons/weapons/wpn_m4a1_camo.png"
+      },
+      {
+        "id": "wpn_m4a1_custom",
+        "name": "M4A1 (Custom)",
+        "icon": "assets/icons/weapons/wpn_m4a1_custom.png"
+      },
+      {
+        "id": "wpn_m4a1_freedom",
+        "name": "M4A1 (Freedom)",
+        "icon": "assets/icons/weapons/wpn_m4a1_freedom.png"
+      },
+      {
+        "id": "wpn_m60",
+        "name": "M60",
+        "icon": "assets/icons/weapons/wpn_m60.png"
+      },
+      {
+        "id": "wpn_m79",
+        "name": "M79",
+        "icon": "assets/icons/weapons/wpn_m79.png",
+        "summary": "Launcher"
+      },
+      {
+        "id": "wpn_m82",
+        "name": "M82",
+        "icon": "assets/icons/weapons/wpn_m82.png"
+      },
+      {
+        "id": "wpn_m98b",
+        "name": "M98B",
+        "icon": "assets/icons/weapons/wpn_m98b.png"
+      },
+      {
+        "id": "wpn_pm",
+        "name": "Makarov PM",
+        "icon": "assets/icons/weapons/wpn_pm.png",
+        "summary": "Pistol"
+      },
+      {
+        "id": "wpn_pm_custom",
+        "name": "Makarov PM (Custom)",
+        "icon": "assets/icons/weapons/wpn_pm_custom.png",
+        "summary": "Pistol"
+      },
+      {
+        "id": "wpn_pm_actor",
+        "name": "Makarov PM (Player)",
+        "icon": "assets/icons/weapons/wpn_pm_actor.png",
+        "summary": "Pistol"
+      },
+      {
+        "id": "wpn_mk14",
+        "name": "Mk 14",
+        "icon": "assets/icons/weapons/wpn_mk14.png"
+      },
+      {
+        "id": "wpn_mosin",
+        "name": "Mosin-Nagant",
+        "icon": "assets/icons/weapons/wpn_mosin.png"
+      },
+      {
+        "id": "wpn_mossberg590",
+        "name": "Mossberg 590",
+        "icon": "assets/icons/weapons/wpn_mossberg590.png",
+        "summary": "Shotgun"
+      },
+      {
+        "id": "wpn_mp412",
+        "name": "MP-412 REX",
+        "icon": "assets/icons/weapons/wpn_mp412.png",
+        "summary": "Pistol"
+      },
+      {
+        "id": "wpn_mp443",
+        "name": "MP-443 Grach",
+        "icon": "assets/icons/weapons/wpn_mp443.png",
+        "summary": "Pistol"
+      },
+      {
+        "id": "wpn_mp133",
+        "name": "MP133",
+        "icon": "assets/icons/weapons/wpn_mp133.png",
+        "summary": "Shotgun"
+      },
+      {
+        "id": "wpn_mp153",
+        "name": "MP153",
+        "icon": "assets/icons/weapons/wpn_mp153.png",
+        "summary": "Shotgun"
+      },
+      {
+        "id": "wpn_mp5",
+        "name": "MP5",
+        "icon": "assets/icons/weapons/wpn_mp5.png",
+        "summary": "Submachine gun"
+      },
+      {
+        "id": "wpn_mp5_alt",
+        "name": "MP5 (Alternate)",
+        "icon": "assets/icons/weapons/wpn_mp5_alt.png",
+        "summary": "Submachine gun"
+      },
+      {
+        "id": "wpn_mp5_custom",
+        "name": "MP5 (Custom)",
+        "icon": "assets/icons/weapons/wpn_mp5_custom.png",
+        "summary": "Submachine gun"
+      },
+      {
+        "id": "wpn_mp5_nimble",
+        "name": "MP5 (Nimble)",
+        "icon": "assets/icons/weapons/wpn_mp5_nimble.png",
+        "summary": "Submachine gun"
+      },
+      {
+        "id": "wpn_mp5sd",
+        "name": "MP5SD",
+        "icon": "assets/icons/weapons/wpn_mp5sd.png",
+        "summary": "Submachine gun"
+      },
+      {
+        "id": "wpn_mp5sd_custom",
+        "name": "MP5SD (Custom)",
+        "icon": "assets/icons/weapons/wpn_mp5sd_custom.png",
+        "summary": "Submachine gun"
+      },
+      {
+        "id": "wpn_mp5sd_new",
+        "name": "MP5SD (New)",
+        "icon": "assets/icons/weapons/wpn_mp5sd_new.png",
+        "summary": "Submachine gun"
+      },
+      {
+        "id": "wpn_mp7",
+        "name": "MP7",
+        "icon": "assets/icons/weapons/wpn_mp7.png",
+        "summary": "Submachine gun"
+      },
+      {
+        "id": "wpn_oc33",
+        "name": "OTs-33 Pernach",
+        "icon": "assets/icons/weapons/wpn_oc33.png",
+        "summary": "Pistol"
+      },
+      {
+        "id": "wpn_p90",
+        "name": "P90",
+        "icon": "assets/icons/weapons/wpn_p90.png",
+        "summary": "Submachine gun"
+      },
+      {
+        "id": "wpn_pb",
+        "name": "PB",
+        "icon": "assets/icons/weapons/wpn_pb.png",
+        "summary": "Pistol"
+      },
+      {
+        "id": "wpn_pb_custom",
+        "name": "PB (Custom)",
+        "icon": "assets/icons/weapons/wpn_pb_custom.png",
+        "summary": "Pistol"
+      },
+      {
+        "id": "wpn_pkm",
+        "name": "PKM",
+        "icon": "assets/icons/weapons/wpn_pkm.png"
+      },
+      {
+        "id": "wpn_pkm_zulus",
+        "name": "PKM (Zulus)",
+        "icon": "assets/icons/weapons/wpn_pkm_zulus.png"
+      },
+      {
+        "id": "wpn_pkp",
+        "name": "PKP",
+        "icon": "assets/icons/weapons/wpn_pkp.png"
+      },
+      {
+        "id": "wpn_pmm",
+        "name": "PMM",
+        "icon": "assets/icons/weapons/wpn_pmm.png",
+        "summary": "Pistol"
+      },
+      {
+        "id": "wpn_bizon",
+        "name": "PP-19 Bizon",
+        "icon": "assets/icons/weapons/wpn_bizon.png",
+        "summary": "Submachine gun"
+      },
+      {
+        "id": "wpn_pp2000",
+        "name": "PP-2000",
+        "icon": "assets/icons/weapons/wpn_pp2000.png",
+        "summary": "Submachine gun"
+      },
+      {
+        "id": "wpn_ppsh41",
+        "name": "PPSh-41",
+        "icon": "assets/icons/weapons/wpn_ppsh41.png"
+      },
+      {
+        "id": "wpn_ppsh41_rednew",
+        "name": "PPSh-41 (Rednew)",
+        "icon": "assets/icons/weapons/wpn_ppsh41_rednew.png"
+      },
+      {
+        "id": "wpn_ppsh41_woodnew",
+        "name": "PPSh-41 (Woodnew)",
+        "icon": "assets/icons/weapons/wpn_ppsh41_woodnew.png"
+      },
+      {
+        "id": "wpn_protecta",
+        "name": "Protecta",
+        "icon": "assets/icons/weapons/wpn_protecta.png",
+        "summary": "Shotgun"
+      },
+      {
+        "id": "wpn_protecta_aim",
+        "name": "Protecta (Aiming Variant)",
+        "icon": "assets/icons/weapons/wpn_protecta_aim.png",
+        "summary": "Shotgun"
+      },
+      {
+        "id": "wpn_protecta_camo",
+        "name": "Protecta (Camouflage)",
+        "icon": "assets/icons/weapons/wpn_protecta_camo.png",
+        "summary": "Shotgun"
+      },
+      {
+        "id": "wpn_protecta_custom",
+        "name": "Protecta (Custom)",
+        "icon": "assets/icons/weapons/wpn_protecta_custom.png",
+        "summary": "Shotgun"
+      },
+      {
+        "id": "wpn_protecta_nimble",
+        "name": "Protecta (Nimble)",
+        "icon": "assets/icons/weapons/wpn_protecta_nimble.png",
+        "summary": "Shotgun"
+      },
+      {
+        "id": "wpn_remington700",
+        "name": "Remington 700",
+        "icon": "assets/icons/weapons/wpn_remington700.png"
+      },
+      {
+        "id": "wpn_remington870",
+        "name": "Remington 870",
+        "icon": "assets/icons/weapons/wpn_remington870.png",
+        "summary": "Shotgun"
+      },
+      {
+        "id": "wpn_rg-6",
+        "name": "RG-6",
+        "icon": "assets/icons/weapons/wpn_rg-6.png",
+        "summary": "Launcher"
+      },
+      {
+        "id": "wpn_rpd",
+        "name": "RPD",
+        "icon": "assets/icons/weapons/wpn_rpd.png"
+      },
+      {
+        "id": "wpn_rpg7",
+        "name": "RPG-7",
+        "icon": "assets/icons/weapons/wpn_rpg7.png",
+        "summary": "Launcher"
+      },
+      {
+        "id": "wpn_rpk",
+        "name": "RPK",
+        "icon": "assets/icons/weapons/wpn_rpk.png"
+      },
+      {
+        "id": "wpn_rpk74",
+        "name": "RPK-74",
+        "icon": "assets/icons/weapons/wpn_rpk74.png"
+      },
+      {
+        "id": "wpn_saiga12s",
+        "name": "Saiga-12S",
+        "icon": "assets/icons/weapons/wpn_saiga12s.png",
+        "summary": "Shotgun"
+      },
+      {
+        "id": "wpn_sig220",
+        "name": "SIG P220",
+        "icon": "assets/icons/weapons/wpn_sig220.png",
+        "summary": "Pistol"
+      },
+      {
+        "id": "wpn_sig220_custom",
+        "name": "SIG P220 (Custom)",
+        "icon": "assets/icons/weapons/wpn_sig220_custom.png",
+        "summary": "Pistol"
+      },
+      {
+        "id": "wpn_sig220_nimble",
+        "name": "SIG P220 (Nimble)",
+        "icon": "assets/icons/weapons/wpn_sig220_nimble.png",
+        "summary": "Pistol"
+      },
+      {
+        "id": "wpn_sig550",
+        "name": "SIG SG 550",
+        "icon": "assets/icons/weapons/wpn_sig550.png"
+      },
+      {
+        "id": "wpn_sig550_camo",
+        "name": "SIG SG 550 (Camouflage)",
+        "icon": "assets/icons/weapons/wpn_sig550_camo.png"
+      },
+      {
+        "id": "wpn_sig550_custom",
+        "name": "SIG SG 550 (Custom)",
+        "icon": "assets/icons/weapons/wpn_sig550_custom.png"
+      },
+      {
+        "id": "wpn_sig550_luckygun",
+        "name": "SIG SG 550 (Luckygun)",
+        "icon": "assets/icons/weapons/wpn_sig550_luckygun.png"
+      },
+      {
+        "id": "wpn_sig550_sniper",
+        "name": "SIG SG 550 (Sniper)",
+        "icon": "assets/icons/weapons/wpn_sig550_sniper.png"
+      },
+      {
+        "id": "wpn_sig552",
+        "name": "SIG SG 552",
+        "icon": "assets/icons/weapons/wpn_sig552.png"
+      },
+      {
+        "id": "wpn_sks",
+        "name": "SKS",
+        "icon": "assets/icons/weapons/wpn_sks.png"
+      },
+      {
+        "id": "wpn_sks_modern",
+        "name": "SKS (Modern)",
+        "icon": "assets/icons/weapons/wpn_sks_modern.png"
+      },
+      {
+        "id": "wpn_spas12",
+        "name": "SPAS-12",
+        "icon": "assets/icons/weapons/wpn_spas12.png",
+        "summary": "Shotgun"
+      },
+      {
+        "id": "wpn_spas12_custom",
+        "name": "SPAS-12 (Custom)",
+        "icon": "assets/icons/weapons/wpn_spas12_custom.png",
+        "summary": "Shotgun"
+      },
+      {
+        "id": "wpn_spas12_nimble",
+        "name": "SPAS-12 (Nimble)",
+        "icon": "assets/icons/weapons/wpn_spas12_nimble.png",
+        "summary": "Shotgun"
+      },
+      {
+        "id": "wpn_sr25",
+        "name": "SR-25",
+        "icon": "assets/icons/weapons/wpn_sr25.png"
+      },
+      {
+        "id": "wpn_vihr",
+        "name": "SR-3 Vikhr",
+        "icon": "assets/icons/weapons/wpn_vihr.png"
+      },
+      {
+        "id": "wpn_aug",
+        "name": "Steyr AUG",
+        "icon": "assets/icons/weapons/wpn_aug.png"
+      },
+      {
+        "id": "wpn_aug_a3",
+        "name": "Steyr AUG (A3)",
+        "icon": "assets/icons/weapons/wpn_aug_a3.png"
+      },
+      {
+        "id": "wpn_aug_custom",
+        "name": "Steyr AUG (Custom)",
+        "icon": "assets/icons/weapons/wpn_aug_custom.png"
+      },
+      {
+        "id": "wpn_aug_freedom",
+        "name": "Steyr AUG (Freedom)",
+        "icon": "assets/icons/weapons/wpn_aug_freedom.png"
+      },
+      {
+        "id": "wpn_aug_merc",
+        "name": "Steyr AUG (Mercenary)",
+        "icon": "assets/icons/weapons/wpn_aug_merc.png"
+      },
+      {
+        "id": "wpn_aug_modern",
+        "name": "Steyr AUG (Modern)",
+        "icon": "assets/icons/weapons/wpn_aug_modern.png"
+      },
+      {
+        "id": "wpn_sv98",
+        "name": "SV-98",
+        "icon": "assets/icons/weapons/wpn_sv98.png"
+      },
+      {
+        "id": "wpn_sv98_custom",
+        "name": "SV-98 (Custom)",
+        "icon": "assets/icons/weapons/wpn_sv98_custom.png"
+      },
+      {
+        "id": "wpn_svd",
+        "name": "SVD",
+        "icon": "assets/icons/weapons/wpn_svd.png"
+      },
+      {
+        "id": "wpn_svd_custom",
+        "name": "SVD (Custom)",
+        "icon": "assets/icons/weapons/wpn_svd_custom.png"
+      },
+      {
+        "id": "wpn_svd_nimble",
+        "name": "SVD (Nimble)",
+        "icon": "assets/icons/weapons/wpn_svd_nimble.png"
+      },
+      {
+        "id": "wpn_svt40",
+        "name": "SVT-40",
+        "icon": "assets/icons/weapons/wpn_svt40.png"
+      },
+      {
+        "id": "wpn_svt40_modern",
+        "name": "SVT-40 (Modern)",
+        "icon": "assets/icons/weapons/wpn_svt40_modern.png"
+      },
+      {
+        "id": "wpn_svu",
+        "name": "SVU",
+        "icon": "assets/icons/weapons/wpn_svu.png"
+      },
+      {
+        "id": "wpn_svu_alt",
+        "name": "SVU (Alternate)",
+        "icon": "assets/icons/weapons/wpn_svu_alt.png"
+      },
+      {
+        "id": "wpn_svu_nimble",
+        "name": "SVU (Nimble)",
+        "icon": "assets/icons/weapons/wpn_svu_nimble.png"
+      },
+      {
+        "id": "wpn_toz34",
+        "name": "TOZ-34",
+        "icon": "assets/icons/weapons/wpn_toz34.png",
+        "summary": "Shotgun"
+      },
+      {
+        "id": "wpn_toz34_bull",
+        "name": "TOZ-34 (Bull)",
+        "icon": "assets/icons/weapons/wpn_toz34_bull.png",
+        "summary": "Shotgun"
+      },
+      {
+        "id": "wpn_toz34_custom",
+        "name": "TOZ-34 (Custom)",
+        "icon": "assets/icons/weapons/wpn_toz34_custom.png",
+        "summary": "Shotgun"
+      },
+      {
+        "id": "wpn_toz34_decor",
+        "name": "TOZ-34 (Decor)",
+        "icon": "assets/icons/weapons/wpn_toz34_decor.png",
+        "summary": "Shotgun"
+      },
+      {
+        "id": "wpn_toz34_mark4",
+        "name": "TOZ-34 (Mark4)",
+        "icon": "assets/icons/weapons/wpn_toz34_mark4.png",
+        "summary": "Shotgun"
+      },
+      {
+        "id": "wpn_toz34_obrez_custom",
+        "name": "TOZ-34 (Obrez Custom)",
+        "icon": "assets/icons/weapons/wpn_toz34_obrez_custom.png",
+        "summary": "Shotgun"
+      },
+      {
+        "id": "wpn_toz34_obrez_decor",
+        "name": "TOZ-34 (Obrez Decor)",
+        "icon": "assets/icons/weapons/wpn_toz34_obrez_decor.png",
+        "summary": "Shotgun"
+      },
+      {
+        "id": "wpn_toz34_obrez",
+        "name": "TOZ-34 (Obrez)",
+        "icon": "assets/icons/weapons/wpn_toz34_obrez.png",
+        "summary": "Shotgun"
+      },
+      {
+        "id": "wpn_trg",
+        "name": "TRG",
+        "icon": "assets/icons/weapons/wpn_trg.png"
+      },
+      {
+        "id": "wpn_tt33",
+        "name": "TT-33",
+        "icon": "assets/icons/weapons/wpn_tt33.png",
+        "summary": "Pistol"
+      },
+      {
+        "id": "wpn_tt33_modern",
+        "name": "TT-33 (Modern)",
+        "icon": "assets/icons/weapons/wpn_tt33_modern.png",
+        "summary": "Pistol"
+      },
+      {
+        "id": "wpn_type63",
+        "name": "TYPE63",
+        "icon": "assets/icons/weapons/wpn_type63.png"
+      },
+      {
+        "id": "wpn_ump45",
+        "name": "UMP45",
+        "icon": "assets/icons/weapons/wpn_ump45.png",
+        "summary": "Submachine gun"
+      },
+      {
+        "id": "wpn_ump45_custom",
+        "name": "UMP45 (Custom)",
+        "icon": "assets/icons/weapons/wpn_ump45_custom.png",
+        "summary": "Submachine gun"
+      },
+      {
+        "id": "wpn_usas12",
+        "name": "USAS-12",
+        "icon": "assets/icons/weapons/wpn_usas12.png",
+        "summary": "Shotgun"
+      },
+      {
+        "id": "wpn_vepr",
+        "name": "Vepr",
+        "icon": "assets/icons/weapons/wpn_vepr.png",
+        "summary": "Shotgun"
+      },
+      {
+        "id": "wpn_vityaz",
+        "name": "Vityaz",
+        "icon": "assets/icons/weapons/wpn_vityaz.png",
+        "summary": "Submachine gun"
+      },
+      {
+        "id": "wpn_vsk94",
+        "name": "VSK-94",
+        "icon": "assets/icons/weapons/wpn_vsk94.png"
+      },
+      {
+        "id": "wpn_vintorez",
+        "name": "VSS Vintorez",
+        "icon": "assets/icons/weapons/wpn_vintorez.png"
+      },
+      {
+        "id": "wpn_vintorez_1pn93",
+        "name": "VSS Vintorez (1PN93)",
+        "icon": "assets/icons/weapons/wpn_vintorez_1pn93.png"
+      },
+      {
+        "id": "wpn_vintorez_alt",
+        "name": "VSS Vintorez (Alternate)",
+        "icon": "assets/icons/weapons/wpn_vintorez_alt.png"
+      },
+      {
+        "id": "wpn_vintorez_nimble",
+        "name": "VSS Vintorez (Nimble)",
+        "icon": "assets/icons/weapons/wpn_vintorez_nimble.png"
+      },
+      {
+        "id": "wpn_vssk",
+        "name": "VSSK Vykhlop",
+        "icon": "assets/icons/weapons/wpn_vssk.png"
+      },
+      {
+        "id": "wpn_vz61",
+        "name": "Vz. 61",
+        "icon": "assets/icons/weapons/wpn_vz61.png",
+        "summary": "Submachine gun"
+      },
+      {
+        "id": "wpn_vz61_alt",
+        "name": "Vz. 61 (Alternate)",
+        "icon": "assets/icons/weapons/wpn_vz61_alt.png",
+        "summary": "Submachine gun"
+      },
+      {
+        "id": "wpn_vz61_camo",
+        "name": "Vz. 61 (Camouflage)",
+        "icon": "assets/icons/weapons/wpn_vz61_camo.png",
+        "summary": "Submachine gun"
+      },
+      {
+        "id": "wpn_vz61_freedom",
+        "name": "Vz. 61 (Freedom)",
+        "icon": "assets/icons/weapons/wpn_vz61_freedom.png",
+        "summary": "Submachine gun"
+      },
+      {
+        "id": "wpn_walther",
+        "name": "Walther P99",
+        "icon": "assets/icons/weapons/wpn_walther.png",
+        "summary": "Pistol"
+      },
+      {
+        "id": "wpn_walther_custom",
+        "name": "Walther P99 (Custom)",
+        "icon": "assets/icons/weapons/wpn_walther_custom.png",
+        "summary": "Pistol"
+      },
+      {
+        "id": "wpn_wa2000",
+        "name": "Walther WA 2000",
+        "icon": "assets/icons/weapons/wpn_wa2000.png"
+      },
+      {
+        "id": "wpn_wincheaster1300",
+        "name": "Winchester 1300",
+        "icon": "assets/icons/weapons/wpn_wincheaster1300.png",
+        "summary": "Shotgun"
+      },
+      {
+        "id": "wpn_wincheaster1300_trapper",
+        "name": "Winchester 1300 (Trapper)",
+        "icon": "assets/icons/weapons/wpn_wincheaster1300_trapper.png",
+        "summary": "Shotgun"
+      },
+      {
+        "id": "wpn_xm8",
+        "name": "XM8",
+        "icon": "assets/icons/weapons/wpn_xm8.png"
+      }
+    ]
   }
 }

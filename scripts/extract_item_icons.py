@@ -215,7 +215,7 @@ def resolve_override(value, indexes):
             return indexes[pack][0][section]
     elif isinstance(value, str):
         path = PurePosixPath(value)
-        match = re.fullmatch(r"(assets/(?:items|icons/devices))/(?:[\w .-]+/)*[\w .-]+\.(png|webp)", value, re.I)
+        match = re.fullmatch(r"(assets/(?:items|icons/(?:devices|weapons|junk)))/(?:[\w .-]+/)*[\w .-]+\.(png|webp)", value, re.I)
         if (match and path.as_posix() == value and path.parts[:3] != ("assets", "items", "generated")
                 and ".." not in path.parts and (WEB / value).is_file()
                 and (WEB / value).resolve().is_relative_to(WEB / match.group(1).lower())):
