@@ -6,6 +6,7 @@ export const isArtifactCategory = category => /^art[ei]facts?$/.test(category);
 export const kg = value => `${Number(value.toFixed(3))} kg`;
 const rangeOK = r => r && Number.isSafeInteger(r.min) && Number.isSafeInteger(r.max) && r.min >= 1 && r.max >= r.min && r.max <= 100000;
 const positive = n => Number.isFinite(n) && n > 0;
+const validChance = value => Number.isFinite(value) && value >= 0 && value <= 1;
 
 export const defaultLootParameters = Object.freeze({
   corpseToolkits: false,
@@ -46,6 +47,7 @@ export function validCategoryLoot(data) {
   return sourceKeys.every(key => {
     const source = data.sources[key];
     return source && typeof source.label === 'string' && rangeOK(source.roll_count) && source.roll_count.max <= 100 &&
+      (source.ammo_bonus_chance == null || (key !== 'mutant' && validChance(source.ammo_bonus_chance))) &&
       source.category_weights && Object.keys(source.category_weights).length > 0 &&
       Object.entries(source.category_weights).every(([category, weight]) => positive(weight) &&
         (isArtifactCategory(category) || [data.items[category], data.viewer_items?.[category]]
@@ -95,20 +97,35 @@ export function generateCategoryLoot(data, context, searches, random = Math.rand
   const roll = (min, max) => Math.floor(random() * (max - min + 1)) + min;
   const weights = lootWeights(data, context);
   const candidatesByCategory = new Map(weights.categories.map(([category]) => [
-    category, (data.items[category] || []).filter(item => eligibleDrop(item, category, context))
+    category, (data.items[category] || []).filter(item =>
+      item.magazine_bonus == null && eligibleDrop(item, category, context))
   ]));
   const availableCategories = weights.categories.filter(([category]) => candidatesByCategory.get(category).length);
-  if (!availableCategories.length) return {items: [], totalWeight: 0, checks: [], pools: [source.label]};
+  const ammoBonuses = source.ammo_bonus_chance && context.source_type !== 'mutant'
+    ? (data.items.ammo || []).filter(item => item.magazine_bonus && eligibleDrop(item, 'ammo', context))
+      .map(item => [item, weights.itemWeight(item)])
+    : [];
   const items = new Map();
-  for (let search = 0; search < searches; search++) {
-    const count = roll(source.roll_count.min, source.roll_count.max) + weights.bonus;
-    for (let draw = 0; draw < count; draw++) {
-      const category = weighted(availableCategories, random);
-      const candidates = candidatesByCategory.get(category);
-      const definition = weighted(candidates.map(item => [item, weights.itemWeight(item)]), random);
-      const item = items.get(definition.id) || {...definition, category, quantity: 0};
-      item.quantity += definition.amount ? roll(definition.amount.min, definition.amount.max) : 1;
-      items.set(definition.id, item);
+  function addDrop(definition, category, quantity) {
+    const item = items.get(definition.id) || {...definition, category, quantity: 0};
+    item.quantity += quantity;
+    items.set(definition.id, item);
+  }
+  if (availableCategories.length) {
+    for (let search = 0; search < searches; search++) {
+      const count = roll(source.roll_count.min, source.roll_count.max) + weights.bonus;
+      for (let draw = 0; draw < count; draw++) {
+        const category = weighted(availableCategories, random);
+        const candidates = candidatesByCategory.get(category);
+        const definition = weighted(candidates.map(item => [item, weights.itemWeight(item)]), random);
+        addDrop(definition, category, definition.amount ? roll(definition.amount.min, definition.amount.max) : 1);
+      }
+    }
+  }
+  // Resolve bonus magazines after the regular rolls so the base searches consume the same random draws.
+  if (ammoBonuses.length) {
+    for (let search = 0; search < searches; search++) {
+      if (random() < source.ammo_bonus_chance) addDrop(weighted(ammoBonuses, random), 'ammo', 1);
     }
   }
   const drops = [...items.values()].map(item => ({

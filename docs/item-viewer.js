@@ -3,7 +3,7 @@ import {categoryLabel, isArtifactCategory, rarityLabel, kg, validCorpseFactions}
 const gmFields = {description:'Description', cost:'Cost', stats:'Stats', buffs:'Buffs', debuffs:'Debuffs'};
 
 const isItemIcon = path => typeof path === 'string' &&
-  /^assets\/(?:items|icons\/(?:devices|weapons|junk))\/(?:[\w .-]+\/)*[\w .-]+\.(png|webp)$/i.test(path) &&
+  /^assets\/(?:items|icons\/(?:devices|weapons|junk|ammo))\/(?:[\w .-]+\/)*[\w .-]+\.(png|webp)$/i.test(path) &&
   !path.split('/').some(part => part === '..' || part === '.');
 
 export function validItemIcons(mapping) {
@@ -22,6 +22,8 @@ export function validViewerItems(items, additions) {
           typeof item.name !== 'string' || !item.name.trim() ||
           (item.icon != null && !isItemIcon(item.icon)) ||
           (item.rarity != null && typeof item.rarity !== 'string') ||
+          (item.magazine_bonus != null && typeof item.magazine_bonus !== 'boolean') ||
+          (item.magazine_capacity != null && (!Number.isSafeInteger(item.magazine_capacity) || item.magazine_capacity < 1)) ||
           !validCorpseFactions(item.corpse_factions) ||
           (item.description != null && typeof item.description !== 'string')) return false;
       ids.add(item.id);
@@ -124,6 +126,7 @@ export function initItemViewer(items, icons, feedback, artifacts = [], additions
       ['ID', item.id], ['Category', categoryLabel(category)], ['Rarity', item.rarity && rarityLabel(item.rarity)],
       ['Anomaly type', item.anomaly_type], ['Tier', item.tier], ['Series', item.series],
       ['Weight', Number.isFinite(item.weight_kg) ? kg(item.weight_kg) : ''],
+      ['Magazine capacity', Number.isSafeInteger(item.magazine_capacity) ? `${item.magazine_capacity} rounds` : ''],
       ['Amount', item.amount && (item.amount.min === item.amount.max ? item.amount.min : `${item.amount.min}–${item.amount.max}`)],
       ['Tags', [item.tag, item.tags]], ['Notes', [item.note, item.notes]],
       ...Object.entries(gmFields).map(([key, label]) => [label,

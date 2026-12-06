@@ -177,8 +177,8 @@ function sources(){
   $('loot-region').hidden=categoryLoot;
   document.querySelector('label[for="loot-region"]').hidden=categoryLoot;
   const rulesBySource = {
-    corpse: 'Rank and tier shape drops. Select a faction to recover its patch. Ecologist equipment requires a matching faction. Adjust toolkit and weapon drops in Settings.',
-    stash: 'Stash tier shapes drops. Adjust toolkit drops in Settings.',
+    corpse: 'Rank and tier shape drops. A search can also yield a bonus magazine. Select a faction for its patch or Ecologist equipment. Adjust toolkit and weapon drops in Settings.',
+    stash: 'Stash tier shapes drops. A search can also yield a bonus magazine. Adjust toolkit drops in Settings.',
     mutant: 'Skinning draws from the selected species.'
   };
   $('loot-rules').textContent=categoryLoot?rulesBySource[type]:'Matching base, faction, rank, region and tier pools stack. Skinning: d20 + modifier ≥ harvest DC.';

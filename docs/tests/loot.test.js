@@ -26,9 +26,47 @@ test('tiers and ranks increase draw counts and favor rare loot while faction boo
 
 test('published category tables and full offline fallback match and validate',()=>{
   assert.ok(validCategoryLoot(tables));assert.deepEqual(bundledLoot,tables);
-  for(const mutate of [d=>d.items.money[0].amount.min=0,d=>d.items.junk[0].weight=-1,d=>d.sources.stash.category_weights.missing=10,d=>d.items.mutant_parts[0].mutant=null,d=>d.items.mutant_meat[0].mutant=null]){
+  for(const mutate of [d=>d.items.money[0].amount.min=0,d=>d.items.junk[0].weight=-1,d=>d.sources.stash.category_weights.missing=10,d=>d.items.mutant_parts[0].mutant=null,d=>d.items.mutant_meat[0].mutant=null,d=>d.sources.stash.ammo_bonus_chance=1.01,d=>d.sources.mutant.ammo_bonus_chance=.1]){
     const invalid=structuredClone(tables);mutate(invalid);assert.equal(validCategoryLoot(invalid),false);
   }
+});
+
+test('bonus magazines use the Ammo group and add to regular drops and haul weight',()=>{
+  const ammo = tables.viewer_items.ammo;
+  const magazine = ammo.find(item => item.id === 'mag_ak_5.45x39_default');
+  const conversion = ammo.find(item => item.id === 'mag_beretta_9x18_alt');
+  const cartridge = ammo.find(item => item.id === 'ammo_5.45x39_fmj');
+  assert.equal(magazine.magazine_bonus,true);
+  assert.equal(conversion.magazine_bonus,false);
+  const money = {id:'money',name:'Rubles',weight:1,weight_kg:.1,amount:{min:2,max:3}};
+  const source = {label:'Test',roll_count:{min:1,max:1},category_weights:{money:1},ammo_bonus_chance:.2};
+  const regularDraws = [0,0,0,0, 0,0,0,.999];
+  const data = {sources:{stash:source},items:{money:[money],ammo:[conversion,cartridge,magazine]}};
+  const context = {source_type:'stash'};
+  const report = generateCategoryLoot(data,context,2,sequence(...regularDraws,.19,0,.2));
+  assert.deepEqual(report.items.map(({id,category,quantity})=>[id,category,quantity]),[
+    [money.id,'money',5],[magazine.id,'ammo',1]
+  ]);
+  assert.equal(report.totalWeight,5*money.weight_kg+magazine.weight_kg);
+  assert.match(formatLootReport('Stash',report),/\[Ammo\].*Bonus magazine/);
+  const noEligibleMagazines = {...data,items:{money:[money],ammo:[conversion,cartridge]}};
+  assert.deepEqual(generateCategoryLoot(noEligibleMagazines,context,2,sequence(...regularDraws)).items,[report.items[0]]);
+
+  data.sources.corpse = {...source,category_weights:{ammo:1}};
+  data.items.ammo = [conversion,magazine];
+  const corpse = generateCategoryLoot(data,{
+    source_type:'corpse',loot_parameters:{corpseWeapons:false}
+  },2,sequence(0,0,0,0));
+  assert.equal(corpse.items.length,1);
+  assert.equal(corpse.items[0].id,magazine.id);
+  assert.equal(corpse.items[0].quantity,2);
+  assert.equal(corpse.totalWeight,2*magazine.weight_kg);
+
+  data.sources.mutant = {...source,category_weights:{mutant_parts:1}};
+  const boar = tables.items.mutant_parts.find(item => item.mutant === 'Boar');
+  data.items.mutant_parts = [boar];
+  const mutant = generateCategoryLoot(data,{source_type:'mutant',source_key:'Boar'},1,sequence(0,0,0));
+  assert.deepEqual(mutant.items.map(item=>item.id),[boar.id]);
 });
 
 test('each source category follows category weights and item weight boundaries',()=>{

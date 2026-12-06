@@ -20,7 +20,8 @@
         "weapon_attachments": 3,
         "explosives": 1,
         "documents": 2
-      }
+      },
+      "ammo_bonus_chance": 0.2
     },
     "corpse": {
       "label": "Dead Stalkers & Bodies",
@@ -38,7 +39,8 @@
         "device": 2,
         "food_and_drink": 4,
         "outfit_attachments": 1
-      }
+      },
+      "ammo_bonus_chance": 0.15
     },
     "mutant": {
       "label": "Mutant Skinning",
@@ -2208,6 +2210,1878 @@
     }
   },
   "viewer_items": {
+    "ammo": [
+      {
+        "id": "ammo_magnum_300",
+        "name": ".300 Magnum",
+        "icon": "assets/icons/ammo/ammo_magnum_300.png"
+      },
+      {
+        "id": "ammo_magnum_300_verybad",
+        "name": ".300 Magnum (Very Worn)",
+        "icon": "assets/icons/ammo/ammo_magnum_300_verybad.png"
+      },
+      {
+        "id": "ammo_magnum_300_bad",
+        "name": ".300 Magnum (Worn)",
+        "icon": "assets/icons/ammo/ammo_magnum_300_bad.png"
+      },
+      {
+        "id": "ammo_338_federal",
+        "name": ".338 Lapua Magnum Federal",
+        "icon": "assets/icons/ammo/ammo_338_federal.png"
+      },
+      {
+        "id": "ammo_357_hp_mag",
+        "name": ".357 Magnum HP",
+        "icon": "assets/icons/ammo/ammo_357_hp_mag.png"
+      },
+      {
+        "id": "ammo_357_hp_mag_verybad",
+        "name": ".357 Magnum HP (Very Worn)",
+        "icon": "assets/icons/ammo/ammo_357_hp_mag_verybad.png"
+      },
+      {
+        "id": "ammo_357_hp_mag_bad",
+        "name": ".357 Magnum HP (Worn)",
+        "icon": "assets/icons/ammo/ammo_357_hp_mag_bad.png"
+      },
+      {
+        "id": "mag_frasier_11.43x23_default",
+        "name": ".45 ACP \"Frasier\" MP5 Magazine",
+        "summary": "Magazine · 30-round capacity",
+        "weight_kg": 0.17,
+        "magazine_capacity": 30,
+        "magazine_bonus": true,
+        "tag": "Bonus magazine",
+        "weight": 1,
+        "icon": "assets/icons/ammo/mag_frasier_11.43x23_default.png"
+      },
+      {
+        "id": "ammo_11.43x23_fmj",
+        "name": ".45 ACP FMJ",
+        "icon": "assets/icons/ammo/ammo_11.43x23_fmj.png"
+      },
+      {
+        "id": "ammo_11.43x23_fmj_verybad",
+        "name": ".45 ACP FMJ (Very Worn)",
+        "icon": "assets/icons/ammo/ammo_11.43x23_fmj_verybad.png"
+      },
+      {
+        "id": "ammo_11.43x23_fmj_bad",
+        "name": ".45 ACP FMJ (Worn)",
+        "icon": "assets/icons/ammo/ammo_11.43x23_fmj_bad.png"
+      },
+      {
+        "id": "ammo_11.43x23_hydro",
+        "name": ".45 ACP Hydro",
+        "icon": "assets/icons/ammo/ammo_11.43x23_hydro.png"
+      },
+      {
+        "id": "ammo_11.43x23_hydro_verybad",
+        "name": ".45 ACP Hydro (Very Worn)",
+        "icon": "assets/icons/ammo/ammo_11.43x23_hydro_verybad.png"
+      },
+      {
+        "id": "ammo_11.43x23_hydro_bad",
+        "name": ".45 ACP Hydro (Worn)",
+        "icon": "assets/icons/ammo/ammo_11.43x23_hydro_bad.png"
+      },
+      {
+        "id": "ammo_50_bmg",
+        "name": ".50 BMG",
+        "icon": "assets/icons/ammo/ammo_50_bmg.png"
+      },
+      {
+        "id": "ammo_50_bmg_verybad",
+        "name": ".50 BMG (Very Worn)",
+        "icon": "assets/icons/ammo/ammo_50_bmg_verybad.png"
+      },
+      {
+        "id": "ammo_50_bmg_bad",
+        "name": ".50 BMG (Worn)",
+        "icon": "assets/icons/ammo/ammo_50_bmg_bad.png"
+      },
+      {
+        "id": "mag_m82_12.7x55_default",
+        "name": "10-round 12.7x55 M82 Magazine",
+        "summary": "Magazine · 10-round capacity",
+        "weight_kg": 0.3,
+        "magazine_capacity": 10,
+        "magazine_bonus": true,
+        "tag": "Bonus magazine",
+        "weight": 3,
+        "icon": "assets/icons/ammo/mag_m82_12.7x55_default.png"
+      },
+      {
+        "id": "mag_l96a1_7.62x51_default",
+        "name": "10-round 7.62x51 L96A1 Magazine",
+        "summary": "Magazine · 10-round capacity",
+        "weight_kg": 0.3,
+        "magazine_capacity": 10,
+        "magazine_bonus": true,
+        "tag": "Bonus magazine",
+        "weight": 3,
+        "icon": "assets/icons/ammo/mag_l96a1_7.62x51_default.png"
+      },
+      {
+        "id": "mag_stanag_7.62x51_short",
+        "name": "10-round 7.62x51 STANAG Magazine",
+        "summary": "Magazine · 10-round capacity",
+        "weight_kg": 0.4,
+        "magazine_capacity": 10,
+        "magazine_bonus": true,
+        "tag": "Bonus magazine",
+        "weight": 3,
+        "icon": "assets/icons/ammo/mag_stanag_7.62x51_short.png"
+      },
+      {
+        "id": "mag_vss_9x39_default",
+        "name": "10-round 9x39 VSS Magazine",
+        "summary": "Magazine · 10-round capacity",
+        "weight_kg": 0.25,
+        "magazine_capacity": 10,
+        "magazine_bonus": true,
+        "tag": "Bonus magazine",
+        "weight": 3,
+        "icon": "assets/icons/ammo/mag_vss_9x39_default.png"
+      },
+      {
+        "id": "mag_pkp_pkm_default",
+        "name": "100-round 7.62x54 PKM Box",
+        "summary": "Magazine · 100-round capacity",
+        "weight_kg": 0.5,
+        "magazine_capacity": 100,
+        "magazine_bonus": true,
+        "tag": "Bonus magazine",
+        "weight": 3,
+        "icon": "assets/icons/ammo/mag_pkp_pkm_default.png"
+      },
+      {
+        "id": "ammo_12.7x55_ap",
+        "name": "12.7×55 mm AP",
+        "icon": "assets/icons/ammo/ammo_12.7x55_ap.png"
+      },
+      {
+        "id": "ammo_12.7x55_ap_verybad",
+        "name": "12.7×55 mm AP (Very Worn)",
+        "icon": "assets/icons/ammo/ammo_12.7x55_ap_verybad.png"
+      },
+      {
+        "id": "ammo_12.7x55_ap_bad",
+        "name": "12.7×55 mm AP (Worn)",
+        "icon": "assets/icons/ammo/ammo_12.7x55_ap_bad.png"
+      },
+      {
+        "id": "ammo_12.7x55_fmj",
+        "name": "12.7×55 mm FMJ",
+        "icon": "assets/icons/ammo/ammo_12.7x55_fmj.png"
+      },
+      {
+        "id": "ammo_12.7x55_fmj_verybad",
+        "name": "12.7×55 mm FMJ (Very Worn)",
+        "icon": "assets/icons/ammo/ammo_12.7x55_fmj_verybad.png"
+      },
+      {
+        "id": "ammo_12.7x55_fmj_bad",
+        "name": "12.7×55 mm FMJ (Worn)",
+        "icon": "assets/icons/ammo/ammo_12.7x55_fmj_bad.png"
+      },
+      {
+        "id": "ammo_12x70_buck",
+        "name": "12×70 Buckshot",
+        "icon": "assets/icons/ammo/ammo_12x70_buck.png"
+      },
+      {
+        "id": "ammo_12x70_buck_verybad",
+        "name": "12×70 Buckshot (Very Worn)",
+        "icon": "assets/icons/ammo/ammo_12x70_buck_verybad.png"
+      },
+      {
+        "id": "ammo_12x70_buck_bad",
+        "name": "12×70 Buckshot (Worn)",
+        "icon": "assets/icons/ammo/ammo_12x70_buck_bad.png"
+      },
+      {
+        "id": "ammo_12x70_buck_self",
+        "name": "12×70 Hand-loaded Buckshot",
+        "icon": "assets/icons/ammo/ammo_12x70_buck_self.png"
+      },
+      {
+        "id": "ammo_12x76_dart",
+        "name": "12×76 Dart",
+        "icon": "assets/icons/ammo/ammo_12x76_dart.png"
+      },
+      {
+        "id": "ammo_12x76_dart_verybad",
+        "name": "12×76 Dart (Very Worn)",
+        "icon": "assets/icons/ammo/ammo_12x76_dart_verybad.png"
+      },
+      {
+        "id": "ammo_12x76_dart_bad",
+        "name": "12×76 Dart (Worn)",
+        "icon": "assets/icons/ammo/ammo_12x76_dart_bad.png"
+      },
+      {
+        "id": "ammo_12x76_bull",
+        "name": "12×76 Slug",
+        "icon": "assets/icons/ammo/ammo_12x76_bull.png"
+      },
+      {
+        "id": "ammo_12x76_zhekan",
+        "name": "12×76 Zhekan Slug",
+        "icon": "assets/icons/ammo/ammo_12x76_zhekan.png"
+      },
+      {
+        "id": "ammo_12x76_zhekan_verybad",
+        "name": "12×76 Zhekan Slug (Very Worn)",
+        "icon": "assets/icons/ammo/ammo_12x76_zhekan_verybad.png"
+      },
+      {
+        "id": "ammo_12x76_zhekan_bad",
+        "name": "12×76 Zhekan Slug (Worn)",
+        "icon": "assets/icons/ammo/ammo_12x76_zhekan_bad.png"
+      },
+      {
+        "id": "mag_ots_9x39_default",
+        "name": "20 round 9x39 Groza Magazine",
+        "summary": "Magazine · 20-round capacity",
+        "weight_kg": 0.3,
+        "magazine_capacity": 20,
+        "magazine_bonus": true,
+        "tag": "Bonus magazine",
+        "weight": 3,
+        "icon": "assets/icons/ammo/mag_ots_9x39_default.png"
+      },
+      {
+        "id": "mag_sig_5.56x45_sniper",
+        "name": "20-round 5.56x45 SG550-1 Magazine",
+        "summary": "Magazine · 20-round capacity",
+        "weight_kg": 0.15,
+        "magazine_capacity": 20,
+        "magazine_bonus": true,
+        "tag": "Bonus magazine",
+        "weight": 3,
+        "icon": "assets/icons/ammo/mag_sig_5.56x45_sniper.png"
+      },
+      {
+        "id": "mag_svd_7.62x54_extended",
+        "name": "20-round 7.62x54 SVD Magazine",
+        "summary": "Magazine · 20-round capacity",
+        "weight_kg": 0.1,
+        "magazine_capacity": 20,
+        "magazine_bonus": true,
+        "tag": "Bonus magazine",
+        "weight": 1,
+        "icon": "assets/icons/ammo/mag_svd_7.62x54_extended.png"
+      },
+      {
+        "id": "mag_val_9x39_default",
+        "name": "20-round 9x39 AS VAL Magazine",
+        "summary": "Magazine · 20-round capacity",
+        "weight_kg": 0.3,
+        "magazine_capacity": 20,
+        "magazine_bonus": true,
+        "tag": "Bonus magazine",
+        "weight": 3,
+        "icon": "assets/icons/ammo/mag_val_9x39_default.png"
+      },
+      {
+        "id": "ammo_20x70_buck",
+        "name": "20×70 Buckshot",
+        "icon": "assets/icons/ammo/ammo_20x70_buck.png"
+      },
+      {
+        "id": "ammo_23_eco",
+        "name": "23 mm Eco",
+        "icon": "assets/icons/ammo/ammo_23_eco.png"
+      },
+      {
+        "id": "ammo_23x75_barrikada",
+        "name": "23×75 mm Barrikada",
+        "icon": "assets/icons/ammo/ammo_23x75_barrikada.png"
+      },
+      {
+        "id": "ammo_23x75_shrapnel",
+        "name": "23×75 mm Shrapnel",
+        "icon": "assets/icons/ammo/ammo_23x75_shrapnel.png"
+      },
+      {
+        "id": "mag_vihr_9x39_default",
+        "name": "30-round 9x39 SR-3M Magazine",
+        "summary": "Magazine · 30-round capacity",
+        "weight_kg": 0.45,
+        "magazine_capacity": 30,
+        "magazine_bonus": true,
+        "tag": "Bonus magazine",
+        "weight": 3,
+        "icon": "assets/icons/ammo/mag_vihr_9x39_default.png"
+      },
+      {
+        "id": "ammo_4.6x30_fmj",
+        "name": "4.6×30 mm FMJ",
+        "icon": "assets/icons/ammo/ammo_4.6x30_fmj.png"
+      },
+      {
+        "id": "ammo_4.6x30_fmj_verybad",
+        "name": "4.6×30 mm FMJ (Very Worn)",
+        "icon": "assets/icons/ammo/ammo_4.6x30_fmj_verybad.png"
+      },
+      {
+        "id": "ammo_4.6x30_fmj_bad",
+        "name": "4.6×30 mm FMJ (Worn)",
+        "icon": "assets/icons/ammo/ammo_4.6x30_fmj_bad.png"
+      },
+      {
+        "id": "ammo_5.45x39_ap",
+        "name": "5.45×39 mm AP",
+        "icon": "assets/icons/ammo/ammo_5.45x39_ap.png"
+      },
+      {
+        "id": "ammo_5.45x39_ap_verybad",
+        "name": "5.45×39 mm AP (Very Worn)",
+        "icon": "assets/icons/ammo/ammo_5.45x39_ap_verybad.png"
+      },
+      {
+        "id": "ammo_5.45x39_ap_bad",
+        "name": "5.45×39 mm AP (Worn)",
+        "icon": "assets/icons/ammo/ammo_5.45x39_ap_bad.png"
+      },
+      {
+        "id": "ammo_5.45x39_ep",
+        "name": "5.45×39 mm EP",
+        "icon": "assets/icons/ammo/ammo_5.45x39_ep.png"
+      },
+      {
+        "id": "ammo_5.45x39_ep_verybad",
+        "name": "5.45×39 mm EP (Very Worn)",
+        "icon": "assets/icons/ammo/ammo_5.45x39_ep_verybad.png"
+      },
+      {
+        "id": "ammo_5.45x39_ep_bad",
+        "name": "5.45×39 mm EP (Worn)",
+        "icon": "assets/icons/ammo/ammo_5.45x39_ep_bad.png"
+      },
+      {
+        "id": "ammo_5.45x39_fmj",
+        "name": "5.45×39 mm FMJ",
+        "icon": "assets/icons/ammo/ammo_5.45x39_fmj.png"
+      },
+      {
+        "id": "ammo_5.45x39_fmj_verybad",
+        "name": "5.45×39 mm FMJ (Very Worn)",
+        "icon": "assets/icons/ammo/ammo_5.45x39_fmj_verybad.png"
+      },
+      {
+        "id": "ammo_5.45x39_fmj_bad",
+        "name": "5.45×39 mm FMJ (Worn)",
+        "icon": "assets/icons/ammo/ammo_5.45x39_fmj_bad.png"
+      },
+      {
+        "id": "ammo_5.56x45_ap",
+        "name": "5.56×45 mm AP",
+        "icon": "assets/icons/ammo/ammo_5.56x45_ap.png"
+      },
+      {
+        "id": "ammo_5.56x45_ap_verybad",
+        "name": "5.56×45 mm AP (Very Worn)",
+        "icon": "assets/icons/ammo/ammo_5.56x45_ap_verybad.png"
+      },
+      {
+        "id": "ammo_5.56x45_ap_bad",
+        "name": "5.56×45 mm AP (Worn)",
+        "icon": "assets/icons/ammo/ammo_5.56x45_ap_bad.png"
+      },
+      {
+        "id": "ammo_5.56x45_fmj",
+        "name": "5.56×45 mm FMJ",
+        "icon": "assets/icons/ammo/ammo_5.56x45_fmj.png"
+      },
+      {
+        "id": "ammo_5.56x45_fmj_verybad",
+        "name": "5.56×45 mm FMJ (Very Worn)",
+        "icon": "assets/icons/ammo/ammo_5.56x45_fmj_verybad.png"
+      },
+      {
+        "id": "ammo_5.56x45_fmj_bad",
+        "name": "5.56×45 mm FMJ (Worn)",
+        "icon": "assets/icons/ammo/ammo_5.56x45_fmj_bad.png"
+      },
+      {
+        "id": "ammo_5.56x45_ss190",
+        "name": "5.56×45 mm SS190",
+        "icon": "assets/icons/ammo/ammo_5.56x45_ss190.png"
+      },
+      {
+        "id": "ammo_5.56x45_ss190_verybad",
+        "name": "5.56×45 mm SS190 (Very Worn)",
+        "icon": "assets/icons/ammo/ammo_5.56x45_ss190_verybad.png"
+      },
+      {
+        "id": "ammo_5.56x45_ss190_bad",
+        "name": "5.56×45 mm SS190 (Worn)",
+        "icon": "assets/icons/ammo/ammo_5.56x45_ss190_bad.png"
+      },
+      {
+        "id": "ammo_5.7x28_ss190",
+        "name": "5.7×28 mm SS190",
+        "icon": "assets/icons/ammo/ammo_5.7x28_ss190.png"
+      },
+      {
+        "id": "ammo_5.7x28_ss190_verybad",
+        "name": "5.7×28 mm SS190 (Very Worn)",
+        "icon": "assets/icons/ammo/ammo_5.7x28_ss190_verybad.png"
+      },
+      {
+        "id": "ammo_5.7x28_ss190_bad",
+        "name": "5.7×28 mm SS190 (Worn)",
+        "icon": "assets/icons/ammo/ammo_5.7x28_ss190_bad.png"
+      },
+      {
+        "id": "ammo_5.7x28_ss195",
+        "name": "5.7×28 mm SS195",
+        "icon": "assets/icons/ammo/ammo_5.7x28_ss195.png"
+      },
+      {
+        "id": "ammo_5.7x28_ss195_verybad",
+        "name": "5.7×28 mm SS195 (Very Worn)",
+        "icon": "assets/icons/ammo/ammo_5.7x28_ss195_verybad.png"
+      },
+      {
+        "id": "ammo_5.7x28_ss195_bad",
+        "name": "5.7×28 mm SS195 (Worn)",
+        "icon": "assets/icons/ammo/ammo_5.7x28_ss195_bad.png"
+      },
+      {
+        "id": "mag_ak_5.45x39_extended",
+        "name": "60-round 5.45x39 AK-74 Magazine",
+        "summary": "Magazine · 60-round capacity",
+        "weight_kg": 0.3,
+        "magazine_capacity": 60,
+        "magazine_bonus": true,
+        "tag": "Bonus magazine",
+        "weight": 1,
+        "icon": "assets/icons/ammo/mag_ak_5.45x39_extended.png"
+      },
+      {
+        "id": "mag_nato_5.56x45_casket",
+        "name": "60-round 5.56x45 STANAG Magazine",
+        "summary": "Magazine · 60-round capacity",
+        "weight_kg": 0.18,
+        "magazine_capacity": 60,
+        "magazine_bonus": true,
+        "tag": "Bonus magazine",
+        "weight": 3,
+        "icon": "assets/icons/ammo/mag_nato_5.56x45_casket.png"
+      },
+      {
+        "id": "ammo_7.62x25_p",
+        "name": "7.62×25 mm P",
+        "icon": "assets/icons/ammo/ammo_7.62x25_p.png"
+      },
+      {
+        "id": "ammo_7.62x25_p_verybad",
+        "name": "7.62×25 mm P (Very Worn)",
+        "icon": "assets/icons/ammo/ammo_7.62x25_p_verybad.png"
+      },
+      {
+        "id": "ammo_7.62x25_p_bad",
+        "name": "7.62×25 mm P (Worn)",
+        "icon": "assets/icons/ammo/ammo_7.62x25_p_bad.png"
+      },
+      {
+        "id": "ammo_7.62x25_ps",
+        "name": "7.62×25 mm PS",
+        "icon": "assets/icons/ammo/ammo_7.62x25_ps.png"
+      },
+      {
+        "id": "ammo_7.62x25_ps_verybad",
+        "name": "7.62×25 mm PS (Very Worn)",
+        "icon": "assets/icons/ammo/ammo_7.62x25_ps_verybad.png"
+      },
+      {
+        "id": "ammo_7.62x25_ps_bad",
+        "name": "7.62×25 mm PS (Worn)",
+        "icon": "assets/icons/ammo/ammo_7.62x25_ps_bad.png"
+      },
+      {
+        "id": "ammo_7.62x39_ap",
+        "name": "7.62×39 mm AP",
+        "icon": "assets/icons/ammo/ammo_7.62x39_ap.png"
+      },
+      {
+        "id": "ammo_7.62x39_ap_verybad",
+        "name": "7.62×39 mm AP (Very Worn)",
+        "icon": "assets/icons/ammo/ammo_7.62x39_ap_verybad.png"
+      },
+      {
+        "id": "ammo_7.62x39_ap_bad",
+        "name": "7.62×39 mm AP (Worn)",
+        "icon": "assets/icons/ammo/ammo_7.62x39_ap_bad.png"
+      },
+      {
+        "id": "ammo_7.62x39_fmj",
+        "name": "7.62×39 mm FMJ",
+        "icon": "assets/icons/ammo/ammo_7.62x39_fmj.png"
+      },
+      {
+        "id": "ammo_7.62x39_fmj_verybad",
+        "name": "7.62×39 mm FMJ (Very Worn)",
+        "icon": "assets/icons/ammo/ammo_7.62x39_fmj_verybad.png"
+      },
+      {
+        "id": "ammo_7.62x39_fmj_bad",
+        "name": "7.62×39 mm FMJ (Worn)",
+        "icon": "assets/icons/ammo/ammo_7.62x39_fmj_bad.png"
+      },
+      {
+        "id": "ammo_7.62x51_ap",
+        "name": "7.62×51 mm AP",
+        "icon": "assets/icons/ammo/ammo_7.62x51_ap.png"
+      },
+      {
+        "id": "ammo_7.62x51_ap_verybad",
+        "name": "7.62×51 mm AP (Very Worn)",
+        "icon": "assets/icons/ammo/ammo_7.62x51_ap_verybad.png"
+      },
+      {
+        "id": "ammo_7.62x51_ap_bad",
+        "name": "7.62×51 mm AP (Worn)",
+        "icon": "assets/icons/ammo/ammo_7.62x51_ap_bad.png"
+      },
+      {
+        "id": "ammo_7.62x51_fmj",
+        "name": "7.62×51 mm FMJ",
+        "icon": "assets/icons/ammo/ammo_7.62x51_fmj.png"
+      },
+      {
+        "id": "ammo_7.62x51_fmj_verybad",
+        "name": "7.62×51 mm FMJ (Very Worn)",
+        "icon": "assets/icons/ammo/ammo_7.62x51_fmj_verybad.png"
+      },
+      {
+        "id": "ammo_7.62x51_fmj_bad",
+        "name": "7.62×51 mm FMJ (Worn)",
+        "icon": "assets/icons/ammo/ammo_7.62x51_fmj_bad.png"
+      },
+      {
+        "id": "ammo_7.62x54_7h1",
+        "name": "7.62×54 mm 7H1",
+        "icon": "assets/icons/ammo/ammo_7.62x54_7h1.png"
+      },
+      {
+        "id": "ammo_7.62x54_7h1_verybad",
+        "name": "7.62×54 mm 7H1 (Very Worn)",
+        "icon": "assets/icons/ammo/ammo_7.62x54_7h1_verybad.png"
+      },
+      {
+        "id": "ammo_7.62x54_7h1_bad",
+        "name": "7.62×54 mm 7H1 (Worn)",
+        "icon": "assets/icons/ammo/ammo_7.62x54_7h1_bad.png"
+      },
+      {
+        "id": "ammo_7.62x54_7h14",
+        "name": "7.62×54 mm 7H14",
+        "icon": "assets/icons/ammo/ammo_7.62x54_7h14.png"
+      },
+      {
+        "id": "ammo_7.62x54_7h14_verybad",
+        "name": "7.62×54 mm 7H14 (Very Worn)",
+        "icon": "assets/icons/ammo/ammo_7.62x54_7h14_verybad.png"
+      },
+      {
+        "id": "ammo_7.62x54_7h14_bad",
+        "name": "7.62×54 mm 7H14 (Worn)",
+        "icon": "assets/icons/ammo/ammo_7.62x54_7h14_bad.png"
+      },
+      {
+        "id": "ammo_7.62x54_ap",
+        "name": "7.62×54 mm AP",
+        "icon": "assets/icons/ammo/ammo_7.62x54_ap.png"
+      },
+      {
+        "id": "ammo_7.62x54_ap_verybad",
+        "name": "7.62×54 mm AP (Very Worn)",
+        "icon": "assets/icons/ammo/ammo_7.62x54_ap_verybad.png"
+      },
+      {
+        "id": "ammo_7.62x54_ap_bad",
+        "name": "7.62×54 mm AP (Worn)",
+        "icon": "assets/icons/ammo/ammo_7.62x54_ap_bad.png"
+      },
+      {
+        "id": "ammo_7.92x33_ap",
+        "name": "7.92×33 mm AP",
+        "icon": "assets/icons/ammo/ammo_7.92x33_ap.png"
+      },
+      {
+        "id": "ammo_7.92x33_ap_verybad",
+        "name": "7.92×33 mm AP (Very Worn)",
+        "icon": "assets/icons/ammo/ammo_7.92x33_ap_verybad.png"
+      },
+      {
+        "id": "ammo_7.92x33_ap_bad",
+        "name": "7.92×33 mm AP (Worn)",
+        "icon": "assets/icons/ammo/ammo_7.92x33_ap_bad.png"
+      },
+      {
+        "id": "ammo_7.92x33_fmj",
+        "name": "7.92×33 mm FMJ",
+        "icon": "assets/icons/ammo/ammo_7.92x33_fmj.png"
+      },
+      {
+        "id": "ammo_7.92x33_fmj_verybad",
+        "name": "7.92×33 mm FMJ (Very Worn)",
+        "icon": "assets/icons/ammo/ammo_7.92x33_fmj_verybad.png"
+      },
+      {
+        "id": "ammo_7.92x33_fmj_bad",
+        "name": "7.92×33 mm FMJ (Worn)",
+        "icon": "assets/icons/ammo/ammo_7.92x33_fmj_bad.png"
+      },
+      {
+        "id": "ammo_9x18_ap",
+        "name": "9×18 mm AP",
+        "icon": "assets/icons/ammo/ammo_9x18_ap.png"
+      },
+      {
+        "id": "ammo_9x18_ap_verybad",
+        "name": "9×18 mm AP (Very Worn)",
+        "icon": "assets/icons/ammo/ammo_9x18_ap_verybad.png"
+      },
+      {
+        "id": "ammo_9x18_ap_bad",
+        "name": "9×18 mm AP (Worn)",
+        "icon": "assets/icons/ammo/ammo_9x18_ap_bad.png"
+      },
+      {
+        "id": "ammo_9x18_fmj",
+        "name": "9×18 mm FMJ",
+        "icon": "assets/icons/ammo/ammo_9x18_fmj.png"
+      },
+      {
+        "id": "ammo_9x18_fmj_verybad",
+        "name": "9×18 mm FMJ (Very Worn)",
+        "icon": "assets/icons/ammo/ammo_9x18_fmj_verybad.png"
+      },
+      {
+        "id": "ammo_9x18_fmj_bad",
+        "name": "9×18 mm FMJ (Worn)",
+        "icon": "assets/icons/ammo/ammo_9x18_fmj_bad.png"
+      },
+      {
+        "id": "ammo_9x18_pmm",
+        "name": "9×18 mm PMM",
+        "icon": "assets/icons/ammo/ammo_9x18_pmm.png"
+      },
+      {
+        "id": "ammo_9x18_pmm_verybad",
+        "name": "9×18 mm PMM (Very Worn)",
+        "icon": "assets/icons/ammo/ammo_9x18_pmm_verybad.png"
+      },
+      {
+        "id": "ammo_9x18_pmm_bad",
+        "name": "9×18 mm PMM (Worn)",
+        "icon": "assets/icons/ammo/ammo_9x18_pmm_bad.png"
+      },
+      {
+        "id": "ammo_9x19_ap",
+        "name": "9×19 mm AP",
+        "icon": "assets/icons/ammo/ammo_9x19_ap.png"
+      },
+      {
+        "id": "ammo_9x19_ap_verybad",
+        "name": "9×19 mm AP (Very Worn)",
+        "icon": "assets/icons/ammo/ammo_9x19_ap_verybad.png"
+      },
+      {
+        "id": "ammo_9x19_ap_bad",
+        "name": "9×19 mm AP (Worn)",
+        "icon": "assets/icons/ammo/ammo_9x19_ap_bad.png"
+      },
+      {
+        "id": "ammo_9x19_fmj",
+        "name": "9×19 mm FMJ",
+        "icon": "assets/icons/ammo/ammo_9x19_fmj.png"
+      },
+      {
+        "id": "ammo_9x19_fmj_verybad",
+        "name": "9×19 mm FMJ (Very Worn)",
+        "icon": "assets/icons/ammo/ammo_9x19_fmj_verybad.png"
+      },
+      {
+        "id": "ammo_9x19_fmj_bad",
+        "name": "9×19 mm FMJ (Worn)",
+        "icon": "assets/icons/ammo/ammo_9x19_fmj_bad.png"
+      },
+      {
+        "id": "ammo_9x19_pbp",
+        "name": "9×19 mm PBP",
+        "icon": "assets/icons/ammo/ammo_9x19_pbp.png"
+      },
+      {
+        "id": "ammo_9x19_pbp_verybad",
+        "name": "9×19 mm PBP (Very Worn)",
+        "icon": "assets/icons/ammo/ammo_9x19_pbp_verybad.png"
+      },
+      {
+        "id": "ammo_9x19_pbp_bad",
+        "name": "9×19 mm PBP (Worn)",
+        "icon": "assets/icons/ammo/ammo_9x19_pbp_bad.png"
+      },
+      {
+        "id": "ammo_9x21_sp10",
+        "name": "9×21 mm SP10",
+        "icon": "assets/icons/ammo/ammo_9x21_sp10.png"
+      },
+      {
+        "id": "ammo_9x39_ap",
+        "name": "9×39 mm AP",
+        "icon": "assets/icons/ammo/ammo_9x39_ap.png"
+      },
+      {
+        "id": "ammo_9x39_ap_verybad",
+        "name": "9×39 mm AP (Very Worn)",
+        "icon": "assets/icons/ammo/ammo_9x39_ap_verybad.png"
+      },
+      {
+        "id": "ammo_9x39_ap_bad",
+        "name": "9×39 mm AP (Worn)",
+        "icon": "assets/icons/ammo/ammo_9x39_ap_bad.png"
+      },
+      {
+        "id": "ammo_9x39_pab9",
+        "name": "9×39 mm PAB9",
+        "icon": "assets/icons/ammo/ammo_9x39_pab9.png"
+      },
+      {
+        "id": "ammo_9x39_pab9_verybad",
+        "name": "9×39 mm PAB9 (Very Worn)",
+        "icon": "assets/icons/ammo/ammo_9x39_pab9_verybad.png"
+      },
+      {
+        "id": "ammo_9x39_pab9_bad",
+        "name": "9×39 mm PAB9 (Worn)",
+        "icon": "assets/icons/ammo/ammo_9x39_pab9_bad.png"
+      },
+      {
+        "id": "ammo_gauss_cardan",
+        "name": "Cardan Gauss Cell",
+        "icon": "assets/icons/ammo/ammo_gauss_cardan.png"
+      },
+      {
+        "id": "mag_vepr_12x70_compact",
+        "name": "Compact 12x70 Vepr-12 Magazine",
+        "summary": "Magazine · 5-round capacity",
+        "weight_kg": 0.115,
+        "magazine_capacity": 5,
+        "magazine_bonus": true,
+        "tag": "Bonus magazine",
+        "weight": 1,
+        "icon": "assets/icons/ammo/mag_vepr_12x70_compact.png"
+      },
+      {
+        "id": "mag_ash_12.7x55_extended",
+        "name": "Extended 12.7x55 ASh-12 Magazine",
+        "summary": "Magazine · 20-round capacity",
+        "weight_kg": 0.45,
+        "magazine_capacity": 20,
+        "magazine_bonus": true,
+        "tag": "Bonus magazine",
+        "weight": 1,
+        "icon": "assets/icons/ammo/mag_ash_12.7x55_extended.png"
+      },
+      {
+        "id": "mag_saiga12s_12x70_extended",
+        "name": "Extended 12x70 Saiga-12S Magazine",
+        "summary": "Magazine · 12-round capacity",
+        "weight_kg": 0.21,
+        "magazine_capacity": 12,
+        "magazine_bonus": true,
+        "tag": "Bonus magazine",
+        "weight": 1,
+        "icon": "assets/icons/ammo/mag_saiga12s_12x70_extended.png"
+      },
+      {
+        "id": "mag_nato_5.56x45_extended",
+        "name": "Extended 5.56x45 STANAG Magazine",
+        "summary": "Magazine · 40-round capacity",
+        "weight_kg": 0.2,
+        "magazine_capacity": 40,
+        "magazine_bonus": true,
+        "tag": "Bonus magazine",
+        "weight": 1,
+        "icon": "assets/icons/ammo/mag_nato_5.56x45_extended.png"
+      },
+      {
+        "id": "mag_hinge_7.62x51_extended",
+        "name": "Extended 7.62x51 Magazine",
+        "summary": "Magazine · 30-round capacity",
+        "weight_kg": 0.4,
+        "magazine_capacity": 30,
+        "magazine_bonus": true,
+        "tag": "Bonus magazine",
+        "weight": 1,
+        "icon": "assets/icons/ammo/mag_hinge_7.62x51_extended.png"
+      },
+      {
+        "id": "mag_stanag_7.62x51_extended",
+        "name": "Extended 7.62x51 STANAG Magazine",
+        "summary": "Magazine · 30-round capacity",
+        "weight_kg": 0.45,
+        "magazine_capacity": 30,
+        "magazine_bonus": true,
+        "tag": "Bonus magazine",
+        "weight": 1,
+        "icon": "assets/icons/ammo/mag_stanag_7.62x51_extended.png"
+      },
+      {
+        "id": "mag_ak_5.45x39_fast",
+        "name": "Fast-loading 5.45x39 AK-74M Magazine",
+        "summary": "Magazine · 30-round capacity",
+        "weight_kg": 0.2,
+        "magazine_capacity": 30,
+        "magazine_bonus": true,
+        "tag": "Bonus magazine",
+        "weight": 1,
+        "icon": "assets/icons/ammo/mag_ak_5.45x39_fast.png"
+      },
+      {
+        "id": "mag_nato_5.56x45_fast",
+        "name": "Fast-loading 5.56x45 STANAG magazine",
+        "summary": "Magazine · 30-round capacity",
+        "weight_kg": 0.13,
+        "magazine_capacity": 30,
+        "magazine_bonus": true,
+        "tag": "Bonus magazine",
+        "weight": 1,
+        "icon": "assets/icons/ammo/mag_nato_5.56x45_default.png"
+      },
+      {
+        "id": "mag_ak_7.62x39_fast",
+        "name": "Fast-loading 7.62x39 AK-103 Magazine",
+        "summary": "Magazine · 30-round capacity",
+        "weight_kg": 0.2,
+        "magazine_capacity": 30,
+        "magazine_bonus": true,
+        "tag": "Bonus magazine",
+        "weight": 1,
+        "icon": "assets/icons/ammo/mag_ak_7.62x39_fast.png"
+      },
+      {
+        "id": "mag_stanag_7.62x51_fast",
+        "name": "Fast-loading 7.62x51 STANAG Magazine",
+        "summary": "Magazine · 20-round capacity",
+        "weight_kg": 0.4,
+        "magazine_capacity": 20,
+        "magazine_bonus": true,
+        "tag": "Bonus magazine",
+        "weight": 1,
+        "icon": "assets/icons/ammo/mag_stanag_7.62x51_fast.png"
+      },
+      {
+        "id": "ammo_gauss",
+        "name": "Gauss Cell",
+        "icon": "assets/icons/ammo/ammo_gauss.png"
+      },
+      {
+        "id": "ammo_gauss_verybad",
+        "name": "Gauss Cell (Very Worn)",
+        "icon": "assets/icons/ammo/ammo_gauss_verybad.png"
+      },
+      {
+        "id": "ammo_gauss_bad",
+        "name": "Gauss Cell (Worn)",
+        "icon": "assets/icons/ammo/ammo_gauss_bad.png"
+      },
+      {
+        "id": "ammo_m209",
+        "name": "M209 Grenade",
+        "icon": "assets/icons/ammo/ammo_m209.png"
+      },
+      {
+        "id": "ammo_m209_verybad",
+        "name": "M209 Grenade (Very Worn)",
+        "icon": "assets/icons/ammo/ammo_m209_verybad.png"
+      },
+      {
+        "id": "ammo_m209_bad",
+        "name": "M209 Grenade (Worn)",
+        "icon": "assets/icons/ammo/ammo_m209_bad.png"
+      },
+      {
+        "id": "mag_196a1_7.62x54_alt",
+        "name": "Modified 10-round 7.62x54 L96A1 Magazine",
+        "summary": "Magazine · 10-round capacity",
+        "weight_kg": 0.5,
+        "magazine_capacity": 10,
+        "magazine_bonus": false,
+        "icon": "assets/icons/ammo/mag_l96a1_7.62x51_default.png"
+      },
+      {
+        "id": "mag_nato_5.45x39_alt",
+        "name": "Modified 5.45x39 STANAG Magazine",
+        "summary": "Magazine · 30-round capacity",
+        "weight_kg": 0.19,
+        "magazine_capacity": 30,
+        "magazine_bonus": false,
+        "icon": "assets/icons/ammo/mag_nato_5.56x45_default.png"
+      },
+      {
+        "id": "mag_rpk_5.56x45_default",
+        "name": "Modified 5.56x45 RPK-74 Magazine",
+        "summary": "Magazine · 45-round capacity",
+        "weight_kg": 0.3,
+        "magazine_capacity": 45,
+        "magazine_bonus": false,
+        "icon": "assets/icons/ammo/mag_rpk_5.45x39_default.png"
+      },
+      {
+        "id": "mag_bizon_7.62x25_alt",
+        "name": "Modified 7.62x25 PP-19 Magazine",
+        "summary": "Magazine · 64-round capacity",
+        "weight_kg": 0.5,
+        "magazine_capacity": 64,
+        "magazine_bonus": false,
+        "icon": "assets/icons/ammo/mag_bizon_9x18_defalt.png"
+      },
+      {
+        "id": "mag_svt_7.62x39_alt",
+        "name": "Modified 7.62x39 SVT-40 Magazine",
+        "summary": "Magazine · 10-round capacity",
+        "weight_kg": 0.3,
+        "magazine_capacity": 10,
+        "magazine_bonus": false,
+        "icon": "assets/icons/ammo/mag_svt_7.62x54_default.png"
+      },
+      {
+        "id": "mag_t63_7.62x54_alt",
+        "name": "Modified 7.62x54 Type 63 Magazine",
+        "summary": "Magazine · 20-round capacity",
+        "weight_kg": 0.3,
+        "magazine_capacity": 20,
+        "magazine_bonus": false,
+        "icon": "assets/icons/ammo/mag_t63_7.62x39_default.png"
+      },
+      {
+        "id": "mag_beretta_9x18_alt",
+        "name": "Modified 9x18 Beretta 92F Magazine",
+        "summary": "Magazine · 15-round capacity",
+        "weight_kg": 0.06,
+        "magazine_capacity": 15,
+        "magazine_bonus": false,
+        "icon": "assets/icons/ammo/mag_beretta_9x19_default.png"
+      },
+      {
+        "id": "mag_hpsa_9x18_alt",
+        "name": "Modified 9x18 Browning Hi-Power Magazine",
+        "summary": "Magazine · 13-round capacity",
+        "weight_kg": 0.05,
+        "magazine_capacity": 13,
+        "magazine_bonus": false,
+        "icon": "assets/icons/ammo/mag_hpsa_9x19_default.png"
+      },
+      {
+        "id": "mag_cz75_9x18_alt",
+        "name": "Modified 9x18 CZ-75 Magazine",
+        "summary": "Magazine · 16-round capacity",
+        "weight_kg": 0.07,
+        "magazine_capacity": 16,
+        "magazine_bonus": false,
+        "icon": "assets/icons/ammo/mag_cz75_9x19_default.png"
+      },
+      {
+        "id": "mag_glock_9x18_alt",
+        "name": "Modified 9x18 Glock Magazine",
+        "summary": "Magazine · 17-round capacity",
+        "weight_kg": 0.09,
+        "magazine_capacity": 17,
+        "magazine_bonus": false,
+        "icon": "assets/icons/ammo/mag_glock_9x19_default.png"
+      },
+      {
+        "id": "mag_mp443_9x18_alt",
+        "name": "Modified 9x18 MP-443 Magazine",
+        "summary": "Magazine · 18-round capacity",
+        "weight_kg": 0.1,
+        "magazine_capacity": 18,
+        "magazine_bonus": false,
+        "icon": "assets/icons/ammo/mag_mp443_9x19_default.png"
+      },
+      {
+        "id": "mag_mp5_9x18_alt",
+        "name": "Modified 9x18 MP5 Magazine",
+        "summary": "Magazine · 30-round capacity",
+        "weight_kg": 0.17,
+        "magazine_capacity": 30,
+        "magazine_bonus": false,
+        "icon": "assets/icons/ammo/mag_frasier_11.43x23_default.png"
+      },
+      {
+        "id": "mag_mp7_9x18_alt",
+        "name": "Modified 9x18 MP7 Magazine",
+        "summary": "Magazine · 40-round capacity",
+        "weight_kg": 0.25,
+        "magazine_capacity": 40,
+        "magazine_bonus": false,
+        "icon": "assets/icons/ammo/mag_mp7_9x19_default.png"
+      },
+      {
+        "id": "mag_pp2000_9x18_alt",
+        "name": "Modified 9x18 PP-2000 Magazine",
+        "summary": "Magazine · 30-round capacity",
+        "weight_kg": 0.15,
+        "magazine_capacity": 30,
+        "magazine_bonus": false,
+        "icon": "assets/icons/ammo/mag_pp2000_9x19_default.png"
+      },
+      {
+        "id": "mag_vityaz_9x18_alt",
+        "name": "Modified 9x18 Vityaz-SN Magazine",
+        "summary": "Magazine · 20-round capacity",
+        "weight_kg": 0.17,
+        "magazine_capacity": 20,
+        "magazine_bonus": false,
+        "icon": "assets/icons/ammo/mag_ump45_11.43x23_default.png"
+      },
+      {
+        "id": "mag_vz61_9x18_alt",
+        "name": "Modified 9x18 vz.61 Magazine",
+        "summary": "Magazine · 20-round capacity",
+        "weight_kg": 0.13,
+        "magazine_capacity": 20,
+        "magazine_bonus": false,
+        "icon": "assets/icons/ammo/mag_vz61_9x19_default.png"
+      },
+      {
+        "id": "mag_aps_9x19_alt",
+        "name": "Modified 9x19 APS Magazine",
+        "summary": "Magazine · 20-round capacity",
+        "weight_kg": 0.04,
+        "magazine_capacity": 20,
+        "magazine_bonus": false,
+        "icon": "assets/icons/ammo/mag_aps_9x18_default.png"
+      },
+      {
+        "id": "mag_fort_9x19_alt",
+        "name": "Modified 9x19 Fort-17 Magazine",
+        "summary": "Magazine · 12-round capacity",
+        "weight_kg": 0.04,
+        "magazine_capacity": 12,
+        "magazine_bonus": false,
+        "icon": "assets/icons/ammo/mag_fort_9x18_default.png"
+      },
+      {
+        "id": "mag_kiparis_9x19_alt",
+        "name": "Modified 9x19 Kiparis Magazine",
+        "summary": "Magazine · 30-round capacity",
+        "weight_kg": 0.12,
+        "magazine_capacity": 30,
+        "magazine_bonus": false,
+        "icon": "assets/icons/ammo/mag_kiparis_9x18_default.png"
+      },
+      {
+        "id": "mag_mp7_9x19_default",
+        "name": "Modified 9x19 MP7 Magazine",
+        "summary": "Magazine · 40-round capacity",
+        "weight_kg": 0.25,
+        "magazine_capacity": 40,
+        "magazine_bonus": true,
+        "tag": "Bonus magazine",
+        "weight": 3,
+        "icon": "assets/icons/ammo/mag_mp7_9x19_default.png"
+      },
+      {
+        "id": "mag_oc_9x19_alt",
+        "name": "Modified 9x19 OTs-33 Pernach Magazine",
+        "summary": "Magazine · 27-round capacity",
+        "weight_kg": 0.04,
+        "magazine_capacity": 27,
+        "magazine_bonus": false,
+        "icon": "assets/icons/ammo/mag_oc_9x18_default.png"
+      },
+      {
+        "id": "mag_pm_9x19_alt",
+        "name": "Modified 9x19 PM Magazine",
+        "summary": "Magazine · 8-round capacity",
+        "weight_kg": 0.04,
+        "magazine_capacity": 8,
+        "magazine_bonus": false,
+        "icon": "assets/icons/ammo/mag_pm_9x18_default.png"
+      },
+      {
+        "id": "mag_pmm_9x19_alt",
+        "name": "Modified 9x19 PMM Magazine",
+        "summary": "Magazine · 12-round capacity",
+        "weight_kg": 0.04,
+        "magazine_capacity": 12,
+        "magazine_bonus": false,
+        "icon": "assets/icons/ammo/mag_pmm_9x18_default.png"
+      },
+      {
+        "id": "mag_bizon_9x19_alt",
+        "name": "Modified 9x19 PP-19 Magazine",
+        "summary": "Magazine · 64-round capacity",
+        "weight_kg": 0.5,
+        "magazine_capacity": 64,
+        "magazine_bonus": false,
+        "icon": "assets/icons/ammo/mag_bizon_9x18_defalt.png"
+      },
+      {
+        "id": "ammo_og-7b",
+        "name": "OG-7B Round",
+        "icon": "assets/icons/ammo/ammo_og-7b.png"
+      },
+      {
+        "id": "ammo_og-7b_verybad",
+        "name": "OG-7B Round (Very Worn)",
+        "icon": "assets/icons/ammo/ammo_og-7b_verybad.png"
+      },
+      {
+        "id": "ammo_og-7b_bad",
+        "name": "OG-7B Round (Worn)",
+        "icon": "assets/icons/ammo/ammo_og-7b_bad.png"
+      },
+      {
+        "id": "ammo_pkm_100",
+        "name": "PKM Ammo Belt",
+        "icon": "assets/icons/ammo/ammo_pkm_100.png"
+      },
+      {
+        "id": "ammo_pkm_100_verybad",
+        "name": "PKM Ammo Belt (Very Worn)",
+        "icon": "assets/icons/ammo/ammo_pkm_100_verybad.png"
+      },
+      {
+        "id": "ammo_pkm_100_bad",
+        "name": "PKM Ammo Belt (Worn)",
+        "icon": "assets/icons/ammo/ammo_pkm_100_bad.png"
+      },
+      {
+        "id": "mag_m98b_300_default",
+        "name": "Standard .338 LM M98B Magazine",
+        "summary": "Magazine · 10-round capacity",
+        "weight_kg": 0.2,
+        "magazine_capacity": 10,
+        "magazine_bonus": true,
+        "tag": "Bonus magazine",
+        "weight": 3,
+        "icon": "assets/icons/ammo/mag_m98b_300_default.png"
+      },
+      {
+        "id": "mag_bolt_300_default",
+        "name": "Standard .338 LM Magazine",
+        "summary": "Magazine · 5-round capacity",
+        "weight_kg": 0.1,
+        "magazine_capacity": 5,
+        "magazine_bonus": true,
+        "tag": "Bonus magazine",
+        "weight": 3,
+        "icon": "assets/icons/ammo/mag_bolt_300_default.png"
+      },
+      {
+        "id": "mag_deserteagal_default",
+        "name": "Standard .357 Desert Eagle Magazine",
+        "summary": "Magazine · 9-round capacity",
+        "weight_kg": 0.5,
+        "magazine_capacity": 9,
+        "magazine_bonus": true,
+        "tag": "Bonus magazine",
+        "weight": 3,
+        "icon": "assets/icons/ammo/mag_deserteagal_default.png"
+      },
+      {
+        "id": "mag_colt1911_default",
+        "name": "Standard .45 ACP Colt 1911 Magazine",
+        "summary": "Magazine · 7-round capacity",
+        "weight_kg": 0.16,
+        "magazine_capacity": 7,
+        "magazine_bonus": true,
+        "tag": "Bonus magazine",
+        "weight": 3,
+        "icon": "assets/icons/ammo/mag_colt1911_default.png"
+      },
+      {
+        "id": "mag_fnp45_default",
+        "name": "Standard .45 ACP FNP-45 Magazine",
+        "summary": "Magazine · 15-round capacity",
+        "weight_kg": 0.1,
+        "magazine_capacity": 15,
+        "magazine_bonus": true,
+        "tag": "Bonus magazine",
+        "weight": 3,
+        "icon": "assets/icons/ammo/mag_fnp45_default.png"
+      },
+      {
+        "id": "mag_fnx45_default",
+        "name": "Standard .45 ACP FNX-45 Magazine",
+        "summary": "Magazine · 15-round capacity",
+        "weight_kg": 0.1,
+        "magazine_capacity": 15,
+        "magazine_bonus": true,
+        "tag": "Bonus magazine",
+        "weight": 3,
+        "icon": "assets/icons/ammo/mag_fnx45_default.png"
+      },
+      {
+        "id": "mag_sig_11.43x23_default",
+        "name": "Standard .45 ACP SIG Sauer P220 Magazine",
+        "summary": "Magazine · 7-round capacity",
+        "weight_kg": 0.07,
+        "magazine_capacity": 7,
+        "magazine_bonus": true,
+        "tag": "Bonus magazine",
+        "weight": 3,
+        "icon": "assets/icons/ammo/mag_sig_11.43x23_default.png"
+      },
+      {
+        "id": "mag_ump45_11.43x23_default",
+        "name": "Standard .45 ACP UMP Magazine",
+        "summary": "Magazine · 25-round capacity",
+        "weight_kg": 0.15,
+        "magazine_capacity": 25,
+        "magazine_bonus": true,
+        "tag": "Bonus magazine",
+        "weight": 3,
+        "icon": "assets/icons/ammo/mag_ump45_11.43x23_default.png"
+      },
+      {
+        "id": "mag_usp_11.43x23_default",
+        "name": "Standard .45 ACP USP Magazine",
+        "summary": "Magazine · 12-round capacity",
+        "weight_kg": 0.12,
+        "magazine_capacity": 12,
+        "magazine_bonus": true,
+        "tag": "Bonus magazine",
+        "weight": 3,
+        "icon": "assets/icons/ammo/mag_usp_11.43x23_default.png"
+      },
+      {
+        "id": "mag_ash_12.7x55_default",
+        "name": "Standard 12.7x55 ASh-12 Magazine",
+        "summary": "Magazine · 10-round capacity",
+        "weight_kg": 0.35,
+        "magazine_capacity": 10,
+        "magazine_bonus": true,
+        "tag": "Bonus magazine",
+        "weight": 3,
+        "icon": "assets/icons/ammo/mag_ash_12.7x55_default.png"
+      },
+      {
+        "id": "mag_vsk_12.7x55_default",
+        "name": "Standard 12.7x55 VSSK Magazine",
+        "summary": "Magazine · 5-round capacity",
+        "weight_kg": 0.2,
+        "magazine_capacity": 5,
+        "magazine_bonus": true,
+        "tag": "Bonus magazine",
+        "weight": 3,
+        "icon": "assets/icons/ammo/mag_vsk_12.7x55_default.png"
+      },
+      {
+        "id": "mag_saiga12s_12x70_default",
+        "name": "Standard 12x70 Saiga-12S Magazine",
+        "summary": "Magazine · 8-round capacity",
+        "weight_kg": 0.21,
+        "magazine_capacity": 8,
+        "magazine_bonus": true,
+        "tag": "Bonus magazine",
+        "weight": 3,
+        "icon": "assets/icons/ammo/mag_saiga12s_12x70_default.png"
+      },
+      {
+        "id": "mag_usas12_12x70_default",
+        "name": "Standard 12x70 USAS-12 Drum",
+        "summary": "Magazine · 20-round capacity",
+        "weight_kg": 0.5,
+        "magazine_capacity": 20,
+        "magazine_bonus": true,
+        "tag": "Bonus magazine",
+        "weight": 3,
+        "icon": "assets/icons/ammo/mag_usas12_12x70_default.png"
+      },
+      {
+        "id": "mag_vepr_12x70_default",
+        "name": "Standard 12x70 Vepr-12 Magazine",
+        "summary": "Magazine · 10-round capacity",
+        "weight_kg": 0.215,
+        "magazine_capacity": 10,
+        "magazine_bonus": true,
+        "tag": "Bonus magazine",
+        "weight": 3,
+        "icon": "assets/icons/ammo/mag_vepr_12x70_default.png"
+      },
+      {
+        "id": "mag_ak_5.45x39_default",
+        "name": "Standard 5.45x39 AK-74 Magazine",
+        "summary": "Magazine · 30-round capacity",
+        "weight_kg": 0.21,
+        "magazine_capacity": 30,
+        "magazine_bonus": true,
+        "tag": "Bonus magazine",
+        "weight": 3,
+        "icon": "assets/icons/ammo/mag_ak_5.45x39_default.png"
+      },
+      {
+        "id": "mag_ak_5.45x39_modern",
+        "name": "Standard 5.45x39 AK-74M Magazine",
+        "summary": "Magazine · 30-round capacity",
+        "weight_kg": 0.21,
+        "magazine_capacity": 30,
+        "magazine_bonus": true,
+        "tag": "Bonus magazine",
+        "weight": 3,
+        "icon": "assets/icons/ammo/mag_ak_5.45x39_modern.png"
+      },
+      {
+        "id": "mag_rpk_5.45x39_default",
+        "name": "Standard 5.45x39 RPK-74 Magazine",
+        "summary": "Magazine · 45-round capacity",
+        "weight_kg": 0.3,
+        "magazine_capacity": 45,
+        "magazine_bonus": true,
+        "tag": "Bonus magazine",
+        "weight": 3,
+        "icon": "assets/icons/ammo/mag_rpk_5.45x39_default.png"
+      },
+      {
+        "id": "mag_ak_5.56x45_default",
+        "name": "Standard 5.56x45 AK-101 Magazine",
+        "summary": "Magazine · 30-round capacity",
+        "weight_kg": 0.21,
+        "magazine_capacity": 30,
+        "magazine_bonus": true,
+        "tag": "Bonus magazine",
+        "weight": 3,
+        "icon": "assets/icons/ammo/mag_ak_5.56x45_default.png"
+      },
+      {
+        "id": "mag_ak_5.56x45_modern",
+        "name": "Standard 5.56x45 AK-101 Magazine",
+        "summary": "Magazine · 30-round capacity",
+        "weight_kg": 0.21,
+        "magazine_capacity": 30,
+        "magazine_bonus": true,
+        "tag": "Bonus magazine",
+        "weight": 3,
+        "icon": "assets/icons/ammo/mag_ak_5.56x45_default.png"
+      },
+      {
+        "id": "mag_aug_5.56x45_default",
+        "name": "Standard 5.56x45 AUG Magazine",
+        "summary": "Magazine · 30-round capacity",
+        "weight_kg": 0.15,
+        "magazine_capacity": 30,
+        "magazine_bonus": true,
+        "tag": "Bonus magazine",
+        "weight": 3,
+        "icon": "assets/icons/ammo/mag_aug_5.56x45_default.png"
+      },
+      {
+        "id": "mag_g36_5.56x45_default",
+        "name": "Standard 5.56x45 G36 Magazine",
+        "summary": "Magazine · 30-round capacity",
+        "weight_kg": 0.15,
+        "magazine_capacity": 30,
+        "magazine_bonus": true,
+        "tag": "Bonus magazine",
+        "weight": 3,
+        "icon": "assets/icons/ammo/mag_g36_5.56x45_default.png"
+      },
+      {
+        "id": "mag_ace21_5.56x45_default",
+        "name": "Standard 5.56x45 Galil ACE-21 Magazine",
+        "summary": "Magazine · 35-round capacity",
+        "weight_kg": 0.18,
+        "magazine_capacity": 35,
+        "magazine_bonus": true,
+        "tag": "Bonus magazine",
+        "weight": 3,
+        "icon": "assets/icons/ammo/mag_ace21_5.56x45_default.png"
+      },
+      {
+        "id": "mag_m249_5.56x45_default",
+        "name": "Standard 5.56x45 M249 Box",
+        "summary": "Magazine · 100-round capacity",
+        "weight_kg": 0.5,
+        "magazine_capacity": 100,
+        "magazine_bonus": true,
+        "tag": "Bonus magazine",
+        "weight": 3,
+        "icon": "assets/icons/ammo/mag_m249_5.56x45_default.png"
+      },
+      {
+        "id": "mag_sig_5.56x45_default",
+        "name": "Standard 5.56x45 SG550 Magazine",
+        "summary": "Magazine · 30-round capacity",
+        "weight_kg": 0.15,
+        "magazine_capacity": 30,
+        "magazine_bonus": true,
+        "tag": "Bonus magazine",
+        "weight": 3,
+        "icon": "assets/icons/ammo/mag_sig_5.56x45_default.png"
+      },
+      {
+        "id": "mag_nato_5.56x45_default",
+        "name": "Standard 5.56x45 STANAG magazine",
+        "summary": "Magazine · 30-round capacity",
+        "weight_kg": 0.19,
+        "magazine_capacity": 30,
+        "magazine_bonus": true,
+        "tag": "Bonus magazine",
+        "weight": 3,
+        "icon": "assets/icons/ammo/mag_nato_5.56x45_default.png"
+      },
+      {
+        "id": "mag_fn57_default",
+        "name": "Standard 5.7x28 Five-seveN Magazine",
+        "summary": "Magazine · 20-round capacity",
+        "weight_kg": 0.09,
+        "magazine_capacity": 20,
+        "magazine_bonus": true,
+        "tag": "Bonus magazine",
+        "weight": 3,
+        "icon": "assets/icons/ammo/mag_fn57_default.png"
+      },
+      {
+        "id": "mag_p90_5.7x28_default",
+        "name": "Standard 5.7x28 P90 Magazine",
+        "summary": "Magazine · 50-round capacity",
+        "weight_kg": 0.45,
+        "magazine_capacity": 50,
+        "magazine_bonus": true,
+        "tag": "Bonus magazine",
+        "weight": 3,
+        "icon": "assets/icons/ammo/mag_p90_5.7x28_default.png"
+      },
+      {
+        "id": "mag_cz52_default",
+        "name": "Standard 7.62x25 CZ-52 Magazine",
+        "summary": "Magazine · 8-round capacity",
+        "weight_kg": 0.04,
+        "magazine_capacity": 8,
+        "magazine_bonus": true,
+        "tag": "Bonus magazine",
+        "weight": 3,
+        "icon": "assets/icons/ammo/mag_cz52_default.png"
+      },
+      {
+        "id": "mag_tt33_7.62x25_default",
+        "name": "Standard 7.62x25 TT-33 Magazine",
+        "summary": "Magazine · 8-round capacity",
+        "weight_kg": 0.08,
+        "magazine_capacity": 8,
+        "magazine_bonus": true,
+        "tag": "Bonus magazine",
+        "weight": 3,
+        "icon": "assets/icons/ammo/mag_tt33_7.62x25_default.png"
+      },
+      {
+        "id": "mag_ak_7.62x39_modern",
+        "name": "Standard 7.62x39 AK-103 Magazine",
+        "summary": "Magazine · 30-round capacity",
+        "weight_kg": 0.21,
+        "magazine_capacity": 30,
+        "magazine_bonus": true,
+        "tag": "Bonus magazine",
+        "weight": 3,
+        "icon": "assets/icons/ammo/mag_ak_7.62x39_modern.png"
+      },
+      {
+        "id": "mag_ak_7.62x39_default",
+        "name": "Standard 7.62x39 AKM Magazine",
+        "summary": "Magazine · 30-round capacity",
+        "weight_kg": 0.37,
+        "magazine_capacity": 30,
+        "magazine_bonus": true,
+        "tag": "Bonus magazine",
+        "weight": 3,
+        "icon": "assets/icons/ammo/mag_ak_7.62x39_default.png"
+      },
+      {
+        "id": "mag_rpd_7.62x39_default",
+        "name": "Standard 7.62x39 RPD Drum",
+        "summary": "Magazine · 100-round capacity",
+        "weight_kg": 0.5,
+        "magazine_capacity": 100,
+        "magazine_bonus": true,
+        "tag": "Bonus magazine",
+        "weight": 3,
+        "icon": "assets/icons/ammo/mag_rpd_7.62x39_default.png"
+      },
+      {
+        "id": "mag_rpk_7.62x39_default",
+        "name": "Standard 7.62x39 RPK Magazine",
+        "summary": "Magazine · 40-round capacity",
+        "weight_kg": 0.46,
+        "magazine_capacity": 40,
+        "magazine_bonus": true,
+        "tag": "Bonus magazine",
+        "weight": 3,
+        "icon": "assets/icons/ammo/mag_rpk_7.62x39_default.png"
+      },
+      {
+        "id": "mag_t63_7.62x39_default",
+        "name": "Standard 7.62x39 Type 63 Magazine",
+        "summary": "Magazine · 20-round capacity",
+        "weight_kg": 0.3,
+        "magazine_capacity": 20,
+        "magazine_bonus": true,
+        "tag": "Bonus magazine",
+        "weight": 3,
+        "icon": "assets/icons/ammo/mag_t63_7.62x39_default.png"
+      },
+      {
+        "id": "mag_galil_7.62x51_default",
+        "name": "Standard 7.62x51 Galil Magazine",
+        "summary": "Magazine · 25-round capacity",
+        "weight_kg": 0.4,
+        "magazine_capacity": 25,
+        "magazine_bonus": true,
+        "tag": "Bonus magazine",
+        "weight": 3,
+        "icon": "assets/icons/ammo/mag_galil_7.62x51_default.png"
+      },
+      {
+        "id": "mag_hinge_7.62x51_default",
+        "name": "Standard 7.62x51 Magazine",
+        "summary": "Magazine · 20-round capacity",
+        "weight_kg": 0.35,
+        "magazine_capacity": 20,
+        "magazine_bonus": true,
+        "tag": "Bonus magazine",
+        "weight": 3,
+        "icon": "assets/icons/ammo/mag_hinge_7.62x51_default.png"
+      },
+      {
+        "id": "mag_rem_7.62x51_default",
+        "name": "Standard 7.62x51 Remington 700 Magazine",
+        "summary": "Magazine · 5-round capacity",
+        "weight_kg": 0.1,
+        "magazine_capacity": 5,
+        "magazine_bonus": true,
+        "tag": "Bonus magazine",
+        "weight": 3,
+        "icon": "assets/icons/ammo/mag_rem_7.62x51_default.png"
+      },
+      {
+        "id": "mag_stanag_7.62x51_default",
+        "name": "Standard 7.62x51 STANAG Magazine",
+        "summary": "Magazine · 20-round capacity",
+        "weight_kg": 0.4,
+        "magazine_capacity": 20,
+        "magazine_bonus": true,
+        "tag": "Bonus magazine",
+        "weight": 3,
+        "icon": "assets/icons/ammo/mag_stanag_7.62x51_default.png"
+      },
+      {
+        "id": "mag_sv98_7.62x54_default",
+        "name": "Standard 7.62x54 SV98 Magazine",
+        "summary": "Magazine · 10-round capacity",
+        "weight_kg": 0.1,
+        "magazine_capacity": 10,
+        "magazine_bonus": true,
+        "tag": "Bonus magazine",
+        "weight": 3,
+        "icon": "assets/icons/ammo/mag_sv98_7.62x54_default.png"
+      },
+      {
+        "id": "mag_svd_7.62x54_default",
+        "name": "Standard 7.62x54 SVD Magazine",
+        "summary": "Magazine · 10-round capacity",
+        "weight_kg": 0.1,
+        "magazine_capacity": 10,
+        "magazine_bonus": true,
+        "tag": "Bonus magazine",
+        "weight": 3,
+        "icon": "assets/icons/ammo/mag_svd_7.62x54_default.png"
+      },
+      {
+        "id": "mag_svt_7.62x54_default",
+        "name": "Standard 7.62x54 SVT-40 Magazine",
+        "summary": "Magazine · 10-round capacity",
+        "weight_kg": 0.1,
+        "magazine_capacity": 10,
+        "magazine_bonus": true,
+        "tag": "Bonus magazine",
+        "weight": 3,
+        "icon": "assets/icons/ammo/mag_svt_7.62x54_default.png"
+      },
+      {
+        "id": "mag_g43_7.92x33_default",
+        "name": "Standard 7.92x57 G43 Magazine",
+        "summary": "Magazine · 10-round capacity",
+        "weight_kg": 0.1,
+        "magazine_capacity": 10,
+        "magazine_bonus": true,
+        "tag": "Bonus magazine",
+        "weight": 3,
+        "icon": "assets/icons/ammo/mag_g43_7.92x33_default.png"
+      },
+      {
+        "id": "mag_aps_9x18_default",
+        "name": "Standard 9x18 APS Magazine",
+        "summary": "Magazine · 20-round capacity",
+        "weight_kg": 0.04,
+        "magazine_capacity": 20,
+        "magazine_bonus": true,
+        "tag": "Bonus magazine",
+        "weight": 3,
+        "icon": "assets/icons/ammo/mag_aps_9x18_default.png"
+      },
+      {
+        "id": "mag_fort_9x18_default",
+        "name": "Standard 9x18 Fort-17 Magazine",
+        "summary": "Magazine · 12-round capacity",
+        "weight_kg": 0.04,
+        "magazine_capacity": 12,
+        "magazine_bonus": true,
+        "tag": "Bonus magazine",
+        "weight": 3,
+        "icon": "assets/icons/ammo/mag_fort_9x18_default.png"
+      },
+      {
+        "id": "mag_kiparis_9x18_default",
+        "name": "Standard 9x18 Kiparis Magazine",
+        "summary": "Magazine · 30-round capacity",
+        "weight_kg": 0.12,
+        "magazine_capacity": 30,
+        "magazine_bonus": true,
+        "tag": "Bonus magazine",
+        "weight": 3,
+        "icon": "assets/icons/ammo/mag_kiparis_9x18_default.png"
+      },
+      {
+        "id": "mag_oc_9x18_default",
+        "name": "Standard 9x18 OTs-33 Pernach Magazine",
+        "summary": "Magazine · 27-round capacity",
+        "weight_kg": 0.04,
+        "magazine_capacity": 27,
+        "magazine_bonus": true,
+        "tag": "Bonus magazine",
+        "weight": 3,
+        "icon": "assets/icons/ammo/mag_oc_9x18_default.png"
+      },
+      {
+        "id": "mag_pm_9x18_default",
+        "name": "Standard 9x18 PM Magazine",
+        "summary": "Magazine · 8-round capacity",
+        "weight_kg": 0.04,
+        "magazine_capacity": 8,
+        "magazine_bonus": true,
+        "tag": "Bonus magazine",
+        "weight": 3,
+        "icon": "assets/icons/ammo/mag_pm_9x18_default.png"
+      },
+      {
+        "id": "mag_pmm_9x18_default",
+        "name": "Standard 9x18 PMM magazine",
+        "summary": "Magazine · 12-round capacity",
+        "weight_kg": 0.04,
+        "magazine_capacity": 12,
+        "magazine_bonus": true,
+        "tag": "Bonus magazine",
+        "weight": 3,
+        "icon": "assets/icons/ammo/mag_pmm_9x18_default.png"
+      },
+      {
+        "id": "mag_bizon_9x18_defalt",
+        "name": "Standard 9x18 PP-19 Magazine",
+        "summary": "Magazine · 64-round capacity",
+        "weight_kg": 0.5,
+        "magazine_capacity": 64,
+        "magazine_bonus": true,
+        "tag": "Bonus magazine",
+        "weight": 3,
+        "icon": "assets/icons/ammo/mag_bizon_9x18_defalt.png"
+      },
+      {
+        "id": "mag_beretta_9x19_default",
+        "name": "Standard 9x19 Beretta 92F Magazine",
+        "summary": "Magazine · 15-round capacity",
+        "weight_kg": 0.06,
+        "magazine_capacity": 15,
+        "magazine_bonus": true,
+        "tag": "Bonus magazine",
+        "weight": 3,
+        "icon": "assets/icons/ammo/mag_beretta_9x19_default.png"
+      },
+      {
+        "id": "mag_hpsa_9x19_default",
+        "name": "Standard 9x19 Browning Hi-Power Magazine",
+        "summary": "Magazine · 13-round capacity",
+        "weight_kg": 0.05,
+        "magazine_capacity": 13,
+        "magazine_bonus": true,
+        "tag": "Bonus magazine",
+        "weight": 3,
+        "icon": "assets/icons/ammo/mag_hpsa_9x19_default.png"
+      },
+      {
+        "id": "mag_cz75_9x19_default",
+        "name": "Standard 9x19 CZ-75 Magazine",
+        "summary": "Magazine · 16-round capacity",
+        "weight_kg": 0.07,
+        "magazine_capacity": 16,
+        "magazine_bonus": true,
+        "tag": "Bonus magazine",
+        "weight": 3,
+        "icon": "assets/icons/ammo/mag_cz75_9x19_default.png"
+      },
+      {
+        "id": "mag_glock_9x19_default",
+        "name": "Standard 9x19 Glock Magazine",
+        "summary": "Magazine · 17-round capacity",
+        "weight_kg": 0.09,
+        "magazine_capacity": 17,
+        "magazine_bonus": true,
+        "tag": "Bonus magazine",
+        "weight": 3,
+        "icon": "assets/icons/ammo/mag_glock_9x19_default.png"
+      },
+      {
+        "id": "mag_gsh18_9x19_default",
+        "name": "Standard 9x19 Gsh-18 Magazine",
+        "summary": "Magazine · 18-round capacity",
+        "weight_kg": 0.1,
+        "magazine_capacity": 18,
+        "magazine_bonus": true,
+        "tag": "Bonus magazine",
+        "weight": 3,
+        "icon": "assets/icons/ammo/mag_gsh18_9x19_default.png"
+      },
+      {
+        "id": "mag_mp443_9x19_default",
+        "name": "Standard 9x19 MP-443 Magazine",
+        "summary": "Magazine · 18-round capacity",
+        "weight_kg": 0.1,
+        "magazine_capacity": 18,
+        "magazine_bonus": true,
+        "tag": "Bonus magazine",
+        "weight": 3,
+        "icon": "assets/icons/ammo/mag_mp443_9x19_default.png"
+      },
+      {
+        "id": "mag_mp5_9x19_default",
+        "name": "Standard 9x19 MP5 Magazine",
+        "summary": "Magazine · 30-round capacity",
+        "weight_kg": 0.17,
+        "magazine_capacity": 30,
+        "magazine_bonus": true,
+        "tag": "Bonus magazine",
+        "weight": 3,
+        "icon": "assets/icons/ammo/mag_frasier_11.43x23_default.png"
+      },
+      {
+        "id": "mag_pp2000_9x19_default",
+        "name": "Standard 9x19 PP-2000 Magazine",
+        "summary": "Magazine · 30-round capacity",
+        "weight_kg": 0.15,
+        "magazine_capacity": 30,
+        "magazine_bonus": true,
+        "tag": "Bonus magazine",
+        "weight": 3,
+        "icon": "assets/icons/ammo/mag_pp2000_9x19_default.png"
+      },
+      {
+        "id": "mag_usp_9x19_default",
+        "name": "Standard 9x19 USP Magazine",
+        "summary": "Magazine · 15-round capacity",
+        "weight_kg": 0.12,
+        "magazine_capacity": 15,
+        "magazine_bonus": true,
+        "tag": "Bonus magazine",
+        "weight": 3,
+        "icon": "assets/icons/ammo/mag_usp_9x19_default.png"
+      },
+      {
+        "id": "mag_vityaz_9x19_default",
+        "name": "Standard 9x19 Vityaz-SN Magazine",
+        "summary": "Magazine · 30-round capacity",
+        "weight_kg": 0.17,
+        "magazine_capacity": 30,
+        "magazine_bonus": true,
+        "tag": "Bonus magazine",
+        "weight": 3,
+        "icon": "assets/icons/ammo/mag_vityaz_9x19_default.png"
+      },
+      {
+        "id": "mag_vz61_9x19_default",
+        "name": "Standard 9x19 vz.61 Magazine",
+        "summary": "Magazine · 20-round capacity",
+        "weight_kg": 0.13,
+        "magazine_capacity": 20,
+        "magazine_bonus": true,
+        "tag": "Bonus magazine",
+        "weight": 3,
+        "icon": "assets/icons/ammo/mag_vz61_9x19_default.png"
+      },
+      {
+        "id": "mag_walther_9x19_default",
+        "name": "Standard 9x19 Walther P99 Magazine",
+        "summary": "Magazine · 16-round capacity",
+        "weight_kg": 0.07,
+        "magazine_capacity": 16,
+        "magazine_bonus": true,
+        "tag": "Bonus magazine",
+        "weight": 3,
+        "icon": "assets/icons/ammo/mag_walther_9x19_default.png"
+      },
+      {
+        "id": "mag_vsk_9x39_default",
+        "name": "Standard 9x39 Box Magazine",
+        "summary": "Magazine · 20-round capacity",
+        "weight_kg": 0.3,
+        "magazine_capacity": 20,
+        "magazine_bonus": true,
+        "tag": "Bonus magazine",
+        "weight": 3,
+        "icon": "assets/icons/ammo/mag_vsk_9x39_default.png"
+      },
+      {
+        "id": "mag_ppsh_7.62x25_default",
+        "name": "Standard PPSh41 Drum calibre 7.62x25",
+        "summary": "Magazine · 71-round capacity",
+        "weight_kg": 0.08,
+        "magazine_capacity": 71,
+        "magazine_bonus": true,
+        "tag": "Bonus magazine",
+        "weight": 3,
+        "icon": "assets/icons/ammo/mag_ppsh_7.62x25_default.png"
+      },
+      {
+        "id": "mag_wa_7.62x51_default",
+        "name": "Standard Walther WA 2000 Magazine calibre 7.62x51",
+        "summary": "Magazine · 6-round capacity",
+        "weight_kg": 0.1,
+        "magazine_capacity": 6,
+        "magazine_bonus": true,
+        "tag": "Bonus magazine",
+        "weight": 3,
+        "icon": "assets/icons/ammo/mag_wa_7.62x51_default.png"
+      },
+      {
+        "id": "ammo_vog-25",
+        "name": "VOG-25 Grenade",
+        "icon": "assets/icons/ammo/ammo_vog-25.png"
+      },
+      {
+        "id": "ammo_vog-25_verybad",
+        "name": "VOG-25 Grenade (Very Worn)",
+        "icon": "assets/icons/ammo/ammo_vog-25_verybad.png"
+      },
+      {
+        "id": "ammo_vog-25_bad",
+        "name": "VOG-25 Grenade (Worn)",
+        "icon": "assets/icons/ammo/ammo_vog-25_bad.png"
+      },
+      {
+        "id": "ammo_vog-30",
+        "name": "VOG-30 Grenade",
+        "icon": "assets/icons/ammo/ammo_vog-30.png"
+      }
+    ],
     "artifacts": [
       {
         "id": "af_ball",

@@ -40,7 +40,7 @@ if "item_icons.json" in files:
     item_paths.update(icons.values())
 for value in sorted(item_paths):
     path = PurePosixPath(value)
-    match = re.fullmatch(r"(assets/(?:items|icons/(?:devices|weapons|junk)))/(?:[\w .-]+/)*[\w .-]+\.(png|webp)", value, re.I)
+    match = re.fullmatch(r"(assets/(?:items|icons/(?:devices|weapons|junk|ammo)))/(?:[\w .-]+/)*[\w .-]+\.(png|webp)", value, re.I)
     if not match or ".." in path.parts or path.as_posix() != value:
         raise ValueError(f"Invalid item icon path: {value!r}")
     asset_directory = WEB / match.group(1).lower()
