@@ -16,7 +16,7 @@ export const defaultLootParameters = Object.freeze({
   corpseScience: true
 });
 
-const isToolkit = item => /\btool ?kits?\b/i.test(item.name) || item.id === 'itm_gunsmith_tools';
+const isToolkit = item => /\btool ?kits?\b/i.test(item.name) || /gunsmith|drug[_ -]?(?:making|kit)/i.test(item.id + ' ' + item.name);
 const patchFactions = {
   patch_stalker: 'loner', patch_bandit: 'bandit', patch_dolg: 'duty', patch_freedom: 'freedom',
   patch_army: 'military', patch_killer: 'merc', patch_csky: 'clear_sky', patch_ecolog: 'ecologists',
@@ -100,7 +100,17 @@ export function lootSpawnDefaults(data, profile) {
   if (type === 'mutant') {
     return {[hideWeightKey]:base.mutant_parts ?? 0, mutant_parts:base.mutant_parts ?? 0, mutant_meat:base.mutant_meat ?? 0};
   }
-  const defaults = {...base};
+  const profiles = {
+    'stash-1': {junk:90, parts:65, ammo:18, food_and_drink:14, medical:14, money:12, tool:15},
+    'stash-2': {junk:8, parts:25, ammo:35, food_and_drink:28, medical:35, money:35, tool:35, device:35, weapons:20, armor:2, explosives:12, artifacts:2},
+    'stash-3': {junk:1, parts:25, ammo:35, food_and_drink:20, medical:35, money:30, tool:40, device:30, weapons:65, armor:12, artifacts:50},
+    container: {junk:100, parts:15, ammo:12, food_and_drink:12, medical:8, money:10, tool:15, device:5},
+    corpse: {junk:3, ammo:45, medical:35, food_and_drink:25, money:35, parts:20, tool:18, weapons:22, armor:3, device:8, outfit_attachments:5}
+  };
+  const defaults = profiles[profile] ? Object.fromEntries(Object.keys(base).map(key => [key, 0])) : {...base};
+  for (const [key, value] of Object.entries(profiles[profile] || {})) {
+    if ([...(data.items[key] || []), ...(data.viewer_items?.[key] || [])].some(item => !item.magazine_bonus)) defaults[key] = value;
+  }
   for (const [category, entries] of Object.entries(data.items)) {
     if (entries.length && !category.startsWith('mutant_')) defaults[category] ??= 0;
   }
@@ -112,14 +122,32 @@ export function lootWeights(data, context) {
   const modifiers = context.source_type === 'stash' && context.source_key !== 'container' ? [config.stash_tiers?.[context.stash_tier]] :
     context.source_type === 'corpse' ? [config.corpse_tiers?.[context.tier], config.ranks?.[context.rank], config.factions?.[context.faction]] : [];
   const active = modifiers.filter(m => m && typeof m === 'object');
-  const bonus = active.reduce((sum,m) => sum + (Number.isSafeInteger(m.roll_bonus) && m.roll_bonus >= 0 && m.roll_bonus <= 20 ? m.roll_bonus : 0),0);
+  let bonus = active.reduce((sum,m) => sum + (Number.isSafeInteger(m.roll_bonus) && m.roll_bonus >= 0 && m.roll_bonus <= 20 ? m.roll_bonus : 0),0);
+  if (config.ranks?.[context.rank] && context.source_type === 'corpse' && context.rank === 'experienced') bonus += 1;
+  if (config.ranks?.[context.rank] && context.source_type === 'corpse' && ['veteran', 'master'].includes(context.rank)) bonus += 1;
   const profile = lootSpawnProfile(context);
-  const defaults = lootSpawnDefaults(data, profile);
+  const defaults = (context.source_type === 'stash' && !context.stash_tier && context.source_key !== 'container') || (context.source_type === 'corpse' && !context.rank)
+    ? {...data.sources[context.source_type].category_weights, [magazineChanceKey]:(data.sources[context.source_type].ammo_bonus_chance ?? 0) * 100}
+    : lootSpawnDefaults(data, profile);
   const overrides = context.spawn_weights?.[profile];
   const configured = key => validSpawnWeight(overrides?.[key]) ? overrides[key] : defaults[key];
   const categories = Object.keys(defaults).filter(key => key !== magazineChanceKey && key !== hideWeightKey)
     .map(key => [key, active.reduce((weight, modifier) => weight * factor(modifier.category_multipliers?.[key]), configured(key))]);
-  const itemWeight = item => active.reduce((w,m)=>w*factor(m.rarity_multipliers?.[item.rarity])*factor(m.item_multipliers?.[item.id]),factor(item.weight));
+  const itemWeight = item => {
+    let weight = active.reduce((w,m)=>w*factor(m.rarity_multipliers?.[item.rarity])*factor(m.item_multipliers?.[item.id]),factor(item.weight));
+    const level = context.source_type === 'corpse' ? ({novice:1, experienced:2, veteran:3, master:4}[context.rank] || 1) :
+      context.source_type === 'stash' && context.source_key !== 'container' ? Number(context.stash_tier) || 0 : 0;
+    if (level) {
+      if (/ammo_/i.test(item.id) && !item.magazine_bonus) weight *= /verybad|very worn/i.test(item.id + item.name) ? (level === 1 ? 8 : 0.5) : /_bad|\bworn\b/i.test(item.id + item.name) ? (level === 1 ? 5 : 1) : (level === 1 ? 0.3 : level * 2);
+      if (/^(?:rubles_|money_)/.test(item.id)) {
+        const denomination = Number((item.id.match(/\d+/) || [0])[0]);
+        weight *= denomination >= 500 ? (level === 1 ? 0.1 : level * 2) : denomination >= 100 ? level * 2 : 1 / level;
+      }
+      if (isToolkit(item) && level === 1) weight *= 0.01;
+      if (item.armor_tier) weight *= Math.pow(level / 2, item.armor_tier - 1);
+    }
+    return weight;
+  };
   return {bonus,categories,itemWeight,hideWeight:configured(hideWeightKey),magazineChance:configured(magazineChanceKey) / 100};
 }
 export function generateCategoryLoot(data, context, searches, random = Math.random) {
@@ -132,8 +160,12 @@ export function generateCategoryLoot(data, context, searches, random = Math.rand
   const candidatesByCategory = new Map();
   const availableCategories = [];
   for (const [category, weight] of weights.categories) {
+    const tier = context.source_type === 'stash' && context.source_key !== 'container' ? String(context.stash_tier || '') : '';
     const candidates = (data.items[category] || []).filter(item =>
-      item.magazine_bonus == null && eligibleDrop(item, category, context));
+      item.magazine_bonus == null && eligibleDrop(item, category, context) &&
+      !(tier === '3' && (isArtifactCategory(category) || /^itm_repairkit_tier_[123]$/.test(item.id))) &&
+      !(tier === '2' && isArtifactCategory(category) && item.tier && !/Tier [12]$/i.test(item.tier)));
+    if (tier === '3' && isArtifactCategory(category)) continue;
     if (!candidates.length) continue;
     let weightedItems = candidates.map(item => [item, weights.itemWeight(item)]);
     let categoryWeight = weight;
@@ -166,6 +198,24 @@ export function generateCategoryLoot(data, context, searches, random = Math.rand
         const candidates = candidatesByCategory.get(category);
         const definition = weighted(candidates, random);
         addDrop(definition, category, definition.amount ? roll(definition.amount.min, definition.amount.max) : 1);
+      }
+    }
+  }
+  // Tier-three special rolls are independent, but respect disabled categories and toolkit settings.
+  if (context.source_type === 'stash' && context.source_key !== 'container' && String(context.stash_tier) === '3') {
+    const enabled = category => weights.categories.some(([key, value]) => key === category && value > 0);
+    for (let search = 0; search < searches; search++) {
+      const gear = ['weapons', 'armor', 'outfit'].filter(enabled).flatMap(category =>
+        (data.items[category] || []).filter(item => eligibleDrop(item, category, context)).map(item => [item, weights.itemWeight(item), category]));
+      if (gear.length) { const item = weighted(gear, random); addDrop(item, gear.find(entry => entry[0] === item)[2], 1); }
+      const artifactCategory = Object.keys(data.items).find(isArtifactCategory);
+      const artifacts = artifactCategory && enabled(artifactCategory) ? data.items[artifactCategory].filter(item => /Tier [23]$/i.test(item.tier || '')) : [];
+      if (artifacts.length && random() < 0.5) addDrop(weighted(artifacts.map(item => [item, weights.itemWeight(item)]), random), artifactCategory, 1);
+      if (enabled('tool') && (context.loot_parameters?.stashToolkits ?? defaultLootParameters.stashToolkits)) {
+        for (const [id, chance] of [['itm_repairkit_tier_3', .25], ['itm_repairkit_tier_2', .4], ['itm_repairkit_tier_1', .6]]) {
+          const item = (data.items.tool || []).find(entry => entry.id === id);
+          if (item && random() < chance) addDrop(item, 'tool', 1);
+        }
       }
     }
   }

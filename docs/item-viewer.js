@@ -3,7 +3,7 @@ import {categoryLabel, isArtifactCategory, rarityLabel, kg, validCorpseFactions}
 const gmFields = {description:'Description', cost:'Cost', stats:'Stats', buffs:'Buffs', debuffs:'Debuffs'};
 
 const isItemIcon = path => typeof path === 'string' &&
-  /^assets\/(?:items|icons\/(?:devices|weapons|junk|ammo))\/(?:[\w .-]+\/)*[\w .-]+\.(png|webp)$/i.test(path) &&
+  /^assets\/(?:items|icons\/(?:devices|weapons|junk|ammo|armor))\/(?:[\w .-]+\/)*[\w .-]+\.(png|webp)$/i.test(path) &&
   !path.split('/').some(part => part === '..' || part === '.');
 
 export function validItemIcons(mapping) {
@@ -124,7 +124,7 @@ export function initItemViewer(items, icons, feedback, artifacts = [], additions
     const details = itemElement('dl', 'item-details');
     const fields = [
       ['ID', item.id], ['Category', categoryLabel(category)], ['Rarity', item.rarity && rarityLabel(item.rarity)],
-      ['Anomaly type', item.anomaly_type], ['Tier', item.tier], ['Series', item.series],
+      ['Anomaly type', item.anomaly_type], ['Weight class', item.weight_class], ['Faction', item.faction], ['Tier', item.tier], ['Series', item.series],
       ['Weight', Number.isFinite(item.weight_kg) ? kg(item.weight_kg) : ''],
       ['Magazine capacity', Number.isSafeInteger(item.magazine_capacity) ? `${item.magazine_capacity} rounds` : ''],
       ['Amount', item.amount && (item.amount.min === item.amount.max ? item.amount.min : `${item.amount.min}–${item.amount.max}`)],

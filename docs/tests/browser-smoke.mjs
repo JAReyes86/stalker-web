@@ -633,6 +633,9 @@ try{
       const select=value=>{source.value=value;source.dispatchEvent(new Event('change',{bubbles:true}));};
       const slider=()=>get('loot-spawn-junk');
       const baseline=slider().value;
+      select('container');
+      const containerBaseline=slider().value;
+      select('stash-1');
       const profiles=[...source.options].map(option=>option.value);
       select('container');
       for (const input of document.querySelectorAll('#loot-spawn-sliders input')) {
@@ -661,13 +664,38 @@ try{
       const empty=get('loot-result').textContent.includes('No usable items recovered.') && !document.querySelector('#loot-result .drop-row');
       get('tab-settings').click();
       get('loot-spawn-reset').click();
-      const reset=slider().value===baseline;
+      const reset=slider().value===containerBaseline;
+      select('corpse');
+      const armor=get('loot-spawn-armor');
+      const armorDefault=armor.value;
+      armor.value='0'; armor.dispatchEvent(new Event('input',{bubbles:true}));
+      const armorStored=JSON.parse(localStorage.getItem('stalkerweb.loot-spawn-weights.v1')).corpse.armor===0 && armor.getAttribute('aria-valuetext')==='0 weight';
+      select('stash-2'); select('corpse');
+      const armorPersisted=get('loot-spawn-armor').value==='0';
+      get('loot-spawn-reset').click();
+      const armorReset=get('loot-spawn-armor').value===armorDefault;
       get('tab-loot').click();
-      return {profiles,readout,internal,outer,independent,skinning,stored,hiddenTier,empty,reset};
+      return {profiles,readout,internal,outer,independent,skinning,stored,hiddenTier,empty,reset,armorStored,armorPersisted,armorReset};
     })()`);
     assert.deepEqual(spawn,{profiles:['stash-1','stash-2','stash-3','container','corpse','mutant'],
       readout:'0 weight',internal:true,outer:false,independent:true,skinning:['Hides','Parts','Meat'],
-      stored:true,hiddenTier:true,empty:true,reset:true});
+      stored:true,hiddenTier:true,empty:true,reset:true,armorStored:true,armorPersisted:true,armorReset:true});
+    const armorDetails=await evaluate(`(()=>{
+      document.getElementById('tab-items').click();
+      const category=document.getElementById('item-category'), search=document.getElementById('item-search');
+      category.value='armor'; category.dispatchEvent(new Event('change'));
+      search.value='Armored Leather Jacket'; search.dispatchEvent(new Event('input'));
+      document.querySelector('#item-list .item-card').click();
+      const dialog=document.getElementById('item-dialog');
+      const text=dialog.textContent;
+      const outer=document.documentElement.scrollWidth>innerWidth || document.documentElement.scrollHeight>innerHeight;
+      document.getElementById('item-dialog-close').click();
+      category.value=''; search.value=''; category.dispatchEvent(new Event('change'));
+      document.getElementById('tab-loot').click();
+      return {text,outer};
+    })()`);
+    for (const value of ['Light Armor','BND','11%','Unknown','Ballistic / Armor Rating']) assert.ok(armorDetails.text.includes(value), value);
+    assert.equal(armorDetails.outer,false);
     await call('Emulation.clearDeviceMetricsOverride');
     // A zero roll selects the first regular category and triggers the separate
     // magazine roll for stashes and corpses. Weight boundaries are covered by the unit suite.
@@ -702,7 +730,7 @@ try{
         assert.ok(magazines.some(item=>item.magazine_bonus && item.name===result.drops[1].name));
       }
     }
-    for(const [type,ids,expected] of [['corpse',['loot-faction','loot-rank','loot-tier'],['Duty','Master','Tier 3 (Elite / Gear)']],['stash',['stash-tier'],['Tier 3 (High-Value / Secure)']]]){
+    for(const [type,ids,expected] of [['corpse',['loot-faction','loot-rank','loot-tier'],['Duty','Master','Tier 3 (Elite / Gear)']],['stash',['stash-tier'],['Tier 3 (15,000–20,000 Rub)']]]){
       const value=await evaluate(`(async()=>{document.getElementById('loot-type').value=${JSON.stringify(type)};document.getElementById('loot-type').dispatchEvent(new Event('change'));const ids=${JSON.stringify(ids)},values=${JSON.stringify(type==='corpse'?['duty','master','3']:['3'])};ids.forEach((id,i)=>document.getElementById(id).value=values[i]);document.getElementById('loot-form').dispatchEvent(new Event('submit',{cancelable:true}));let text='';Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async v=>text=v}});document.getElementById('copy-loot').click();await Promise.resolve();return {heading:document.querySelector('.report-heading').textContent,text,visible:ids.every(id=>document.getElementById(id).getClientRects().length>0),outer:document.documentElement.scrollHeight>innerHeight};})()`);
       assert.ok(value.visible);assert.equal(value.outer,false);for(const label of expected){assert.ok(value.heading.includes(label));assert.ok(value.text.includes(label));}
     }

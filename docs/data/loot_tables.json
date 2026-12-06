@@ -7728,6 +7728,4805 @@
         "name": "XM8",
         "icon": "assets/icons/weapons/wpn_xm8.png"
       }
+    ],
+    "armor": [
+      {
+        "id": "army_outfit",
+        "name": "Military Service Outfit",
+        "icon": "assets/icons/armor/army_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 1,
+        "weight_class": "Light Armor",
+        "faction": "MIL",
+        "tier": "1A",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "1.9",
+          "Radiation Protection": "0%",
+          "Rupture Protection": "16%",
+          "Impact Protection": "14%",
+          "Burn Protection": "4%",
+          "Electrical Protection": "7%",
+          "Chemical Protection": "8%",
+          "Psi Protection": "0%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "weight_kg": 3.6,
+        "corpse_factions": [
+          "military"
+        ]
+      },
+      {
+        "id": "bandit_novice_outfit",
+        "name": "Armored Leather Jacket",
+        "icon": "assets/icons/armor/bandit_novice_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 1,
+        "weight_class": "Light Armor",
+        "faction": "BND",
+        "tier": "1A",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "1.8",
+          "Radiation Protection": "0%",
+          "Rupture Protection": "13%",
+          "Impact Protection": "15%",
+          "Burn Protection": "11%",
+          "Electrical Protection": "11%",
+          "Chemical Protection": "16%",
+          "Psi Protection": "0%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "weight_kg": 3.13,
+        "corpse_factions": [
+          "bandit"
+        ]
+      },
+      {
+        "id": "bandit_novice_outfit_alt",
+        "name": "Bandit Novice Alt Suit",
+        "icon": "assets/icons/armor/bandit_novice_outfit_alt.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 1,
+        "corpse_factions": [
+          "bandit"
+        ]
+      },
+      {
+        "id": "banditmerc_outfit",
+        "name": "Banditmerc Suit",
+        "icon": "assets/icons/armor/banditmerc_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 1
+      },
+      {
+        "id": "cs_light_novice_outfit",
+        "name": "Cs Light Novice Suit",
+        "icon": "assets/icons/armor/cs_light_novice_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 1,
+        "corpse_factions": [
+          "clear_sky"
+        ]
+      },
+      {
+        "id": "cs_light_outfit",
+        "name": "Cs Light Suit",
+        "icon": "assets/icons/armor/cs_light_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 1,
+        "corpse_factions": [
+          "clear_sky"
+        ]
+      },
+      {
+        "id": "cs_novice_outfit",
+        "name": "[CS] Leather Jacket",
+        "icon": "assets/icons/armor/cs_novice_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 1,
+        "weight_class": "Light Armor",
+        "faction": "CLS",
+        "tier": "1",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "0.8",
+          "Radiation Protection": "0%",
+          "Rupture Protection": "10%",
+          "Impact Protection": "5%",
+          "Burn Protection": "10%",
+          "Electrical Protection": "8%",
+          "Chemical Protection": "12%",
+          "Psi Protection": "0%"
+        },
+        "cost": "4,000₽",
+        "sheet_armor": true,
+        "weight_kg": 1.75,
+        "corpse_factions": [
+          "clear_sky"
+        ]
+      },
+      {
+        "id": "dolg_novice_outfit",
+        "name": "[DLG] Leather Jacket",
+        "icon": "assets/icons/armor/dolg_novice_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 1,
+        "weight_class": "Light Armor",
+        "faction": "DLG",
+        "tier": "1",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "1",
+          "Radiation Protection": "0%",
+          "Rupture Protection": "10%",
+          "Impact Protection": "5%",
+          "Burn Protection": "10%",
+          "Electrical Protection": "8%",
+          "Chemical Protection": "12%",
+          "Psi Protection": "0%"
+        },
+        "cost": "4,500₽",
+        "sheet_armor": true,
+        "weight_kg": 1.75,
+        "corpse_factions": [
+          "duty"
+        ]
+      },
+      {
+        "id": "merc_fighter_outfit",
+        "name": "Merc Fighter Suit",
+        "icon": "assets/icons/armor/merc_fighter_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 1,
+        "corpse_factions": [
+          "merc"
+        ]
+      },
+      {
+        "id": "merc_scout_outfit",
+        "name": "[MRC] Leather Jacket",
+        "icon": "assets/icons/armor/merc_scout_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 1,
+        "weight_class": "Light Armor",
+        "faction": "MRC",
+        "tier": "1A",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "1.2",
+          "Radiation Protection": "0%",
+          "Rupture Protection": "10%",
+          "Impact Protection": "5%",
+          "Burn Protection": "10%",
+          "Electrical Protection": "8%",
+          "Chemical Protection": "12%",
+          "Psi Protection": "0%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "weight_kg": 2.5,
+        "corpse_factions": [
+          "merc"
+        ]
+      },
+      {
+        "id": "novice_outfit",
+        "name": "Novice Suit",
+        "icon": "assets/icons/armor/novice_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 1
+      },
+      {
+        "id": "novice_outfit_camo",
+        "name": "Camo Tourist's Jacket",
+        "icon": "assets/icons/armor/novice_outfit_camo.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 1,
+        "weight_class": "Light Armor",
+        "faction": "N/A",
+        "tier": "1",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "0.5",
+          "Radiation Protection": "0%",
+          "Rupture Protection": "10%",
+          "Impact Protection": "14%",
+          "Burn Protection": "18%",
+          "Electrical Protection": "9%",
+          "Chemical Protection": "14%",
+          "Psi Protection": "0%"
+        },
+        "cost": "4,000₽",
+        "sheet_armor": true,
+        "weight_kg": 2.4
+      },
+      {
+        "id": "novice_outfit_tourist",
+        "name": "Tourist's Jacket",
+        "icon": "assets/icons/armor/novice_outfit_tourist.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 1,
+        "weight_class": "Light Armor",
+        "faction": "N/A",
+        "tier": "1",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "0.5",
+          "Radiation Protection": "0%",
+          "Rupture Protection": "11%",
+          "Impact Protection": "14%",
+          "Burn Protection": "20%",
+          "Electrical Protection": "9%",
+          "Chemical Protection": "15%",
+          "Psi Protection": "0%"
+        },
+        "cost": "3,500₽",
+        "sheet_armor": true,
+        "weight_kg": 2.4
+      },
+      {
+        "id": "redline_novice_outfit",
+        "name": "Redline Novice Suit",
+        "icon": "assets/icons/armor/redline_novice_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 1
+      },
+      {
+        "id": "stalker_predator_outfit",
+        "name": "Predator Stalker Suit",
+        "icon": "assets/icons/armor/stalker_predator_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 1,
+        "weight_class": "Light Armor",
+        "faction": "LNR",
+        "tier": "1A",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "1.5",
+          "Radiation Protection": "0%",
+          "Rupture Protection": "14%",
+          "Impact Protection": "20%",
+          "Burn Protection": "13%",
+          "Electrical Protection": "15%",
+          "Chemical Protection": "12%",
+          "Psi Protection": "0%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "weight_kg": 1.8,
+        "corpse_factions": [
+          "loner"
+        ]
+      },
+      {
+        "id": "svoboda_novice_outfit",
+        "name": "[FRE] Leather Jacket",
+        "icon": "assets/icons/armor/svoboda_novice_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 1,
+        "weight_class": "Light Armor",
+        "faction": "FRE",
+        "tier": "1",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "1",
+          "Radiation Protection": "0%",
+          "Rupture Protection": "10%",
+          "Impact Protection": "5%",
+          "Burn Protection": "10%",
+          "Electrical Protection": "8%",
+          "Chemical Protection": "12%",
+          "Psi Protection": "0%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "weight_kg": 1.75,
+        "corpse_factions": [
+          "freedom"
+        ]
+      },
+      {
+        "id": "trenchcoat_outfit",
+        "name": "Overcoat",
+        "icon": "assets/icons/armor/trenchcoat_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 1,
+        "weight_class": "Light Armor",
+        "faction": "N/A",
+        "tier": "1A",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "1.2",
+          "Radiation Protection": "4%",
+          "Rupture Protection": "10%",
+          "Impact Protection": "14%",
+          "Burn Protection": "12%",
+          "Electrical Protection": "13%",
+          "Chemical Protection": "14%",
+          "Psi Protection": "0%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "weight_kg": 2.36
+      },
+      {
+        "id": "bandit_nbc_outfit",
+        "name": "Looted NBC Suit",
+        "icon": "assets/icons/armor/bandit_nbc_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2,
+        "weight_class": "Medium Armor",
+        "faction": "BND",
+        "tier": "2",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "2.5",
+          "Radiation Protection": "52%",
+          "Rupture Protection": "10%",
+          "Impact Protection": "14%",
+          "Burn Protection": "13%",
+          "Electrical Protection": "30%",
+          "Chemical Protection": "12%",
+          "Psi Protection": "0%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "weight_kg": 6.57,
+        "corpse_factions": [
+          "bandit"
+        ]
+      },
+      {
+        "id": "bandit_ps5_outfit",
+        "name": "Bandit Ps5 Suit",
+        "icon": "assets/icons/armor/bandit_ps5_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2,
+        "corpse_factions": [
+          "bandit"
+        ]
+      },
+      {
+        "id": "bandit_scientific_dark_outfit",
+        "name": "Bandit Scientific Dark Suit",
+        "icon": "assets/icons/armor/bandit_scientific_dark_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2,
+        "corpse_factions": [
+          "bandit"
+        ],
+        "tag": "Scientific Equipment"
+      },
+      {
+        "id": "bandit_scientific_outfit",
+        "name": "Bandit Scientific Suit",
+        "icon": "assets/icons/armor/bandit_scientific_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2,
+        "corpse_factions": [
+          "bandit"
+        ],
+        "tag": "Scientific Equipment"
+      },
+      {
+        "id": "bandit_sun_outfit",
+        "name": "Bandit Sun Suit",
+        "icon": "assets/icons/armor/bandit_sun_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2,
+        "corpse_factions": [
+          "bandit"
+        ]
+      },
+      {
+        "id": "cs_medium_outfit",
+        "name": "Cs Medium Suit",
+        "icon": "assets/icons/armor/cs_medium_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2,
+        "corpse_factions": [
+          "clear_sky"
+        ]
+      },
+      {
+        "id": "cs_nbc_outfit",
+        "name": "CS-NBC Body Armor",
+        "icon": "assets/icons/armor/cs_nbc_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2,
+        "weight_class": "Medium Armor",
+        "faction": "CLS",
+        "tier": "2",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "2.5",
+          "Radiation Protection": "52%",
+          "Rupture Protection": "10%",
+          "Impact Protection": "22%",
+          "Burn Protection": "27%",
+          "Electrical Protection": "23%",
+          "Chemical Protection": "28%",
+          "Psi Protection": "0%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "weight_kg": 7.25,
+        "corpse_factions": [
+          "clear_sky"
+        ]
+      },
+      {
+        "id": "cs_scientific_outfit",
+        "name": "Cs Scientific Suit",
+        "icon": "assets/icons/armor/cs_scientific_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2,
+        "corpse_factions": [
+          "clear_sky"
+        ],
+        "tag": "Scientific Equipment"
+      },
+      {
+        "id": "cs_scientific_outfit_good",
+        "name": "Cs Scientific Good Suit",
+        "icon": "assets/icons/armor/cs_scientific_outfit_good.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2,
+        "corpse_factions": [
+          "clear_sky"
+        ],
+        "tag": "Scientific Equipment"
+      },
+      {
+        "id": "cs_stalker_outfit",
+        "name": "Cs Stalker Suit",
+        "icon": "assets/icons/armor/cs_stalker_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2,
+        "corpse_factions": [
+          "clear_sky"
+        ]
+      },
+      {
+        "id": "dolg_outfit",
+        "name": "Dolg Suit",
+        "icon": "assets/icons/armor/dolg_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2,
+        "corpse_factions": [
+          "duty"
+        ]
+      },
+      {
+        "id": "dolg_red_outfit",
+        "name": "Dolg Red Suit",
+        "icon": "assets/icons/armor/dolg_red_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2,
+        "corpse_factions": [
+          "duty"
+        ]
+      },
+      {
+        "id": "dolg_scientific_outfit",
+        "name": "Dolg Scientific Suit",
+        "icon": "assets/icons/armor/dolg_scientific_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2,
+        "corpse_factions": [
+          "duty"
+        ],
+        "tag": "Scientific Equipment"
+      },
+      {
+        "id": "dolg_scientific_red_outfit",
+        "name": "Dolg Scientific Red Suit",
+        "icon": "assets/icons/armor/dolg_scientific_red_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2,
+        "corpse_factions": [
+          "duty"
+        ],
+        "tag": "Scientific Equipment"
+      },
+      {
+        "id": "dolg_scientific_wood_outfit",
+        "name": "Dolg Scientific Wood Suit",
+        "icon": "assets/icons/armor/dolg_scientific_wood_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2,
+        "corpse_factions": [
+          "duty"
+        ],
+        "tag": "Scientific Equipment"
+      },
+      {
+        "id": "dolg_scout_outfit",
+        "name": "Dolg Scout Suit",
+        "icon": "assets/icons/armor/dolg_scout_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2,
+        "corpse_factions": [
+          "duty"
+        ]
+      },
+      {
+        "id": "dolg_voin_outfit",
+        "name": "Dolg Voin Suit",
+        "icon": "assets/icons/armor/dolg_voin_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2,
+        "corpse_factions": [
+          "duty"
+        ]
+      },
+      {
+        "id": "ecolog_guard_outfit",
+        "name": "Ecolog Guard Suit",
+        "icon": "assets/icons/armor/ecolog_guard_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2,
+        "corpse_factions": [
+          "ecologists"
+        ],
+        "tag": "Scientific Equipment"
+      },
+      {
+        "id": "ecolog_outfit_blue",
+        "name": "Ecolog Blue Suit",
+        "icon": "assets/icons/armor/ecolog_outfit_blue.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2,
+        "corpse_factions": [
+          "ecologists"
+        ],
+        "tag": "Scientific Equipment"
+      },
+      {
+        "id": "ecolog_outfit_green",
+        "name": "Ecolog Green Suit",
+        "icon": "assets/icons/armor/ecolog_outfit_green.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2,
+        "corpse_factions": [
+          "ecologists"
+        ],
+        "tag": "Scientific Equipment"
+      },
+      {
+        "id": "ecolog_outfit_orange",
+        "name": "Ecolog Orange Suit",
+        "icon": "assets/icons/armor/ecolog_outfit_orange.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2,
+        "corpse_factions": [
+          "ecologists"
+        ],
+        "tag": "Scientific Equipment"
+      },
+      {
+        "id": "ecolog_outfit_red",
+        "name": "Ecolog Red Suit",
+        "icon": "assets/icons/armor/ecolog_outfit_red.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2,
+        "corpse_factions": [
+          "ecologists"
+        ],
+        "tag": "Scientific Equipment"
+      },
+      {
+        "id": "ecolog_outfit_white",
+        "name": "Ecolog White Suit",
+        "icon": "assets/icons/armor/ecolog_outfit_white.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2,
+        "corpse_factions": [
+          "ecologists"
+        ],
+        "tag": "Scientific Equipment"
+      },
+      {
+        "id": "ecolog_outfit_yello",
+        "name": "Ecolog Yello Suit",
+        "icon": "assets/icons/armor/ecolog_outfit_yello.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2,
+        "corpse_factions": [
+          "ecologists"
+        ],
+        "tag": "Scientific Equipment"
+      },
+      {
+        "id": "ghillie_outfit",
+        "name": "Ghillie Suit",
+        "icon": "assets/icons/armor/ghillie_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 1,
+        "weight_class": "Light Armor",
+        "faction": "N/A",
+        "tier": "1",
+        "stats": {
+          "AC": "8",
+          "Ballistic / Armor Rating": "0.2",
+          "Radiation Protection": "15%",
+          "Rupture Protection": "21%",
+          "Impact Protection": "10%",
+          "Burn Protection": "5%",
+          "Electrical Protection": "20%",
+          "Chemical Protection": "20%",
+          "Psi Protection": "2%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "weight_kg": 6.44
+      },
+      {
+        "id": "greh_armored_camo_outfit",
+        "name": "Greh Armored Camo Suit",
+        "icon": "assets/icons/armor/greh_armored_camo_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2,
+        "corpse_factions": [
+          "sin"
+        ]
+      },
+      {
+        "id": "greh_armored_outfit",
+        "name": "Greh Armored Suit",
+        "icon": "assets/icons/armor/greh_armored_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2,
+        "corpse_factions": [
+          "sin"
+        ]
+      },
+      {
+        "id": "greh_ps5_outfit",
+        "name": "Greh Ps5 Suit",
+        "icon": "assets/icons/armor/greh_ps5_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2,
+        "corpse_factions": [
+          "sin"
+        ]
+      },
+      {
+        "id": "greh_trenchcoat_outfit",
+        "name": "Greh Trenchcoat Suit",
+        "icon": "assets/icons/armor/greh_trenchcoat_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2,
+        "corpse_factions": [
+          "sin"
+        ]
+      },
+      {
+        "id": "hybrid_outfit",
+        "name": "Hybrid Suit",
+        "icon": "assets/icons/armor/hybrid_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2
+      },
+      {
+        "id": "isg_camo_outfit",
+        "name": "Isg Camo Suit",
+        "icon": "assets/icons/armor/isg_camo_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2
+      },
+      {
+        "id": "isg_lcs_camo_outfit",
+        "name": "Isg Lcs Camo Suit",
+        "icon": "assets/icons/armor/isg_lcs_camo_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2
+      },
+      {
+        "id": "isg_lcs_outfit",
+        "name": "Isg Lcs Suit",
+        "icon": "assets/icons/armor/isg_lcs_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2
+      },
+      {
+        "id": "isg_lcs_urban_outfit",
+        "name": "Isg Lcs Urban Suit",
+        "icon": "assets/icons/armor/isg_lcs_urban_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2
+      },
+      {
+        "id": "isg_outfit",
+        "name": "Isg Suit",
+        "icon": "assets/icons/armor/isg_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2
+      },
+      {
+        "id": "isg_scientific_outfit",
+        "name": "Isg Scientific Suit",
+        "icon": "assets/icons/armor/isg_scientific_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2,
+        "tag": "Scientific Equipment"
+      },
+      {
+        "id": "merc_ace_outfit",
+        "name": "Mercenary ACE Suit",
+        "icon": "assets/icons/armor/merc_ace_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 3,
+        "weight_class": "Medium Armor",
+        "faction": "MRC",
+        "tier": "3A",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "3.8",
+          "Radiation Protection": "60%",
+          "Rupture Protection": "18%",
+          "Impact Protection": "38%",
+          "Burn Protection": "58%",
+          "Electrical Protection": "65%",
+          "Chemical Protection": "75%",
+          "Psi Protection": "58%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "weight_kg": 4.4,
+        "corpse_factions": [
+          "merc"
+        ]
+      },
+      {
+        "id": "merc_combat_scientific_outfit",
+        "name": "Merc Combat Scientific Suit",
+        "icon": "assets/icons/armor/merc_combat_scientific_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2,
+        "corpse_factions": [
+          "merc"
+        ],
+        "tag": "Scientific Equipment"
+      },
+      {
+        "id": "merc_coyote_outfit",
+        "name": "Merc Coyote Suit",
+        "icon": "assets/icons/armor/merc_coyote_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2,
+        "corpse_factions": [
+          "merc"
+        ]
+      },
+      {
+        "id": "merc_jackal_outfit",
+        "name": "Merc Jackal Suit",
+        "icon": "assets/icons/armor/merc_jackal_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2,
+        "corpse_factions": [
+          "merc"
+        ]
+      },
+      {
+        "id": "merc_outfit",
+        "name": "Merc Suit",
+        "icon": "assets/icons/armor/merc_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2,
+        "corpse_factions": [
+          "merc"
+        ]
+      },
+      {
+        "id": "merc_scientific_armored_outfit",
+        "name": "Merc Scientific Armored Suit",
+        "icon": "assets/icons/armor/merc_scientific_armored_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2,
+        "corpse_factions": [
+          "merc"
+        ],
+        "tag": "Scientific Equipment"
+      },
+      {
+        "id": "merc_scientific_outfit",
+        "name": "Mercenary SEVA Suit",
+        "icon": "assets/icons/armor/merc_scientific_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 3,
+        "tag": "Scientific Equipment",
+        "weight_class": "Medium Armor",
+        "faction": "MRC",
+        "tier": "3",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "3.4",
+          "Radiation Protection": "60%",
+          "Rupture Protection": "14%",
+          "Impact Protection": "22%",
+          "Burn Protection": "12%",
+          "Electrical Protection": "50%",
+          "Chemical Protection": "50%",
+          "Psi Protection": "36%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "weight_kg": 6.3,
+        "corpse_factions": [
+          "merc"
+        ]
+      },
+      {
+        "id": "merc_sun_outfit",
+        "name": "Merc Sun Suit",
+        "icon": "assets/icons/armor/merc_sun_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2,
+        "corpse_factions": [
+          "merc"
+        ]
+      },
+      {
+        "id": "merc_sunset_outfit",
+        "name": "Merc Sunset Suit",
+        "icon": "assets/icons/armor/merc_sunset_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2,
+        "corpse_factions": [
+          "merc"
+        ]
+      },
+      {
+        "id": "merc_wolven_outfit",
+        "name": "Merc Wolven Suit",
+        "icon": "assets/icons/armor/merc_wolven_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2,
+        "corpse_factions": [
+          "merc"
+        ]
+      },
+      {
+        "id": "monolith_nbc_outfit",
+        "name": "Monolith Nbc Suit",
+        "icon": "assets/icons/armor/monolith_nbc_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2,
+        "corpse_factions": [
+          "monolith"
+        ]
+      },
+      {
+        "id": "monolith_outfit",
+        "name": "Monolith Suit",
+        "icon": "assets/icons/armor/monolith_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2,
+        "corpse_factions": [
+          "monolith"
+        ]
+      },
+      {
+        "id": "monolith_scientific_light_outfit",
+        "name": "Monolith Scientific Light Suit",
+        "icon": "assets/icons/armor/monolith_scientific_light_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2,
+        "corpse_factions": [
+          "monolith"
+        ],
+        "tag": "Scientific Equipment"
+      },
+      {
+        "id": "monolith_scientific_outfit",
+        "name": "Monolith Scientific Suit",
+        "icon": "assets/icons/armor/monolith_scientific_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2,
+        "tag": "Scientific Equipment",
+        "weight_class": "Medium Armor",
+        "faction": "MLT",
+        "tier": "2A",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "2.9",
+          "Radiation Protection": "0%",
+          "Rupture Protection": "10%",
+          "Impact Protection": "24%",
+          "Burn Protection": "13%",
+          "Electrical Protection": "45%",
+          "Chemical Protection": "44%",
+          "Psi Protection": "42%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "weight_kg": 6.0,
+        "corpse_factions": [
+          "monolith"
+        ]
+      },
+      {
+        "id": "monolith_trenchcoat_outfit",
+        "name": "Monolith Trenchcoat Suit",
+        "icon": "assets/icons/armor/monolith_trenchcoat_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2,
+        "corpse_factions": [
+          "monolith"
+        ]
+      },
+      {
+        "id": "nbc_dolg_outfit",
+        "name": "Nbc Dolg Suit",
+        "icon": "assets/icons/armor/nbc_dolg_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2
+      },
+      {
+        "id": "nbc_freedom_outfit",
+        "name": "Nbc Freedom Suit",
+        "icon": "assets/icons/armor/nbc_freedom_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2
+      },
+      {
+        "id": "nbc_merc_outfit",
+        "name": "Mercenary NBC Suit",
+        "icon": "assets/icons/armor/nbc_merc_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "weight_class": "Medium Armor",
+        "faction": "MRC",
+        "tier": "Unknown",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "2.5",
+          "Radiation Protection": "52%",
+          "Rupture Protection": "15%",
+          "Impact Protection": "42%",
+          "Burn Protection": "3%",
+          "Electrical Protection": "15%",
+          "Chemical Protection": "9%",
+          "Psi Protection": "0%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "weight_kg": 6.35,
+        "corpse_factions": [
+          "merc"
+        ]
+      },
+      {
+        "id": "nbc_outfit",
+        "name": "NBC Suit",
+        "icon": "assets/icons/armor/nbc_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2,
+        "weight_class": "Medium Armor",
+        "faction": "N/A",
+        "tier": "2",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "2.5",
+          "Radiation Protection": "52%",
+          "Rupture Protection": "13%",
+          "Impact Protection": "25%",
+          "Burn Protection": "13%",
+          "Electrical Protection": "15%",
+          "Chemical Protection": "14%",
+          "Psi Protection": "0%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "weight_kg": 6.8
+      },
+      {
+        "id": "nomad_outfit",
+        "name": "\"Nomad\" Stalker Suit",
+        "icon": "assets/icons/armor/nomad_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2,
+        "weight_class": "Medium Armor",
+        "faction": "LNR",
+        "tier": "2A",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "2.8",
+          "Radiation Protection": "37%",
+          "Rupture Protection": "23%",
+          "Impact Protection": "45%",
+          "Burn Protection": "32%",
+          "Electrical Protection": "18%",
+          "Chemical Protection": "8%",
+          "Psi Protection": "15%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "weight_kg": 2.3,
+        "corpse_factions": [
+          "loner"
+        ]
+      },
+      {
+        "id": "renegade_scientific_outfit",
+        "name": "Renegade Scientific Suit",
+        "icon": "assets/icons/armor/renegade_scientific_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2,
+        "corpse_factions": [
+          "renegade"
+        ],
+        "tag": "Scientific Equipment"
+      },
+      {
+        "id": "renegademerc_outfit",
+        "name": "Renegademerc Suit",
+        "icon": "assets/icons/armor/renegademerc_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2
+      },
+      {
+        "id": "scientific_outfit",
+        "name": "Scientific Suit",
+        "icon": "assets/icons/armor/scientific_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2,
+        "tag": "Scientific Equipment"
+      },
+      {
+        "id": "specops_bandit_outfit",
+        "name": "Specops Bandit Suit",
+        "icon": "assets/icons/armor/specops_bandit_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2
+      },
+      {
+        "id": "specops_dolg_outfit",
+        "name": "Specops Dolg Suit",
+        "icon": "assets/icons/armor/specops_dolg_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2
+      },
+      {
+        "id": "specops_merc_outfit",
+        "name": "Specops Merc Suit",
+        "icon": "assets/icons/armor/specops_merc_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2
+      },
+      {
+        "id": "specops_outfit",
+        "name": "Specops Suit",
+        "icon": "assets/icons/armor/specops_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2
+      },
+      {
+        "id": "stalker_autumn_outfit",
+        "name": "\"Autumn\" Stalker Suit",
+        "icon": "assets/icons/armor/stalker_autumn_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2,
+        "weight_class": "Medium Armor",
+        "faction": "LNR",
+        "tier": "2",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "2.3",
+          "Radiation Protection": "13%",
+          "Rupture Protection": "14%",
+          "Impact Protection": "20%",
+          "Burn Protection": "14%",
+          "Electrical Protection": "15%",
+          "Chemical Protection": "52%",
+          "Psi Protection": "0%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "weight_kg": 2.6,
+        "corpse_factions": [
+          "loner"
+        ]
+      },
+      {
+        "id": "stalker_bear_outfit",
+        "name": "\"Bear\" Stalker Suit",
+        "icon": "assets/icons/armor/stalker_bear_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2,
+        "weight_class": "Medium Armor",
+        "faction": "LNR",
+        "tier": "2",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "2.4",
+          "Radiation Protection": "13%",
+          "Rupture Protection": "14%",
+          "Impact Protection": "20%",
+          "Burn Protection": "40%",
+          "Electrical Protection": "3%",
+          "Chemical Protection": "13%",
+          "Psi Protection": "0%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "weight_kg": 3.1,
+        "corpse_factions": [
+          "loner"
+        ]
+      },
+      {
+        "id": "stalker_drought_outfit",
+        "name": "\"Drought\" Stalker Suit",
+        "icon": "assets/icons/armor/stalker_drought_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2,
+        "weight_class": "Medium Armor",
+        "faction": "LNR",
+        "tier": "2",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "2.3",
+          "Radiation Protection": "13%",
+          "Rupture Protection": "14%",
+          "Impact Protection": "20%",
+          "Burn Protection": "14%",
+          "Electrical Protection": "15%",
+          "Chemical Protection": "12%",
+          "Psi Protection": "0%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "weight_kg": 3.8,
+        "corpse_factions": [
+          "loner"
+        ]
+      },
+      {
+        "id": "stalker_graphite_outfit",
+        "name": "\"Graphite\" Stalker Suit",
+        "icon": "assets/icons/armor/stalker_graphite_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2,
+        "weight_class": "Medium Armor",
+        "faction": "LNR",
+        "tier": "2",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "2.3",
+          "Radiation Protection": "13%",
+          "Rupture Protection": "14%",
+          "Impact Protection": "20%",
+          "Burn Protection": "5%",
+          "Electrical Protection": "42%",
+          "Chemical Protection": "5%",
+          "Psi Protection": "32%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "weight_kg": 2.9,
+        "corpse_factions": [
+          "loner"
+        ]
+      },
+      {
+        "id": "stalker_outfit",
+        "name": "Stalker Suit",
+        "icon": "assets/icons/armor/stalker_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2
+      },
+      {
+        "id": "stalker_salamander_outfit",
+        "name": "\"Salamander\" Stalker Suit",
+        "icon": "assets/icons/armor/stalker_salamander_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2,
+        "weight_class": "Medium Armor",
+        "faction": "LNR",
+        "tier": "2",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "2",
+          "Radiation Protection": "37%",
+          "Rupture Protection": "14%",
+          "Impact Protection": "20%",
+          "Burn Protection": "6%",
+          "Electrical Protection": "15%",
+          "Chemical Protection": "12%",
+          "Psi Protection": "0%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "weight_kg": 3.0,
+        "corpse_factions": [
+          "loner"
+        ]
+      },
+      {
+        "id": "stalker_tigerstripe_outfit",
+        "name": "\"Tigerstripe\" Stalker Suit",
+        "icon": "assets/icons/armor/stalker_tigerstripe_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2,
+        "weight_class": "Medium Armor",
+        "faction": "LNR",
+        "tier": "2",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "2.1",
+          "Radiation Protection": "13%",
+          "Rupture Protection": "19%",
+          "Impact Protection": "26%",
+          "Burn Protection": "13%",
+          "Electrical Protection": "15%",
+          "Chemical Protection": "12%",
+          "Psi Protection": "0%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "weight_kg": 4.0,
+        "corpse_factions": [
+          "loner"
+        ]
+      },
+      {
+        "id": "svoboda_heavy_outfit",
+        "name": "Svoboda Heavy Suit",
+        "icon": "assets/icons/armor/svoboda_heavy_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2,
+        "corpse_factions": [
+          "freedom"
+        ]
+      },
+      {
+        "id": "svoboda_heavy_outfit_2",
+        "name": "Svoboda Heavy 2 Suit",
+        "icon": "assets/icons/armor/svoboda_heavy_outfit_2.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2,
+        "corpse_factions": [
+          "freedom"
+        ]
+      },
+      {
+        "id": "svoboda_light_outfit",
+        "name": "Svoboda Light Suit",
+        "icon": "assets/icons/armor/svoboda_light_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2,
+        "corpse_factions": [
+          "freedom"
+        ]
+      },
+      {
+        "id": "svoboda_scientific_outfit",
+        "name": "Svoboda Scientific Suit",
+        "icon": "assets/icons/armor/svoboda_scientific_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2,
+        "corpse_factions": [
+          "freedom"
+        ],
+        "tag": "Scientific Equipment"
+      },
+      {
+        "id": "travel_outfit",
+        "name": "Travel Suit",
+        "icon": "assets/icons/armor/travel_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2
+      },
+      {
+        "id": "trenchcoat_brown_outfit",
+        "name": "Heavy Overcoat",
+        "icon": "assets/icons/armor/trenchcoat_brown_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2,
+        "weight_class": "Medium Armor",
+        "faction": "N/A",
+        "tier": "2",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "2",
+          "Radiation Protection": "6%",
+          "Rupture Protection": "13%",
+          "Impact Protection": "16%",
+          "Burn Protection": "14%",
+          "Electrical Protection": "13%",
+          "Chemical Protection": "16%",
+          "Psi Protection": "0%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "weight_kg": 2.36
+      },
+      {
+        "id": "trenchcoat_dolg_brown_outfit",
+        "name": "Trenchcoat Dolg Brown Suit",
+        "icon": "assets/icons/armor/trenchcoat_dolg_brown_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2
+      },
+      {
+        "id": "trenchcoat_freedom_brown_outfit",
+        "name": "Trenchcoat Freedom Brown Suit",
+        "icon": "assets/icons/armor/trenchcoat_freedom_brown_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2
+      },
+      {
+        "id": "trenchcoat_green_outfit",
+        "name": "Trenchcoat Green Suit",
+        "icon": "assets/icons/armor/trenchcoat_green_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2
+      },
+      {
+        "id": "wastelander_outfit",
+        "name": "\"Wastelander\" Stalker Suit",
+        "icon": "assets/icons/armor/wastelander_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2,
+        "weight_class": "Medium Armor",
+        "faction": "LNR",
+        "tier": "2A",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "2.7",
+          "Radiation Protection": "55%",
+          "Rupture Protection": "14%",
+          "Impact Protection": "30%",
+          "Burn Protection": "35%",
+          "Electrical Protection": "33%",
+          "Chemical Protection": "20%%",
+          "Psi Protection": "44%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "weight_kg": 4.1,
+        "corpse_factions": [
+          "loner"
+        ]
+      },
+      {
+        "id": "army_nosorog_outfit",
+        "name": "Military Stalker Nosorog",
+        "icon": "assets/icons/armor/army_nosorog_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 6,
+        "weight_class": "Heavy Armor",
+        "faction": "MIL",
+        "tier": "6",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "6.2",
+          "Radiation Protection": "75%",
+          "Rupture Protection": "37%",
+          "Impact Protection": "95%",
+          "Burn Protection": "9%",
+          "Electrical Protection": "2%",
+          "Chemical Protection": "37%",
+          "Psi Protection": "37%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "weight_kg": 25.4,
+        "corpse_factions": [
+          "military"
+        ]
+      },
+      {
+        "id": "bandit_exo_outfit",
+        "name": "Heisted Exoskeleton",
+        "icon": "assets/icons/armor/bandit_exo_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 4,
+        "weight_class": "Heavy Armor",
+        "faction": "BND",
+        "tier": "4A",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "4.9",
+          "Radiation Protection": "54%",
+          "Rupture Protection": "36%",
+          "Impact Protection": "80%",
+          "Burn Protection": "35%",
+          "Electrical Protection": "15%",
+          "Chemical Protection": "7%",
+          "Psi Protection": "26%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "weight_kg": 18.5,
+        "corpse_factions": [
+          "bandit"
+        ]
+      },
+      {
+        "id": "bandit_exolight_outfit",
+        "name": "Bandit Exolight Suit",
+        "icon": "assets/icons/armor/bandit_exolight_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 3,
+        "corpse_factions": [
+          "bandit"
+        ]
+      },
+      {
+        "id": "cs_exo_outfit",
+        "name": "CS-4UZ Exoskeleton",
+        "icon": "assets/icons/armor/cs_exo_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 5,
+        "weight_class": "Heavy Armor",
+        "faction": "CLS",
+        "tier": "5",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "5",
+          "Radiation Protection": "64%",
+          "Rupture Protection": "30%",
+          "Impact Protection": "84%",
+          "Burn Protection": "7%",
+          "Electrical Protection": "28%",
+          "Chemical Protection": "16%",
+          "Psi Protection": "24%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "weight_kg": 15.8,
+        "corpse_factions": [
+          "clear_sky"
+        ]
+      },
+      {
+        "id": "cs_exolight_outfit",
+        "name": "Cs Exolight Suit",
+        "icon": "assets/icons/armor/cs_exolight_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 3,
+        "corpse_factions": [
+          "clear_sky"
+        ]
+      },
+      {
+        "id": "cs_heavy_outfit",
+        "name": "Cs Heavy Suit",
+        "icon": "assets/icons/armor/cs_heavy_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 3,
+        "corpse_factions": [
+          "clear_sky"
+        ]
+      },
+      {
+        "id": "cs_stalker_proto_exo_outfit",
+        "name": "Cs Stalker Proto Exo Suit",
+        "icon": "assets/icons/armor/cs_stalker_proto_exo_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 3,
+        "corpse_factions": [
+          "clear_sky"
+        ]
+      },
+      {
+        "id": "dolg_exo_outfit",
+        "name": "Dolg Exo Suit",
+        "icon": "assets/icons/armor/dolg_exo_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 3,
+        "corpse_factions": [
+          "duty"
+        ]
+      },
+      {
+        "id": "dolg_exolight_outfit",
+        "name": "Dolg Exolight Suit",
+        "icon": "assets/icons/armor/dolg_exolight_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 3,
+        "corpse_factions": [
+          "duty"
+        ]
+      },
+      {
+        "id": "dolg_heavy_outfit",
+        "name": "Dolg Heavy Suit",
+        "icon": "assets/icons/armor/dolg_heavy_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 3,
+        "corpse_factions": [
+          "duty"
+        ]
+      },
+      {
+        "id": "dolg_heavy_proto_exo_outfit",
+        "name": "Dolg Heavy Proto Exo Suit",
+        "icon": "assets/icons/armor/dolg_heavy_proto_exo_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 3,
+        "corpse_factions": [
+          "duty"
+        ]
+      },
+      {
+        "id": "dolg_heavy_redline_outfit",
+        "name": "Dolg Heavy Redline Suit",
+        "icon": "assets/icons/armor/dolg_heavy_redline_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 3,
+        "corpse_factions": [
+          "duty"
+        ]
+      },
+      {
+        "id": "dolg_nosorog_outfit",
+        "name": "PNG-4UZ Nosorog",
+        "icon": "assets/icons/armor/dolg_nosorog_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 6,
+        "weight_class": "Heavy Armor",
+        "faction": "DLG",
+        "tier": "6",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "6.2",
+          "Radiation Protection": "75%",
+          "Rupture Protection": "36%",
+          "Impact Protection": "95%",
+          "Burn Protection": "18%",
+          "Electrical Protection": "23%",
+          "Chemical Protection": "16%",
+          "Psi Protection": "37%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "weight_kg": 24.04,
+        "corpse_factions": [
+          "duty"
+        ]
+      },
+      {
+        "id": "dolg_pantsir_outfit",
+        "name": "Dolg Pantsir Suit",
+        "icon": "assets/icons/armor/dolg_pantsir_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 3,
+        "corpse_factions": [
+          "duty"
+        ]
+      },
+      {
+        "id": "dolg_proto_exo_outfit",
+        "name": "Dolg Proto Exo Suit",
+        "icon": "assets/icons/armor/dolg_proto_exo_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 3,
+        "corpse_factions": [
+          "duty"
+        ]
+      },
+      {
+        "id": "dolg_specops_red_outfit",
+        "name": "Dolg Specops Red Suit",
+        "icon": "assets/icons/armor/dolg_specops_red_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 3,
+        "corpse_factions": [
+          "duty"
+        ]
+      },
+      {
+        "id": "ecolog_exo_outfit",
+        "name": "Scientific Exoskeleton",
+        "icon": "assets/icons/armor/ecolog_exo_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 5,
+        "tag": "Scientific Equipment",
+        "weight_class": "Heavy Armor",
+        "faction": "ECO",
+        "tier": "5",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "5",
+          "Radiation Protection": "60%",
+          "Rupture Protection": "34%",
+          "Impact Protection": "80%",
+          "Burn Protection": "10%",
+          "Electrical Protection": "28%",
+          "Chemical Protection": "20%",
+          "Psi Protection": "24%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "weight_kg": 16.7,
+        "corpse_factions": [
+          "ecologists"
+        ]
+      },
+      {
+        "id": "ecolog_proto_exo_outfit",
+        "name": "Ecolog Proto Exo Suit",
+        "icon": "assets/icons/armor/ecolog_proto_exo_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 3,
+        "corpse_factions": [
+          "ecologists"
+        ],
+        "tag": "Scientific Equipment"
+      },
+      {
+        "id": "exo_dolg_outfit",
+        "name": "Exo Dolg Suit",
+        "icon": "assets/icons/armor/exo_dolg_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 3
+      },
+      {
+        "id": "exo_dolg_red_outfit",
+        "name": "Exo Dolg Red Suit",
+        "icon": "assets/icons/armor/exo_dolg_red_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 3
+      },
+      {
+        "id": "exo_dolg_urban_outfit",
+        "name": "Exo Dolg Urban Suit",
+        "icon": "assets/icons/armor/exo_dolg_urban_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 3
+      },
+      {
+        "id": "exo_dolg_wood_outfit",
+        "name": "Exo Dolg Wood Suit",
+        "icon": "assets/icons/armor/exo_dolg_wood_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 3
+      },
+      {
+        "id": "exo_merc_grass_outfit",
+        "name": "Mercenary Grassland Exosuit",
+        "icon": "assets/icons/armor/exo_merc_grass_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 5,
+        "weight_class": "Heavy Armor",
+        "faction": "MRC",
+        "tier": "5A",
+        "stats": {
+          "AC": "2",
+          "Ballistic / Armor Rating": "5.6",
+          "Radiation Protection": "40%",
+          "Rupture Protection": "35%",
+          "Impact Protection": "65%",
+          "Burn Protection": "2%",
+          "Electrical Protection": "2%",
+          "Chemical Protection": "2%",
+          "Psi Protection": "0%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "weight_kg": 7.89,
+        "corpse_factions": [
+          "merc"
+        ]
+      },
+      {
+        "id": "exo_merc_urban_outfit",
+        "name": "Exo Merc Urban Suit",
+        "icon": "assets/icons/armor/exo_merc_urban_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 3
+      },
+      {
+        "id": "exo_merc_wood_outfit",
+        "name": "Mercenary Woodland Exosuit",
+        "icon": "assets/icons/armor/exo_merc_wood_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 5,
+        "weight_class": "Heavy Armor",
+        "faction": "MRC",
+        "tier": "5A",
+        "stats": {
+          "AC": "3",
+          "Ballistic / Armor Rating": "5.6",
+          "Radiation Protection": "40%",
+          "Rupture Protection": "35%",
+          "Impact Protection": "70%",
+          "Burn Protection": "2%",
+          "Electrical Protection": "2%",
+          "Chemical Protection": "2%",
+          "Psi Protection": "0%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "weight_kg": 8.2,
+        "corpse_factions": [
+          "merc"
+        ]
+      },
+      {
+        "id": "exo_outfit",
+        "name": "Exo Suit",
+        "icon": "assets/icons/armor/exo_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 5
+      },
+      {
+        "id": "exo_wood_outfit",
+        "name": "Woodland Exosuit",
+        "icon": "assets/icons/armor/exo_wood_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 5,
+        "weight_class": "Heavy Armor",
+        "faction": "N/A",
+        "tier": "5",
+        "stats": {
+          "AC": "2",
+          "Ballistic / Armor Rating": "5.1",
+          "Radiation Protection": "45%",
+          "Rupture Protection": "35%",
+          "Impact Protection": "65%",
+          "Burn Protection": "2%",
+          "Electrical Protection": "2%",
+          "Chemical Protection": "2%",
+          "Psi Protection": "0%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "weight_kg": 8.0
+      },
+      {
+        "id": "exolight_outfit",
+        "name": "Exosuit",
+        "icon": "assets/icons/armor/exolight_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 5,
+        "weight_class": "Heavy Armor",
+        "faction": "N/A",
+        "tier": "5",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "5.1",
+          "Radiation Protection": "45%",
+          "Rupture Protection": "35%",
+          "Impact Protection": "65%",
+          "Burn Protection": "2%",
+          "Electrical Protection": "2%",
+          "Chemical Protection": "2%",
+          "Psi Protection": "0%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "weight_kg": 8.16
+      },
+      {
+        "id": "freedom_exo_vineleaf_outfit",
+        "name": "Freedom Exo Vineleaf Suit",
+        "icon": "assets/icons/armor/freedom_exo_vineleaf_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 3,
+        "corpse_factions": [
+          "freedom"
+        ]
+      },
+      {
+        "id": "freedom_nosorog_outfit",
+        "name": "Freedom Nosorog Suit",
+        "icon": "assets/icons/armor/freedom_nosorog_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 3,
+        "corpse_factions": [
+          "freedom"
+        ]
+      },
+      {
+        "id": "greh_exo_outfit",
+        "name": "Greh Exo Suit",
+        "icon": "assets/icons/armor/greh_exo_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 3,
+        "corpse_factions": [
+          "sin"
+        ]
+      },
+      {
+        "id": "isg_exo_outfit",
+        "name": "Isg Exo Suit",
+        "icon": "assets/icons/armor/isg_exo_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 3
+      },
+      {
+        "id": "isg_exolight_outfit",
+        "name": "Isg Exolight Suit",
+        "icon": "assets/icons/armor/isg_exolight_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 3
+      },
+      {
+        "id": "isg_nosorog_outfit",
+        "name": "Isg Nosorog Suit",
+        "icon": "assets/icons/armor/isg_nosorog_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 3
+      },
+      {
+        "id": "isg_proto_exo_outfit",
+        "name": "Isg Proto Exo Suit",
+        "icon": "assets/icons/armor/isg_proto_exo_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 3
+      },
+      {
+        "id": "light_dolg_outfit",
+        "name": "Light Dolg Suit",
+        "icon": "assets/icons/armor/light_dolg_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 3
+      },
+      {
+        "id": "light_freedom_outfit",
+        "name": "Light Freedom Suit",
+        "icon": "assets/icons/armor/light_freedom_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 3
+      },
+      {
+        "id": "light_isg_outfit",
+        "name": "Light Isg Suit",
+        "icon": "assets/icons/armor/light_isg_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 3
+      },
+      {
+        "id": "light_loner_outfit",
+        "name": "Light Loner Suit",
+        "icon": "assets/icons/armor/light_loner_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 3
+      },
+      {
+        "id": "light_merc_outfit",
+        "name": "Light Merc Suit",
+        "icon": "assets/icons/armor/light_merc_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 3
+      },
+      {
+        "id": "light_monolit_outfit",
+        "name": "Light Monolit Suit",
+        "icon": "assets/icons/armor/light_monolit_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 3
+      },
+      {
+        "id": "light_voen_outfit",
+        "name": "Light Voen Suit",
+        "icon": "assets/icons/armor/light_voen_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 3
+      },
+      {
+        "id": "merc_exo_outfit",
+        "name": "Mercenary Exoskeleton",
+        "icon": "assets/icons/armor/merc_exo_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 5,
+        "weight_class": "Heavy Armor",
+        "faction": "MRC",
+        "tier": "5A",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "5.7",
+          "Radiation Protection": "57%",
+          "Rupture Protection": "42%",
+          "Impact Protection": "85%",
+          "Burn Protection": "5%",
+          "Electrical Protection": "48%",
+          "Chemical Protection": "20%",
+          "Psi Protection": "24%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "weight_kg": 18.1,
+        "corpse_factions": [
+          "merc"
+        ]
+      },
+      {
+        "id": "merc_exolight_outfit",
+        "name": "Merc Exolight Suit",
+        "icon": "assets/icons/armor/merc_exolight_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 3,
+        "corpse_factions": [
+          "merc"
+        ]
+      },
+      {
+        "id": "merc_nighthunter_outfit",
+        "name": "Merc Nighthunter Suit",
+        "icon": "assets/icons/armor/merc_nighthunter_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 3,
+        "corpse_factions": [
+          "merc"
+        ]
+      },
+      {
+        "id": "merc_nosorog_outfit",
+        "name": "Mercenary Nosorog",
+        "icon": "assets/icons/armor/merc_nosorog_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 6,
+        "weight_class": "Heavy Armor",
+        "faction": "MRC",
+        "tier": "6",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "6.2",
+          "Radiation Protection": "75%",
+          "Rupture Protection": "41%",
+          "Impact Protection": "95%",
+          "Burn Protection": "5%",
+          "Electrical Protection": "48%",
+          "Chemical Protection": "20%",
+          "Psi Protection": "37%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "weight_kg": 11.22,
+        "corpse_factions": [
+          "merc"
+        ]
+      },
+      {
+        "id": "military_bandit_outfit",
+        "name": "Military Bandit Suit",
+        "icon": "assets/icons/armor/military_bandit_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 3,
+        "corpse_factions": [
+          "military"
+        ]
+      },
+      {
+        "id": "military_exo_outfit",
+        "name": "Military Stalker Exoskeleton",
+        "icon": "assets/icons/armor/military_exo_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 5,
+        "weight_class": "Heavy Armor",
+        "faction": "MIL",
+        "tier": "5A",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "5.8",
+          "Radiation Protection": "53%",
+          "Rupture Protection": "42%",
+          "Impact Protection": "83%",
+          "Burn Protection": "5%",
+          "Electrical Protection": "2%",
+          "Chemical Protection": "37%",
+          "Psi Protection": "32%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "weight_kg": 19.9,
+        "corpse_factions": [
+          "military"
+        ]
+      },
+      {
+        "id": "military_exolight_outfit",
+        "name": "Military Exolight Suit",
+        "icon": "assets/icons/armor/military_exolight_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 3,
+        "corpse_factions": [
+          "military"
+        ]
+      },
+      {
+        "id": "military_freedom_outfit",
+        "name": "Military Freedom Suit",
+        "icon": "assets/icons/armor/military_freedom_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 3,
+        "corpse_factions": [
+          "military"
+        ]
+      },
+      {
+        "id": "military_merc_outfit",
+        "name": "Military Merc Suit",
+        "icon": "assets/icons/armor/military_merc_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 3,
+        "corpse_factions": [
+          "military"
+        ]
+      },
+      {
+        "id": "military_monolit_outfit",
+        "name": "Military Monolit Suit",
+        "icon": "assets/icons/armor/military_monolit_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 3,
+        "corpse_factions": [
+          "military"
+        ]
+      },
+      {
+        "id": "military_outfit",
+        "name": "Military Suit",
+        "icon": "assets/icons/armor/military_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 3,
+        "corpse_factions": [
+          "military"
+        ]
+      },
+      {
+        "id": "military_proto_exo_outfit",
+        "name": "Military Proto Exo Suit",
+        "icon": "assets/icons/armor/military_proto_exo_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 3,
+        "corpse_factions": [
+          "military"
+        ]
+      },
+      {
+        "id": "military_sky_outfit",
+        "name": "Military Sky Suit",
+        "icon": "assets/icons/armor/military_sky_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 3,
+        "corpse_factions": [
+          "military"
+        ]
+      },
+      {
+        "id": "monolith_exo_outfit",
+        "name": "Monolith Exo Suit",
+        "icon": "assets/icons/armor/monolith_exo_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 3,
+        "corpse_factions": [
+          "monolith"
+        ]
+      },
+      {
+        "id": "monolith_exolight_outfit",
+        "name": "Monolith Exolight Suit",
+        "icon": "assets/icons/armor/monolith_exolight_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 3,
+        "corpse_factions": [
+          "monolith"
+        ]
+      },
+      {
+        "id": "monolith_nosorog_outfit",
+        "name": "Monolith Nosorog Suit",
+        "icon": "assets/icons/armor/monolith_nosorog_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 3,
+        "corpse_factions": [
+          "monolith"
+        ]
+      },
+      {
+        "id": "monolith_proto_exo_outfit",
+        "name": "Monolith Proto Exo Suit",
+        "icon": "assets/icons/armor/monolith_proto_exo_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 3,
+        "corpse_factions": [
+          "monolith"
+        ]
+      },
+      {
+        "id": "renegade_exo_outfit",
+        "name": "Renegade Exo Suit",
+        "icon": "assets/icons/armor/renegade_exo_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 3,
+        "corpse_factions": [
+          "renegade"
+        ]
+      },
+      {
+        "id": "stalker_proto_exo_outfit",
+        "name": "Stalker Proto Exo Suit",
+        "icon": "assets/icons/armor/stalker_proto_exo_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 3
+      },
+      {
+        "id": "svoboda_exo_outfit",
+        "name": "Svoboda Exo Suit",
+        "icon": "assets/icons/armor/svoboda_exo_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 3,
+        "corpse_factions": [
+          "freedom"
+        ]
+      },
+      {
+        "id": "svoboda_exolight_outfit",
+        "name": "Svoboda Exolight Suit",
+        "icon": "assets/icons/armor/svoboda_exolight_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 3,
+        "corpse_factions": [
+          "freedom"
+        ]
+      },
+      {
+        "id": "svoboda_light_proto_exo_outfit",
+        "name": "Svoboda Light Proto Exo Suit",
+        "icon": "assets/icons/armor/svoboda_light_proto_exo_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 3,
+        "corpse_factions": [
+          "freedom"
+        ]
+      },
+      {
+        "id": "sheet_armor_4",
+        "rarity": "rare",
+        "weight": 1,
+        "sheet_armor_created": true,
+        "name": "Leather Jacket",
+        "weight_class": "Light Armor",
+        "faction": "N/A",
+        "tier": "1",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "0.4",
+          "Radiation Protection": "0%",
+          "Rupture Protection": "10%",
+          "Impact Protection": "5%",
+          "Burn Protection": "10%",
+          "Electrical Protection": "8%",
+          "Chemical Protection": "12%",
+          "Psi Protection": "0%"
+        },
+        "cost": "3,000₽",
+        "sheet_armor": true,
+        "weight_kg": 1.75,
+        "armor_tier": 1
+      },
+      {
+        "id": "sheet_armor_7",
+        "rarity": "rare",
+        "weight": 1,
+        "sheet_armor_created": true,
+        "name": "Firearm Enthusiast's Jacket",
+        "weight_class": "Light Armor",
+        "faction": "N/A",
+        "tier": "1",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "0.8",
+          "Radiation Protection": "0%",
+          "Rupture Protection": "10%",
+          "Impact Protection": "14%",
+          "Burn Protection": "11%",
+          "Electrical Protection": "9%",
+          "Chemical Protection": "14%",
+          "Psi Protection": "0%"
+        },
+        "cost": "4,500₽",
+        "sheet_armor": true,
+        "weight_kg": 1.8,
+        "armor_tier": 1
+      },
+      {
+        "id": "sheet_armor_13",
+        "rarity": "rare",
+        "weight": 1,
+        "sheet_armor_created": true,
+        "name": "[MLT] Leather Jacket",
+        "weight_class": "Light Armor",
+        "faction": "MLT",
+        "tier": "1A",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "1.2",
+          "Radiation Protection": "0%",
+          "Rupture Protection": "10%",
+          "Impact Protection": "5%",
+          "Burn Protection": "10%",
+          "Electrical Protection": "8%",
+          "Chemical Protection": "12%",
+          "Psi Protection": "0%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "weight_kg": 2.5,
+        "armor_tier": 1,
+        "corpse_factions": [
+          "monolith"
+        ]
+      },
+      {
+        "id": "sheet_armor_14",
+        "rarity": "rare",
+        "weight": 1,
+        "sheet_armor_created": true,
+        "name": "CS-1",
+        "weight_class": "Light Armor",
+        "faction": "CLS",
+        "tier": "1A",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "1.3",
+          "Radiation Protection": "5%",
+          "Rupture Protection": "15%",
+          "Impact Protection": "16%",
+          "Burn Protection": "13%",
+          "Electrical Protection": "18%",
+          "Chemical Protection": "15%",
+          "Psi Protection": "0%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "weight_kg": 2.4,
+        "armor_tier": 1,
+        "corpse_factions": [
+          "clear_sky"
+        ]
+      },
+      {
+        "id": "sheet_armor_15",
+        "rarity": "rare",
+        "weight": 1,
+        "sheet_armor_created": true,
+        "name": "CS-2a",
+        "weight_class": "Light Armor",
+        "faction": "CLS",
+        "tier": "1A",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "1.4",
+          "Radiation Protection": "7%",
+          "Rupture Protection": "10%",
+          "Impact Protection": "20%",
+          "Burn Protection": "9%",
+          "Electrical Protection": "17%",
+          "Chemical Protection": "16%",
+          "Psi Protection": "0%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "weight_kg": 3.6,
+        "armor_tier": 1,
+        "corpse_factions": [
+          "clear_sky"
+        ]
+      },
+      {
+        "id": "sheet_armor_18",
+        "rarity": "rare",
+        "weight": 1,
+        "sheet_armor_created": true,
+        "name": "Mercenary LC-S Suit",
+        "weight_class": "Light Armor",
+        "faction": "MRC",
+        "tier": "1A",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "1.8",
+          "Radiation Protection": "12%",
+          "Rupture Protection": "7%",
+          "Impact Protection": "15%",
+          "Burn Protection": "4%",
+          "Electrical Protection": "25%",
+          "Chemical Protection": "16%",
+          "Psi Protection": "0%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "weight_kg": 1.8,
+        "armor_tier": 1,
+        "corpse_factions": [
+          "merc"
+        ]
+      },
+      {
+        "id": "sheet_armor_19",
+        "rarity": "rare",
+        "weight": 1,
+        "sheet_armor_created": true,
+        "name": "Mercenary LC-F Suit",
+        "weight_class": "Light Armor",
+        "faction": "MRC",
+        "tier": "1A",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "1.8",
+          "Radiation Protection": "8%",
+          "Rupture Protection": "10%",
+          "Impact Protection": "20%",
+          "Burn Protection": "11%",
+          "Electrical Protection": "6%",
+          "Chemical Protection": "5%",
+          "Psi Protection": "0%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "weight_kg": 2.7,
+        "armor_tier": 1,
+        "corpse_factions": [
+          "merc"
+        ]
+      },
+      {
+        "id": "sheet_armor_21",
+        "rarity": "rare",
+        "weight": 1,
+        "sheet_armor_created": true,
+        "name": "Fenced LC Suit",
+        "weight_class": "Light Armor",
+        "faction": "BND",
+        "tier": "2",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "2.5",
+          "Radiation Protection": "4%",
+          "Rupture Protection": "7%",
+          "Impact Protection": "15%",
+          "Burn Protection": "2%",
+          "Electrical Protection": "7%",
+          "Chemical Protection": "5%",
+          "Psi Protection": "0%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "weight_kg": 3.6,
+        "armor_tier": 2,
+        "corpse_factions": [
+          "bandit"
+        ]
+      },
+      {
+        "id": "sheet_armor_26",
+        "rarity": "rare",
+        "weight": 1,
+        "sheet_armor_created": true,
+        "name": "SSP-99 \"Ecologist\"",
+        "weight_class": "Medium Armor",
+        "faction": "ECO",
+        "tier": "2",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "2",
+          "Radiation Protection": "64%",
+          "Rupture Protection": "8%",
+          "Impact Protection": "5%",
+          "Burn Protection": "75%",
+          "Electrical Protection": "65%",
+          "Chemical Protection": "54%",
+          "Psi Protection": "54%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "weight_kg": 6.9,
+        "armor_tier": 2,
+        "corpse_factions": [
+          "ecologists"
+        ],
+        "tag": "Scientific Equipment"
+      },
+      {
+        "id": "sheet_armor_28",
+        "rarity": "rare",
+        "weight": 1,
+        "sheet_armor_created": true,
+        "name": "\"Voyager\" Stalker Suit",
+        "weight_class": "Medium Armor",
+        "faction": "LNR",
+        "tier": "2",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "2.2",
+          "Radiation Protection": "46%",
+          "Rupture Protection": "28%%",
+          "Impact Protection": "20%",
+          "Burn Protection": "30%",
+          "Electrical Protection": "19%",
+          "Chemical Protection": "48%%",
+          "Psi Protection": "13%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "weight_kg": 2.9,
+        "armor_tier": 2,
+        "corpse_factions": [
+          "loner"
+        ]
+      },
+      {
+        "id": "sheet_armor_32",
+        "rarity": "rare",
+        "weight": 1,
+        "sheet_armor_created": true,
+        "name": "\"Sunrise\" Stalker Suit",
+        "weight_class": "Medium Armor",
+        "faction": "LNR",
+        "tier": "2",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "2.4",
+          "Radiation Protection": "13%",
+          "Rupture Protection": "14%",
+          "Impact Protection": "20%",
+          "Burn Protection": "13%",
+          "Electrical Protection": "15%",
+          "Chemical Protection": "12%",
+          "Psi Protection": "0%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "weight_kg": 2.8,
+        "armor_tier": 2,
+        "corpse_factions": [
+          "loner"
+        ]
+      },
+      {
+        "id": "sheet_armor_34",
+        "rarity": "rare",
+        "weight": 1,
+        "sheet_armor_created": true,
+        "name": "SSP-99M Suit",
+        "weight_class": "Medium Armor",
+        "faction": "ECO",
+        "tier": "2",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "2.4",
+          "Radiation Protection": "75%",
+          "Rupture Protection": "11%",
+          "Impact Protection": "27%",
+          "Burn Protection": "67%",
+          "Electrical Protection": "65%",
+          "Chemical Protection": "88%",
+          "Psi Protection": "54%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "weight_kg": 7.3,
+        "armor_tier": 2,
+        "corpse_factions": [
+          "ecologists"
+        ],
+        "tag": "Scientific Equipment"
+      },
+      {
+        "id": "sheet_armor_35",
+        "rarity": "rare",
+        "weight": 1,
+        "sheet_armor_created": true,
+        "name": "CS-3c Body Armor",
+        "weight_class": "Medium Armor",
+        "faction": "CLS",
+        "tier": "2",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "2.4",
+          "Radiation Protection": "13%",
+          "Rupture Protection": "10%",
+          "Impact Protection": "22%",
+          "Burn Protection": "27%",
+          "Electrical Protection": "23%",
+          "Chemical Protection": "28%",
+          "Psi Protection": "0%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "weight_kg": 3.17,
+        "armor_tier": 2,
+        "corpse_factions": [
+          "clear_sky"
+        ]
+      },
+      {
+        "id": "sheet_armor_36",
+        "rarity": "rare",
+        "weight": 1,
+        "sheet_armor_created": true,
+        "name": "Wind Of Freedom",
+        "weight_class": "Medium Armor",
+        "faction": "FRE",
+        "tier": "2",
+        "stats": {
+          "AC": "2",
+          "Ballistic / Armor Rating": "2.5",
+          "Radiation Protection": "10%",
+          "Rupture Protection": "15%",
+          "Impact Protection": "21%",
+          "Burn Protection": "8%",
+          "Electrical Protection": "5%",
+          "Chemical Protection": "48%",
+          "Psi Protection": "0%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "weight_kg": 4.5,
+        "armor_tier": 2,
+        "corpse_factions": [
+          "freedom"
+        ]
+      },
+      {
+        "id": "sheet_armor_40",
+        "rarity": "rare",
+        "weight": 1,
+        "sheet_armor_created": true,
+        "name": "PS5-NBC Enrionmental Protection",
+        "weight_class": "Medium Armor",
+        "faction": "DLG",
+        "tier": "2",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "2.5",
+          "Radiation Protection": "52%",
+          "Rupture Protection": "15%",
+          "Impact Protection": "40%",
+          "Burn Protection": "8%",
+          "Electrical Protection": "13%",
+          "Chemical Protection": "9%",
+          "Psi Protection": "0%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "weight_kg": 5.44,
+        "armor_tier": 2,
+        "corpse_factions": [
+          "duty"
+        ]
+      },
+      {
+        "id": "sheet_armor_41",
+        "rarity": "rare",
+        "weight": 1,
+        "sheet_armor_created": true,
+        "name": "Keeper of Freedom",
+        "weight_class": "Medium Armor",
+        "faction": "FRE",
+        "tier": "2",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "2.5",
+          "Radiation Protection": "52%",
+          "Rupture Protection": "15%",
+          "Impact Protection": "21%",
+          "Burn Protection": "8%",
+          "Electrical Protection": "5%",
+          "Chemical Protection": "48%",
+          "Psi Protection": "0%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "weight_kg": 4.5,
+        "armor_tier": 2,
+        "corpse_factions": [
+          "freedom"
+        ]
+      },
+      {
+        "id": "sheet_armor_43",
+        "rarity": "rare",
+        "weight": 1,
+        "sheet_armor_created": true,
+        "name": "\"Sunset\" Tactical Suit",
+        "weight_class": "Medium Armor",
+        "faction": "BND",
+        "tier": "2",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "2.5",
+          "Radiation Protection": "10%",
+          "Rupture Protection": "10%",
+          "Impact Protection": "14%",
+          "Burn Protection": "12%",
+          "Electrical Protection": "30%",
+          "Chemical Protection": "12%",
+          "Psi Protection": "0%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "weight_kg": 7.2,
+        "armor_tier": 2,
+        "corpse_factions": [
+          "bandit"
+        ]
+      },
+      {
+        "id": "sheet_armor_44",
+        "rarity": "rare",
+        "weight": 1,
+        "sheet_armor_created": true,
+        "name": "CS-2b Body Armor",
+        "weight_class": "Medium Armor",
+        "faction": "CLS",
+        "tier": "3",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "2.5",
+          "Radiation Protection": "9%",
+          "Rupture Protection": "10%",
+          "Impact Protection": "18%",
+          "Burn Protection": "9%",
+          "Electrical Protection": "23%",
+          "Chemical Protection": "16%",
+          "Psi Protection": "0%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "weight_kg": 3.62,
+        "armor_tier": 3,
+        "corpse_factions": [
+          "clear_sky"
+        ]
+      },
+      {
+        "id": "sheet_armor_46",
+        "rarity": "rare",
+        "weight": 1,
+        "sheet_armor_created": true,
+        "name": "Sentinel Of Freedom",
+        "weight_class": "Medium Armor",
+        "faction": "FRE",
+        "tier": "2A",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "2.7",
+          "Radiation Protection": "11%",
+          "Rupture Protection": "12%",
+          "Impact Protection": "30%",
+          "Burn Protection": "11%",
+          "Electrical Protection": "12%",
+          "Chemical Protection": "16%",
+          "Psi Protection": "0%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "weight_kg": 5.3,
+        "armor_tier": 2,
+        "corpse_factions": [
+          "freedom"
+        ]
+      },
+      {
+        "id": "sheet_armor_48",
+        "rarity": "rare",
+        "weight": 1,
+        "sheet_armor_created": true,
+        "name": "\"Twilight\" Tactical Suit",
+        "weight_class": "Medium Armor",
+        "faction": "MRC",
+        "tier": "2A",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "2.8",
+          "Radiation Protection": "13%",
+          "Rupture Protection": "15%",
+          "Impact Protection": "24%",
+          "Burn Protection": "18%",
+          "Electrical Protection": "24%",
+          "Chemical Protection": "16%",
+          "Psi Protection": "0%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "weight_kg": 5.4,
+        "armor_tier": 2,
+        "corpse_factions": [
+          "merc"
+        ]
+      },
+      {
+        "id": "sheet_armor_50",
+        "rarity": "rare",
+        "weight": 1,
+        "sheet_armor_created": true,
+        "name": "CS-3a Body Armor",
+        "weight_class": "Medium Armor",
+        "faction": "CLS",
+        "tier": "2A",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "2.9",
+          "Radiation Protection": "13%",
+          "Rupture Protection": "10%",
+          "Impact Protection": "22%",
+          "Burn Protection": "27%",
+          "Electrical Protection": "23%",
+          "Chemical Protection": "28%",
+          "Psi Protection": "0%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "weight_kg": 5.4,
+        "armor_tier": 2,
+        "corpse_factions": [
+          "clear_sky"
+        ]
+      },
+      {
+        "id": "sheet_armor_51",
+        "rarity": "rare",
+        "weight": 1,
+        "sheet_armor_created": true,
+        "name": "Watchman Of Freedom",
+        "weight_class": "Medium Armor",
+        "faction": "FRE",
+        "tier": "3",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "3",
+          "Radiation Protection": "53%",
+          "Rupture Protection": "16%",
+          "Impact Protection": "31%",
+          "Burn Protection": "13%",
+          "Electrical Protection": "45%",
+          "Chemical Protection": "48%",
+          "Psi Protection": "46%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "weight_kg": 5.4,
+        "armor_tier": 3,
+        "corpse_factions": [
+          "freedom"
+        ]
+      },
+      {
+        "id": "sheet_armor_52",
+        "rarity": "rare",
+        "weight": 1,
+        "sheet_armor_created": true,
+        "name": "Guardian Of Freedom",
+        "weight_class": "Medium Armor",
+        "faction": "FRE",
+        "tier": "3",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "3",
+          "Radiation Protection": "10%",
+          "Rupture Protection": "30%",
+          "Impact Protection": "45%",
+          "Burn Protection": "12%",
+          "Electrical Protection": "14%",
+          "Chemical Protection": "16%",
+          "Psi Protection": "0%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "weight_kg": 7.25,
+        "armor_tier": 3,
+        "corpse_factions": [
+          "freedom"
+        ]
+      },
+      {
+        "id": "sheet_armor_53",
+        "rarity": "rare",
+        "weight": 1,
+        "sheet_armor_created": true,
+        "name": "Monolith X-18 Suit",
+        "weight_class": "Medium Armor",
+        "faction": "MLT",
+        "tier": "3",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "3",
+          "Radiation Protection": "20%",
+          "Rupture Protection": "9%",
+          "Impact Protection": "18%",
+          "Burn Protection": "4%",
+          "Electrical Protection": "5%",
+          "Chemical Protection": "16%",
+          "Psi Protection": "0%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "weight_kg": 3.7,
+        "armor_tier": 3,
+        "corpse_factions": [
+          "monolith"
+        ]
+      },
+      {
+        "id": "sheet_armor_54",
+        "rarity": "rare",
+        "weight": 1,
+        "sheet_armor_created": true,
+        "name": "Mercnary STS-W Suit",
+        "weight_class": "Medium Armor",
+        "faction": "MRC",
+        "tier": "3",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "3",
+          "Radiation Protection": "32%",
+          "Rupture Protection": "11%",
+          "Impact Protection": "26%",
+          "Burn Protection": "32%",
+          "Electrical Protection": "15%",
+          "Chemical Protection": "32%",
+          "Psi Protection": "0%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "weight_kg": 2.8,
+        "armor_tier": 3,
+        "corpse_factions": [
+          "merc"
+        ]
+      },
+      {
+        "id": "sheet_armor_55",
+        "rarity": "rare",
+        "weight": 1,
+        "sheet_armor_created": true,
+        "name": "SSP-99 \"Topaz\"",
+        "weight_class": "Medium Armor",
+        "faction": "ECO",
+        "tier": "3",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "3",
+          "Radiation Protection": "91%",
+          "Rupture Protection": "8%",
+          "Impact Protection": "5%",
+          "Burn Protection": "49%",
+          "Electrical Protection": "60%",
+          "Chemical Protection": "75%",
+          "Psi Protection": "54%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "weight_kg": 6.8,
+        "armor_tier": 3,
+        "corpse_factions": [
+          "ecologists"
+        ],
+        "tag": "Scientific Equipment"
+      },
+      {
+        "id": "sheet_armor_56",
+        "rarity": "rare",
+        "weight": 1,
+        "sheet_armor_created": true,
+        "name": "SSP-99 \"Diamond\"",
+        "weight_class": "Medium Armor",
+        "faction": "ECO",
+        "tier": "3",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "3",
+          "Radiation Protection": "64%",
+          "Rupture Protection": "8%",
+          "Impact Protection": "5%",
+          "Burn Protection": "58%",
+          "Electrical Protection": "88%",
+          "Chemical Protection": "54%",
+          "Psi Protection": "75%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "weight_kg": 7.0,
+        "armor_tier": 3,
+        "corpse_factions": [
+          "ecologists"
+        ],
+        "tag": "Scientific Equipment"
+      },
+      {
+        "id": "sheet_armor_57",
+        "rarity": "rare",
+        "weight": 1,
+        "sheet_armor_created": true,
+        "name": "SSP-99 \"Ruby\"",
+        "weight_class": "Medium Armor",
+        "faction": "ECO",
+        "tier": "3",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "3",
+          "Radiation Protection": "64%",
+          "Rupture Protection": "19%",
+          "Impact Protection": "30%",
+          "Burn Protection": "87%",
+          "Electrical Protection": "50%",
+          "Chemical Protection": "54%",
+          "Psi Protection": "54%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "weight_kg": 8.2,
+        "armor_tier": 3,
+        "corpse_factions": [
+          "ecologists"
+        ],
+        "tag": "Scientific Equipment"
+      },
+      {
+        "id": "sheet_armor_58",
+        "rarity": "rare",
+        "weight": 1,
+        "sheet_armor_created": true,
+        "name": "SSP-99 \"Sapphire\"",
+        "weight_class": "Medium Armor",
+        "faction": "ECO",
+        "tier": "3",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "3",
+          "Radiation Protection": "71%",
+          "Rupture Protection": "12%",
+          "Impact Protection": "30%",
+          "Burn Protection": "58%",
+          "Electrical Protection": "75%",
+          "Chemical Protection": "54%",
+          "Psi Protection": "88%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "weight_kg": 7.49,
+        "armor_tier": 3,
+        "corpse_factions": [
+          "ecologists"
+        ],
+        "tag": "Scientific Equipment"
+      },
+      {
+        "id": "sheet_armor_59",
+        "rarity": "rare",
+        "weight": 1,
+        "sheet_armor_created": true,
+        "name": "Patchwork Closed Cycle Suit",
+        "weight_class": "Medium Armor",
+        "faction": "BND",
+        "tier": "3",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "3",
+          "Radiation Protection": "57%",
+          "Rupture Protection": "7%",
+          "Impact Protection": "20%",
+          "Burn Protection": "18%",
+          "Electrical Protection": "44%",
+          "Chemical Protection": "52%",
+          "Psi Protection": "40%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "weight_kg": 4.1,
+        "armor_tier": 3,
+        "corpse_factions": [
+          "bandit"
+        ]
+      },
+      {
+        "id": "sheet_armor_60",
+        "rarity": "rare",
+        "weight": 1,
+        "sheet_armor_created": true,
+        "name": "Looted SEVA Suit",
+        "weight_class": "Medium Armor",
+        "faction": "BND",
+        "tier": "3",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "3",
+          "Radiation Protection": "50%",
+          "Rupture Protection": "17%",
+          "Impact Protection": "33%",
+          "Burn Protection": "55%%",
+          "Electrical Protection": "12%",
+          "Chemical Protection": "52%",
+          "Psi Protection": "40%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "weight_kg": 6.8,
+        "armor_tier": 3,
+        "corpse_factions": [
+          "bandit"
+        ]
+      },
+      {
+        "id": "sheet_armor_61",
+        "rarity": "rare",
+        "weight": 1,
+        "sheet_armor_created": true,
+        "name": "Monolith Patchwork Suit",
+        "weight_class": "Medium Armor",
+        "faction": "MLT",
+        "tier": "3",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "3.1",
+          "Radiation Protection": "57%",
+          "Rupture Protection": "5%",
+          "Impact Protection": "20%",
+          "Burn Protection": "44%",
+          "Electrical Protection": "18%",
+          "Chemical Protection": "56%%",
+          "Psi Protection": "40%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "weight_kg": 4.21,
+        "armor_tier": 3,
+        "corpse_factions": [
+          "monolith"
+        ]
+      },
+      {
+        "id": "sheet_armor_62",
+        "rarity": "rare",
+        "weight": 1,
+        "sheet_armor_created": true,
+        "name": "Mercenary LCz Suit",
+        "weight_class": "Medium Armor",
+        "faction": "MRC",
+        "tier": "3",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "3.2",
+          "Radiation Protection": "12%",
+          "Rupture Protection": "19%",
+          "Impact Protection": "50%",
+          "Burn Protection": "12%",
+          "Electrical Protection": "12%",
+          "Chemical Protection": "11%",
+          "Psi Protection": "0%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "weight_kg": 4.9,
+        "armor_tier": 3,
+        "corpse_factions": [
+          "merc"
+        ]
+      },
+      {
+        "id": "sheet_armor_63",
+        "rarity": "rare",
+        "weight": 1,
+        "sheet_armor_created": true,
+        "name": "Mercenary LTS-J Suit",
+        "weight_class": "Medium Armor",
+        "faction": "MRC",
+        "tier": "3",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "3.2",
+          "Radiation Protection": "14%",
+          "Rupture Protection": "10%",
+          "Impact Protection": "35%",
+          "Burn Protection": "3%",
+          "Electrical Protection": "16%",
+          "Chemical Protection": "12%",
+          "Psi Protection": "0%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "weight_kg": 3.1,
+        "armor_tier": 3,
+        "corpse_factions": [
+          "merc"
+        ]
+      },
+      {
+        "id": "sheet_armor_64",
+        "rarity": "rare",
+        "weight": 1,
+        "sheet_armor_created": true,
+        "name": "Mercenary MTS-C Suit",
+        "weight_class": "Medium Armor",
+        "faction": "MRC",
+        "tier": "3",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "3.2",
+          "Radiation Protection": "14%",
+          "Rupture Protection": "14%",
+          "Impact Protection": "35%",
+          "Burn Protection": "3%",
+          "Electrical Protection": "16%",
+          "Chemical Protection": "12%",
+          "Psi Protection": "0%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "weight_kg": 5.4,
+        "armor_tier": 3,
+        "corpse_factions": [
+          "merc"
+        ]
+      },
+      {
+        "id": "sheet_armor_65",
+        "rarity": "rare",
+        "weight": 1,
+        "sheet_armor_created": true,
+        "name": "Fenced PS5-M Uni. Protection",
+        "weight_class": "Medium Armor",
+        "faction": "BND",
+        "tier": "3",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "3.3",
+          "Radiation Protection": "14%",
+          "Rupture Protection": "14%",
+          "Impact Protection": "31%",
+          "Burn Protection": "8%",
+          "Electrical Protection": "20%",
+          "Chemical Protection": "12%",
+          "Psi Protection": "0%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "weight_kg": 4.9,
+        "armor_tier": 3,
+        "corpse_factions": [
+          "bandit"
+        ]
+      },
+      {
+        "id": "sheet_armor_66",
+        "rarity": "rare",
+        "weight": 1,
+        "sheet_armor_created": true,
+        "name": "SEVA Bodysuit",
+        "weight_class": "Medium Armor",
+        "faction": "LNR",
+        "tier": "3",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "3.3",
+          "Radiation Protection": "59%",
+          "Rupture Protection": "16%",
+          "Impact Protection": "32%",
+          "Burn Protection": "13%",
+          "Electrical Protection": "43%",
+          "Chemical Protection": "44%",
+          "Psi Protection": "48%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "weight_kg": 6.0,
+        "armor_tier": 3,
+        "corpse_factions": [
+          "loner"
+        ]
+      },
+      {
+        "id": "sheet_armor_67",
+        "rarity": "rare",
+        "weight": 1,
+        "sheet_armor_created": true,
+        "name": "CS-4a SEVA Suit",
+        "weight_class": "Medium Armor",
+        "faction": "CLS",
+        "tier": "3",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "3.3",
+          "Radiation Protection": "71%",
+          "Rupture Protection": "10%",
+          "Impact Protection": "21%",
+          "Burn Protection": "8%",
+          "Electrical Protection": "40%",
+          "Chemical Protection": "36%",
+          "Psi Protection": "56%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "weight_kg": 6.4,
+        "armor_tier": 3,
+        "corpse_factions": [
+          "clear_sky"
+        ]
+      },
+      {
+        "id": "sheet_armor_68",
+        "rarity": "rare",
+        "weight": 1,
+        "sheet_armor_created": true,
+        "name": "CS-4a Pathfinder",
+        "weight_class": "Medium Armor",
+        "faction": "CLS",
+        "tier": "3",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "3.4",
+          "Radiation Protection": "84%",
+          "Rupture Protection": "12%",
+          "Impact Protection": "25%",
+          "Burn Protection": "10%",
+          "Electrical Protection": "50%",
+          "Chemical Protection": "45%",
+          "Psi Protection": "60%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "weight_kg": 5.94,
+        "armor_tier": 3,
+        "corpse_factions": [
+          "clear_sky"
+        ]
+      },
+      {
+        "id": "sheet_armor_69",
+        "rarity": "rare",
+        "weight": 1,
+        "sheet_armor_created": true,
+        "name": "Deserter's B-5M Suit",
+        "weight_class": "Medium Armor",
+        "faction": "BND",
+        "tier": "3",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "3.4",
+          "Radiation Protection": "10%",
+          "Rupture Protection": "30%",
+          "Impact Protection": "40%",
+          "Burn Protection": "5%",
+          "Electrical Protection": "8%",
+          "Chemical Protection": "12%",
+          "Psi Protection": "0%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "weight_kg": 5.89,
+        "armor_tier": 3,
+        "corpse_factions": [
+          "bandit"
+        ]
+      },
+      {
+        "id": "sheet_armor_71",
+        "rarity": "rare",
+        "weight": 1,
+        "sheet_armor_created": true,
+        "name": "PS5-M Universal Protection",
+        "weight_class": "Medium Armor",
+        "faction": "DLG",
+        "tier": "3",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "3.5",
+          "Radiation Protection": "7%",
+          "Rupture Protection": "15%",
+          "Impact Protection": "40%",
+          "Burn Protection": "8%",
+          "Electrical Protection": "13%",
+          "Chemical Protection": "9%",
+          "Psi Protection": "0%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "weight_kg": 4.9,
+        "armor_tier": 3,
+        "corpse_factions": [
+          "duty"
+        ]
+      },
+      {
+        "id": "sheet_armor_72",
+        "rarity": "rare",
+        "weight": 1,
+        "sheet_armor_created": true,
+        "name": "ISRIT Guard Jumpsuit",
+        "weight_class": "Medium Armor",
+        "faction": "ECO",
+        "tier": "3",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "3.5",
+          "Radiation Protection": "15%",
+          "Rupture Protection": "15%",
+          "Impact Protection": "24%",
+          "Burn Protection": "27%",
+          "Electrical Protection": "28%",
+          "Chemical Protection": "24%",
+          "Psi Protection": "0%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "weight_kg": 2.35,
+        "armor_tier": 3,
+        "corpse_factions": [
+          "ecologists"
+        ],
+        "tag": "Scientific Equipment"
+      },
+      {
+        "id": "sheet_armor_73",
+        "rarity": "rare",
+        "weight": 1,
+        "sheet_armor_created": true,
+        "name": "Mercenary LC Suit",
+        "weight_class": "Medium Armor",
+        "faction": "MRC",
+        "tier": "3A",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "3.8",
+          "Radiation Protection": "6%",
+          "Rupture Protection": "14%",
+          "Impact Protection": "35%",
+          "Burn Protection": "3%",
+          "Electrical Protection": "15%",
+          "Chemical Protection": "9%",
+          "Psi Protection": "0%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "weight_kg": 4.0,
+        "armor_tier": 3,
+        "corpse_factions": [
+          "merc"
+        ]
+      },
+      {
+        "id": "sheet_armor_74",
+        "rarity": "rare",
+        "weight": 1,
+        "sheet_armor_created": true,
+        "name": "Mercenary SEVA Body Armor",
+        "weight_class": "Medium Armor",
+        "faction": "MRC",
+        "tier": "3A",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "3.7",
+          "Radiation Protection": "42%",
+          "Rupture Protection": "18%",
+          "Impact Protection": "34%",
+          "Burn Protection": "27%",
+          "Electrical Protection": "12%",
+          "Chemical Protection": "48%",
+          "Psi Protection": "40%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "weight_kg": 6.8,
+        "armor_tier": 3,
+        "corpse_factions": [
+          "merc"
+        ]
+      },
+      {
+        "id": "sheet_armor_76",
+        "rarity": "rare",
+        "weight": 1,
+        "sheet_armor_created": true,
+        "name": "PS5-9Md Universal Science Suit",
+        "weight_class": "Medium Armor",
+        "faction": "DLG",
+        "tier": "3A",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "3.8",
+          "Radiation Protection": "59%",
+          "Rupture Protection": "Unknown",
+          "Impact Protection": "Unknown",
+          "Burn Protection": "Unknown",
+          "Electrical Protection": "Unknown",
+          "Chemical Protection": "Unknown",
+          "Psi Protection": "42%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "armor_tier": 3,
+        "corpse_factions": [
+          "duty"
+        ]
+      },
+      {
+        "id": "sheet_armor_77",
+        "rarity": "rare",
+        "weight": 1,
+        "sheet_armor_created": true,
+        "name": "PS5-9Md Scientific Guard Suit",
+        "weight_class": "Medium Armor",
+        "faction": "DLG",
+        "tier": "3A",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "3.9",
+          "Radiation Protection": "52%",
+          "Rupture Protection": "15%",
+          "Impact Protection": "Unknown",
+          "Burn Protection": "8%",
+          "Electrical Protection": "13%",
+          "Chemical Protection": "9%",
+          "Psi Protection": "0%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "armor_tier": 3,
+        "corpse_factions": [
+          "duty"
+        ]
+      },
+      {
+        "id": "sheet_armor_78",
+        "rarity": "rare",
+        "weight": 1,
+        "sheet_armor_created": true,
+        "name": "PS6-V Warrior Suit",
+        "weight_class": "Medium Armor",
+        "faction": "DLG",
+        "tier": "4",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "4",
+          "Radiation Protection": "0%",
+          "Rupture Protection": "Unknown",
+          "Impact Protection": "Unknown",
+          "Burn Protection": "Unknown",
+          "Electrical Protection": "Unknown",
+          "Chemical Protection": "Unknown",
+          "Psi Protection": "0%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "armor_tier": 4,
+        "corpse_factions": [
+          "duty"
+        ]
+      },
+      {
+        "id": "sheet_armor_79",
+        "rarity": "rare",
+        "weight": 1,
+        "sheet_armor_created": true,
+        "name": "Berill-5M Armored Suit",
+        "weight_class": "Medium Armor",
+        "faction": "MIL",
+        "tier": "4",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "4",
+          "Radiation Protection": "10%",
+          "Rupture Protection": "35%",
+          "Impact Protection": "45%",
+          "Burn Protection": "7%",
+          "Electrical Protection": "9%",
+          "Chemical Protection": "8%",
+          "Psi Protection": "0%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "weight_kg": 5.4,
+        "armor_tier": 4,
+        "corpse_factions": [
+          "military"
+        ]
+      },
+      {
+        "id": "sheet_armor_80",
+        "rarity": "rare",
+        "weight": 1,
+        "sheet_armor_created": true,
+        "name": "Mercenary B-5M Suit",
+        "weight_class": "Medium Armor",
+        "faction": "MRC",
+        "tier": "4",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "4",
+          "Radiation Protection": "10%",
+          "Rupture Protection": "35%",
+          "Impact Protection": "50%",
+          "Burn Protection": "7%",
+          "Electrical Protection": "8%",
+          "Chemical Protection": "12%",
+          "Psi Protection": "0%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "weight_kg": 5.89,
+        "armor_tier": 4,
+        "corpse_factions": [
+          "merc"
+        ]
+      },
+      {
+        "id": "sheet_armor_81",
+        "rarity": "rare",
+        "weight": 1,
+        "sheet_armor_created": true,
+        "name": "Mercenary Pathfinder",
+        "weight_class": "Medium Armor",
+        "faction": "MRC",
+        "tier": "4",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "4",
+          "Radiation Protection": "64%",
+          "Rupture Protection": "18%",
+          "Impact Protection": "38%",
+          "Burn Protection": "44%",
+          "Electrical Protection": "55%",
+          "Chemical Protection": "54%",
+          "Psi Protection": "52%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "weight_kg": 5.3,
+        "armor_tier": 4,
+        "corpse_factions": [
+          "merc"
+        ]
+      },
+      {
+        "id": "sheet_armor_82",
+        "rarity": "rare",
+        "weight": 1,
+        "sheet_armor_created": true,
+        "name": "PS5-B Battle Armor",
+        "weight_class": "Medium Armor",
+        "faction": "DLG",
+        "tier": "4",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "4.2",
+          "Radiation Protection": "10%",
+          "Rupture Protection": "35%",
+          "Impact Protection": "50%",
+          "Burn Protection": "6%",
+          "Electrical Protection": "11%",
+          "Chemical Protection": "12%",
+          "Psi Protection": "0%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "weight_kg": 5.44,
+        "armor_tier": 4,
+        "corpse_factions": [
+          "duty"
+        ]
+      },
+      {
+        "id": "sheet_armor_83",
+        "rarity": "rare",
+        "weight": 1,
+        "sheet_armor_created": true,
+        "name": "PS5-9Md Pathfinder",
+        "weight_class": "Medium Armor",
+        "faction": "DLG",
+        "tier": "4",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "4.3",
+          "Radiation Protection": "73%",
+          "Rupture Protection": "18%",
+          "Impact Protection": "25%",
+          "Burn Protection": "44%",
+          "Electrical Protection": "17%",
+          "Chemical Protection": "56%",
+          "Psi Protection": "61%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "weight_kg": 4.1,
+        "armor_tier": 4,
+        "corpse_factions": [
+          "duty"
+        ]
+      },
+      {
+        "id": "sheet_armor_86",
+        "rarity": "rare",
+        "weight": 1,
+        "sheet_armor_created": true,
+        "name": "Interceptor Body Armor",
+        "weight_class": "Heavy Armor",
+        "faction": "LNR",
+        "tier": "4",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "4",
+          "Radiation Protection": "19%",
+          "Rupture Protection": "20%",
+          "Impact Protection": "47%",
+          "Burn Protection": "8%",
+          "Electrical Protection": "25%",
+          "Chemical Protection": "10%",
+          "Psi Protection": "9%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "weight_kg": 6.35,
+        "armor_tier": 4,
+        "corpse_factions": [
+          "loner"
+        ]
+      },
+      {
+        "id": "sheet_armor_87",
+        "rarity": "rare",
+        "weight": 1,
+        "sheet_armor_created": true,
+        "name": "Hybrid Armoured Suit",
+        "weight_class": "Heavy Armor",
+        "faction": "N/A",
+        "tier": "4",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "4",
+          "Radiation Protection": "55%",
+          "Rupture Protection": "18%",
+          "Impact Protection": "35%",
+          "Burn Protection": "4%",
+          "Electrical Protection": "25%",
+          "Chemical Protection": "20%",
+          "Psi Protection": "20%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "weight_kg": 10.6,
+        "armor_tier": 4
+      },
+      {
+        "id": "sheet_armor_88",
+        "rarity": "rare",
+        "weight": 1,
+        "sheet_armor_created": true,
+        "name": "IBAz Universal Protection",
+        "weight_class": "Heavy Armor",
+        "faction": "DLG",
+        "tier": "4",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "4",
+          "Radiation Protection": "13%",
+          "Rupture Protection": "20%",
+          "Impact Protection": "47%",
+          "Burn Protection": "6%",
+          "Electrical Protection": "28%",
+          "Chemical Protection": "48%",
+          "Psi Protection": "12%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "weight_kg": 8.16,
+        "armor_tier": 4,
+        "corpse_factions": [
+          "duty"
+        ]
+      },
+      {
+        "id": "sheet_armor_89",
+        "rarity": "rare",
+        "weight": 1,
+        "sheet_armor_created": true,
+        "name": "Mercenary IBAz Suit",
+        "weight_class": "Heavy Armor",
+        "faction": "MRC",
+        "tier": "4",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "4.1",
+          "Radiation Protection": "16%",
+          "Rupture Protection": "20%",
+          "Impact Protection": "47%",
+          "Burn Protection": "13%",
+          "Electrical Protection": "38%",
+          "Chemical Protection": "16%",
+          "Psi Protection": "20%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "weight_kg": 7.71,
+        "armor_tier": 4,
+        "corpse_factions": [
+          "merc"
+        ]
+      },
+      {
+        "id": "sheet_armor_90",
+        "rarity": "rare",
+        "weight": 1,
+        "sheet_armor_created": true,
+        "name": "PSZ-5M Veteran Body Armor",
+        "weight_class": "Heavy Armor",
+        "faction": "DLG",
+        "tier": "4",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "4.4",
+          "Radiation Protection": "8%",
+          "Rupture Protection": "39%",
+          "Impact Protection": "55%",
+          "Burn Protection": "13%",
+          "Electrical Protection": "8%",
+          "Chemical Protection": "4%",
+          "Psi Protection": "0%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "weight_kg": 3.85,
+        "armor_tier": 4,
+        "corpse_factions": [
+          "duty"
+        ]
+      },
+      {
+        "id": "sheet_armor_91",
+        "rarity": "rare",
+        "weight": 1,
+        "sheet_armor_created": true,
+        "name": "Defender of Freedom",
+        "weight_class": "Heavy Armor",
+        "faction": "FRE",
+        "tier": "4",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "4.4",
+          "Radiation Protection": "18%",
+          "Rupture Protection": "22%",
+          "Impact Protection": "47%",
+          "Burn Protection": "9%",
+          "Electrical Protection": "31%",
+          "Chemical Protection": "15%",
+          "Psi Protection": "16%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "weight_kg": 7.25,
+        "armor_tier": 4,
+        "corpse_factions": [
+          "freedom"
+        ]
+      },
+      {
+        "id": "sheet_armor_92",
+        "rarity": "rare",
+        "weight": 1,
+        "sheet_armor_created": true,
+        "name": "Military Stalker IBAz Suit",
+        "weight_class": "Heavy Armor",
+        "faction": "MIL",
+        "tier": "4",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "4.5",
+          "Radiation Protection": "17%",
+          "Rupture Protection": "20%",
+          "Impact Protection": "47%",
+          "Burn Protection": "11%",
+          "Electrical Protection": "32%",
+          "Chemical Protection": "8%",
+          "Psi Protection": "12%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "weight_kg": 8.16,
+        "armor_tier": 4,
+        "corpse_factions": [
+          "military"
+        ]
+      },
+      {
+        "id": "sheet_armor_93",
+        "rarity": "rare",
+        "weight": 1,
+        "sheet_armor_created": true,
+        "name": "Mercenary STS-N Suit",
+        "weight_class": "Heavy Armor",
+        "faction": "MRC",
+        "tier": "4A",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "4.7",
+          "Radiation Protection": "17%",
+          "Rupture Protection": "18%",
+          "Impact Protection": "38%",
+          "Burn Protection": "11%",
+          "Electrical Protection": "12%",
+          "Chemical Protection": "8%",
+          "Psi Protection": "0%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "weight_kg": 6.3,
+        "armor_tier": 4,
+        "corpse_factions": [
+          "merc"
+        ]
+      },
+      {
+        "id": "sheet_armor_95",
+        "rarity": "rare",
+        "weight": 1,
+        "sheet_armor_created": true,
+        "name": "Exoskeleton",
+        "weight_class": "Heavy Armor",
+        "faction": "N/A",
+        "tier": "5",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "5",
+          "Radiation Protection": "55%",
+          "Rupture Protection": "39%",
+          "Impact Protection": "85%",
+          "Burn Protection": "7%",
+          "Electrical Protection": "18%",
+          "Chemical Protection": "13%",
+          "Psi Protection": "20%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "weight_kg": 21.1,
+        "armor_tier": 5
+      },
+      {
+        "id": "sheet_armor_96",
+        "rarity": "rare",
+        "weight": 1,
+        "sheet_armor_created": true,
+        "name": "Skat-9 Armored Suit",
+        "weight_class": "Heavy Armor",
+        "faction": "MIL",
+        "tier": "5",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "4.9",
+          "Radiation Protection": "11%",
+          "Rupture Protection": "20%",
+          "Impact Protection": "65%",
+          "Burn Protection": "35%",
+          "Electrical Protection": "38%",
+          "Chemical Protection": "28%",
+          "Psi Protection": "0%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "weight_kg": 8.16,
+        "armor_tier": 5,
+        "corpse_factions": [
+          "military"
+        ]
+      },
+      {
+        "id": "sheet_armor_97",
+        "rarity": "rare",
+        "weight": 1,
+        "sheet_armor_created": true,
+        "name": "PNB Heavy Hunting Armor",
+        "weight_class": "Heavy Armor",
+        "faction": "DLG",
+        "tier": "5",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "5",
+          "Radiation Protection": "33%",
+          "Rupture Protection": "37%",
+          "Impact Protection": "70%",
+          "Burn Protection": "27%",
+          "Electrical Protection": "8%",
+          "Chemical Protection": "12%",
+          "Psi Protection": "48%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "weight_kg": 9.52,
+        "armor_tier": 5,
+        "corpse_factions": [
+          "duty"
+        ]
+      },
+      {
+        "id": "sheet_armor_98",
+        "rarity": "rare",
+        "weight": 1,
+        "sheet_armor_created": true,
+        "name": "PNB Raid Outfit",
+        "weight_class": "Heavy Armor",
+        "faction": "DLG",
+        "tier": "5",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "5",
+          "Radiation Protection": "58%",
+          "Rupture Protection": "40%",
+          "Impact Protection": "70%",
+          "Burn Protection": "9%",
+          "Electrical Protection": "10%",
+          "Chemical Protection": "8%",
+          "Psi Protection": "16%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "weight_kg": 10.43,
+        "armor_tier": 5,
+        "corpse_factions": [
+          "duty"
+        ]
+      },
+      {
+        "id": "sheet_armor_103",
+        "rarity": "rare",
+        "weight": 1,
+        "sheet_armor_created": true,
+        "name": "PSZ-9d Command Armor",
+        "weight_class": "Heavy Armor",
+        "faction": "DLG",
+        "tier": "5",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "5.3",
+          "Radiation Protection": "15%",
+          "Rupture Protection": "23%",
+          "Impact Protection": "80%",
+          "Burn Protection": "33%",
+          "Electrical Protection": "6%",
+          "Chemical Protection": "20%",
+          "Psi Protection": "0%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "weight_kg": 7.43,
+        "armor_tier": 5,
+        "corpse_factions": [
+          "duty"
+        ]
+      },
+      {
+        "id": "sheet_armor_104",
+        "rarity": "rare",
+        "weight": 1,
+        "sheet_armor_created": true,
+        "name": "PSZ-7p Improvised Armor",
+        "weight_class": "Heavy Armor",
+        "faction": "DLG",
+        "tier": "5",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "5.5",
+          "Radiation Protection": "15%",
+          "Rupture Protection": "17%",
+          "Impact Protection": "42%",
+          "Burn Protection": "44%",
+          "Electrical Protection": "5%",
+          "Chemical Protection": "14%",
+          "Psi Protection": "0%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "weight_kg": 5.12,
+        "armor_tier": 5,
+        "corpse_factions": [
+          "duty"
+        ]
+      },
+      {
+        "id": "sheet_armor_105",
+        "rarity": "rare",
+        "weight": 1,
+        "sheet_armor_created": true,
+        "name": "PNB Woodland Heavy Armor [Exo]",
+        "weight_class": "Heavy Armor",
+        "faction": "DLG",
+        "tier": "5",
+        "stats": {
+          "AC": "2",
+          "Ballistic / Armor Rating": "5.5",
+          "Radiation Protection": "64%",
+          "Rupture Protection": "29%",
+          "Impact Protection": "65%",
+          "Burn Protection": "53%",
+          "Electrical Protection": "38%",
+          "Chemical Protection": "19%",
+          "Psi Protection": "28%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "weight_kg": 7.25,
+        "armor_tier": 5,
+        "corpse_factions": [
+          "duty"
+        ]
+      },
+      {
+        "id": "sheet_armor_106",
+        "rarity": "rare",
+        "weight": 1,
+        "sheet_armor_created": true,
+        "name": "Warrior of Freedom [Exo]",
+        "weight_class": "Heavy Armor",
+        "faction": "FRE",
+        "tier": "5",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "5.5",
+          "Radiation Protection": "54%",
+          "Rupture Protection": "30%",
+          "Impact Protection": "75%",
+          "Burn Protection": "8%",
+          "Electrical Protection": "23%",
+          "Chemical Protection": "40%",
+          "Psi Protection": "28%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "weight_kg": 7.71,
+        "armor_tier": 5,
+        "corpse_factions": [
+          "freedom"
+        ]
+      },
+      {
+        "id": "sheet_armor_107",
+        "rarity": "rare",
+        "weight": 1,
+        "sheet_armor_created": true,
+        "name": "Skat-9M Armored Suit",
+        "weight_class": "Heavy Armor",
+        "faction": "MIL",
+        "tier": "5",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "5.5",
+          "Radiation Protection": "70%",
+          "Rupture Protection": "70%",
+          "Impact Protection": "75%",
+          "Burn Protection": "50%",
+          "Electrical Protection": "60%",
+          "Chemical Protection": "50%",
+          "Psi Protection": "0%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "weight_kg": 12.0,
+        "armor_tier": 5,
+        "corpse_factions": [
+          "military"
+        ]
+      },
+      {
+        "id": "sheet_armor_110",
+        "rarity": "rare",
+        "weight": 1,
+        "sheet_armor_created": true,
+        "name": "PSZ-7p Improvised Raid Armor",
+        "weight_class": "Heavy Armor",
+        "faction": "DLG",
+        "tier": "5A",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "5.7",
+          "Radiation Protection": "10%",
+          "Rupture Protection": "35%",
+          "Impact Protection": "55%",
+          "Burn Protection": "10%",
+          "Electrical Protection": "10%",
+          "Chemical Protection": "14%",
+          "Psi Protection": "0%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "weight_kg": 5.12,
+        "armor_tier": 5,
+        "corpse_factions": [
+          "duty"
+        ]
+      },
+      {
+        "id": "sheet_armor_112",
+        "rarity": "rare",
+        "weight": 1,
+        "sheet_armor_created": true,
+        "name": "PNB Exoskeleton",
+        "weight_class": "Heavy Armor",
+        "faction": "DLG",
+        "tier": "5A",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "5.7",
+          "Radiation Protection": "45%",
+          "Rupture Protection": "40%",
+          "Impact Protection": "80%",
+          "Burn Protection": "7%",
+          "Electrical Protection": "27%",
+          "Chemical Protection": "15%",
+          "Psi Protection": "24%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "weight_kg": 20.8,
+        "armor_tier": 5,
+        "corpse_factions": [
+          "duty"
+        ]
+      },
+      {
+        "id": "sheet_armor_114",
+        "rarity": "rare",
+        "weight": 1,
+        "sheet_armor_created": true,
+        "name": "Warden of Freedom [ Exo]",
+        "weight_class": "Heavy Armor",
+        "faction": "FRE",
+        "tier": "5A",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "5.8",
+          "Radiation Protection": "54%",
+          "Rupture Protection": "40%",
+          "Impact Protection": "85%",
+          "Burn Protection": "9%",
+          "Electrical Protection": "26%",
+          "Chemical Protection": "40%",
+          "Psi Protection": "25%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "weight_kg": 21.7,
+        "armor_tier": 5,
+        "corpse_factions": [
+          "freedom"
+        ]
+      },
+      {
+        "id": "sheet_armor_115",
+        "rarity": "rare",
+        "weight": 1,
+        "sheet_armor_created": true,
+        "name": "Juggernaut of Freedom [Nosorog]",
+        "weight_class": "Heavy Armor",
+        "faction": "FRE",
+        "tier": "6",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "6.2",
+          "Radiation Protection": "75%",
+          "Rupture Protection": "37%",
+          "Impact Protection": "90%",
+          "Burn Protection": "8%",
+          "Electrical Protection": "23%",
+          "Chemical Protection": "40%",
+          "Psi Protection": "37%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "weight_kg": 24.94,
+        "armor_tier": 6,
+        "corpse_factions": [
+          "freedom"
+        ]
+      },
+      {
+        "id": "sheet_armor_121",
+        "rarity": "rare",
+        "weight": 1,
+        "sheet_armor_created": true,
+        "name": "Bandana",
+        "weight_class": "Helmets",
+        "faction": "N/A",
+        "tier": "1",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "0",
+          "Radiation Protection": "8%",
+          "Rupture Protection": "0%",
+          "Impact Protection": "0%",
+          "Burn Protection": "2%",
+          "Electrical Protection": "1%",
+          "Chemical Protection": "16%",
+          "Psi Protection": "0%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "weight_kg": 0.01,
+        "armor_tier": 1
+      },
+      {
+        "id": "sheet_armor_122",
+        "rarity": "rare",
+        "weight": 1,
+        "sheet_armor_created": true,
+        "name": "Cloth Mask",
+        "weight_class": "Helmets",
+        "faction": "N/A",
+        "tier": "1",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "0",
+          "Radiation Protection": "6%",
+          "Rupture Protection": "0%",
+          "Impact Protection": "0%",
+          "Burn Protection": "1%",
+          "Electrical Protection": "1%",
+          "Chemical Protection": "12%",
+          "Psi Protection": "0%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "weight_kg": 0.09,
+        "armor_tier": 1
+      },
+      {
+        "id": "sheet_armor_123",
+        "rarity": "rare",
+        "weight": 1,
+        "sheet_armor_created": true,
+        "name": "Balaclava",
+        "weight_class": "Helmets",
+        "faction": "N/A",
+        "tier": "1",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "0",
+          "Radiation Protection": "6%",
+          "Rupture Protection": "1%",
+          "Impact Protection": "0%",
+          "Burn Protection": "2%",
+          "Electrical Protection": "1%",
+          "Chemical Protection": "16%",
+          "Psi Protection": "0%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "weight_kg": 0.09,
+        "armor_tier": 1
+      },
+      {
+        "id": "sheet_armor_124",
+        "rarity": "rare",
+        "weight": 1,
+        "sheet_armor_created": true,
+        "name": "Respirator Half Mask",
+        "weight_class": "Helmets",
+        "faction": "N/A",
+        "tier": "1",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "0",
+          "Radiation Protection": "18%",
+          "Rupture Protection": "2%",
+          "Impact Protection": "2%",
+          "Burn Protection": "1%",
+          "Electrical Protection": "1%",
+          "Chemical Protection": "9%",
+          "Psi Protection": "2%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "weight_kg": 0.49,
+        "armor_tier": 1
+      },
+      {
+        "id": "sheet_armor_125",
+        "rarity": "rare",
+        "weight": 1,
+        "sheet_armor_created": true,
+        "name": "RPBF Gas Mask Kit",
+        "weight_class": "Helmets",
+        "faction": "N/A",
+        "tier": "1",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "0.1",
+          "Radiation Protection": "23%",
+          "Rupture Protection": "2%",
+          "Impact Protection": "3%",
+          "Burn Protection": "1%",
+          "Electrical Protection": "2%",
+          "Chemical Protection": "17%",
+          "Psi Protection": "1%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "weight_kg": 0.5,
+        "armor_tier": 1
+      },
+      {
+        "id": "sheet_armor_126",
+        "rarity": "rare",
+        "weight": 1,
+        "sheet_armor_created": true,
+        "name": "GP-5 Gas Mas",
+        "weight_class": "Helmets",
+        "faction": "N/A",
+        "tier": "1",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "0.1",
+          "Radiation Protection": "43%",
+          "Rupture Protection": "2%",
+          "Impact Protection": "3%",
+          "Burn Protection": "1%",
+          "Electrical Protection": "2%",
+          "Chemical Protection": "5%",
+          "Psi Protection": "3%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "weight_kg": 0.6,
+        "armor_tier": 1
+      },
+      {
+        "id": "sheet_armor_127",
+        "rarity": "rare",
+        "weight": 1,
+        "sheet_armor_created": true,
+        "name": "M40 Gas Mask",
+        "weight_class": "Helmets",
+        "faction": "N/A",
+        "tier": "1",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "0.1",
+          "Radiation Protection": "54%",
+          "Rupture Protection": "3%",
+          "Impact Protection": "15%",
+          "Burn Protection": "1%",
+          "Electrical Protection": "3%",
+          "Chemical Protection": "25%",
+          "Psi Protection": "10%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "weight_kg": 1.31,
+        "armor_tier": 1
+      },
+      {
+        "id": "sheet_armor_128",
+        "rarity": "rare",
+        "weight": 1,
+        "sheet_armor_created": true,
+        "name": "M50z Gas Mask",
+        "weight_class": "Helmets",
+        "faction": "N/A",
+        "tier": "1",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "0.1",
+          "Radiation Protection": "61%",
+          "Rupture Protection": "3%",
+          "Impact Protection": "2%",
+          "Burn Protection": "4%",
+          "Electrical Protection": "1%",
+          "Chemical Protection": "44%",
+          "Psi Protection": "24%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "weight_kg": 0.98,
+        "armor_tier": 1
+      },
+      {
+        "id": "sheet_armor_129",
+        "rarity": "rare",
+        "weight": 1,
+        "sheet_armor_created": true,
+        "name": "SSP-99 Screen Helmet",
+        "weight_class": "Helmets",
+        "faction": "N/A",
+        "tier": "1",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "0.1",
+          "Radiation Protection": "2%",
+          "Rupture Protection": "2%",
+          "Impact Protection": "20%",
+          "Burn Protection": "1%",
+          "Electrical Protection": "1%",
+          "Chemical Protection": "2%",
+          "Psi Protection": "40%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "weight_kg": 2.72,
+        "armor_tier": 1
+      },
+      {
+        "id": "sheet_armor_130",
+        "rarity": "rare",
+        "weight": 1,
+        "sheet_armor_created": true,
+        "name": "Surplus Steel Helmets",
+        "weight_class": "Helmets",
+        "faction": "N/A",
+        "tier": "1",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "0.2",
+          "Radiation Protection": "2%",
+          "Rupture Protection": "2%",
+          "Impact Protection": "25%",
+          "Burn Protection": "1%",
+          "Electrical Protection": "1%",
+          "Chemical Protection": "1%",
+          "Psi Protection": "4%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "weight_kg": 1.21,
+        "armor_tier": 1
+      },
+      {
+        "id": "sheet_armor_131",
+        "rarity": "rare",
+        "weight": 1,
+        "sheet_armor_created": true,
+        "name": "Gasmask PPM-88",
+        "weight_class": "Helmets",
+        "faction": "N/A",
+        "tier": "1",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "0.2",
+          "Radiation Protection": "38%",
+          "Rupture Protection": "3%",
+          "Impact Protection": "25%",
+          "Burn Protection": "2%",
+          "Electrical Protection": "3%",
+          "Chemical Protection": "14%",
+          "Psi Protection": "40%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "weight_kg": 1.0,
+        "armor_tier": 1
+      },
+      {
+        "id": "sheet_armor_132",
+        "rarity": "rare",
+        "weight": 1,
+        "sheet_armor_created": true,
+        "name": "GP-10z Mental Fortification Mask",
+        "weight_class": "Helmets",
+        "faction": "N/A",
+        "tier": "1",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "0.2",
+          "Radiation Protection": "65%",
+          "Rupture Protection": "1%",
+          "Impact Protection": "2%",
+          "Burn Protection": "1%",
+          "Electrical Protection": "2%",
+          "Chemical Protection": "15%",
+          "Psi Protection": "4%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "weight_kg": 1.09,
+        "armor_tier": 1
+      },
+      {
+        "id": "sheet_armor_133",
+        "rarity": "rare",
+        "weight": 1,
+        "sheet_armor_created": true,
+        "name": "Modern Ballistic Helmet",
+        "weight_class": "Helmets",
+        "faction": "N/A",
+        "tier": "1",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "0.5",
+          "Radiation Protection": "0%",
+          "Rupture Protection": "10%",
+          "Impact Protection": "10%",
+          "Burn Protection": "0%",
+          "Electrical Protection": "0%",
+          "Chemical Protection": "0%",
+          "Psi Protection": "0%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "weight_kg": 1.09,
+        "armor_tier": 1
+      },
+      {
+        "id": "sheet_armor_134",
+        "rarity": "rare",
+        "weight": 1,
+        "sheet_armor_created": true,
+        "name": "ACH-7 Headgear",
+        "weight_class": "Helmets",
+        "faction": "N/A",
+        "tier": "1",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "0.5",
+          "Radiation Protection": "76%",
+          "Rupture Protection": "2%",
+          "Impact Protection": "15%",
+          "Burn Protection": "1%",
+          "Electrical Protection": "3%",
+          "Chemical Protection": "20%",
+          "Psi Protection": "28%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "weight_kg": 1.48,
+        "armor_tier": 1
+      },
+      {
+        "id": "sheet_armor_135",
+        "rarity": "rare",
+        "weight": 1,
+        "sheet_armor_created": true,
+        "name": "ACH-7EX Headgear",
+        "weight_class": "Helmets",
+        "faction": "N/A",
+        "tier": "1",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "0.6",
+          "Radiation Protection": "47%",
+          "Rupture Protection": "3%",
+          "Impact Protection": "25%",
+          "Burn Protection": "2%",
+          "Electrical Protection": "6%",
+          "Chemical Protection": "22%",
+          "Psi Protection": "20%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "weight_kg": 1.76,
+        "armor_tier": 1
+      },
+      {
+        "id": "sheet_armor_136",
+        "rarity": "rare",
+        "weight": 1,
+        "sheet_armor_created": true,
+        "name": "Sphere M12 Helmet",
+        "weight_class": "Helmets",
+        "faction": "N/A",
+        "tier": "1",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "0.7",
+          "Radiation Protection": "73%",
+          "Rupture Protection": "2%",
+          "Impact Protection": "20%",
+          "Burn Protection": "18%",
+          "Electrical Protection": "2%",
+          "Chemical Protection": "19%",
+          "Psi Protection": "50%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "weight_kg": 2.2,
+        "armor_tier": 1
+      },
+      {
+        "id": "sheet_armor_137",
+        "rarity": "rare",
+        "weight": 1,
+        "sheet_armor_created": true,
+        "name": "Sphere-08 Helmet",
+        "weight_class": "Helmets",
+        "faction": "N/A",
+        "tier": "1",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "0.8",
+          "Radiation Protection": "54%",
+          "Rupture Protection": "6%",
+          "Impact Protection": "40%",
+          "Burn Protection": "29%",
+          "Electrical Protection": "0%",
+          "Chemical Protection": "35%",
+          "Psi Protection": "22%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "weight_kg": 1.89,
+        "armor_tier": 1
+      },
+      {
+        "id": "sheet_armor_138",
+        "rarity": "rare",
+        "weight": 1,
+        "sheet_armor_created": true,
+        "name": "Exohelm",
+        "weight_class": "Helmets",
+        "faction": "N/A",
+        "tier": "1",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "1.5",
+          "Radiation Protection": "54%",
+          "Rupture Protection": "4%",
+          "Impact Protection": "27%",
+          "Burn Protection": "2%",
+          "Electrical Protection": "3%",
+          "Chemical Protection": "17%",
+          "Psi Protection": "28%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "weight_kg": 2.43,
+        "armor_tier": 1
+      }
     ]
   }
 }

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {validCategoryLoot, mutantSpecies, generateCategoryLoot, formatLootReport, lootWeights} from '../loot.js';
+import {validCategoryLoot, mutantSpecies, generateCategoryLoot, formatLootReport, lootWeights, lootSpawnDefaults} from '../loot.js';
 import {bundledLoot} from '../loot-fallback.js';
 const tables=JSON.parse(readFileSync(new URL('../data/loot_tables.json',import.meta.url)));
 const sequence=(...values)=>()=>{assert.ok(values.length,'Unexpected random draw');return values.shift();};
@@ -214,4 +214,52 @@ test('mutant sliders independently filter hides, other parts and meat for the ch
   assert.deepEqual(drops({mutant_hides:0,mutant_parts:100,mutant_meat:0}),['Boar leg']);
   assert.deepEqual(drops({mutant_hides:0,mutant_parts:0,mutant_meat:100}),['Boar chop']);
   assert.deepEqual(drops({mutant_hides:0,mutant_parts:0,mutant_meat:0}),[]);
+});
+
+
+test('progression profiles and rank quality respond to settings', () => {
+  const data = structuredClone(tables);
+  for (const [key, entries] of Object.entries(data.viewer_items)) data.items[key] = [...(data.items[key] || []), ...entries];
+  const low = lootSpawnDefaults(data, 'stash-1'), high = lootSpawnDefaults(data, 'stash-3');
+  const container = lootSpawnDefaults(data, 'container'), corpse = lootSpawnDefaults(data, 'corpse');
+  assert.ok(low.junk > high.junk && low.parts > low.medical);
+  assert.ok(container.junk > container.parts * 3 && corpse.ammo > corpse.junk);
+  const novice = lootWeights(data, {source_type:'corpse',rank:'novice',tier:'1'});
+  const master = lootWeights(data, {source_type:'corpse',rank:'master',tier:'1'});
+  const fresh = data.items.ammo.find(item => item.id === 'ammo_5.45x39_fmj');
+  const worn = data.items.ammo.find(item => item.id === 'ammo_5.45x39_fmj_verybad');
+  assert.ok(master.bonus > novice.bonus);
+  assert.ok(master.itemWeight(fresh) / master.itemWeight(worn) > novice.itemWeight(fresh) / novice.itemWeight(worn));
+});
+
+
+test('armor defaults, rank, faction and scientific settings govern armor drops', () => {
+  const armor = tables.viewer_items.armor;
+  assert.ok(armor.length > 100 && armor.every(item => item.rarity === 'rare' && (!item.icon || item.icon.startsWith('assets/icons/armor/'))));
+  const data = {sources:{corpse:{label:'Body',roll_count:{min:1,max:1},category_weights:{armor:1}}, stash:{label:'Stash',roll_count:{min:1,max:1},category_weights:{armor:1}}}, items:{armor}};
+  assert.equal(lootSpawnDefaults(data,'stash-1').armor,0);
+  assert.ok(lootSpawnDefaults(data,'stash-2').armor < lootSpawnDefaults(data,'stash-3').armor);
+  assert.ok(lootSpawnDefaults(data,'corpse').armor > 0);
+  const heavy = armor.find(item=>item.armor_tier === 3);
+  assert.ok(lootWeights(data,{source_type:'corpse',rank:'master'}).itemWeight(heavy) > lootWeights(data,{source_type:'corpse',rank:'novice'}).itemWeight(heavy));
+  const factionSuit = armor.find(item=>item.corpse_factions?.[0] === 'duty' && item.tag !== 'Scientific Equipment');
+  const science = armor.find(item=>item.corpse_factions?.[0] === 'ecologists' && item.tag === 'Scientific Equipment');
+  data.items.armor = [factionSuit,science];
+  const roll = (faction, overrides={}) => generateCategoryLoot(data,{source_type:'corpse',rank:'novice',faction,...overrides},1,()=>0).items;
+  assert.equal(roll('duty')[0].id,factionSuit.id);
+  assert.equal(roll('ecologists')[0].id,science.id);
+  assert.equal(roll('ecologists',{loot_parameters:{corpseScience:false}}).length,0);
+  assert.equal(roll('duty',{spawn_weights:{corpse:{armor:0}}}).length,0);
+});
+
+
+test('sheet armor retains stat columns, unknown values and source factions', () => {
+  const items = tables.viewer_items.armor;
+  const jacket = items.find(item => item.name === 'Armored Leather Jacket');
+  assert.equal(items.filter(item => item.sheet_armor).length,130);
+  assert.equal(jacket.weight_class,'Light Armor');
+  assert.equal(jacket.stats['Burn Protection'],'11%');
+  assert.equal(jacket.cost,'Unknown');
+  assert.deepEqual(jacket.corpse_factions,['bandit']);
+  assert.equal(items.find(item => item.name === 'Exoskeleton').tier,'5');
 });
