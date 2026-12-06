@@ -97,6 +97,27 @@
 .roll-app-bar h2 { color: #dfbe83; overflow-wrap: anywhere; }
 .roll-app-bar button { flex: none; padding: 6px 9px; font-size: 11px; }
 
+.artifact-field-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px 12px;
+  margin-bottom: 10px;
+}
+.artifact-field-grid label { display: block; color: #c1c8be; }
+.artifact-field-grid :is(select, input) { margin: 4px 0 0; padding: 7px; }
+#roll-forms:has(#system-artifact:not([hidden])[data-field="gas"]) { --field-tint: #304b31; }
+#roll-forms:has(#system-artifact:not([hidden])[data-field="thermal"]) { --field-tint: #514023; }
+#roll-forms:has(#system-artifact:not([hidden])[data-field="psi"]) { --field-tint: #512d26; }
+#roll-forms:has(#system-artifact:not([hidden])[data-field="gravitational"]) { --field-tint: #3c4247; }
+#roll-forms:has(#system-artifact:not([hidden])[data-field]:not([data-field=""])) {
+  background: linear-gradient(145deg, var(--field-tint, var(--panel)), #181b1b 85%);
+}
+#artifact-rules { color: #b7c0b6; }
+@media (max-width: 600px) {
+  .artifact-field-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .artifact-field-choice { grid-column: 1 / -1; }
+}
+
 .artifact-readout {
   --detector-case: #514122;
   --detector-edge: #ac874a;
@@ -420,6 +441,37 @@ nav button:active { transform: none; }
 .item-dialog-visuals { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 15px; }
 .item-dialog-visual { width: 100px; }
 #item-dialog .item-details { gap: 10px 14px; font-size: 12px; }
+
+#artifact-found {
+  width: min(450px, calc(100% - 32px));
+  max-height: calc(100dvh - 32px);
+  padding: 0;
+  border: 1px solid #7e8759;
+  background: #1b201b;
+  color: var(--text);
+}
+#artifact-found[open] { display: flex; flex-direction: column; }
+#artifact-found::backdrop { background: #000b; }
+.artifact-found-body { padding: 14px 18px; overflow: auto; overflow-wrap: anywhere; }
+.artifact-found-summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.artifact-found-summary h3 { margin: 0; font-weight: 700; }
+#artifact-found-icon { flex: none; }
+#artifact-found-icon .item-visual { width: 72px; }
+#artifact-found .item-details { gap: 8px 12px; font-size: 12px; }
+#artifact-found .item-details dt { color: #b7c0b6; }
+#artifact-found footer {
+  display: flex;
+  justify-content: flex-end;
+  flex: none;
+  padding: 10px 18px;
+  border-top: 1px solid var(--line);
+}
+#artifact-found-ok { min-width: 72px; margin: 0; }
 
 /* Startup stays entirely within the clipped PDA display. */
 .pda-boot{position:absolute;inset:0;z-index:5;background:#080b09;color:#a5b78a;display:grid;place-items:center;text-align:center;cursor:pointer;transition:opacity .75s ease-in-out;overflow:hidden}

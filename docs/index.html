@@ -88,7 +88,7 @@
                   <button class="primary full">Resolve Penetration</button>
                 </form>
                 <form id="system-artifact" aria-label="Artefact hunting" hidden>
-                  <div class="field-row">
+                  <div class="artifact-field-grid">
                     <div>
                       <label for="artifact-detector">DETECTOR</label>
                       <select id="artifact-detector" aria-describedby="artifact-rules">
@@ -103,8 +103,19 @@
                       <label for="artifact-tier">ANOMALY TIER</label>
                       <select id="artifact-tier"><option value="10">Tier 1 / DC 10</option><option value="15" selected>Tier 2 / DC 15</option><option value="20">Tier 3 / DC 20</option><option value="custom">Custom DC</option></select>
                     </div>
+                    <div class="artifact-field-choice">
+                      <label for="artifact-field">ANOMALOUS FIELD</label>
+                      <select id="artifact-field">
+                        <option value="">All Fields</option>
+                        <option value="gas">Gas</option>
+                        <option value="thermal">Thermal</option>
+                        <option value="psi">Psi</option>
+                        <option value="gravitational">Gravitational</option>
+                      </select>
+                    </div>
+                    <div><label for="artifact-mod">FIELD MOD.</label><input id="artifact-mod" type="number" value="0" min="-1000" max="1000" required></div>
+                    <div><label for="artifact-dc">TARGET DC</label><input id="artifact-dc" type="number" value="15" min="0" max="1000" required readonly></div>
                   </div>
-                  <div class="field-row"><div><label for="artifact-mod">FIELD MOD.</label><input id="artifact-mod" type="number" value="0" min="-1000" max="1000" required></div><div><label for="artifact-dc">TARGET DC</label><input id="artifact-dc" type="number" value="15" min="0" max="1000" required readonly></div></div>
                   <p class="hint" id="artifact-rules">Roll d20 + field mod. + detector bonus (<span id="artifact-bonus">+0</span>). Meet DC to detect and DC + 5 to extract safely.</p>
                   <section class="artifact-readout" id="artifact-readout" data-detector="echo" data-signal="idle" aria-labelledby="artifact-detector-title">
                     <div class="artifact-readout-header">
@@ -323,6 +334,17 @@
   </main>
   <div class="under-device"><span>NO SIGNAL IS EVER TRULY SAFE.</span><span>ZONE FIELD EQUIPMENT / S.W.–01</span></div>
   <dialog id="item-dialog" aria-labelledby="item-dialog-title"><div class="item-dialog-header"><h2 id="item-dialog-title"></h2><button type="button" id="item-dialog-close" aria-label="Close item details">✕</button></div><div id="item-dialog-content"></div></dialog>
+  <dialog id="artifact-found" aria-labelledby="artifact-found-title" aria-describedby="artifact-found-name">
+    <header class="item-dialog-header"><h2 id="artifact-found-title">Artefact recovered</h2></header>
+    <div class="artifact-found-body">
+      <div class="artifact-found-summary">
+        <div id="artifact-found-icon" aria-hidden="true"></div>
+        <h3 id="artifact-found-name"></h3>
+      </div>
+      <div id="artifact-found-details"></div>
+    </div>
+    <footer><button type="button" class="primary" id="artifact-found-ok" autofocus>OK</button></footer>
+  </dialog>
   <dialog id="radio-dialog" aria-labelledby="radio-dialog-title">
     <form id="radio-form">
       <h2 id="radio-dialog-title">Add Frequency</h2>

@@ -163,10 +163,12 @@ try{
               labelsRolled.push(get('roll-latest').firstElementChild?.textContent);
               if (isEcho) {
                 const detector = get('artifact-readout');
+                const found = get('artifact-found').open;
+                if (found) get('artifact-found-ok').click();
                 const lit = [...detector.querySelectorAll('.artifact-meter span')].filter(bar =>
                   getComputedStyle(bar).boxShadow !== 'none').length;
                 echo.push({
-                  signal: detector.dataset.signal, lit, summary: get('artifact-result').textContent,
+                  signal: detector.dataset.signal, lit, found, summary: get('artifact-result').textContent,
                   layoutStable: measure(['#artifact-readout', '#artifact-readout button']) === echoLayout &&
                     shell() === layout && outerLocked()
                 });
@@ -206,16 +208,112 @@ try{
       assert.equal(echo[0].summary, 'Nothing detected');
       assert.equal(echo[1].summary, 'Extraction unsafe');
       assert.equal(echo[2].summary, `Recovered ${artifacts.at(-1).name}`);
+      assert.deepEqual(echo.map(sample => sample.found), [false, false, true]);
       for (const app of launcher.results) {
         assert.ok(app.opened && app.stable && app.returned && app.scrollReset && app.backVisible,
           `Launcher geometry and navigation at ${width}×${height}: ${JSON.stringify(app)}`);
         assert.equal(app.moduleLayout, launcher.results[0].moduleLayout);
         assert.equal(app.history, app.labelsRolled.length);
         if (!url.startsWith('file:')) {
-          assert.deepEqual(app.sounds, ['click', ...app.labelsRolled.filter(label => !label.startsWith('Artefact sweep')).map(() => 'generate'), 'click']);
+          const rollSounds = app.echo.length ? ['click'] : app.labelsRolled.map(() => 'generate');
+          assert.deepEqual(app.sounds, ['click', ...rollSounds, 'click']);
         }
       }
       if (height <= 640) assert.ok(launcher.results[0].internalScroll);
+    }
+    const fieldOptions = [
+      ['gas', 'Gas', 'rgb(48, 75, 49)'], ['thermal', 'Thermal', 'rgb(81, 64, 35)'],
+      ['psi', 'Psi', 'rgb(81, 45, 38)'], ['gravitational', 'Gravitational', 'rgb(60, 66, 71)']
+    ];
+    for (const [width, height] of [[1240, 820], [360, 640]]) {
+      await call('Emulation.setDeviceMetricsOverride', {width, height, deviceScaleFactor:1, mobile:false});
+      const fields = await evaluate(`(async () => {
+        const get = id => document.getElementById(id);
+        get('tab-dice').click();
+        document.querySelector('[data-roll-app="system-artifact"]').click();
+        const form = get('system-artifact'), pane = get('roll-forms'), field = get('artifact-field');
+        const sweep = form.querySelector('button[type="submit"]');
+        const dialog = get('artifact-found'), ok = get('artifact-found-ok'), log = get('roll-log');
+        const mod = get('artifact-mod'), tier = get('artifact-tier'), detector = get('artifact-detector');
+        const measure = () => JSON.stringify([pane, form, sweep, log.closest('.history-panel')]
+          .map(el => el.getBoundingClientRect().toJSON()));
+        const locked = () => document.documentElement.scrollWidth === innerWidth &&
+          document.documentElement.scrollHeight === innerHeight && scrollX === 0 && scrollY === 0;
+        const change = (control, value) => {
+          control.value = value;
+          control.dispatchEvent(new Event('change', {bubbles: true}));
+        };
+        const Audio = location.protocol === 'file:' ? null : (await import('/pda-audio.js')).PdaAudio;
+        const play = Audio?.prototype.play;
+        const audio = [];
+        if (Audio) Audio.prototype.play = function (kind) {
+          audio.push(kind);
+          return play.call(this, kind);
+        };
+        const random = Math.random;
+        const neutral = getComputedStyle(pane).backgroundImage;
+        try {
+          change(tier, '20');
+          change(detector, 'svarog');
+          // A natural 20 needs both the modifier and the detector bonus to extract at Tier 3.
+          mod.value = 1;
+          Math.random = () => 0.99;
+          const samples = [];
+          for (const [value] of ${JSON.stringify(fieldOptions)}) {
+            audio.length = 0;
+            change(field, value);
+            const tint = getComputedStyle(pane).backgroundImage;
+            sweep.scrollIntoView({block: 'nearest'});
+            sweep.focus({preventScroll: true});
+            const layout = measure(), count = log.querySelectorAll('.history-row').length;
+            sweep.click();
+            const bounds = dialog.getBoundingClientRect(), button = ok.getBoundingClientRect();
+            const open = dialog.matches(':modal') && document.activeElement === ok;
+            const fits = bounds.left >= 0 && bounds.right <= innerWidth && bounds.top >= 0 &&
+              bounds.bottom <= innerHeight && button.bottom <= bounds.bottom && pane.scrollWidth <= pane.clientWidth;
+            const modalStable = measure() === layout && locked();
+            const name = get('artifact-found-name').textContent;
+            const details = get('artifact-found-details').textContent;
+            const icon = get('artifact-found-icon').querySelector('img')?.getAttribute('src');
+            const history = log.firstElementChild.textContent;
+            ok.click();
+            samples.push({tint, open, fits, name, details, icon, modalStable, history, sounds: [...audio],
+              dismissed: !dialog.open && document.activeElement === sweep,
+              stable: measure() === layout && locked(),
+              keptHistory: log.querySelectorAll('.history-row').length === count + 1 &&
+                history === log.firstElementChild.textContent});
+          }
+          change(field, '');
+          return {samples, options: Array.from(field.options, option => option.label),
+            resetTint: getComputedStyle(pane).backgroundImage === neutral};
+        } finally {
+          Math.random = random;
+          if (Audio) Audio.prototype.play = play;
+          change(tier, '15');
+          change(detector, 'echo');
+          mod.value = 0;
+          get('roll-apps-back').click();
+          get('tab-loot').click();
+        }
+      })()`, true);
+      assert.deepEqual(fields.options, ['All Fields', ...fieldOptions.map(([, label]) => label)]);
+      assert.ok(fields.resetTint);
+      for (const [index, [, label, color]] of fieldOptions.entries()) {
+        const sample = fields.samples[index];
+        const matching = artifacts.filter(item => item.anomaly_type === label);
+        const expected = (matching.length ? matching : artifacts).at(-1);
+        assert.ok(sample.tint.includes(color), sample.tint);
+        assert.equal(sample.name, expected.name);
+        assert.equal(sample.icon, expected.icon);
+        assert.ok(sample.details.includes(expected.anomaly_type ?? 'Unknown'));
+        if (expected.stats?.length) assert.ok(sample.details.includes(expected.stats[0]));
+        if (expected.notes) assert.ok(sample.details.includes(expected.notes));
+        assert.ok(sample.history.includes(`Field ${label} · DC 20`) &&
+          sample.history.includes(`Recovered ${expected.name}`));
+        if (url.startsWith('http:')) assert.deepEqual(sample.sounds, ['click', 'click']);
+        assert.ok(sample.open && sample.fits && sample.dismissed && sample.stable && sample.modalStable &&
+          sample.keptHistory, `${label} at ${width}×${height}: ${JSON.stringify(sample)}`);
+      }
     }
     await call('Emulation.clearDeviceMetricsOverride');
     if (url.startsWith('http:')) {
@@ -224,7 +322,10 @@ try{
         const prototype = AudioBufferSourceNode.prototype;
         const {start, stop} = prototype;
         const get = id => document.getElementById(id);
-        const sweep = () => get('system-artifact').querySelector('button[type=submit]').click();
+        const sweep = () => {
+          get('system-artifact').querySelector('button[type=submit]').click();
+          get('artifact-found-ok').click();
+        };
         window.echoProbe = {ticks: [], stopped: 0, sweep, restore() {
           Object.assign(prototype, {start, stop});
           get('artifact-sound').checked = false;
@@ -902,7 +1003,7 @@ try{
     for (const value of ['Mama’s Beads', 'Healing speed', 'Radiation emitted', 'Thermal']) assert.ok(guide.details.includes(value));
     assert.deepEqual(errors,[]);
     assert.deepEqual(missing,[]);
-    console.log(`${url}: Dice & Checks launcher and Echo Detector, loot categories and species, Item Viewer and artifact guide, Encyclopedia (${factions.length} faction patches), desktop and mobile shell, zero console errors or local 404s`);
+    console.log(`${url}: Dice & Checks launcher, AHS field tints and recovery dialog, Echo Detector, loot categories and species, Item Viewer and artifact guide, Encyclopedia (${factions.length} faction patches), desktop and mobile shell, zero console errors or local 404s`);
   }
   invalidLoot=true;
   await call('Page.navigate',{url:`http://127.0.0.1:${server.address().port}/`});

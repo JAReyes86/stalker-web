@@ -1,13 +1,13 @@
 import {validCategoryLoot, mutantSpecies, generateCategoryLoot, formatLootReport, rarityLabel, categoryLabel, kg, lootItemNotes, defaultLootParameters, haulWeightLabel, lootSpawnDefaults} from './loot.js';
 import {bundledLoot, bundledItemIcons, bundledArtifacts, bundledJobs, bundledPortraits} from './loot-fallback.js';
-import {initItemViewer, validItemIcons, validArtifacts, validViewerItems} from './item-viewer.js';
+import {initItemViewer, itemDetails, itemVisual, validItemIcons, validArtifacts, validViewerItems} from './item-viewer.js';
 import {initPdaFeedback} from './pda-feedback.js';
 import {initEncyclopedia} from './encyclopedia.js';
 import {initPdaRadio} from './pda-radio.js';
 import {initPdaAbout} from './pda-about.js';
 import {initRoster} from './roster.js';
 import {factions, sampleNames} from './sample-data.js';
-import {pick, rollDice, penetration, artifactHunt, encounterCheck, generateLoot} from './engine.js';
+import {pick, rollDice, penetration, artifactHunt, pickHuntedArtifact, encounterCheck, generateLoot} from './engine.js';
 
 const pdaFeedback = initPdaFeedback();
 const boot = document.getElementById('pda-boot');
@@ -353,11 +353,29 @@ const artifactPool = data.artifacts.data.length ? data.artifacts.data : itemView
 const fallbackArtifacts = [
   {name: 'Glass Bead'}, {name: 'Cinder Knot'}, {name: 'Copper Bloom'}
 ];
+const artifactForm = $('system-artifact');
+const artifactField = $('artifact-field');
 const artifactDetector = $('artifact-detector');
 const artifactReadout = $('artifact-readout');
 const artifactSound = $('artifact-sound');
 const artifactIcon = $('artifact-icon');
 const artifactIconFallback = $('artifact-icon-fallback');
+const artifactFound = $('artifact-found');
+// The shared PDA button listener plays the click for OK.
+$('artifact-found-ok').addEventListener('click', () => artifactFound.close());
+
+function showFoundArtifact(artifact) {
+  const icon = artifact.icon || (Object.hasOwn(data.icons.data, artifact.id) ? data.icons.data[artifact.id] : null);
+  $('artifact-found-name').textContent = artifact.name;
+  $('artifact-found-icon').replaceChildren(itemVisual('artifacts', icon, true));
+  $('artifact-found-details').replaceChildren(itemDetails([
+    ['Anomaly type', artifact.anomaly_type || 'Unknown'],
+    ['Stats', Array.isArray(artifact.stats) ? artifact.stats.join('\n') : artifact.stats],
+    ['Notes', artifact.notes || artifact.note || artifact.description]
+  ]));
+  artifactFound.showModal();
+}
+
 function updateArtifactIcon(itemId) {
   artifactIcon.replaceChildren(artifactIconFallback);
   artifactIconFallback.hidden = false;
@@ -394,8 +412,14 @@ function updateArtifactDetector() {
 }
 artifactDetector.addEventListener('change', updateArtifactDetector);
 updateArtifactDetector();
+artifactForm.dataset.field = artifactField.value;
+artifactField.addEventListener('change', () => {
+  artifactForm.dataset.field = artifactField.value;
+  pdaFeedback.stopEcho();
+  renderArtifactSignal('idle', 'Standby', 'Ready to sweep');
+});
 artifactSound.addEventListener('change', () => { if (!artifactSound.checked) pdaFeedback.stopEcho(); });
-$('system-artifact').addEventListener('submit', event => {
+artifactForm.addEventListener('submit', event => {
   event.preventDefault();
   pdaFeedback.stopEcho();
   const detector = artifactDetector.selectedOptions[0];
@@ -403,11 +427,13 @@ $('system-artifact').addEventListener('submit', event => {
   const dc = Number($('artifact-dc').value);
   const result = artifactHunt(Number($('artifact-mod').value) + bonus, dc);
   const {signal} = result;
-  const recovered = signal === 'strong' ? pick(artifactPool.length ? artifactPool : fallbackArtifacts).name : '';
+  const recovered = signal === 'strong'
+    ? pickHuntedArtifact(artifactPool.length ? artifactPool : fallbackArtifacts, artifactField.value)
+    : null;
   const [label, detail] = {
     none: ['No signal', 'Nothing detected'],
     unstable: ['Unstable signal', 'Extraction unsafe'],
-    strong: ['Strong signal', `Recovered ${recovered}`]
+    strong: ['Strong signal', `Recovered ${recovered?.name ?? ''}`]
   }[signal];
   const margin = {
     none: `+${dc - result.total} to detect`,
@@ -415,11 +441,13 @@ $('system-artifact').addEventListener('submit', event => {
     strong: `Roll ${result.total} / DC ${dc + 5}`
   }[signal];
   renderArtifactSignal(signal, label, detail, bonus ? margin : '');
-  const recovery = recovered ? ` · Recovered ${recovered}` : '';
+  const recovery = recovered ? ` · Recovered ${recovered.name}` : '';
+  const field = artifactField.value ? ` · Field ${artifactField.selectedOptions[0].label}` : '';
   logRoll(`Artefact sweep · ${detector.label}`, result.total,
-    `${result.detail} · Detector bonus +${bonus} included · DC ${dc} · ${result.outcome}${recovery}`, 'activity');
+    `${result.detail} · Detector bonus +${bonus} included${field} · DC ${dc} · ${result.outcome}${recovery}`, 'activity');
   // All five detectors use the shared Echo recording and its Web Audio fallback.
   if (artifactSound.checked) pdaFeedback.echo(signal);
+  if (recovered) showFoundArtifact(recovered);
 });
 $('system-encounter').addEventListener('submit',e=>{
   e.preventDefault();

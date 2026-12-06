@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {artifactHunt, encounterCheck, generateLoot, penetration, rollDice, validLoot} from '../engine.js';
+import {artifactHunt, encounterCheck, generateLoot, penetration, pickHuntedArtifact, rollDice, validLoot} from '../engine.js';
 import {sampleLoot} from '../sample-data.js';
 const loot=JSON.parse(readFileSync(new URL('./fixtures/legacy-loot-tables.json',import.meta.url)));
 test('legacy fixture and fallback tables validate',()=>{assert.ok(validLoot(loot));assert.ok(validLoot(sampleLoot));});
@@ -20,6 +20,18 @@ test('artifact sweep gates detection at DC and safe extraction at DC + 5',()=>{
   }
   assert.match(artifactHunt(-5,0,()=>0).outcome,/NO SIGNAL/);
   assert.match(artifactHunt(20,20,()=>0).outcome,/Extraction unsafe/);
+});
+test('artefact recovery prefers matching tags and falls back to the eligible pool', () => {
+  const gas = {name: 'Gas artefact', anomaly_type: ' Gas '};
+  const psi = {name: 'Psi artefact', anomaly_type: 'Psi'};
+  const untagged = {name: 'Untagged artefact'};
+  const eligible = [gas, psi, untagged];
+  assert.equal(pickHuntedArtifact(eligible, 'gas', () => 0.99), gas);
+  assert.equal(pickHuntedArtifact(eligible, 'PSI', () => 0), psi);
+  assert.equal(pickHuntedArtifact(eligible, 'thermal', () => 0), gas);
+  assert.equal(pickHuntedArtifact(eligible, 'thermal', () => 0.99), untagged);
+  assert.equal(pickHuntedArtifact(eligible, '', () => 0.99), untagged);
+  assert.equal(pickHuntedArtifact([untagged], 'psi', () => 0), untagged);
 });
 test('encounter threats change at DC and DC + 5; alertness can reduce danger',()=>{
   for(const [total,expected] of [[13,'QUIET PASSAGE'],[14,'NEARBY CONTACT'],[18,'NEARBY CONTACT'],[19,'HOSTILE CONTACT']]){

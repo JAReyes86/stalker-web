@@ -22,6 +22,12 @@ export function artifactHunt(modifier, dc, random = Math.random) {
   if (result.total >= dc) return {...result, signal: 'unstable', outcome: 'DETECTED · Extraction unsafe; artifact remains in the anomaly'};
   return {...result, signal: 'none', outcome: 'NO SIGNAL · Nothing detected; no extraction'};
 }
+export function pickHuntedArtifact(eligibleArtifacts, field, random = Math.random) {
+  const selected = field.trim().toLowerCase();
+  const matches = selected ? eligibleArtifacts.filter(item =>
+    typeof item.anomaly_type === 'string' && item.anomaly_type.trim().toLowerCase() === selected) : [];
+  return pick(matches.length ? matches : eligibleArtifacts, random);
+}
 export function encounterCheck(modifier, dc, random = Math.random) {
   const result = rollDice('d20', modifier, random);
   const outcome = result.total >= dc + 5 ? 'HOSTILE CONTACT · Immediate threat; prepare for combat'

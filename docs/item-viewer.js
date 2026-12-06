@@ -66,7 +66,7 @@ function itemValue(value) {
   return String(value).trim();
 }
 
-function itemVisual(category, icon, inDialog = false) {
+export function itemVisual(category, icon, inDialog = false) {
   const visual = itemElement('div', inDialog ? 'item-visual item-dialog-visual' : 'item-visual');
   const placeholder = itemElement('span', 'item-placeholder', categoryLabel(category));
   visual.append(placeholder);
@@ -80,6 +80,15 @@ function itemVisual(category, icon, inDialog = false) {
     image.src = icon;
   }
   return visual;
+}
+
+export function itemDetails(fields) {
+  const details = itemElement('dl', 'item-details');
+  for (const [label, value] of fields) {
+    const text = itemValue(value);
+    if (text) details.append(itemElement('dt', '', label), itemElement('dd', '', text));
+  }
+  return details;
 }
 
 function itemCard(item, category, icon, open) {
@@ -121,7 +130,6 @@ export function initItemViewer(items, icons, feedback, artifacts = [], additions
     for (const path of [icon, ...(item.alternate_icons || [])]) {
       visuals.append(itemVisual(category, path, true));
     }
-    const details = itemElement('dl', 'item-details');
     const fields = [
       ['ID', item.id], ['Category', categoryLabel(category)], ['Rarity', item.rarity && rarityLabel(item.rarity)],
       ['Anomaly type', item.anomaly_type], ['Weight class', item.weight_class], ['Faction', item.faction], ['Tier', item.tier], ['Series', item.series],
@@ -133,11 +141,7 @@ export function initItemViewer(items, icons, feedback, artifacts = [], additions
         isArtifactCategory(category) && key === 'stats' && Array.isArray(item.stats) ? item.stats.join('\n') : item[key]]),
       ['Field applications', item.applications]
     ];
-    for (const [label, value] of fields) {
-      const text = itemValue(value);
-      if (text) details.append(itemElement('dt', '', label), itemElement('dd', '', text));
-    }
-    content.replaceChildren(visuals, details);
+    content.replaceChildren(visuals, itemDetails(fields));
     dialog.showModal();
     feedback('click');
   }
