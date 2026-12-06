@@ -831,3 +831,7 @@ nav button { white-space: nowrap; }
   .trader-content .barkeep-stock button { width:26px; }
   .trader-content .barkeep-count { font-size:10px; }
 }
+
+.trader-sync-status { color: #a9b99c; border: 1px solid #59654d; padding: 3px 5px; font-size: 10px; letter-spacing: .04em; white-space: nowrap; }
+.trader-sync-status[data-state="AUTH ERROR"] { color: #e5a17c; }
+.trader-sync-status[data-state="SYNCED"] { color: #b8d496; }

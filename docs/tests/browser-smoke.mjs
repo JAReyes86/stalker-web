@@ -1621,6 +1621,50 @@ try{
   assert.match(await evaluate("document.querySelector('#radio-name').textContent"),/Test Signal/);
   await evaluate("document.querySelector('#radio-remove').click()");
   await reloadWithStationCount(presets.length);
+  // Exercise the real tracker UI against a mocked revision-aware API at mobile size.
+  await call('Emulation.setDeviceMetricsOverride',{width:360,height:640,deviceScaleFactor:1,mobile:false});
+  await evaluate(`(() => {
+    window.realTraderFetch = window.fetch;
+    window.remoteTrader = {traders:{barkeep:{defaults:{medkit:6},stock:{medkit:3}}},revision:0};
+    window.traderRequests = []; window.traderMode = 'ok';
+    window.fetch = async (url, options = {}) => {
+      if (url !== 'https://sync.example/api/traders') return window.realTraderFetch(url, options);
+      window.traderRequests.push({method:options.method, key:options.headers?.['X-GM-Key'], body:options.body && JSON.parse(options.body)});
+      if (window.traderMode === 'offline') throw new Error('offline');
+      if (options.method === 'POST') {
+        if (window.traderMode === 'auth') return new Response('',{status:403});
+        const body = JSON.parse(options.body);
+        if (body.revision !== window.remoteTrader.revision) return new Response('',{status:409});
+        for (const [id, patch] of Object.entries(body.traders)) {
+          const rec = window.remoteTrader.traders[id] ||= {defaults:{},stock:{}};
+          if (patch.defaults) { rec.defaults = patch.defaults; rec.stock = Object.fromEntries(Object.entries(patch.defaults).map(([k,v])=>[k,rec.stock[k] ?? v])); }
+          Object.assign(rec.stock, patch.stock || {});
+        }
+        window.remoteTrader.revision++;
+      }
+      return new Response(JSON.stringify(window.remoteTrader),{status:200,headers:{'Content-Type':'application/json'}});
+    };
+    document.querySelector('#tab-dice').click(); document.querySelector('#barkeep-app').click();
+  })()`);
+  assert.equal(await evaluate("document.querySelector('#trader-sync-status').textContent"),'LOCAL / OFFLINE');
+  await evaluate(`(() => { document.querySelector('#tab-settings').click(); document.querySelector('#settings-tab-sync').click(); document.querySelector('#trader-api-url').value='https://sync.example/api/traders'; document.querySelector('#trader-gm-key').value='secret'; document.querySelector('#trader-sync-save').click(); })()`);
+  await waitFor("document.querySelector('#trader-sync-status').textContent === 'SYNCED'");
+  assert.equal(await evaluate("document.querySelector('#barkeep-inventory [data-item-id=medkit] output').textContent"),'3 in stock');
+  await evaluate(`(() => { document.querySelector('#tab-dice').click(); document.querySelector('#barkeep-inventory [data-item-id=medkit] .barkeep-stock button:last-child').click(); })()`);
+  await waitFor("window.remoteTrader.traders.barkeep.stock.medkit === 4 && document.querySelector('#trader-sync-status').textContent === 'SYNCED'");
+  assert.equal(await evaluate("window.traderRequests.find(r=>r.method==='POST').key"),'secret');
+  await evaluate(`window.traderMode='auth'; document.querySelector('#barkeep-inventory [data-item-id=medkit] .barkeep-stock button:last-child').click()`);
+  await waitFor("document.querySelector('#trader-sync-status').textContent === 'AUTH ERROR'");
+  assert.equal(await evaluate("document.querySelector('#barkeep-inventory [data-item-id=medkit] output').textContent"),'5 in stock');
+  await evaluate(`window.traderMode='ok'; document.querySelector('#barkeep-back').click(); document.querySelector('#barkeep-app').click()`);
+  await waitFor("window.remoteTrader.traders.barkeep.stock.medkit === 5 && document.querySelector('#trader-sync-status').textContent === 'SYNCED'");
+  await evaluate(`window.traderMode='offline'; document.querySelector('#barkeep-inventory [data-item-id=medkit] .barkeep-stock button:last-child').click()`);
+  await waitFor("document.querySelector('#trader-sync-status').textContent === 'LOCAL / OFFLINE'");
+  assert.equal(await evaluate("document.querySelector('#barkeep-inventory [data-item-id=medkit] output').textContent"),'6 in stock');
+  await evaluate(`window.traderMode='ok'; document.querySelector('#barkeep-back').click(); document.querySelector('#barkeep-app').click()`);
+  await waitFor("window.remoteTrader.traders.barkeep.stock.medkit === 6 && document.querySelector('#trader-sync-status').textContent === 'SYNCED'");
+  assert.equal(await evaluate("document.documentElement.scrollWidth === innerWidth && document.documentElement.scrollHeight === innerHeight"),true);
+  await evaluate(`document.querySelector('#tab-settings').click(); document.querySelector('#trader-api-url').value=''; document.querySelector('#trader-sync-save').click(); window.fetch=window.realTraderFetch`);
   assert.deepEqual(errors,[]);
   console.log('PDA bezel and radio: constant PWR glow, system info and changelog, bounded skips and toast, stable desktop/mobile layout, zero console errors');
 }finally{

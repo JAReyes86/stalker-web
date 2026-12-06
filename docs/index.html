@@ -67,7 +67,7 @@
             </button>
           </div>
           <section class="panel barkeep-workspace" id="barkeep-workspace" aria-labelledby="barkeep-title" hidden>
-            <div class="panel-bar roll-app-bar"><h2 id="barkeep-title" tabindex="-1">Trader Stock Tracker</h2><button class="secondary" id="barkeep-back" type="button" aria-controls="roll-apps">← Back to Apps</button></div>
+            <div class="panel-bar roll-app-bar"><h2 id="barkeep-title" tabindex="-1">Trader Stock Tracker</h2><span id="trader-sync-status" class="trader-sync-status" role="status">LOCAL / OFFLINE</span><button class="secondary" id="barkeep-back" type="button" aria-controls="roll-apps">← Back to Apps</button></div>
             <div class="trader-layout">
               <aside class="trader-rail" aria-label="Traders">
                 <div class="settings-rail" id="trader-list" aria-label="Select trader"></div>
@@ -246,6 +246,7 @@
             <div class="settings-rail" role="tablist" aria-label="Settings sections" aria-orientation="vertical">
               <button type="button" role="tab" id="settings-tab-loot" aria-controls="settings-loot" aria-selected="true" tabindex="0">Loot</button>
               <button type="button" role="tab" id="settings-tab-dispatch" aria-controls="settings-dispatch" aria-selected="false" tabindex="-1">Dispatch &amp; Clock</button>
+              <button type="button" role="tab" id="settings-tab-sync" aria-controls="settings-sync" aria-selected="false" tabindex="-1">Trader Sync</button>
             </div>
             <div class="panel settings-panel"><div class="panel-body settings-body" tabindex="0" role="region" aria-label="Settings controls">
               <section id="settings-loot" role="tabpanel" aria-labelledby="settings-tab-loot">
@@ -284,6 +285,7 @@
                   <button type="button" id="loot-spawn-reset">Reset to Defaults</button>
                 </div>
               </section>
+              <section id="settings-sync" role="tabpanel" aria-labelledby="settings-tab-sync" hidden><h2>Trader Sync</h2><p class="hint">Settings are saved on this device. Use HTTPS to protect the GM key.</p><label for="trader-api-url">StalkerBot API URL</label><input id="trader-api-url" type="url" placeholder="https://example.com/api/traders" autocomplete="url"><label for="trader-gm-key">GM Sync Key</label><input id="trader-gm-key" type="password" autocomplete="off"><button id="trader-sync-save" type="button">Save sync settings</button></section>
               <form id="settings-form" aria-labelledby="bot-configuration-heading"><div id="settings-dispatch" role="tabpanel" aria-labelledby="settings-tab-dispatch" hidden>
                 <h2 id="bot-configuration-heading">Bot dispatch &amp; clock parameters</h2>
                 <p class="hint">Independent newsfeed dispatch interval (seconds)</p>

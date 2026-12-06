@@ -1874,7 +1874,66 @@ function initBarkeep(viewer, encyclopedia, showEncyclopedia, toast) {
     const old = cleanCounts(legacy);
     registry.barkeep = {defaults:{...barkeepDefaults}, stock:Object.fromEntries(Object.entries(barkeepDefaults).map(([id, count]) => [id, Object.hasOwn(old, id) ? old[id] : count]))};
   }
-  const save = () => { try { localStorage.setItem(storageKey, JSON.stringify(registry)); } catch { toast('Browser storage unavailable. Changes last until refresh.'); } };
+  const configKey = 'stalkerweb.trader-sync.v1', queueKey = 'stalkerweb.trader-sync-queue.v1';
+  let config = {}, queue = [], busy = false, generation = 0;
+  try { config = JSON.parse(localStorage.getItem(configKey)) || {}; queue = JSON.parse(localStorage.getItem(queueKey)) || []; } catch {}
+  if (!Array.isArray(queue)) queue = [];
+  const status = state => { const badge = get('trader-sync-status'); badge.textContent = state; badge.dataset.state = state; };
+  const cache = () => { try { localStorage.setItem(storageKey, JSON.stringify(registry)); localStorage.setItem(queueKey, JSON.stringify(queue)); } catch { toast('Browser storage unavailable. Changes last until refresh.'); } };
+  const apply = (target, op) => {
+    if (op.type === 'add') { if (!target[op.id]) target[op.id] = {defaults:{}, stock:{}}; }
+    else if (target[op.id] && op.type === 'count' && Object.hasOwn(target[op.id].defaults, op.item)) {
+      target[op.id].stock[op.item] = Math.max(0, Math.min(999999, target[op.id].stock[op.item] + op.delta));
+    } else if (target[op.id] && op.type === 'reset') target[op.id].stock = {...target[op.id].defaults};
+    else if (target[op.id] && op.type === 'setup') {
+      const old = target[op.id].stock; target[op.id].defaults = {...op.defaults};
+      target[op.id].stock = Object.fromEntries(Object.entries(op.defaults).map(([id, count]) => [id, Object.hasOwn(old, id) ? old[id] : count]));
+    }
+  };
+  const save = op => { if (config.url && op) queue.push({...op, url:config.url}); cache(); if (config.url) sync(); };
+  async function sync() {
+    if (!config.url || busy) return;
+    busy = true; const current = generation, url = config.url, key = config.key || '';
+    status('SYNCING...');
+    try {
+      const request = (method, body) => fetch(url, {method, ...(body ? {headers:{'Content-Type':'application/json', 'X-GM-Key':key}, body:JSON.stringify(body)} : {}), signal:AbortSignal.timeout(8000)});
+      let response = await request('GET');
+      if (!response.ok) throw new Error('offline');
+      let remote = await response.json();
+      if (!validMap(remote.traders) || !Number.isSafeInteger(remote.revision)) throw new Error('offline');
+      let conflicts = 0;
+      while (queue.some(op => op.url === url)) {
+        const op = queue.find(op => op.url === url);
+        const state = structuredClone(remote.traders); apply(state, op);
+        const record = state[op.id];
+        if (!record) throw new Error('offline');
+        const patch = op.type === 'count' ? {stock:{[op.item]:record.stock[op.item]}} : op.type === 'reset' ? {stock:record.stock} : {defaults:record.defaults, stock:record.stock};
+        response = await request('POST', {traders:{[op.id]:patch}, revision:remote.revision});
+        if (response.status === 409) { if (++conflicts > 5) throw new Error('offline'); response = await request('GET'); if (!response.ok) throw new Error('offline'); remote = await response.json(); continue; }
+        if (response.status === 401 || response.status === 403) throw new Error('auth');
+        if (!response.ok) throw new Error('offline');
+        remote = await response.json(); conflicts = 0; queue.splice(queue.indexOf(op), 1); cache();
+      }
+      if (current !== generation) return;
+      for (const op of queue.filter(op => op.url === url)) apply(remote.traders, op);
+      for (const id of Object.keys(registry)) delete registry[id];
+      Object.assign(registry, remote.traders); cache();
+      if (archive && (!registry[selected] || !archive.getEntry(selected))) selected = Object.keys(registry).find(id => archive.getEntry(id)?.category === 'Characters');
+      if (archive && selected) render();
+      status('SYNCED');
+    } catch (error) { if (current === generation) status(error.message === 'auth' ? 'AUTH ERROR' : 'LOCAL / OFFLINE'); }
+    finally { busy = false; if (current !== generation && config.url) sync(); }
+  }
+  const urlInput = get('trader-api-url'), keyInput = get('trader-gm-key');
+  urlInput.value = config.url || ''; keyInput.value = config.key || '';
+  get('trader-sync-save').addEventListener('click', () => {
+    if (urlInput.value && (!urlInput.reportValidity() || !/^https?:\/\//i.test(urlInput.value))) { toast('Enter an HTTP or HTTPS API URL.'); return; }
+    config = {url:urlInput.value.trim(), key:keyInput.value}; generation++;
+    try { localStorage.setItem(configKey, JSON.stringify(config)); } catch { toast('Browser storage unavailable. Settings last until refresh.'); }
+    status('LOCAL / OFFLINE'); if (config.url) sync();
+    toast('Trader sync settings saved.');
+  });
+  setInterval(() => { if (!workspace.hidden && !document.getElementById('dice').hidden && config.url) sync(); }, 15000);
   const items = new Map(Object.entries(viewer.items).flatMap(([category, group]) => group.map(item => [item.id, {item, category}])));
   let archive, selected = 'barkeep', draft = {};
   const portrait = (entry, className) => {
@@ -1914,8 +1973,8 @@ function initBarkeep(viewer, encyclopedia, showEncyclopedia, toast) {
         minus.setAttribute('aria-label', `Decrease stock of ${item.name}`); plus.setAttribute('aria-label', `Increase stock of ${item.name}`);
         count.setAttribute('aria-label', `Stock of ${item.name}`); count.setAttribute('aria-live', 'polite');
         const update = () => { const amount = record.stock[item.id]; count.textContent = amount === 0 ? '0 · Out of stock' : `${amount} in stock`; card.classList.toggle('out-of-stock', amount === 0); };
-        minus.addEventListener('click', () => { record.stock[item.id] = Math.max(0, record.stock[item.id] - 1); update(); save(); });
-        plus.addEventListener('click', () => { record.stock[item.id] = Math.min(999999, record.stock[item.id] + 1); update(); save(); });
+        minus.addEventListener('click', () => { record.stock[item.id] = Math.max(0, record.stock[item.id] - 1); update(); save({type:'count', id:selected, item:item.id, delta:-1}); });
+        plus.addEventListener('click', () => { record.stock[item.id] = Math.min(999999, record.stock[item.id] + 1); update(); save({type:'count', id:selected, item:item.id, delta:1}); });
         controls.append(minus, count, plus); info.append(controls);
         card.append(itemVisual(category, viewer.getIcon(item.id)), info); grid.append(card); update();
       }
@@ -1947,10 +2006,10 @@ function initBarkeep(viewer, encyclopedia, showEncyclopedia, toast) {
     }
     if (!container.children.length) container.append(node('p', 'hint', 'No items configured yet.'));
   }
-  tile.addEventListener('click', () => { launcher.hidden = true; workspace.hidden = false; inventory.scrollTop = 0; get('barkeep-title').focus({preventScroll:true}); });
+  tile.addEventListener('click', () => { launcher.hidden = true; workspace.hidden = false; inventory.scrollTop = 0; get('barkeep-title').focus({preventScroll:true}); sync(); });
   get('barkeep-back').addEventListener('click', () => { workspace.hidden = true; launcher.hidden = false; tile.focus({preventScroll:true}); });
   get('barkeep-lore').addEventListener('click', () => { showEncyclopedia(); archive.openById(selected); });
-  get('barkeep-reset').addEventListener('click', () => { registry[selected].stock = {...registry[selected].defaults}; save(); renderInventory(); });
+  get('barkeep-reset').addEventListener('click', () => { registry[selected].stock = {...registry[selected].defaults}; save({type:'reset', id:selected}); renderInventory(); });
   get('trader-add').addEventListener('click', () => {
     const select = get('trader-character'); select.replaceChildren();
     for (const entry of archive.getEntries('Characters').filter(entry => !Object.hasOwn(registry, entry.id))) select.add(new Option(entry.title, entry.id));
@@ -1961,7 +2020,7 @@ function initBarkeep(viewer, encyclopedia, showEncyclopedia, toast) {
   get('trader-add-form').addEventListener('submit', event => {
     event.preventDefault(); const id = get('trader-character').value;
     if (!id || Object.hasOwn(registry, id) || archive.getEntry(id)?.category !== 'Characters') return;
-    registry[id] = {defaults:{}, stock:{}}; selected = id; save(); get('trader-add-dialog').close(); render(); get('trader-manage').click();
+    registry[id] = {defaults:{}, stock:{}}; selected = id; save({type:'add', id}); get('trader-add-dialog').close(); render(); get('trader-manage').click();
   });
   get('trader-manage').addEventListener('click', () => { draft = {...registry[selected].defaults}; renderSetup(); get('trader-stock-dialog').showModal(); });
   get('trader-item-add').addEventListener('click', () => {
@@ -1973,7 +2032,7 @@ function initBarkeep(viewer, encyclopedia, showEncyclopedia, toast) {
     if (Object.values(draft).some(value => !validCount(value))) { toast('Enter whole default quantities from 0 to 999999.'); return; }
     const record = registry[selected], previous = record.stock;
     record.defaults = {...draft}; record.stock = Object.fromEntries(Object.entries(draft).map(([id, count]) => [id, Object.hasOwn(previous, id) ? previous[id] : count]));
-    save(); get('trader-stock-dialog').close(); renderInventory();
+    save({type:'setup', id:selected, defaults:{...draft}}); get('trader-stock-dialog').close(); renderInventory();
   });
   for (const button of document.querySelectorAll('[data-close-trader-dialog]')) button.addEventListener('click', () => get(button.dataset.closeTraderDialog).close());
   get('trader-stock-cancel').addEventListener('click', () => get('trader-stock-dialog').close());
