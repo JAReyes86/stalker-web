@@ -31,6 +31,19 @@ test('published category tables and full offline fallback match and validate',()
   }
 });
 
+test('weapon and armor parts participate in parts loot and respect its slider',()=>{
+  const parts=tables.items.parts.filter(item=>/^prt_[ow]_/.test(item.id));
+  assert.equal(parts.length,119);
+  assert.ok(parts.every(item=>item.icon?.startsWith('assets/icons/stalker2/parts/') && item.weight > 0 && item.weight_kg > 0));
+  for (const source_type of ['stash','corpse']) {
+    const data={sources:{[source_type]:{label:'Test',roll_count:{min:1,max:1},category_weights:{parts:1}}},items:{parts}};
+    assert.equal(generateCategoryLoot(data,{source_type},1,()=>0).items[0].id,parts[0].id);
+  }
+  const weights=lootWeights(tables,{source_type:'stash',stash_tier:'1',spawn_weights:{'stash-1':{parts:0}}});
+  assert.equal(weights.categories.find(([key])=>key==='parts')[1],0);
+  assert.ok(weights.itemWeight(parts[0]) > 0);
+});
+
 test('bonus magazines use the Ammo group and add to regular drops and haul weight',()=>{
   const ammo = tables.viewer_items.ammo;
   const magazine = ammo.find(item => item.id === 'mag_ak_5.45x39_default');
@@ -235,7 +248,7 @@ test('progression profiles and rank quality respond to settings', () => {
 
 test('armor defaults, rank, faction and scientific settings govern armor drops', () => {
   const armor = tables.viewer_items.armor;
-  assert.ok(armor.length > 100 && armor.every(item => item.rarity === 'rare' && (!item.icon || item.icon.startsWith('assets/icons/armor/'))));
+  assert.ok(armor.length > 100 && armor.every(item => item.rarity === 'rare' && (!item.icon || /^assets\/icons\/(armor|stalker2)\//.test(item.icon))));
   const data = {sources:{corpse:{label:'Body',roll_count:{min:1,max:1},category_weights:{armor:1}}, stash:{label:'Stash',roll_count:{min:1,max:1},category_weights:{armor:1}}}, items:{armor}};
   assert.equal(lootSpawnDefaults(data,'stash-1').armor,0);
   assert.ok(lootSpawnDefaults(data,'stash-2').armor < lootSpawnDefaults(data,'stash-3').armor);

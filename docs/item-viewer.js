@@ -3,7 +3,7 @@ import {categoryLabel, isArtifactCategory, rarityLabel, kg, validCorpseFactions}
 const gmFields = {description:'Description', cost:'Cost', stats:'Stats', buffs:'Buffs', debuffs:'Debuffs'};
 
 const isItemIcon = path => typeof path === 'string' &&
-  /^assets\/(?:items|icons\/(?:devices|weapons|junk|ammo|armor))\/(?:[\w .-]+\/)*[\w .-]+\.(png|webp)$/i.test(path) &&
+  /^assets\/(?:items|icons\/(?:devices|weapons|junk|ammo|armor|stalker2))\/(?:[\w .-]+\/)*[\w .-]+\.(png|webp)$/i.test(path) &&
   !path.split('/').some(part => part === '..' || part === '.');
 
 export function validItemIcons(mapping) {
