@@ -1,0 +1,15 @@
+# Normalize text files to LF in the repository and working tree.
+* text=auto eol=lf
+
+# The published PDA lives in docs; include its application code in language stats.
+/docs/** linguist-documentation=false
+
+# Historical data, standalone utilities, build tooling, and non-code assets.
+/archive/** linguist-vendored
+/scripts/** linguist-vendored
+/docs/build.py linguist-vendored
+/docs/build_offline.py linguist-vendored
+/docs/data/** linguist-vendored
+/docs/data-manifest.json linguist-vendored
+/docs/assets/** linguist-vendored
+/assets/** linguist-vendored
