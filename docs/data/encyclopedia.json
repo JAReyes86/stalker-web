@@ -72,21 +72,6 @@
       ]
     },
     {
-      "id": "blind-dog",
-      "category": "Mutants",
-      "title": "Blind Dog",
-      "subtitle": "Pack hunter // Throughout the Zone",
-      "summary": "A small mutant whose greatest danger is the pack around it.",
-      "body": [
-        "Blind dogs rely on senses other than sight and can overwhelm an isolated stalker with speed and numbers.",
-        "Listen for movement in the grass, keep an escape route open, and avoid pursuing one animal into a larger pack."
-      ],
-      "tags": [
-        "Wildlife",
-        "Pack"
-      ]
-    },
-    {
       "id": "duty",
       "category": "Factions",
       "title": "Duty",
@@ -115,6 +100,289 @@
         "Yantar",
         "Ecologists",
         "Scientist"
+      ]
+    },
+    {
+      "id": "blind-dog",
+      "category": "Mutants",
+      "title": "Blind dog",
+      "subtitle": "Zone fauna // Field dossier",
+      "image": "assets/encyclopedia/images/mutant/Cop_pda_blind_dog.webp",
+      "summary": "Several generations of the dog species have lived and died since the catastrophe.",
+      "body": [
+        "Several generations of the dog species have lived and died since the catastrophe. Each was more affected by the Zone than the previous one. Rapid mutation leads to a vast improvement in previously peripheral abilities, frequently at the expense of primary ones. The most notable biological change was the loss of sight, paired with an uncanny development of smell. As it turned out, blind cubs survived in the Zone as well as normal ones, if not better. As a result, the common dog quickly became extinct in the Zone, giving way to a new breed - that of blind dogs. The animals instinctively identify and avoid anomalies, radiation, and other invisible dangers that plague the Zone. Like their wild ancestors - the wolves - blind dogs hunt in packs. An encounter with a large group of these animals can be dangerous even to an experienced and well-armed stalker."
+      ],
+      "tags": [
+        "Mutant"
+      ]
+    },
+    {
+      "id": "pseudodog",
+      "category": "Mutants",
+      "title": "Pseudodog",
+      "subtitle": "Zone fauna // Field dossier",
+      "image": "assets/encyclopedia/images/mutant/Cop_pda_pseudodog.webp",
+      "summary": "Despite the name, the pseudodogs evolved directly from wolves.",
+      "body": [
+        "Despite the name, the pseudodogs evolved directly from wolves. The animals inhabiting the forests at the time of the catastrophe gave rise to one of the Zone's most dangerous mutant species. Pseudodogs are about as different from mutant dogs as wild wolves differ from poodles. The creatures mark and guard their territory carefully, attacking anyone stupid enough to venture onto their land on sight. Lightning-fast reflexes, uncanny dexterity and razor-sharp teeth make the pseudodog a formidable enemy for large mutants and well-armed stalkers."
+      ],
+      "tags": [
+        "Mutant"
+      ]
+    },
+    {
+      "id": "psy-dog",
+      "category": "Mutants",
+      "title": "Psy-dog",
+      "subtitle": "Zone fauna // Field dossier",
+      "image": "assets/encyclopedia/images/mutant/Cop_pda_psy_dog.webp",
+      "summary": "The Psy dog resembles the regular pseudodog, but with white fur and shares many characteristics with its somewhat more common relative.",
+      "body": [
+        "The Psy dog resembles the regular pseudodog, but with white fur and shares many characteristics with its somewhat more common relative. Unlike other mutants, psy-dogs are relatively solitary animals, and can be encountered alone or with other psy-dogs."
+      ],
+      "tags": [
+        "Mutant"
+      ]
+    },
+    {
+      "id": "cat",
+      "category": "Mutants",
+      "title": "Cat",
+      "subtitle": "Zone fauna // Field dossier",
+      "image": "assets/encyclopedia/images/mutant/Bayun_stalker_2.webp",
+      "summary": "‘Bayuns’ prefer to live alone.",
+      "body": [
+        "‘Bayuns’ prefer to live alone. Their bodies are well-developed and covered in scruffy fur, resembling that of a cat but about twice as large, broader, and higher in the front than in the back. They are quite muscular — with very strong legs and a protruding jaw. The upper part of the head is also cat-like, though disproportionately large even compared to the body Their differences start with the jaws. They are extremely powerful and jut forward. Resonating sacs hang on the sides of their throat."
+      ],
+      "tags": [
+        "Mutant"
+      ]
+    },
+    {
+      "id": "boar",
+      "category": "Mutants",
+      "title": "Boar",
+      "subtitle": "Zone fauna // Field dossier",
+      "image": "assets/encyclopedia/images/mutant/Cop_pda_boar.webp",
+      "summary": "A massive, mutated animal, reaching 1.5 meters at the shoulder.",
+      "body": [
+        "A massive, mutated animal, reaching 1.5 meters at the shoulder. The Zone boar's aggressiveness and ability to survive surpass those of its relatives outside the contaminated area. Radiation and anomalies left their mark on the physical appearance of the animal as well: its fur is entirely gone in some places, and long and bristly in others. The hooves have evolved into sturdy, sharp claws, the pupils became colorless, and the boar's bald head is marred by pigmentation disorders and deep wrinkles. Zone boars are quite resistant to radiation and can stay in heavily contaminated areas for longer periods of time. They usually charge at their victims, trying to knock them over and then rip them to shreds."
+      ],
+      "tags": [
+        "Mutant"
+      ]
+    },
+    {
+      "id": "flesh",
+      "category": "Mutants",
+      "title": "Flesh",
+      "subtitle": "Zone fauna // Field dossier",
+      "image": "assets/encyclopedia/images/mutant/Cop_pda_flesh.webp",
+      "summary": "Like most other living creatures in the Zone, the domestic pig also underwent serious biological changes since the day of the catastrophe.",
+      "body": [
+        "Like most other living creatures in the Zone, the domestic pig also underwent serious biological changes since the day of the catastrophe. It seems the genes responsible for metabolism were especially affected in this case. Mutant pigs, known simply as Flesh among the stalkers, are one of the most vivid examples of the Zone's disastrous perversion of nature. Mutant pigs developed a protective layer of scales and exoskeletal plates. Their regeneration potential increased several times, as did the complexity of their nervous system. Just like a normal pig, a Flesh is an omnivore and may attack a stalker if hungry."
+      ],
+      "tags": [
+        "Mutant"
+      ]
+    },
+    {
+      "id": "tushkano",
+      "category": "Mutants",
+      "title": "Tushkano",
+      "subtitle": "Zone fauna // Field dossier",
+      "image": "assets/encyclopedia/images/mutant/Cop_pda_tushkano.webp",
+      "summary": "In fact these animals are not related to jerboas, although there is a distinct resemblance.",
+      "body": [
+        "In fact these animals are not related to jerboas, although there is a distinct resemblance. Attempts at determining the exact species from which this rodent evolved have so far been unsuccessful, although its ancestor must have been a gregarious rodent. Reaching up to 40cm at the shoulder, the animal is far more dexterous, aggressive and ravenous than its desert cousin. Mutant rodents live mainly in basements of destroyed buildings, feeding on everything they can get their teeth in, from plants to careless stalkers. Occasionally a pack of rodents will attack and kill large animals and mutants, tearing them apart before they can escape."
+      ],
+      "tags": [
+        "Mutant"
+      ]
+    },
+    {
+      "id": "chimera",
+      "category": "Mutants",
+      "title": "Chimera",
+      "subtitle": "Zone fauna // Field dossier",
+      "image": "assets/encyclopedia/images/mutant/Cop_pda_chimera.webp",
+      "summary": "The Chimera is a hairless cat/dog-like creature, close to the size of an adult lion, with two heads and a broad tail.",
+      "body": [
+        "The Chimera is a hairless cat/dog-like creature, close to the size of an adult lion, with two heads and a broad tail. Chimeras are extremely strong and they're able to turn a car over alone. They are the most deadly mutant encountered, jumping incredible distances and doing extreme damage. Though physically weaker than the Pseudogiant, the Chimera is considered deadlier due to its extremely fast speeds and aggressiveness."
+      ],
+      "tags": [
+        "Mutant"
+      ]
+    },
+    {
+      "id": "pseudogiant",
+      "category": "Mutants",
+      "title": "Pseudogiant",
+      "subtitle": "Zone fauna // Field dossier",
+      "image": "assets/encyclopedia/images/mutant/Cop_pda_pseudogiant.webp",
+      "summary": "The pseudogiant resembles a massive, drop-shaped abdomen with a pair of disproportionately large limbs.",
+      "body": [
+        "The pseudogiant resembles a massive, drop-shaped abdomen with a pair of disproportionately large limbs. The limbs are arms and legs at the same time. The creature uses them to move around and grab its victims. An adult pseudogiant can weigh up to two tons and stand 2 meters tall. Their clumsy appearance might be deceiving, since they can move very rapidly if needed. Their muscles are exceptionally powerful and their bones are as hard as steel. The creature's brain is protected by a sturdy (up to 10 centimeters thick) skull, while many complex functions are controlled by the spinal medulla. Another astonishing feature of the beast is its ability to create local shock waves, which damage all living things in the vicinity."
+      ],
+      "tags": [
+        "Mutant"
+      ]
+    },
+    {
+      "id": "poltergeist",
+      "category": "Mutants",
+      "title": "Poltergeist",
+      "subtitle": "Zone fauna // Field dossier",
+      "image": "assets/encyclopedia/images/mutant/Cop_pda_poltergeist.webp",
+      "summary": "Supernatural in the eyes of some, invisible creatures haunting the deeper reaches of the Zone, usually haunting old, abandoned buildings.",
+      "body": [
+        "Supernatural in the eyes of some, invisible creatures haunting the deeper reaches of the Zone, usually haunting old, abandoned buildings. Nothing is known about their origin, although rumors in circulation claim they are spirits of stalkers hit by a massive wave of radiation. Their mysterious appearances and disappearances seem to correspond to the poltergeist legend, hence the name. Known encounters with poltergeists are quite diverse in fact: from mischievous laughter and blood-chilling howling, to deadly fireballs appearing out of nowhere. Unfortunately, all information about the poltergeist phenomenon originates from unclear and contradictory stories of questionable validity."
+      ],
+      "tags": [
+        "Mutant"
+      ]
+    },
+    {
+      "id": "bloodsucker",
+      "category": "Mutants",
+      "title": "Bloodsucker",
+      "subtitle": "Zone fauna // Field dossier",
+      "image": "assets/encyclopedia/images/mutant/Cop_pda_bloodsucker.webp",
+      "summary": "Experienced stalkers describe this semi-legendary beast as a tall, hunched humanoid with a mess of tentacles where its mouth should be.",
+      "body": [
+        "Experienced stalkers describe this semi-legendary beast as a tall, hunched humanoid with a mess of tentacles where its mouth should be. According to those who saw it and lived to tell the tale, the creature uses its tentacles to cling to the victim's throat, paralyze it, and suck it dry of blood. A dry, mummified shell is all that's left of what used to be a living human being. The most astounding feature of the bloodsucker, however, is its ability to become invisible. Countless dead or missing stalkers are said to have perished in the merciless grip of a bloodsucker. The lucky few who have survived an encounter tell spine-chilling tales of marshes and subterranean areas haunted by the Zone's version of Count Dracula."
+      ],
+      "tags": [
+        "Mutant"
+      ]
+    },
+    {
+      "id": "burer",
+      "category": "Mutants",
+      "title": "Burer",
+      "subtitle": "Zone fauna // Field dossier",
+      "image": "assets/encyclopedia/images/mutant/Cop_pda_burer.webp",
+      "summary": "The result of Secret Service genetic experiments on criminals, under the program of human telekinesis development.",
+      "body": [
+        "The result of Secret Service genetic experiments on criminals, under the program of human telekinesis development. A humanoid creature of hypertrophied complexion, clad in shreds of shabby overalls. Afraid of bright light, the Burer dwells in dark and gloomy undergrounds and caves. Feeds on dead bodies."
+      ],
+      "tags": [
+        "Mutant"
+      ]
+    },
+    {
+      "id": "controller",
+      "category": "Mutants",
+      "title": "Controller",
+      "subtitle": "Zone fauna // Field dossier",
+      "image": "assets/encyclopedia/images/mutant/Cop_pda_controller.webp",
+      "summary": "A rare mutant seen near the center of the Zone.",
+      "body": [
+        "A rare mutant seen near the center of the Zone. Bears a superficial resemblance of a humanoid with a disproportionately big head. Possesses a good perception, and an ability to control the behavior of less developed creatures. Mature specimens are capable of taking control over a human's head. This is a ferocious enemy, and even the most experienced stalkers are afraid of meeting it."
+      ],
+      "tags": [
+        "Mutant"
+      ]
+    },
+    {
+      "id": "snork",
+      "category": "Mutants",
+      "title": "Snork",
+      "subtitle": "Zone fauna // Field dossier",
+      "image": "assets/encyclopedia/images/mutant/Cop_pda_snork.webp",
+      "summary": "It seems these creatures were human at some point, though it is difficult to imagine what conditions could turn a human being into such a disgusting beast.",
+      "body": [
+        "It seems these creatures were human at some point, though it is difficult to imagine what conditions could turn a human being into such a disgusting beast. Snorks are insane creatures leading a beast's life and differ little from other carnivorous monsters in the Zone. They move on all fours in long jumps, constantly sniffing the ground in hope of picking up the scent of prey. They hunt carefully, in a calculated manner, frequently setting up ambushes. Thanks to its uncanny reflexes and powerful muscles, the snork can approach the victim, pin it down in one long, accurate jump, and tear it to shreds in a matter of seconds. Strips of army uniforms and other clothing are occasionally found on their bodies. It stands to reason that they are all that's left of missing military stalkers."
+      ],
+      "tags": [
+        "Mutant"
+      ]
+    },
+    {
+      "id": "zombified-stalkers",
+      "category": "Mutants",
+      "title": "Zombified Stalkers",
+      "subtitle": "Zone fauna // Field dossier",
+      "image": "assets/encyclopedia/images/mutant/pda_zombified_stalkers.webp",
+      "summary": "Poor souls subjected to prolonged exposure in Yantar and a few other heavily radiated sectors.",
+      "body": [
+        "Poor souls subjected to prolonged exposure in Yantar and a few other heavily radiated sectors. Careless stalkers gone mad and turned into walking corpses. Many such corpses wander the Zone, some wander as far as the perimeter. They are beyond help because the destructive process is irreversible. Zombified stalkers are still able to use their weapons, but they are quite dumb and can be heard mumbling meaningless, fragmented sentences to themselves. They gradually lose all their skills and turn into zombies. They are usually very aggressive and can present a serious threat in large numbers."
+      ],
+      "tags": [
+        "Mutant"
+      ]
+    },
+    {
+      "id": "zombies",
+      "category": "Mutants",
+      "title": "Zombies",
+      "subtitle": "Zone fauna // Field dossier",
+      "image": "assets/encyclopedia/images/mutant/duty_checkpoint_zombies.webp",
+      "summary": "The Brain Scorcher strips its victim of mind and reason, leaving only an empty, mindless shell.",
+      "body": [
+        "The Brain Scorcher strips its victim of mind and reason, leaving only an empty, mindless shell. The brainless bodies then turn into zombies, following only the most basic instincts, wandering aimlessly around the Zone without weapons or clothing. Zombies are little more than sluggish walking corpses, caring only about food and sleep. They eat and drink just about anything they can get their claws on, hence they are virtually soaked in radiation and toxic waste. Usually they roam the Zone without any apparent purpose or just lie corpse-like in abandoned buildings. However, as soon as they sense the presence of a human being, they attack immediately. Experienced stalkers have learned to avoid them if they can."
+      ],
+      "tags": [
+        "Mutant"
+      ]
+    },
+    {
+      "id": "izlom",
+      "category": "Mutants",
+      "title": "Izlom",
+      "subtitle": "Zone fauna // Field dossier",
+      "image": "assets/encyclopedia/images/mutant/Izlom_image.webp",
+      "summary": "A mutated human.",
+      "body": [
+        "A mutated human. Looks like a hobo or hunchbacked old man in tattered clothes, though it is actually nearly two meters tall. It hides a huge mutated left arm under his cloak, carrying a strong blow to the back that can paralyze a victim. An Izlom wanders aimlessly around the Zone in search of food, dwells near zombies, and does not stray far from its habitat."
+      ],
+      "tags": [
+        "Mutant"
+      ]
+    },
+    {
+      "id": "electrogeist",
+      "category": "Mutants",
+      "title": "Electrogeist",
+      "subtitle": "Zone fauna // Field dossier",
+      "image": "assets/encyclopedia/images/mutant/Cop_pda_electrogeist.webp",
+      "summary": "The Electrogeists appear a lot like their telekinetic and pyrokinetic cousins.",
+      "body": [
+        "The Electrogeists appear a lot like their telekinetic and pyrokinetic cousins. They are easily distinguishable from the latter with the electric arcs sparking from them. On death, they die the same as their cousins.",
+        "An Electrogeists primary attack is spawning balls of electricity, similar to Tesla anomalies. They are still capable of throwing physical objects at enemies. While hard to shoot or aim at and being generally quite fast, they are far from invulnerable. A couple of shotgun blasts at close range or a couple of magazines from an assault rifle are usually all it takes to get rid of these mutants."
+      ],
+      "tags": [
+        "Mutant"
+      ]
+    },
+    {
+      "id": "pyrogeist",
+      "category": "Mutants",
+      "title": "Pyrogeist",
+      "subtitle": "Zone fauna // Field dossier",
+      "image": "assets/encyclopedia/images/mutant/Pyrogeist.webp",
+      "summary": "Appearing as a floating form of heat haze surrounded by a fiery glow, the Pyrogeists appear a lot like their telekinetic cousin.",
+      "body": [
+        "Appearing as a floating form of heat haze surrounded by a fiery glow, the Pyrogeists appear a lot like their telekinetic cousin. They are easily distinguishable from the latter with their orange glow instead of blue. On death, they explode in a mess of blood and fire somewhat similar to the way Poltergeists die in Clear Sky and Call of Pripyat.",
+        "A Pyrogeist's primary and only attack is spawning pillars of fire, similar to Burner anomalies. While hard to shoot or aim at and being generally quite fast, they are far from invulnerable. A couple of shotgun blasts at close range or a couple of magazines from an assault rifle are usually all it takes to get rid of these mutants."
+      ],
+      "tags": [
+        "Mutant"
+      ]
+    },
+    {
+      "id": "gasgeist",
+      "category": "Mutants",
+      "title": "Gasgeist",
+      "subtitle": "Zone fauna // Field dossier",
+      "image": "assets/encyclopedia/images/mutant/Miasmageist_s2_chemplantstorage.webp",
+      "summary": "The Miasmageists appear a lot like their Poltergeist cousins.",
+      "body": [
+        "The Miasmageists appear a lot like their Poltergeist cousins. They are easily distinguishable from the latter due to appearing as a green gaseous cloud. On death, they die the same as it's cousins.",
+        "A Miasmageist's primary attack is spawning small clouds of gas, similar to gas cloud anomalies. They are still capable of throwing physical objects at enemies. While hard to shoot or aim at and being generally quite fast, they are far from invulnerable. A couple of shotgun blasts at close range, or a couple of magazines from an assault rifle, are usually all it takes to get rid of these mutants."
+      ],
+      "tags": [
+        "Mutant"
       ]
     }
   ]

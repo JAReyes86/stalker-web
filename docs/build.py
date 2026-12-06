@@ -10,14 +10,14 @@ OUT = WEB.parent / "dist"
 OUT.mkdir(exist_ok=True)
 build_offline()
 for name in ("index.html", "styles.css", "bootstrap.js", "offline-app.js", "loot.js", "loot-fallback.js",
-             "item-viewer.js", "app.js", "pda-audio.js", "pda-feedback.js", "pda-radio.js", "engine.js", "sample-data.js"):
+             "item-viewer.js", "encyclopedia.js", "app.js", "pda-audio.js", "pda-feedback.js", "pda-radio.js", "engine.js", "sample-data.js"):
     shutil.copyfile(WEB / name, OUT / name)
 (OUT / "data").mkdir(exist_ok=True)
 files = []
 # Remove obsolete feed data from an earlier package.
 (OUT / "data" / "pda_chatter.json").unlink(missing_ok=True)
 # Explicit allowlist: never publish SQLite files, bot state, or arbitrary data/ files.
-for name in ("loot_tables.json", "items.json", "npc_names.json", "item_icons.json", "radio_stations.json"):
+for name in ("loot_tables.json", "items.json", "npc_names.json", "item_icons.json", "radio_stations.json", "encyclopedia.json"):
     source = WEB / "data" / name
     destination = OUT / "data" / name
     if source.exists():
@@ -35,6 +35,21 @@ if "item_icons.json" in files:
         source = (WEB / path).resolve()
         if not source.is_relative_to(WEB / "assets/items"):
             raise ValueError(f"Item icon is outside assets/items: {value!r}")
+        destination = OUT / path
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(source, destination)
+# Copy referenced encyclopedia images into the packaged site.
+for entry in json.loads((WEB / "data/encyclopedia.json").read_text(encoding="utf-8"))["entries"]:
+    value = entry.get("image")
+    if not value:
+        continue
+    path = PurePosixPath(value)
+    if not re.fullmatch(r"assets/encyclopedia/(?:[\w .-]+/)*[\w .-]+\.(png|webp|jpg|jpeg|svg)", value, re.I) or ".." in path.parts:
+        raise ValueError(f"Invalid encyclopedia image path: {value!r}")
+    source = (WEB / path).resolve()
+    if not source.is_relative_to(WEB / "assets/encyclopedia"):
+        raise ValueError(f"Encyclopedia image is outside assets/encyclopedia: {value!r}")
+    if source.is_file():
         destination = OUT / path
         destination.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(source, destination)
