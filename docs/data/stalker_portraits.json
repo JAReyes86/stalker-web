@@ -1,0 +1,396 @@
+{
+  "loner": [
+    {
+      "id": "stalker_neutral_stalker_neutral_1",
+      "label": "Leather jacket",
+      "image": "assets/portraits/3d/loner-stalker-neutral-1.png"
+    },
+    {
+      "id": "stalker_neutral_stalker_neutral_2",
+      "label": "Sunrise suit",
+      "image": "assets/portraits/3d/loner-stalker-neutral-2.png"
+    },
+    {
+      "id": "stalker_neutral_stalker_neutral_2_gp5",
+      "label": "Sunrise suit / GP-5",
+      "image": "assets/portraits/3d/loner-stalker-neutral-2-gp5.png"
+    },
+    {
+      "id": "stalker_neutral_stalker_neutral_sunrise_mk2_3_gp10",
+      "label": "Sunrise Mk II / GP-10",
+      "image": "assets/portraits/3d/loner-stalker-neutral-sunrise-mk2-3-gp10.png"
+    },
+    {
+      "id": "stalker_neutral_stalker_neutral2g_goggles_ghillieponcho",
+      "label": "Ghillie poncho / goggles",
+      "image": "assets/portraits/3d/loner-stalker-neutral2g-goggles-ghillieponcho.png"
+    },
+    {
+      "id": "stalker_neutral_stalker_neutral_nauchniy",
+      "label": "SEVA suit",
+      "image": "assets/portraits/3d/loner-stalker-neutral-nauchniy.png"
+    },
+    {
+      "id": "stalker_neutral_stalker_neutral_exolight_legend_2",
+      "label": "Exolight / Legend",
+      "image": "assets/portraits/3d/loner-stalker-neutral-exolight-legend-2.png"
+    },
+    {
+      "id": "stalker_neutral_stalker_neutral4a",
+      "label": "Exoskeleton",
+      "image": "assets/portraits/3d/loner-stalker-neutral4a.png"
+    }
+  ],
+  "bandit": [
+    {
+      "id": "stalker_bandit_stalker_bandit_1",
+      "label": "Leather jacket",
+      "image": "assets/portraits/3d/bandit-stalker-bandit-1.png"
+    },
+    {
+      "id": "stalker_bandit_stalker_bandit1b",
+      "label": "Leather jacket / alternate",
+      "image": "assets/portraits/3d/bandit-stalker-bandit1b.png"
+    },
+    {
+      "id": "stalker_bandit_stalker_bandit_2a",
+      "label": "Sunrise suit",
+      "image": "assets/portraits/3d/bandit-stalker-bandit-2a.png"
+    },
+    {
+      "id": "stalker_bandit_stalker_bandit_2a_gp5",
+      "label": "Sunrise suit / GP-5",
+      "image": "assets/portraits/3d/bandit-stalker-bandit-2a-gp5.png"
+    },
+    {
+      "id": "stalker_bandit_stalker_bandit_seva1",
+      "label": "SEVA suit",
+      "image": "assets/portraits/3d/bandit-stalker-bandit-seva1.png"
+    },
+    {
+      "id": "stalker_bandit_stalker_bandit_5_gasmask",
+      "label": "Armored trenchcoat / gas mask",
+      "image": "assets/portraits/3d/bandit-stalker-bandit-5-gasmask.png"
+    }
+  ],
+  "duty": [
+    {
+      "id": "stalker_dolg_stalker_dolg1a",
+      "label": "Leather jacket",
+      "image": "assets/portraits/3d/duty-stalker-dolg1a.png"
+    },
+    {
+      "id": "stalker_dolg_stalker_dolg2a",
+      "label": "PSZ-5 suit",
+      "image": "assets/portraits/3d/duty-stalker-dolg2a.png"
+    },
+    {
+      "id": "stalker_dolg_stalker_dolg_1_altyn",
+      "label": "Duty field kit / Altyn",
+      "image": "assets/portraits/3d/duty-stalker-dolg-1-altyn.png"
+    },
+    {
+      "id": "stalker_dolg_stalker_dolg_berill_2ndgen_2",
+      "label": "Berill / second generation",
+      "image": "assets/portraits/3d/duty-stalker-dolg-berill-2ndgen-2.png"
+    },
+    {
+      "id": "stalker_dolg_stalker_dolg_berill_2_altyn_1",
+      "label": "Berill / Altyn",
+      "image": "assets/portraits/3d/duty-stalker-dolg-berill-2-altyn-1.png"
+    },
+    {
+      "id": "stalker_dolg_stalker_dolg_skat_gp21_altyn_1",
+      "label": "SKAT / GP-21 and Altyn",
+      "image": "assets/portraits/3d/duty-stalker-dolg-skat-gp21-altyn-1.png"
+    },
+    {
+      "id": "stalker_dolg_stalker_dolg4nosorog",
+      "label": "Nosorog",
+      "image": "assets/portraits/3d/duty-stalker-dolg4nosorog.png"
+    }
+  ],
+  "freedom": [
+    {
+      "id": "stalker_freedom_stalker_freedom_0",
+      "label": "Leather jacket",
+      "image": "assets/portraits/3d/freedom-stalker-freedom-0.png"
+    },
+    {
+      "id": "stalker_freedom_stalker_freedom_2",
+      "label": "Guardian suit",
+      "image": "assets/portraits/3d/freedom-stalker-freedom-2.png"
+    },
+    {
+      "id": "stalker_freedom_stalker_freedom_2_custom_backpacker",
+      "label": "Guardian suit / field pack",
+      "image": "assets/portraits/3d/freedom-stalker-freedom-2-custom-backpacker.png"
+    },
+    {
+      "id": "stalker_freedom_stalker_freedom_berill_ach7",
+      "label": "Berill / ACH-7",
+      "image": "assets/portraits/3d/freedom-stalker-freedom-berill-ach7.png"
+    },
+    {
+      "id": "stalker_freedom_stalker_freedom_ps5m_flecktarn_6",
+      "label": "PS5-M / Flecktarn",
+      "image": "assets/portraits/3d/freedom-stalker-freedom-ps5m-flecktarn-6.png"
+    },
+    {
+      "id": "stalker_freedom_stalker_freedom_skat9_fdcamo_largebackpack",
+      "label": "SKAT-9 / large field pack",
+      "image": "assets/portraits/3d/freedom-stalker-freedom-skat9-fdcamo-largebackpack.png"
+    },
+    {
+      "id": "stalker_freedom_stalker_freedom4nosorog",
+      "label": "Nosorog",
+      "image": "assets/portraits/3d/freedom-stalker-freedom4nosorog.png"
+    }
+  ],
+  "military": [
+    {
+      "id": "stalker_soldier_light_voen",
+      "label": "Light military kit",
+      "image": "assets/portraits/3d/military-light-voen.png"
+    },
+    {
+      "id": "stalker_soldier_stalker_soldier_sunrise_custom_9",
+      "label": "Sunrise suit / military",
+      "image": "assets/portraits/3d/military-stalker-soldier-sunrise-custom-9.png"
+    },
+    {
+      "id": "stalker_soldier_stalker_soldier_ssu_berill_10",
+      "label": "Berill / SSU",
+      "image": "assets/portraits/3d/military-stalker-soldier-ssu-berill-10.png"
+    },
+    {
+      "id": "stalker_soldier_stalker_soldier_2_altyn",
+      "label": "Military field kit / Altyn",
+      "image": "assets/portraits/3d/military-stalker-soldier-2-altyn.png"
+    },
+    {
+      "id": "stalker_soldier_stalker_soldier_4_skat",
+      "label": "SKAT armor",
+      "image": "assets/portraits/3d/military-stalker-soldier-4-skat.png"
+    },
+    {
+      "id": "stalker_soldier_stalker_soldier4nosorog",
+      "label": "Nosorog",
+      "image": "assets/portraits/3d/military-stalker-soldier4nosorog.png"
+    }
+  ],
+  "merc": [
+    {
+      "id": "stalker_merc_stalker_merc_sun1",
+      "label": "Sunrise suit",
+      "image": "assets/portraits/3d/merc-stalker-merc-sun1.png"
+    },
+    {
+      "id": "stalker_merc_stalker_merc_ps5m_tactic_1",
+      "label": "PS5-M / tactical",
+      "image": "assets/portraits/3d/merc-stalker-merc-ps5m-tactic-1.png"
+    },
+    {
+      "id": "stalker_merc_stalker_merc_skat_altyn_1",
+      "label": "SKAT / Altyn",
+      "image": "assets/portraits/3d/merc-stalker-merc-skat-altyn-1.png"
+    },
+    {
+      "id": "stalker_merc_stalker_merc_seva_skat_armour_1",
+      "label": "SEVA / SKAT plates",
+      "image": "assets/portraits/3d/merc-stalker-merc-seva-skat-armour-1.png"
+    },
+    {
+      "id": "stalker_merc_stalker_merc_exolight_dy_mask_1",
+      "label": "Exolight / respirator",
+      "image": "assets/portraits/3d/merc-stalker-merc-exolight-dy-mask-1.png"
+    },
+    {
+      "id": "stalker_merc_stalker_merc4nosorog",
+      "label": "Nosorog",
+      "image": "assets/portraits/3d/merc-stalker-merc4nosorog.png"
+    }
+  ],
+  "clear_sky": [
+    {
+      "id": "stalker_nebo_stalker_nebo1b_dy_mask",
+      "label": "Light field suit / respirator",
+      "image": "assets/portraits/3d/clear_sky-stalker-nebo1b-dy-mask.png"
+    },
+    {
+      "id": "stalker_nebo_stalker_nebo_s_gp5",
+      "label": "Field suit / GP-5",
+      "image": "assets/portraits/3d/clear_sky-stalker-nebo-s-gp5.png"
+    },
+    {
+      "id": "stalker_nebo_stalker_nebo2b_altyn",
+      "label": "Clear Sky armor / Altyn",
+      "image": "assets/portraits/3d/clear_sky-stalker-nebo2b-altyn.png"
+    },
+    {
+      "id": "stalker_nebo_stalker_nebo_skat_w_berill",
+      "label": "SKAT / Berill helmet",
+      "image": "assets/portraits/3d/clear_sky-stalker-nebo-skat-w-berill.png"
+    },
+    {
+      "id": "stalker_nebo_stalker_nebo_seva_2",
+      "label": "SEVA suit",
+      "image": "assets/portraits/3d/clear_sky-stalker-nebo-seva-2.png"
+    },
+    {
+      "id": "stalker_nebo_stalker_nebo_exo_m150",
+      "label": "Exoskeleton / M150",
+      "image": "assets/portraits/3d/clear_sky-stalker-nebo-exo-m150.png"
+    }
+  ],
+  "ecologists": [
+    {
+      "id": "stalker_ecologist_stalker_ecolog",
+      "label": "SSP / orange",
+      "image": "assets/portraits/3d/ecologists-stalker-ecolog.png"
+    },
+    {
+      "id": "stalker_ecologist_stalker_ecolog_blue",
+      "label": "SSP / blue",
+      "image": "assets/portraits/3d/ecologists-stalker-ecolog-blue.png"
+    },
+    {
+      "id": "stalker_ecologist_stalker_ecolog_red",
+      "label": "SSP / red",
+      "image": "assets/portraits/3d/ecologists-stalker-ecolog-red.png"
+    },
+    {
+      "id": "stalker_ecologist_stalker_ecolog_s_b_pbf_backpack",
+      "label": "Science suit / PBF and field pack",
+      "image": "assets/portraits/3d/ecologists-stalker-ecolog-s-b-pbf-backpack.png"
+    },
+    {
+      "id": "stalker_ecologist_stalker_ecolog_military",
+      "label": "Ecologist guard suit",
+      "image": "assets/portraits/3d/ecologists-stalker-ecolog-military.png"
+    },
+    {
+      "id": "stalker_ecologist_stalker_ecologist_proto",
+      "label": "Prototype exoskeleton",
+      "image": "assets/portraits/3d/ecologists-stalker-ecologist-proto.png"
+    }
+  ],
+  "monolith": [
+    {
+      "id": "stalker_monolith_light_mono",
+      "label": "Light Monolith kit",
+      "image": "assets/portraits/3d/monolith-light-mono.png"
+    },
+    {
+      "id": "stalker_monolith_light_mono_altyn",
+      "label": "Light Monolith kit / Altyn",
+      "image": "assets/portraits/3d/monolith-light-mono-altyn.png"
+    },
+    {
+      "id": "stalker_monolith_stalker_monolith2_gp5",
+      "label": "Field suit / GP-5",
+      "image": "assets/portraits/3d/monolith-stalker-monolith2-gp5.png"
+    },
+    {
+      "id": "stalker_monolith_stalker_monolith_2_longhauler_ppm",
+      "label": "Field suit / long-haul pack and PPM",
+      "image": "assets/portraits/3d/monolith-stalker-monolith-2-longhauler-ppm.png"
+    },
+    {
+      "id": "stalker_monolith_stalker_monolith_nauchni3",
+      "label": "SEVA suit",
+      "image": "assets/portraits/3d/monolith-stalker-monolith-nauchni3.png"
+    },
+    {
+      "id": "stalker_monolith_stalker_monolith4nosorog",
+      "label": "Nosorog",
+      "image": "assets/portraits/3d/monolith-stalker-monolith4nosorog.png"
+    }
+  ],
+  "renegade": [
+    {
+      "id": "stalker_renegade_stalker_renegade_1_2",
+      "label": "Leather jacket",
+      "image": "assets/portraits/3d/renegade-stalker-renegade-1-2.png"
+    },
+    {
+      "id": "stalker_renegade_stalker_renegade_1b_face_1",
+      "label": "Leather jacket / alternate",
+      "image": "assets/portraits/3d/renegade-stalker-renegade-1b-face-1.png"
+    },
+    {
+      "id": "stalker_renegade_stalker_renegade_3",
+      "label": "Mercenary armor",
+      "image": "assets/portraits/3d/renegade-stalker-renegade-3.png"
+    },
+    {
+      "id": "stalker_renegade_stalker_renegade_4a",
+      "label": "Exoskeleton",
+      "image": "assets/portraits/3d/renegade-stalker-renegade-4a.png"
+    }
+  ],
+  "sin": [
+    {
+      "id": "stalker_greh_stalker_greh_1a_face_01",
+      "label": "Trenchcoat",
+      "image": "assets/portraits/3d/sin-stalker-greh-1a-face-01.png"
+    },
+    {
+      "id": "stalker_greh_stalker_greh_2a_mask",
+      "label": "Armored coat / mask",
+      "image": "assets/portraits/3d/sin-stalker-greh-2a-mask.png"
+    },
+    {
+      "id": "stalker_greh_stalker_greh_2a_gp5_with_coat",
+      "label": "Armored coat / GP-5",
+      "image": "assets/portraits/3d/sin-stalker-greh-2a-gp5-with-coat.png"
+    },
+    {
+      "id": "stalker_greh_stalker_greh_2b_backpacker",
+      "label": "Sin field kit / field pack",
+      "image": "assets/portraits/3d/sin-stalker-greh-2b-backpacker.png"
+    },
+    {
+      "id": "stalker_greh_stalker_greh_3c_merc",
+      "label": "Mercenary armor",
+      "image": "assets/portraits/3d/sin-stalker-greh-3c-merc.png"
+    },
+    {
+      "id": "stalker_greh_stalker_greh_4",
+      "label": "Exoskeleton",
+      "image": "assets/portraits/3d/sin-stalker-greh-4.png"
+    }
+  ],
+  "unisg": [
+    {
+      "id": "stalker_isg_light_isg",
+      "label": "Light UNISG kit",
+      "image": "assets/portraits/3d/unisg-light-isg.png"
+    },
+    {
+      "id": "stalker_isg_light_isg_altyn",
+      "label": "Light UNISG kit / Altyn",
+      "image": "assets/portraits/3d/unisg-light-isg-altyn.png"
+    },
+    {
+      "id": "stalker_isg_stalker_isg_1c_face_1_altyn",
+      "label": "UNISG field armor / Altyn",
+      "image": "assets/portraits/3d/unisg-stalker-isg-1c-face-1-altyn.png"
+    },
+    {
+      "id": "stalker_isg_stalker_isg_scientific",
+      "label": "SEVA suit",
+      "image": "assets/portraits/3d/unisg-stalker-isg-scientific.png"
+    },
+    {
+      "id": "stalker_isg_stalker_isg_exoskeleton",
+      "label": "Exoskeleton",
+      "image": "assets/portraits/3d/unisg-stalker-isg-exoskeleton.png"
+    },
+    {
+      "id": "stalker_isg_stalker_isg_nosorog",
+      "label": "Nosorog",
+      "image": "assets/portraits/3d/unisg-stalker-isg-nosorog.png"
+    }
+  ]
+}

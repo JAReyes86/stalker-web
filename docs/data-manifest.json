@@ -3,6 +3,8 @@
     "npc_names.json",
     "loot_tables.json",
     "item_icons.json",
-    "radio_stations.json"
+    "radio_stations.json",
+    "stalker_jobs.json",
+    "stalker_portraits.json"
   ]
 }

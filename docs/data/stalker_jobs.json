@@ -1,0 +1,132 @@
+[
+  {
+    "category": "Combat",
+    "jobs": [
+      {
+        "title": "Armed Ecologist Escort",
+        "description": "Escorts Ecologists out into anomalous fields so they can conduct research safely."
+      },
+      {
+        "title": "Hired Killer",
+        "description": "Guns for hire in the Zone are cheap ways to get somebody else to do the dirty work for you given you have the money to do so."
+      },
+      {
+        "title": "Caravan Guard",
+        "description": "Protects supply runners and traders moving high-value cargo between major hubs like Rostok, Yanov, and the Skadovsk."
+      },
+      {
+        "title": "Faction Mercenary",
+        "description": "Sells their rifle to the highest bidder during turf wars between Duty, Freedom, and other major Zone powers without pledging permanent loyalty."
+      },
+      {
+        "title": "Perimeter Watchman",
+        "description": "Stands guard at base checkpoints and camp perimeters, fending off mutant packs and hostile raiders."
+      },
+      {
+        "title": "Bounty Hunter",
+        "description": "Tracks down rogue stalkers, traitors, and wanted criminals across the Zone to collect rewards from faction leaders or grieving acquaintances."
+      }
+    ]
+  },
+  {
+    "category": "Exploration & Hunting",
+    "jobs": [
+      {
+        "title": "Pathfinder",
+        "description": "Braves dangerous, anomaly-blocked areas to find new, accessible paths for other stalkers."
+      },
+      {
+        "title": "Mutant Hunter",
+        "description": "Hunts, kills, and harvests mutants for a living to provide a stable source of food and valuable biological parts to stalker bases and camps."
+      },
+      {
+        "title": "Artifact Hunter",
+        "description": "Specializes in navigating lethal anomaly fields using detectors and bolts to extract rare, profitable artifacts."
+      },
+      {
+        "title": "Zone Guide",
+        "description": "Leads rookies, tourists, and rich outsiders safely through the Zone's shifting hazards for a hefty fee."
+      },
+      {
+        "title": "Deep-Zone Scout",
+        "description": "Ventures north past the Scorcher or into uncharted territories to map out new locations, factions, and threats before anyone else."
+      }
+    ]
+  },
+  {
+    "category": "Technical & Support",
+    "jobs": [
+      {
+        "title": "Technician / Mechanic",
+        "description": "Repairs, maintains, and upgrades worn-out firearms and battered protective suits using scavenged parts and specialized toolkits."
+      },
+      {
+        "title": "Field Medic",
+        "description": "Patches up bullet wounds, treats radiation sickness, and supplies stimpaks and antirad drugs to injured stalkers."
+      },
+      {
+        "title": "Electronics & Detector Specialist",
+        "description": "Modifies, repairs, and builds custom anomaly detectors, PDAs, and psy-protection headgear."
+      },
+      {
+        "title": "Armorer",
+        "description": "Focuses specifically on reinforcing body armor, replacing ceramic plates, and weaving mutant hides into suits for better anomaly resistance."
+      }
+    ]
+  },
+  {
+    "category": "Economy & Logistics",
+    "jobs": [
+      {
+        "title": "Trader / Barkeep",
+        "description": "Runs local shops or bars, acting as the economic lifeblood of a camp by buying artifacts and selling ammo, food, and gear."
+      },
+      {
+        "title": "Smuggler",
+        "description": "Bribes military patrols and navigates secret perimeter gaps to bring outside goods into the Zone and smuggle rare artifacts out."
+      },
+      {
+        "title": "Scavenger / Scrapper",
+        "description": "Picks through abandoned Soviet factories, wrecked vehicles, and old battlefields to salvage usable electronics, tools, and scrap metal."
+      },
+      {
+        "title": "Courier / Runner",
+        "description": "Delivers sensitive encrypted PDAs, small packages, and urgent messages quickly across dangerous territory, relying on speed over firepower."
+      },
+      {
+        "title": "Fence",
+        "description": "Buys stolen goods, unmarked faction gear, and questionable loot with no questions asked, laundering it back into the Zone's economy."
+      }
+    ]
+  },
+  {
+    "category": "Underworld & Espionage",
+    "jobs": [
+      {
+        "title": "Bandit / Highwayman",
+        "description": "Ambushes lone stalkers and rookie squads at choke points to extort tolls or strip them of their hard-earned loot."
+      },
+      {
+        "title": "Information Broker",
+        "description": "Collects, verifies, and sells secrets, stash coordinates, faction movements, and blackmail material from the safety of neutral hubs."
+      },
+      {
+        "title": "Double Agent / Mole",
+        "description": "Infiltrates rival factions on behalf of Duty, Freedom, or the Military to sabotage operations and leak critical intelligence."
+      }
+    ]
+  },
+  {
+    "category": "Science & Occult",
+    "jobs": [
+      {
+        "title": "Freelance Researcher",
+        "description": "Works independently or on contract for the Ecologists to place scanners, take radiation readings, and observe anomalous phenomena."
+      },
+      {
+        "title": "Anomaly Mapper",
+        "description": "Tracks the shifting locations of anomalies after every Emission, selling updated PDA map data so other stalkers don't walk into a Whirligig."
+      }
+    ]
+  }
+]

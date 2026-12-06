@@ -11,6 +11,8 @@ import assert from 'node:assert/strict';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const encyclopedia=JSON.parse(await readFile(join(root,'data/encyclopedia.json'),'utf8'));
 const factions=encyclopedia.entries.filter(entry=>entry.category==='Factions');
+const rosterJobs=JSON.parse(await readFile(join(root,'data/stalker_jobs.json'),'utf8'));
+const rosterPortraits=JSON.parse(await readFile(join(root,'data/stalker_portraits.json'),'utf8'));
 const presets=JSON.parse(await readFile(join(root,'data/radio_stations.json'),'utf8'));
 const streams=presets.filter(station=>station.url && !station.url.includes('youtube.com'));
 const changelog=await readFile(join(root,'../CHANGELOG.md'),'utf8');
@@ -100,6 +102,69 @@ try{
     assert.ok(startup.visible && startup.quote && startup.inside && !startup.scroll, JSON.stringify(startup));
     await waitFor("document.getElementById('pda-boot').hidden");
     const layoutBefore=await evaluate("document.querySelector('.device').getBoundingClientRect().toJSON()");
+    const roster=await evaluate(`(async()=>{
+      const get=id=>document.getElementById(id);
+      const read=field=>get('dossier-'+field).textContent;
+      const measure=()=>['.device','#roster .roster-toolbar','#roster .roster-portrait'].map(selector=>
+        document.querySelector(selector).getBoundingClientRect().toJSON());
+      if (location.protocol!=='file:') {
+        const {PdaAudio}=await import('/pda-audio.js');
+        const play=PdaAudio.prototype.play;
+        window.rosterAudio=[];
+        PdaAudio.prototype.play=function(kind) {
+          rosterAudio.push(kind);
+          return play.call(this,kind);
+        };
+      }
+      get('tab-roster').click();
+      const roll=get('generate-npc'), pool=get('npc-faction');
+      pool.value='clear_sky';
+      pool.dispatchEvent(new Event('change'));
+      roll.click();
+      const original=[read('name'),read('faction'),read('kit'),get('npc-portrait').getAttribute('src')];
+      const before=measure();
+      const job=read('job');
+      for(const field of ['name','kit'])document.querySelector('[data-roster-lock='+field+']').click();
+      roll.click();
+      const locked=pool.disabled&&[read('name'),read('faction'),read('kit'),get('npc-portrait').getAttribute('src')]
+        .every((value,index)=>value===original[index]);
+      const rerolledJob=read('job')!==job;
+      const img=get('npc-portrait');
+      await img.decode();
+      const imageLoaded=img.naturalWidth===369;
+      img.dispatchEvent(new Event('error'));
+      const fallback=img.hidden&&!get('portrait-fallback').hidden;
+      let copied='';
+      Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async value=>{copied=value;}}});
+      get('copy-dossier').click();
+      await Promise.resolve();
+      delete navigator.clipboard;
+      get('tab-dice').click();
+      get('tab-roster').click();
+      const after=measure();
+      const images=await Promise.all(${JSON.stringify(Object.values(rosterPortraits).flat().map(kit=>kit.image))}.map(async path=>{
+        const asset=new Image();
+        asset.src=path;
+        await asset.decode();
+        return asset.naturalWidth===369&&asset.naturalHeight===261;
+      }));
+      get('tab-loot').click();
+      return {original,before,after,locked,rerolledJob,imageLoaded,fallback,copied,images,
+        audio:window.rosterAudio,job:read('job'),category:read('category'),description:read('description'),
+        hook:read('hook'),outer:document.documentElement.scrollHeight>innerHeight||
+          document.documentElement.scrollWidth>innerWidth||scrollX!==0||scrollY!==0};
+    })()`,true);
+    assert.equal(roster.original[1],'Clear Sky');
+    assert.ok(rosterPortraits.clear_sky.some(kit=>kit.image===roster.original[3]&&kit.label===roster.original[2]));
+    assert.ok(roster.locked&&roster.rerolledJob&&roster.imageLoaded&&roster.fallback&&roster.images.every(Boolean));
+    assert.deepEqual(roster.before,roster.after);
+    assert.equal(roster.outer,false);
+    const jobGroup=rosterJobs.find(group=>group.category===roster.category);
+    assert.ok(jobGroup.jobs.some(job=>job.title===roster.job&&job.description===roster.description));
+    for (const value of [roster.original[0],roster.job,roster.description,roster.original[2],roster.hook]) {
+      assert.ok(roster.copied.includes(value));
+    }
+    if (!url.startsWith('file:')) assert.ok(roster.audio.includes('generate')&&roster.audio.includes('click')&&roster.audio.includes('tab'));
     assert.ok(await evaluate(`(() => {
       const device = document.querySelector('.device');
       const led = getComputedStyle(document.querySelector('.bezel .pda-power'));
@@ -413,6 +478,11 @@ try{
           const r=element.getBoundingClientRect();return [r.x,r.y,r.width,r.height];
         });
         const baseline=measure(),samples=[];
+        tabs.find(tab=>tab.id==='tab-roster').click();
+        const roll=document.getElementById('generate-npc'),bounds=roll.getBoundingClientRect().toJSON();
+        roll.click();
+        const rosterStable=JSON.stringify(bounds)===JSON.stringify(roll.getBoundingClientRect().toJSON()) &&
+          document.documentElement.scrollHeight<=innerHeight && document.documentElement.scrollWidth<=innerWidth;
         for(let i=0;i<24;i++){
           if(i%2===0)tabs[i%tabs.length].click();
           else tabs[(i-1)%tabs.length].dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true}));
@@ -428,8 +498,9 @@ try{
             navOverflow:getComputedStyle(nav).overflowY,
             clientWidth:document.documentElement.clientWidth,innerWidth});
         }
-        return {baseline,samples};
+        return {baseline,samples,rosterStable};
       })()`);
+      assert.ok(stability.rosterStable);
       for(const sample of stability.samples){
         assert.deepEqual(sample.geometry,stability.baseline);
         assert.equal(sample.x,0);assert.equal(sample.y,0);

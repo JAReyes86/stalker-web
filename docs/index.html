@@ -95,8 +95,50 @@
           </div>
         </section>
         <section id="roster" role="tabpanel" aria-labelledby="tab-roster" hidden>
-          <div class="page-heading"><div><p class="eyebrow">STALKER DATABASE / FIELD CONTACTS</p><h1>Stalker roster</h1><p>Every callsign has a story. Most end here.</p></div><span class="tag">LOCAL SCRATCHPAD</span></div>
-          <div class="two-column"><div class="roster-stack"><div class="panel"><div class="panel-bar"><h2>Contact profile</h2></div><div id="npc-card" class="panel-body"></div></div><div class="panel scratchpad"><div class="panel-bar"><h2>Pinned contacts</h2><span id="pin-count"></span></div><div id="pinned-npcs" class="panel-body"></div></div></div><div class="panel"><div class="panel-bar"><h2>Find a stalker</h2></div><div class="panel-body"><label for="npc-faction">FACTION</label><select id="npc-faction" class="faction-select"></select><button id="generate-npc" class="primary full">+ &nbsp; Generate Stalker</button><p class="hint">Pin useful contacts to this browser’s scratchpad. Generated profiles are fictional session prompts.</p><small id="names-source"></small></div></div></div>
+          <div class="page-heading"><h1>Character Generator</h1></div>
+          <div class="panel roster-generator">
+            <div class="roster-toolbar">
+              <div class="roster-faction">
+                <label for="npc-faction">FACTION POOL</label>
+                <select id="npc-faction" class="faction-select" data-all="Any faction"></select>
+              </div>
+              <button id="generate-npc" class="primary" type="button" disabled>Roll Character</button>
+              <button id="copy-dossier" class="secondary" type="button" disabled>Copy Dossier</button>
+            </div>
+            <div class="panel-body roster-feed" role="region" aria-label="Character dossier and pinned contacts" tabindex="0">
+              <div class="roster-locks" role="group" aria-label="Lock fields before rolling again">
+                <span>Keep on reroll</span>
+                <button type="button" data-roster-lock="name" aria-label="Lock name" aria-pressed="false" disabled>Name</button>
+                <button type="button" data-roster-lock="faction" aria-label="Lock faction" aria-pressed="false" disabled>Faction</button>
+                <button type="button" data-roster-lock="job" aria-label="Lock job" aria-pressed="false" disabled>Job</button>
+                <button type="button" data-roster-lock="kit" aria-label="Lock outfit and portrait" aria-pressed="false" disabled>Outfit &amp; Portrait</button>
+                <button type="button" data-roster-lock="hook" aria-label="Lock hook" aria-pressed="false" disabled>Hook</button>
+              </div>
+              <article class="roster-dossier" aria-labelledby="dossier-name">
+                <figure class="roster-figure">
+                  <div class="roster-portrait">
+                    <span id="portrait-fallback">Portrait unavailable</span>
+                    <img id="npc-portrait" alt="" hidden>
+                  </div>
+                  <figcaption id="dossier-kit"></figcaption>
+                </figure>
+                <div class="roster-details">
+                  <p id="dossier-faction" class="eyebrow"></p>
+                  <h2 id="dossier-name" aria-live="polite">Loading dossier…</h2>
+                  <p id="dossier-category" class="roster-category"></p>
+                  <h3 id="dossier-job"></h3>
+                  <p id="dossier-description"></p>
+                  <h3 class="roster-hook-title">Starting hook</h3>
+                  <p id="dossier-hook"></p>
+                </div>
+              </article>
+              <button id="pin-dossier" class="secondary" type="button" disabled>Pin Dossier</button>
+              <details class="roster-pins">
+                <summary>Pinned contacts <span id="pin-count"></span></summary>
+                <div id="pinned-npcs"></div>
+              </details>
+            </div>
+          </div>
         </section>
         <section id="items" role="tabpanel" aria-labelledby="tab-items" hidden>
           <div class="page-heading"><div><h1>Item viewer</h1></div></div>

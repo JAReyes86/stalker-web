@@ -85,3 +85,11 @@ Artifact hunting and randomized encounters use explicit web field rules (shown o
 ## Encyclopedia archive
 
 Edit `docs/data/encyclopedia.json` to add category names to `categories` and dossiers to `entries`. Each entry needs a unique `id`, a matching `category`, `title`, `subtitle`, `summary`, an array of paragraph strings in `body`, and an array of `tags`. Optionally place an image in `docs/assets/encyclopedia/` and set `image` to a path relative to `docs/`, such as `assets/encyclopedia/barkeep.webp`. Omit it or use an empty string for a text-only dossier; a missing image displays an unavailable notice in the frame. Run `python docs/build_offline.py` after changes so the local-file version includes the new data.
+
+## Character generator
+
+The Stalker Roster uses all 25 jobs from *Stalker RP Stalker Jobs.md*. Edit `docs/data/stalker_jobs.json` to update a job title or description. Each faction favors two categories, and every job can appear in a roll.
+
+`docs/data/stalker_portraits.json` indexes a selection of 74 Outfit Portraits 3D renders across all twelve factions, including 33 model IDs matched to Dux's Innumerable Character Kit. The PNGs in `docs/assets/portraits/3d/` were cropped using the pack's player and NPC texture descriptors. Each index entry carries its source model ID, a readable kit label, and a path relative to `docs/`. To update public job or portrait data, regenerate the local-file bundle with `python docs/build_offline.py`.
+
+Lock **Outfit & Portrait** to keep the kit and its faction together on a reroll. **Copy Dossier** copies the profile as plain text. Pinned dossiers live in the same browser scratchpad as earlier pinned contacts.

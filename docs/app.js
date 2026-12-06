@@ -1,10 +1,11 @@
 import {validCategoryLoot, mutantSpecies, generateCategoryLoot, formatLootReport, rarityLabel, categoryLabel, kg, lootItemNotes} from './loot.js';
-import {bundledLoot, bundledItemIcons} from './loot-fallback.js';
+import {bundledLoot, bundledItemIcons, bundledJobs, bundledPortraits} from './loot-fallback.js';
 import {initItemViewer, validItemIcons} from './item-viewer.js';
 import {initPdaFeedback} from './pda-feedback.js';
 import {initEncyclopedia} from './encyclopedia.js';
 import {initPdaRadio} from './pda-radio.js';
 import {initPdaAbout} from './pda-about.js';
+import {initRoster} from './roster.js';
 import {factions, sampleNames} from './sample-data.js';
 import {pick, rollDice, penetration, artifactHunt, encounterCheck, generateLoot} from './engine.js';
 
@@ -39,14 +40,13 @@ bootTimer = setTimeout(finishBoot, 1850);
 const $ = id => document.getElementById(id);
 const make = (tag, cls, text) => { const e=document.createElement(tag); if(cls)e.className=cls; if(text!==undefined)e.textContent=text; return e; };
 const human = value => value.replace(/_/g,' ').replace(/\b\w/g,c=>c.toUpperCase());
-const state = {lootText:'',npc:null};
+const state = {lootText:''};
 let toastTimer;
 function toast(text) { $('toast').textContent=text; $('toast').classList.add('visible'); clearTimeout(toastTimer); toastTimer=setTimeout(()=>$('toast').classList.remove('visible'),3500); }
 function read(key) { try { const value=JSON.parse(localStorage.getItem(key)||'[]'); return Array.isArray(value)?value:[]; } catch { return []; } }
 function save(key,value) { try { localStorage.setItem(key,JSON.stringify(value)); } catch { toast('Browser storage unavailable. Changes last until refresh.'); } }
 const safeString = (value,max=3000) => typeof value==='string' && value.length<=max;
 let rolls=read('stalkerweb.rolls.v1').filter(r=>r&&safeString(r.label)&&safeString(r.detail)&&safeString(r.time,100)&&(typeof r.total==='number'||safeString(r.total))).slice(0,100);
-let pins=read('stalkerweb.npcs.v1').filter(p=>p&&safeString(p.id,100)&&safeString(p.name,350)&&safeString(p.faction,50)&&safeString(p.rank,100)&&safeString(p.note,1000)).slice(0,50);
 async function copy(text) {
   if(!text.trim()) {toast('Nothing to copy yet.');return;}
   try { await navigator.clipboard.writeText(text); toast('Copied. Ready for your next transmission.'); }
@@ -104,14 +104,21 @@ async function loadLoot(){
 }
 // A manifest gives hosts without directory listings an explicit, reliable data location.
 async function loadData(){
-  if(location.protocol==='file:')return {names:{data:sampleNames,sample:true},loot:{data:bundledLoot,sample:true},catalog:{data:{},sample:true},icons:{data:bundledItemIcons}};
+  if(location.protocol==='file:')return {names:{data:sampleNames,sample:true},loot:{data:bundledLoot,sample:true},catalog:{data:{},sample:true},icons:{data:bundledItemIcons},jobs:{data:bundledJobs},portraits:{data:bundledPortraits}};
   let manifest=null;try{const r=await fetch('./data-manifest.json',{cache:'no-store'});if(r.ok)manifest=await r.json();}catch{}
   async function get(file,fallback,validate){if(manifest?.files?.includes(file)){try{const r=await fetch(new URL(`data/${file}`,location.href),{cache:'no-store'});const d=await r.json();if(r.ok&&validate(d))return {data:d,sample:false};}catch{}return {data:fallback,sample:true};}return {data:fallback,sample:true};}
-  const [names,loot,catalog,icons]=await Promise.all([
+  const [names,loot,catalog,icons,jobs,portraits]=await Promise.all([
     get('npc_names.json',sampleNames,validNames),loadLoot(),get('items.json',{},validCatalog),
-    manifest?.files?.includes('item_icons.json') ? get('item_icons.json',bundledItemIcons,validItemIcons) : {data:bundledItemIcons}
+    manifest?.files?.includes('item_icons.json') ? get('item_icons.json',bundledItemIcons,validItemIcons) : {data:bundledItemIcons},
+    get('stalker_jobs.json',bundledJobs,groups=>Array.isArray(groups)&&groups.length===bundledJobs.length&&
+      groups.every((group,index)=>group?.category===bundledJobs[index].category&&Array.isArray(group.jobs)&&
+        group.jobs.length>0&&group.jobs.every(job=>safeString(job?.title,150)&&safeString(job.description)))),
+    get('stalker_portraits.json',bundledPortraits,index=>index&&typeof index==='object'&&!Array.isArray(index)&&
+      Object.entries(index).every(([faction,kits])=>Object.hasOwn(factions,faction)&&Array.isArray(kits)&&
+        kits.every(kit=>safeString(kit?.id,150)&&safeString(kit.label,150)&&
+          /^assets\/portraits\/3d\/[a-z0-9_-]+\.png$/.test(kit.image))))
   ]);
-  return {names,loot,catalog,icons};
+  return {names,loot,catalog,icons,jobs,portraits};
 }
 const data=await loadData();
 const itemViewer = initItemViewer(data.loot.data.items, data.icons.data, pdaFeedback);
@@ -122,7 +129,6 @@ initEncyclopedia(pdaFeedback, itemViewer, id => {
   itemViewer.openById(id);
 });
 const catalog=Object.fromEntries(Object.entries(data.catalog.data).flatMap(([category,items])=>Object.entries(items).map(([key,value])=>[`${category}:${key}`,value])));
-$('names-source').textContent=data.names.sample?'Bundled faction name samples':'Imported faction name pools';
 $('loot-source-status').textContent=data.loot.sample?'Bundled loot tables (offline fallback)':'Loaded data/loot_tables.json';
 $('data-status').textContent=(data.names.sample||data.loot.sample)?'DATA / SAMPLE POOLS ACTIVE':'DATA / IMPORTED POOLS';
 function nameFor(faction){let p=data.names.data.factions[faction];const groups=Object.values(p.groups||{}).filter(g=>nonemptyStrings(g.first)&&nonemptyStrings(g.last));if(groups.length)p=pick(groups);if(nonemptyStrings(p.first)&&nonemptyStrings(p.last))return `${pick(p.first)} ${pick(p.last)}`;return pick(p.monikers);}
@@ -204,7 +210,7 @@ $('system-encounter').addEventListener('submit',e=>{
   logRoll('Zone encounter',r.total,`${r.detail} · ${location} · ${r.outcome}`);
 });
 $('clear-rolls').addEventListener('click',()=>{rolls=[];save('stalkerweb.rolls.v1',rolls);renderRolls();toast('Roll log cleared.');});renderRolls();
-const npcText=n=>`${n.name}\nFaction: ${factions[n.faction]||n.faction}\nRank: ${n.rank}\n${n.note}`;
-function renderNPC(){const root=$('npc-card');root.replaceChildren();const n=state.npc;if(!n){root.append(make('div','empty-state','Select a faction and generate a field contact.'));return;}const profile=make('div','npc-profile'),info=make('div');info.append(make('p','eyebrow','FIELD CONTACT / UNVERIFIED'),make('h3','',n.name),make('span','faction-tag',`${factions[n.faction]} · ${n.rank}`),make('p','',n.note));profile.append(make('div','npc-avatar','◈'),info);const actions=make('div','npc-actions'),copyButton=make('button','secondary','Copy Profile ↗'),pin=make('button','secondary',pins.some(p=>p.id===n.id)?'Pinned ✓':'Pin Contact +');copyButton.addEventListener('click',()=>copy(npcText(n)));pin.disabled=pins.some(p=>p.id===n.id);pin.addEventListener('click',()=>{if(pins.length>=50){toast('Scratchpad full. Remove a contact first (50 maximum).');return;}pins.unshift({...n});save('stalkerweb.npcs.v1',pins);renderPins();renderNPC();});actions.append(copyButton,pin);root.append(profile,actions);}
-function renderPins(){const root=$('pinned-npcs');root.replaceChildren();$('pin-count').textContent=`${pins.length} / 50`;if(!pins.length)root.append(make('p','hint','No contacts pinned. Keep a useful name close at hand.'));for(const p of pins){const row=make('div','pin-row'),info=make('div','',p.name),actions=make('div','pin-actions'),copyButton=make('button','text-button','Copy ↗'),remove=make('button','text-button','Remove');info.append(make('small','',`${factions[p.faction]||p.faction} / ${p.rank}`),make('p','',p.note));copyButton.setAttribute('aria-label',`Copy ${p.name}`);remove.setAttribute('aria-label',`Remove ${p.name}`);copyButton.addEventListener('click',()=>copy(npcText(p)));remove.addEventListener('click',()=>{pins=pins.filter(n=>n.id!==p.id);save('stalkerweb.npcs.v1',pins);renderPins();renderNPC();});actions.append(copyButton,remove);row.append(info,actions);root.append(row);}}
-$('generate-npc').addEventListener('click',()=>{const faction=$('npc-faction').value;state.npc={id:globalThis.crypto?.randomUUID?.()||`${Date.now()}-${Math.random()}`,name:nameFor(faction),faction,rank:pick(['Rookie','Experienced','Veteran','Expert','Master']),note:pick(['Keeps checking a battered detector. Refuses to discuss the last expedition.','Soft-spoken, observant. Trading route information for medical supplies.','Nervous around open ground. Knows a safe path through the marsh.','Polishes the same knife while talking. Owes someone a favor.','Carries a faded photograph. Has not slept properly in days.','Practical and dry-witted. Looking for a reliable guide north.'])};renderNPC();pdaFeedback('generate');});renderNPC();renderPins();
+initRoster({
+  jobs: data.jobs.data, portraits: data.portraits.data, nameFor, read, save, copy, toast,
+  feedback: pdaFeedback, make
+});

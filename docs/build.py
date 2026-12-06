@@ -11,14 +11,15 @@ OUT.mkdir(exist_ok=True)
 build_offline()
 for name in ("index.html", "styles.css", "bootstrap.js", "offline-app.js", "loot.js", "loot-fallback.js",
              "item-viewer.js", "encyclopedia.js", "app.js", "pda-audio.js", "pda-feedback.js", "pda-radio.js",
-             "pda-about.js", "engine.js", "sample-data.js"):
+             "pda-about.js", "engine.js", "sample-data.js", "roster.js"):
     shutil.copyfile(WEB / name, OUT / name)
 (OUT / "data").mkdir(exist_ok=True)
 files = []
 # Remove obsolete feed data from an earlier package.
 (OUT / "data" / "pda_chatter.json").unlink(missing_ok=True)
 # Explicit allowlist: never publish SQLite files, bot state, or arbitrary data/ files.
-for name in ("loot_tables.json", "items.json", "npc_names.json", "item_icons.json", "radio_stations.json", "encyclopedia.json"):
+for name in ("loot_tables.json", "items.json", "npc_names.json", "item_icons.json", "radio_stations.json",
+             "encyclopedia.json", "stalker_jobs.json", "stalker_portraits.json"):
     source = WEB / "data" / name
     destination = OUT / "data" / name
     if source.exists():
@@ -36,6 +37,20 @@ if "item_icons.json" in files:
         source = (WEB / path).resolve()
         if not source.is_relative_to(WEB / "assets/items"):
             raise ValueError(f"Item icon is outside assets/items: {value!r}")
+        destination = OUT / path
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(source, destination)
+# Copy only indexed portraits into the packaged site.
+portraits = json.loads((WEB / "data/stalker_portraits.json").read_text(encoding="utf-8"))
+for kit in (kit for kits in portraits.values() for kit in kits):
+    value = kit["image"]
+    if not re.fullmatch(r"assets/portraits/3d/[a-z0-9_-]+\.png", value):
+        raise ValueError(f"Invalid roster portrait path: {value!r}")
+    path = PurePosixPath(value)
+    source = (WEB / path).resolve()
+    if not source.is_relative_to(WEB / "assets/portraits/3d"):
+        raise ValueError(f"Roster portrait is outside assets/portraits/3d: {value!r}")
+    if source.is_file():
         destination = OUT / path
         destination.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(source, destination)
