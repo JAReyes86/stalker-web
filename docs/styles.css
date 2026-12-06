@@ -33,7 +33,7 @@
 input[readonly]{color:var(--muted)}
 /* Hardware feedback changes light only, never shell or control dimensions. */
 .pda-power{transition:opacity .35s,box-shadow .35s;box-shadow:0 0 7px #8caa6160}
-.led.pda-power{box-shadow:0 0 8px #8caa6170,0 0 0 3px #131613}
+.led.pda-power{box-shadow:0 0 0 3px #131613,0 0 8px 2px #90b45ab0,0 0 15px 4px #84a95352}
 .device[data-power=standby] .pda-power{animation:pda-standby 3s ease-in-out infinite}
 .pda-activity .led.amber{animation:pda-data .22s linear}
 .pda-activity .signal{animation:pda-signal .22s linear}
@@ -198,17 +198,49 @@ nav button:active { transform: none; }
 }
 .radio-frequency { font-size: clamp(20px, 4vw, 34px); color: #d9ba7d; }
 .radio-display h2 { font-size: 14px; grid-column: 1 / -1; }
-#radio-status { color: #a8b199; font-size: 10px; white-space: nowrap; }
+.radio-frequency, .radio-display h2, #radio-tag { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.radio-reception { display: flex; align-items: center; gap: 7px; }
+#radio-status { min-width: 14ch; color: #a8b199; font-size: 10px; text-align: right; white-space: nowrap; }
 #radio[data-radio-status="ON AIR"] #radio-status { color: #b7d28d; }
 #radio[data-radio-status="SIGNAL LOST"] #radio-status { color: #e3a08a; }
-.radio-signal { display: flex; align-items: end; gap: 3px; height: 18px; color: #a4bd7a; }
-.radio-signal i { width: 3px; height: 100%; background: currentColor; transform: scaleY(.2); transform-origin: bottom; opacity: .45; }
-#radio[data-radio-status="ON AIR"] .radio-signal i { opacity: .85; animation: radio-signal .85s var(--signal-delay, 0s) ease-in-out infinite alternate; }
-.radio-signal i:nth-child(even) { --signal-delay: -.4s; }
-.radio-signal i:nth-child(3) { --signal-delay: -.65s; }
-@keyframes radio-signal { from { transform: scaleY(.2); } to { transform: scaleY(.95); } }
+@property --radio-signal-activity {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+.radio-signal {
+  --radio-signal-activity: 0;
+  display: flex;
+  gap: 3px;
+  height: 16px;
+  color: #b7d28d;
+  opacity: .45;
+  transition: --radio-signal-activity .22s ease-out, opacity .22s ease-out;
+}
+.radio-signal i {
+  width: 3px;
+  height: 100%;
+  background: currentColor;
+  transform: scaleY(.22);
+  transform-origin: bottom;
+  animation: radio-signal var(--signal-period, .98s) var(--signal-delay, -.36s) ease-in-out infinite paused;
+}
+#radio[data-radio-meter] .radio-signal { --radio-signal-activity: 1; opacity: .95; }
+#radio[data-radio-meter] .radio-signal i { animation-play-state: running; }
+.radio-signal i:nth-child(2) { --signal-period: .79s; --signal-delay: -.67s; }
+.radio-signal i:nth-child(3) { --signal-period: .91s; --signal-delay: -.23s; }
+.radio-signal i:nth-child(4) { --signal-period: 1.06s; --signal-delay: -.87s; }
+.radio-signal i:nth-child(5) { --signal-period: .86s; --signal-delay: -.48s; }
+@keyframes radio-signal {
+  0%, 100% { transform: scaleY(calc(.22 + .08 * var(--radio-signal-activity))); }
+  24% { transform: scaleY(calc(.22 + .76 * var(--radio-signal-activity))); }
+  52% { transform: scaleY(calc(.22 + .26 * var(--radio-signal-activity))); }
+  76% { transform: scaleY(calc(.22 + .55 * var(--radio-signal-activity))); }
+}
 @media (prefers-reduced-motion: reduce) {
-  #radio[data-radio-status="ON AIR"] .radio-signal i { animation: none; transform: scaleY(.7); }
+  .radio-signal { transition: none; }
+  .radio-signal i { animation: none; }
+  #radio[data-radio-meter] .radio-signal i { transform: scaleY(.62); }
 }
 .radio-level input { display: block; accent-color: var(--amber); margin: 6px 0 0; padding: 0; }
 .radio-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
@@ -309,7 +341,7 @@ nav button:active { transform: none; }
 .radio-transport button { margin: 0; padding: 9px 5px; font-size: 12px; }
 @media(max-width:780px) {
   #radio > .page-heading { display: none; }
-  .radio-layout { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto; gap: 12px; }
+  .radio-layout { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto max-content; gap: 12px; }
   .radio-monitor { grid-row: 1; grid-template-rows: clamp(260px, 39dvh, 420px) auto; gap: 6px; }
   .radio-feed-stage { padding: 6px; }
 }

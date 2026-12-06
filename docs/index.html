@@ -136,10 +136,12 @@
               <div class="panel-body">
                 <div class="radio-display">
                   <div class="radio-frequency" id="radio-frequency"></div>
-                  <div class="radio-signal" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
                   <h2 id="radio-name"></h2>
                   <small id="radio-tag"></small>
-                  <span id="radio-status" role="status">STANDBY</span>
+                  <div class="radio-reception">
+                    <span id="radio-status" role="status">STANDBY</span>
+                    <span class="radio-signal" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+                  </div>
                 </div>
                 <label for="radio-station">Frequency</label>
                 <select id="radio-station"></select>

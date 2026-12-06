@@ -748,7 +748,14 @@ function initPdaRadio(feedback, toast) {
   function setStatus(value) {
     if (status.textContent !== value) status.textContent = value;
     panel.dataset.radioStatus = value;
+    syncMeter();
     syncTransport();
+  }
+
+  function syncMeter() {
+    // Keep the media path intact for cross-origin streams and embedded players.
+    panel.toggleAttribute('data-radio-meter', panel.dataset.radioStatus === 'ON AIR' &&
+      station.url !== null && level() > 0 && !attempt?.isMuted?.());
   }
 
   function syncTransport() {
@@ -776,9 +783,12 @@ function initPdaRadio(feedback, toast) {
   function renderStation() {
     select.value = station.id;
     trackReadout(station.name);
-    get('frequency').textContent = radioFreqLabel(station.freq);
-    get('name').textContent = station.name;
-    get('tag').textContent = station.tag;
+    const frequencyLabel = get('frequency');
+    frequencyLabel.textContent = frequencyLabel.title = radioFreqLabel(station.freq);
+    const stationName = get('name');
+    stationName.textContent = stationName.title = station.name;
+    const tag = get('tag');
+    tag.textContent = tag.title = station.tag;
     remove.hidden = !custom.includes(station);
     showFeedMessage(radioSpotifySource(station.url) ? 'Connecting to Spotify…' :
       radioSoundCloudSource(station.url) ? 'Connecting to SoundCloud…' :
@@ -856,6 +866,7 @@ function initPdaRadio(feedback, toast) {
         };
         current.pause = () => { if (ready) player.pauseVideo(); };
         current.setVolume = value => { if (ready) player.setVolume(value * 100); };
+        current.isMuted = () => ready && (player.isMuted?.() || player.getVolume?.() === 0);
         const cue = () => {
           if (playlistId) player.cuePlaylist(playlist);
           else player.cueVideoById(videoId);
@@ -920,7 +931,7 @@ function initPdaRadio(feedback, toast) {
                   } else if (playlistId) cue();
                   else if (saved.positionSeconds) player.cueVideoById({videoId, startSeconds: saved.positionSeconds});
                   refreshTrack();
-                  if (attempt === current) poll = setInterval(() => { refreshTrack(); syncTransport(); }, 1000);
+                  if (attempt === current) poll = setInterval(() => { refreshTrack(); syncTransport(); syncMeter(); }, 1000);
                 },
                 onStateChange: event => {
                   if (attempt !== current) return;
@@ -950,6 +961,8 @@ function initPdaRadio(feedback, toast) {
       if (spotify || soundcloud) {
         let controller, ready = false, position = saved.positionSeconds * 1000, duration = 0, count = 0, index = saved.playlistIndex;
         let soundTitle = station.name;
+        let widgetVolume = level() * 100;
+        let nextVolumeCheck = 0;
         current.snapshot = () => ({playlistIndex: Math.max(0, index), positionSeconds: Math.max(0, position / 1000)});
         const unavailable = () => {
           if (attempt !== current) return;
@@ -976,7 +989,11 @@ function initPdaRadio(feedback, toast) {
           playerSlot.replaceChildren();
         };
         if (soundcloud) {
-          current.setVolume = value => { if (ready) controller.setVolume(value * 100); };
+          current.setVolume = value => {
+            widgetVolume = value * 100;
+            if (ready) controller.setVolume(widgetVolume);
+          };
+          current.isMuted = () => widgetVolume === 0;
           current.seekTarget = delta => ready && !current.stopped && duration > 0 ? radioSeekTarget(position, delta * 1000, 0, duration) : null;
           current.seek = value => { position = value; controller.seekTo(value); syncTransport(); };
           current.tracks = () => ({previous: ready && index > 0, next: ready && index >= 0 && index < count - 1});
@@ -1039,7 +1056,19 @@ function initPdaRadio(feedback, toast) {
             });
             controller.bind(events.PLAY, () => { if (attempt === current) { current.stopped = false; refreshSound(); onAir(); } });
             controller.bind(events.PAUSE, () => { if (attempt === current && !current.stopped) { settle('PAUSED'); saveProgress(); } });
-            controller.bind(events.PLAY_PROGRESS, event => { if (attempt === current) { position = event.currentPosition; syncTransport(); } });
+            controller.bind(events.PLAY_PROGRESS, event => {
+              if (attempt !== current) return;
+              position = event.currentPosition;
+              syncTransport();
+              const now = performance.now();
+              if (now < nextVolumeCheck) return;
+              nextVolumeCheck = now + 750;
+              controller.getVolume?.(value => {
+                if (attempt !== current || !Number.isFinite(value)) return;
+                widgetVolume = value;
+                syncMeter();
+              });
+            });
             controller.bind(events.FINISH, () => { if (attempt === current) { refreshSound(); settle('STANDBY'); } });
             if (events.ERROR) controller.bind(events.ERROR, unavailable);
           }
@@ -1075,6 +1104,7 @@ function initPdaRadio(feedback, toast) {
       };
       current.pause = () => media.pause();
       current.setVolume = value => { media.volume = value; };
+      current.isMuted = () => media.muted || media.volume === 0;
       current.seekTarget = delta => {
         const time = media.currentTime;
         for (let i = 0; i < media.seekable.length; i++) {
@@ -1093,6 +1123,7 @@ function initPdaRadio(feedback, toast) {
       };
       const listen = (event, handler) => media.addEventListener(event, handler, {signal: listeners.signal});
       listen('playing', onAir);
+      listen('volumechange', syncMeter);
       listen('pause', () => { settle('PAUSED'); saveProgress(); });
       listen('loadedmetadata', () => { if (saved.positionSeconds && Number.isFinite(media.duration)) media.currentTime = Math.min(saved.positionSeconds, media.duration); });
       listen('waiting', () => { if (!media.paused) wait(5000); });
@@ -1141,7 +1172,10 @@ function initPdaRadio(feedback, toast) {
   interference.addEventListener('click', () => {
     interference.setAttribute('aria-checked', String(interference.getAttribute('aria-checked') === 'false'));
   });
-  volume.addEventListener('input', () => attempt?.setVolume?.(level()));
+  volume.addEventListener('input', () => {
+    attempt?.setVolume?.(level());
+    syncMeter();
+  });
   setInterval(() => { if (attempt?.playing) saveProgress(); }, 4000);
   document.addEventListener('visibilitychange', () => { if (document.hidden) saveProgress(); });
   window.addEventListener('beforeunload', saveProgress);

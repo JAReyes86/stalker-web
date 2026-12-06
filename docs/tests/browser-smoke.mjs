@@ -74,6 +74,14 @@ try{
   });
   const call=(method,params={})=>new Promise((resolve,reject)=>{const n=++id;pending.set(n,{resolve,reject});ws.send(JSON.stringify({id:n,method,params}));});
   const evaluate=async(expression,userGesture=false)=>{const r=await call('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true,userGesture});assert.ok(!r.exceptionDetails,JSON.stringify(r.exceptionDetails));return r.result.value;};
+  const waitFor=async expression=>{
+    for(let i=0;i<140;i++){
+      if(await evaluate(expression))return;
+      await new Promise(r=>setTimeout(r,50));
+    }
+    const status=await evaluate("document.querySelector('#radio-status')?.textContent");
+    assert.fail(`Condition timed out (radio status ${status}): ${expression}`);
+  };
   await call('Runtime.enable');await call('Log.enable');await call('Page.enable');
   for(const url of [`http://127.0.0.1:${server.address().port}/`,pathToFileURL(join(root,'index.html')).href]){
     await call('Page.navigate',{url});
@@ -81,8 +89,7 @@ try{
     assert.equal(await evaluate("document.getElementById('loot-type').options.length"),3);
     const startup=await evaluate(`(()=>{const b=document.getElementById('pda-boot'),s=document.querySelector('.screen'),r=b.getBoundingClientRect(),sr=s.getBoundingClientRect();return {visible:!b.hidden,quote:document.getElementById('boot-quote').textContent,inside:r.left>=sr.left&&r.right<=sr.right&&r.top>=sr.top&&r.bottom<=sr.bottom,scroll:document.documentElement.scrollHeight>innerHeight};})()`);
     assert.ok(startup.visible && startup.quote && startup.inside && !startup.scroll, JSON.stringify(startup));
-    await new Promise(r=>setTimeout(r,2800));
-    assert.equal(await evaluate("document.getElementById('pda-boot').hidden"),true);
+    await waitFor("document.getElementById('pda-boot').hidden");
 
     const archive = await evaluate(`(async()=>{
       document.getElementById('tab-encyclopedia').click();
@@ -454,14 +461,6 @@ try{
   assert.deepEqual(errors,[]);
   console.log('Invalid JSON schema: full bundled fallback active, zero console errors');
 
-  const waitFor=async expression=>{
-    for(let i=0;i<140;i++){
-      if(await evaluate(expression))return;
-      await new Promise(r=>setTimeout(r,50));
-    }
-    const status=await evaluate("document.querySelector('#radio-status')?.textContent");
-    assert.fail(`Condition timed out (radio status ${status}): ${expression}`);
-  };
   const customUrl='https://radio.invalid/test';
   const requested=[];
   // Supply playable WAV bytes at the real HTTPS request URLs without depending on station uptime.
@@ -495,6 +494,8 @@ try{
   await call('Fetch.enable',{patterns:[...streams.map(station=>station.url),customUrl].map(urlPattern=>({urlPattern}))});
   const stationCount=`document.querySelector('#radio-station').length`;
   const radioStatus=`document.querySelector('#radio-status').textContent`;
+  const meterActive=`document.querySelector('#radio').hasAttribute('data-radio-meter')`;
+  const measureReception=`document.querySelector('.radio-reception').getBoundingClientRect().toJSON()`;
   const selectStation=id=>evaluate(`(()=>{
     const selector=document.querySelector('#radio-station');
     selector.value=${JSON.stringify(id)};
@@ -522,8 +523,17 @@ try{
   assert.ok(radioBaseline.rects[5].top>=radioBaseline.rects[3].bottom);
   assert.equal(radioBaseline.outer,false);
   await selectStation(streams[0].id);
+  const receptionBaseline=await evaluate(measureReception);
+  assert.equal(await evaluate(meterActive),false);
   await press('play');
   await waitFor(`${radioStatus}==='ON AIR' && testRadioMedia.currentTime>0`);
+  assert.equal(await evaluate(meterActive),true);
+  assert.deepEqual(await evaluate(measureReception),receptionBaseline);
+  await evaluate('testRadioMedia.muted = true');
+  await waitFor(`!(${meterActive})`);
+  assert.equal(await evaluate(radioStatus),'ON AIR');
+  await evaluate('testRadioMedia.muted = false');
+  await waitFor(meterActive);
   await waitFor("!document.querySelector('#radio-forward').disabled");
   await press('forward');
   await waitFor('testRadioMedia.currentTime>=10 && !testRadioMedia.seeking');
@@ -532,6 +542,7 @@ try{
   assert.ok(await disabled('previous') && await disabled('next'));
   await press('stop');
   await waitFor('testRadioMedia.paused && testRadioMedia.currentTime===0');
+  assert.equal(await evaluate(meterActive),false);
   await press('play');
   await waitFor(`${radioStatus}==='ON AIR'`);
   await selectStation(streams[1].id);
@@ -551,6 +562,7 @@ try{
         setTimeout(()=>options.events.onReady({target:this}),0);
       }
       setVolume(value){youtubeCalls.push(['volume',value]);}
+      isMuted(){return this.muted;}
       state(value){this.options.events.onStateChange({data:value});}
       playVideo(){youtubeCalls.push(['play',this.options.videoId]);this.state(1);}
       cueVideoById(){this.time=0;this.state(5);}
@@ -573,6 +585,11 @@ try{
   assert.equal(await evaluate(radioStatus),'STANDBY');
   await press('play');
   await waitFor(`${radioStatus}==='ON AIR' && youtubeCalls.some(call=>call[0]==='play')`);
+  assert.equal(await evaluate(meterActive),true);
+  await evaluate('testYouTube.muted = true');
+  await waitFor(`!(${meterActive})`);
+  await evaluate('testYouTube.muted = false');
+  await waitFor(meterActive);
   const feed=await evaluate(`(()=>{
     const r=document.querySelector('#radio-player').getBoundingClientRect();
     return {width:r.width,height:r.height, audioPaused:testRadioMedia.paused};
@@ -580,6 +597,11 @@ try{
   assert.ok(feed.width>=200 && feed.height>=200 && feed.audioPaused);
   assert.deepEqual(await evaluate(measureRadio),radioBaseline);
   await call('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'no-preference'}]});
+  assert.ok(await evaluate(`(() => {
+    const bars = [...document.querySelectorAll('.radio-signal i')];
+    return bars.length === 5 && bars.every(bar => getComputedStyle(bar).animationPlayState === 'running') &&
+      new Set(bars.map(bar => getComputedStyle(bar).animationDelay)).size === 5;
+  })()`));
   const crt = await evaluate(`(() => {
     const player = document.querySelector('#radio-player');
     const overlay = document.querySelector('.radio-crt');
@@ -604,6 +626,7 @@ try{
   assert.ok(await evaluate(`document.querySelector('#radio-interference').getAttribute('aria-checked') === 'true' &&
     getComputedStyle(document.querySelector('.radio-crt')).display !== 'none'`));
   await call('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
+  assert.equal(await evaluate("getComputedStyle(document.querySelector('.radio-signal i')).animationName"),'none');
   assert.ok(await evaluate(`(() => {
     const overlay = document.querySelector('.radio-crt');
     return getComputedStyle(overlay).display !== 'none' && ['::before', '::after'].every(pseudo =>
@@ -616,6 +639,7 @@ try{
   assert.equal(await evaluate('testYouTube.time'),24);
   await evaluate('testYouTube.state(2)');
   assert.equal(await evaluate(radioStatus),'PAUSED');
+  assert.equal(await evaluate(meterActive),false);
   await press('play');
   assert.equal(await evaluate('testYouTube.time'),24);
   await press('stop');
@@ -651,6 +675,16 @@ try{
     layout.scrollTop=0;
     return controls.top>=bounds.top && controls.bottom<=bounds.bottom+1;
   })()`),'Mobile radio controls are reachable within the scrollable panel');
+  assert.ok(await evaluate(`(() => {
+    const layout = document.querySelector('.radio-layout');
+    const reception = document.querySelector('.radio-reception');
+    const bounds = layout.getBoundingClientRect();
+    layout.scrollTop = layout.scrollHeight;
+    const meter = reception.getBoundingClientRect();
+    const tuner = document.querySelector('.radio-tuner .panel-body').getBoundingClientRect();
+    layout.scrollTop = 0;
+    return meter.top >= Math.max(bounds.top, tuner.top) && meter.bottom <= Math.min(bounds.bottom, tuner.bottom);
+  })()`),'Mobile status and signal bars are reachable within the scrollable panel');
   assert.equal(mobileBaseline.outer,false);
   await selectStation('zone-campfire');
   await waitFor(`${radioStatus}==='ON AIR'`);
@@ -669,15 +703,18 @@ try{
   })()`);
   assert.equal(await evaluate('testRadioMedia.volume'),0.2);
   await waitFor(`${radioStatus}==='PAUSED'`);
+  assert.equal(await evaluate(meterActive),false);
   await evaluate(`(()=>{
     Object.defineProperty(testRadioMedia,'paused',{value:false});
     testRadioMedia.dispatchEvent(new Event('stalled'));
   })()`);
   await waitFor(`${radioStatus}==='SIGNAL LOST'`);
+  assert.equal(await evaluate(meterActive),false);
   await selectStation('dead-frequency');
   await call('Network.emulateNetworkConditions',{offline:true,latency:0,downloadThroughput:0,uploadThroughput:0});
   await press('play');
   await waitFor(`${radioStatus}==='ON AIR'`);
+  assert.equal(await evaluate(meterActive),false);
   for(const control of ['back','forward','previous','next']) assert.ok(await disabled(control));
   assert.deepEqual(await evaluate(measureRadio),radioBaseline);
   await press('stop');
@@ -716,7 +753,7 @@ try{
   await call('Page.reload');
   await waitFor(`${stationCount}===${presets.length}`);
   assert.deepEqual(errors,[]);
-  console.log('PDA Radio: animated CRT and toggle, stable desktop/mobile layout, video/playlist/live fixtures, audio transport, offline static, zero console errors');
+  console.log('PDA Radio: playback and mute-aware signal bars, CRT toggle, stable desktop/mobile layout, video/playlist/live fixtures, audio transport, offline static, zero console errors');
 }finally{
   clearTimeout(deadline);ws?.close();chrome.kill();server.close();
   await new Promise(r=>setTimeout(r,500));

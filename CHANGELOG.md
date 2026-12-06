@@ -13,6 +13,12 @@ Unreleased, then move them into a dated release or milestone when delivered.
 ### Changed
 
 - StalkerWeb builds and runs from its own repository with its web data, tests and icon tools.
+- The PDA Radio Signal Feed now has an animated CRT interference filter with a
+  rolling sync bar, scanlines, brief tearing, and tinted edges. The Zone
+  interference switch turns the filter on or off without blocking player controls.
+- Five signal bars beside the PDA Radio status animate during unmuted playback
+  and settle when the source pauses, stops, or drops offline. The bezel's PWR LED
+  now has a soft green bloom alongside the NET activity light.
 
 ### Added
 
