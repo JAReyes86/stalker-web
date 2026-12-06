@@ -166,6 +166,7 @@
               </section>
               <div class="radio-transport" role="group" aria-label="Radio transport">
                 <button type="button" id="radio-play" class="secondary">Play</button>
+                <button type="button" id="radio-pause" disabled>Pause</button>
                 <button type="button" id="radio-stop" disabled>Stop</button>
                 <button type="button" id="radio-back" disabled>−10s</button>
                 <button type="button" id="radio-forward" disabled>+10s</button>
@@ -189,8 +190,8 @@
       <input id="radio-custom-name" maxlength="80" required autofocus>
       <label for="radio-custom-freq">Frequency in MHz (optional)</label>
       <input id="radio-custom-freq" maxlength="20" placeholder="e.g. 107.5">
-      <label for="radio-custom-url">HTTPS audio stream, YouTube video or playlist URL</label>
-      <input type="url" id="radio-custom-url" maxlength="2048" placeholder="https://" required>
+      <label for="radio-custom-url">Audio stream, YouTube, Spotify or SoundCloud URL (or Spotify URI)</label>
+      <input type="text" id="radio-custom-url" maxlength="2048" placeholder="https://" required>
       <div class="radio-actions">
         <button type="submit" class="secondary">Save Frequency</button>
         <button type="button" id="radio-cancel">Cancel</button>

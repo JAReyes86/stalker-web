@@ -28,6 +28,58 @@ export function radioYouTubeId(value) {
   return radioYouTubeSource(value)?.videoId ?? null;
 }
 
+export function radioSpotifySource(value) {
+  if (typeof value !== 'string') return null;
+  const uri = /^spotify:(track|album|playlist|episode):([a-zA-Z0-9]{22})$/.exec(value);
+  if (uri) return `spotify:${uri[1]}:${uri[2]}`;
+  try {
+    const url = new URL(value);
+    if (url.protocol !== 'https:' || url.hostname !== 'open.spotify.com' || url.username || url.password) return null;
+    const match = /^\/(?:intl-[a-z-]+\/)?(?:embed\/)?(track|album|playlist|episode)\/([a-zA-Z0-9]{22})\/?$/.exec(url.pathname);
+    return match ? `spotify:${match[1]}:${match[2]}` : null;
+  } catch { return null; }
+}
+
+export function radioSoundCloudSource(value) {
+  try {
+    const url = new URL(value);
+    if (url.protocol !== 'https:' || !['soundcloud.com', 'www.soundcloud.com', 'm.soundcloud.com'].includes(url.hostname.toLowerCase()) || url.username || url.password || !/^\/[^/]+(?:\/[^/]+)*\/?$/.test(url.pathname)) return null;
+    return url.href;
+  } catch { return null; }
+}
+
+let spotifyApi, soundCloudApi;
+function loadSpotify() {
+  if (spotifyApi) return spotifyApi;
+  spotifyApi = new Promise((resolve, reject) => {
+    const previous = window.onSpotifyIframeApiReady;
+    const script = document.createElement('script');
+    const timer = setTimeout(fail, 12000);
+    function fail() { clearTimeout(timer); window.onSpotifyIframeApiReady = previous; script.remove(); reject(new Error('Spotify unavailable')); }
+    window.onSpotifyIframeApiReady = api => { clearTimeout(timer); window.onSpotifyIframeApiReady = previous; resolve(api); previous?.(api); };
+    script.src = 'https://open.spotify.com/embed/iframe-api/v1';
+    script.async = true;
+    script.onerror = fail;
+    document.head.append(script);
+  }).catch(error => { spotifyApi = null; throw error; });
+  return spotifyApi;
+}
+function loadSoundCloud() {
+  if (window.SC?.Widget) return Promise.resolve();
+  if (soundCloudApi) return soundCloudApi;
+  soundCloudApi = new Promise((resolve, reject) => {
+    const script = document.createElement('script');
+    const timer = setTimeout(fail, 12000);
+    function fail() { clearTimeout(timer); script.remove(); reject(new Error('SoundCloud unavailable')); }
+    script.onload = () => { clearTimeout(timer); window.SC?.Widget ? resolve() : fail(); };
+    script.onerror = fail;
+    script.src = 'https://w.soundcloud.com/player/api.js';
+    script.async = true;
+    document.head.append(script);
+  }).catch(error => { soundCloudApi = null; throw error; });
+  return soundCloudApi;
+}
+
 let youtubeApi;
 function loadYouTube() {
   if (window.YT?.Player) return Promise.resolve();
@@ -55,11 +107,14 @@ function loadYouTube() {
 }
 
 function radioStreamUrl(value) {
+  if (radioSpotifySource(value)) return value;
   if (typeof value !== 'string' || !/^https:\/\//i.test(value)) return null;
   try {
     const url = new URL(value);
     if (url.protocol !== 'https:' || url.username || url.password) return null;
     if (youtubeHosts.includes(url.hostname.toLowerCase()) && !radioYouTubeSource(value)) return null;
+    if (url.hostname.toLowerCase() === 'open.spotify.com' && !radioSpotifySource(value)) return null;
+    if (['soundcloud.com', 'www.soundcloud.com', 'm.soundcloud.com'].includes(url.hostname.toLowerCase()) && !radioSoundCloudSource(value)) return null;
     return url.href;
   } catch { return null; }
 }
@@ -99,6 +154,7 @@ export function initPdaRadio(feedback, toast) {
   const select = get('station');
   const play = get('play');
   const stopButton = get('stop');
+  const pause = get('pause');
   const back = get('back');
   const forward = get('forward');
   const previous = get('previous');
@@ -144,6 +200,7 @@ export function initPdaRadio(feedback, toast) {
   function syncTransport() {
     play.disabled = Boolean(attempt?.playing);
     stopButton.disabled = !attempt || attempt.stopped;
+    pause.disabled = !attempt?.playing || !attempt?.pause;
     back.disabled = attempt?.seekTarget?.(-10) == null;
     forward.disabled = attempt?.seekTarget?.(10) == null;
     const tracks = attempt?.tracks?.();
@@ -168,7 +225,9 @@ export function initPdaRadio(feedback, toast) {
     get('name').textContent = station.name;
     get('tag').textContent = station.tag;
     remove.hidden = !custom.includes(station);
-    showFeedMessage(radioYouTubeSource(station.url) ? 'Connecting to YouTube…' :
+    showFeedMessage(radioSpotifySource(station.url) ? 'Connecting to Spotify…' :
+      radioSoundCloudSource(station.url) ? 'Connecting to SoundCloud…' :
+      radioYouTubeSource(station.url) ? 'Connecting to YouTube…' :
       station.url === null ? 'Procedural static' : 'Audio-only frequency');
   }
 
@@ -222,6 +281,7 @@ export function initPdaRadio(feedback, toast) {
           wait(12000);
           if (ready) player.playVideo();
         };
+        current.pause = () => { if (ready) player.pauseVideo(); };
         current.setVolume = value => { if (ready) player.setVolume(value * 100); };
         const cue = () => {
           if (playlistId) player.cuePlaylist(playlist);
@@ -306,6 +366,94 @@ export function initPdaRadio(feedback, toast) {
         }).catch(unavailable);
         return;
       }
+      const spotify = radioSpotifySource(station.url);
+      const soundcloud = radioSoundCloudSource(station.url);
+      if (spotify || soundcloud) {
+        let controller, ready = false, position = 0, duration = 0, count = 0, index = -1;
+        const unavailable = () => {
+          if (attempt !== current) return;
+          dispose('SIGNAL BLOCKED');
+          showFeedMessage(`${spotify ? 'Spotify' : 'SoundCloud'} unavailable. Select Play to retry.`);
+        };
+        current.play = () => { current.stopped = false; wait(12000); if (ready) controller.play(); };
+        current.pause = () => { if (ready) controller.pause(); };
+        current.reset = () => {
+          current.stopped = true;
+          if (ready) {
+            controller.pause();
+            if (soundcloud) controller.seekTo(0);
+            // Spotify has no stop method; pause preserves the current position.
+          }
+          position = 0;
+          settle('STANDBY');
+        };
+        current.dispose = () => {
+          if (controller) {
+            try { controller.pause(); } catch {}
+            if (spotify) { try { controller.destroy(); } catch {} }
+          }
+          playerSlot.replaceChildren();
+        };
+        if (soundcloud) {
+          current.setVolume = value => { if (ready) controller.setVolume(value * 100); };
+          current.seekTarget = delta => ready && !current.stopped && duration > 0 ? radioSeekTarget(position, delta * 1000, 0, duration) : null;
+          current.seek = value => { position = value; controller.seekTo(value); syncTransport(); };
+          current.tracks = () => ({previous: ready && index > 0, next: ready && index >= 0 && index < count - 1});
+          current.skip = direction => { if (direction === 'next') controller.next(); else controller.prev(); };
+        }
+        if (autoplay) wait(12000);
+        showFeedMessage(`Connecting to ${spotify ? 'Spotify' : 'SoundCloud'}…`);
+        const refreshSound = () => {
+          controller.getSounds(sounds => { if (attempt === current) { count = sounds?.length || 0; syncTransport(); } });
+          controller.getCurrentSoundIndex(value => { if (attempt === current) { index = value; syncTransport(); } });
+          controller.getDuration(value => { if (attempt === current) { duration = value || 0; syncTransport(); } });
+        };
+        (spotify ? loadSpotify() : loadSoundCloud()).then(api => {
+          if (attempt !== current) return;
+          const element = document.createElement(spotify ? 'div' : 'iframe');
+          element.id = 'radio-player';
+          playerSlot.replaceChildren(element);
+          if (spotify) {
+            api.createController(element, {uri: spotify, width: '100%', height: '100%'}, instance => {
+              if (attempt !== current) { instance.destroy(); return; }
+              controller = instance;
+              controller.addListener('ready', () => {
+                if (attempt !== current) return;
+                ready = true; current.retry = true; showFeedMessage('');
+                if (current.playing) controller.play();
+                syncTransport();
+              });
+              controller.addListener('playback_started', () => {
+                if (attempt === current) { current.stopped = false; onAir(); }
+              });
+              controller.addListener('playback_update', event => {
+                if (attempt !== current || current.stopped) return;
+                if (event.data.isBuffering) wait(12000);
+                else if (event.data.isPaused) settle('PAUSED');
+                else onAir();
+              });
+            });
+          } else {
+            element.title = 'SoundCloud player';
+            element.allow = 'autoplay';
+            element.src = `https://w.soundcloud.com/player/?${new URLSearchParams({url: soundcloud, visual: 'true', auto_play: String(autoplay)})}`;
+            controller = window.SC.Widget(element);
+            const events = window.SC.Widget.Events;
+            controller.bind(events.READY, () => {
+              if (attempt !== current) return;
+              ready = true; current.retry = true; controller.setVolume(level() * 100); refreshSound(); showFeedMessage('');
+              if (current.playing) controller.play();
+              syncTransport();
+            });
+            controller.bind(events.PLAY, () => { if (attempt === current) { current.stopped = false; refreshSound(); onAir(); } });
+            controller.bind(events.PAUSE, () => { if (attempt === current && !current.stopped) settle('PAUSED'); });
+            controller.bind(events.PLAY_PROGRESS, event => { if (attempt === current) { position = event.currentPosition; syncTransport(); } });
+            controller.bind(events.FINISH, () => { if (attempt === current) { refreshSound(); settle('STANDBY'); } });
+            if (events.ERROR) controller.bind(events.ERROR, unavailable);
+          }
+        }).catch(unavailable);
+        return;
+      }
       wait(12000);
       if (station.url === null) {
         const Context = window.AudioContext || window.webkitAudioContext;
@@ -331,6 +479,7 @@ export function initPdaRadio(feedback, toast) {
         wait(12000);
         media.play().catch(lost);
       };
+      current.pause = () => media.pause();
       current.setVolume = value => { media.volume = value; };
       current.seekTarget = delta => {
         const time = media.currentTime;
@@ -375,11 +524,12 @@ export function initPdaRadio(feedback, toast) {
     station = next;
     renderStation();
     feedback('squelch');
-    if (wasPlaying || radioYouTubeSource(station.url)) start(wasPlaying);
+    if (wasPlaying || radioYouTubeSource(station.url) || radioSpotifySource(station.url) || radioSoundCloudSource(station.url)) start(wasPlaying);
   }
 
   select.addEventListener('change', () => tune([...defaults, ...custom].find(item => item.id === select.value)));
   play.addEventListener('click', () => { if (attempt?.play) attempt.play(); else start(); });
+  pause.addEventListener('click', () => attempt?.pause?.());
   stopButton.addEventListener('click', () => { if (attempt?.reset) attempt.reset(); else dispose(); });
   for (const [button, delta] of [[back, -10], [forward, 10]]) {
     button.addEventListener('click', () => {
@@ -395,10 +545,10 @@ export function initPdaRadio(feedback, toast) {
   interference.addEventListener('click', () => {
     interference.setAttribute('aria-checked', String(interference.getAttribute('aria-checked') === 'false'));
   });
-  volume.addEventListener('input', () => attempt?.setVolume(level()));
+  volume.addEventListener('input', () => attempt?.setVolume?.(level()));
   window.addEventListener('pagehide', () => dispose());
   window.addEventListener('pageshow', event => {
-    if (event.persisted && radioYouTubeSource(station.url)) start(false);
+    if (event.persisted && (radioYouTubeSource(station.url) || radioSpotifySource(station.url) || radioSoundCloudSource(station.url))) start(false);
   });
 
   get('add').addEventListener('click', () => dialog.showModal());
@@ -413,7 +563,7 @@ export function initPdaRadio(feedback, toast) {
     event.preventDefault();
     const streamUrl = radioStreamUrl(url.value.trim());
     name.setCustomValidity(name.value.trim() ? '' : 'Enter a station name.');
-    url.setCustomValidity(streamUrl ? '' : 'Enter a valid HTTPS stream, YouTube video or playlist URL.');
+    url.setCustomValidity(streamUrl ? '' : 'Enter a valid HTTPS stream, YouTube, SoundCloud or Spotify URL, or Spotify URI.');
     if (!form.reportValidity()) return;
     const item = {
       id: `custom-${Date.now()}-${Math.random().toString(36).slice(2)}`,
