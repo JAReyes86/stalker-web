@@ -2078,6 +2078,7 @@ for (const tile of rollApps.querySelectorAll('[data-roll-app]')) {
 }
 $('roll-apps-back').addEventListener('click', () => {
   pdaFeedback.stopEcho();
+  if (activeRollApp.dataset.rollApp === 'system-artifact') renderArtifactSignal('idle', 'Standby', 'Ready to sweep');
   $(activeRollApp.dataset.rollApp).hidden = true;
   $('roll-workspace').hidden = true;
   rollApps.hidden = false;
@@ -2092,13 +2093,35 @@ $('artifact-tier').addEventListener('change',()=>{
 const artifactPool = itemViewer.artifacts.length ? itemViewer.artifacts : [
   {name: 'Glass Bead'}, {name: 'Cinder Knot'}, {name: 'Copper Bloom'}
 ];
-const echoSound = $('echo-sound');
-echoSound.addEventListener('change', () => { if (!echoSound.checked) pdaFeedback.stopEcho(); });
+const artifactDetector = $('artifact-detector');
+const artifactReadout = $('artifact-readout');
+const artifactSound = $('artifact-sound');
+function renderArtifactSignal(signal, label, detail, margin = '') {
+  artifactReadout.dataset.signal = signal;
+  $('artifact-signal').textContent = label;
+  const result = $('artifact-result');
+  result.textContent = detail;
+  result.title = detail;
+  $('artifact-margin').textContent = margin;
+}
+function updateArtifactDetector() {
+  pdaFeedback.stopEcho();
+  const selected = artifactDetector.selectedOptions[0];
+  artifactReadout.dataset.detector = selected.value;
+  $('artifact-detector-title').textContent = `${selected.label} Detector`;
+  $('artifact-bonus').textContent = `+${selected.dataset.bonus}`;
+  renderArtifactSignal('idle', 'Standby', 'Ready to sweep');
+}
+artifactDetector.addEventListener('change', updateArtifactDetector);
+updateArtifactDetector();
+artifactSound.addEventListener('change', () => { if (!artifactSound.checked) pdaFeedback.stopEcho(); });
 $('system-artifact').addEventListener('submit', event => {
   event.preventDefault();
   pdaFeedback.stopEcho();
+  const detector = artifactDetector.selectedOptions[0];
+  const bonus = Number(detector.dataset.bonus);
   const dc = Number($('artifact-dc').value);
-  const result = artifactHunt(Number($('artifact-mod').value), dc);
+  const result = artifactHunt(Number($('artifact-mod').value) + bonus, dc);
   const {signal} = result;
   const recovered = signal === 'strong' ? pick(artifactPool).name : '';
   const [label, detail] = {
@@ -2106,13 +2129,17 @@ $('system-artifact').addEventListener('submit', event => {
     unstable: ['Unstable signal', 'Extraction unsafe'],
     strong: ['Strong signal', `Recovered ${recovered}`]
   }[signal];
-  $('echo-detector').dataset.signal = signal;
-  $('echo-signal').textContent = label;
-  $('echo-result').textContent = detail;
-  $('echo-result').title = detail;
+  const margin = {
+    none: `${dc - result.total} short of detection`,
+    unstable: `${dc + 5 - result.total} short of safe extraction`,
+    strong: `Roll ${result.total} · Extraction DC ${dc + 5}`
+  }[signal];
+  renderArtifactSignal(signal, label, detail, bonus ? margin : '');
   const recovery = recovered ? ` · Recovered ${recovered}` : '';
-  logRoll('Artifact sweep', result.total, `${result.detail} · DC ${dc} · ${result.outcome}${recovery}`, 'activity');
-  if (echoSound.checked) pdaFeedback.echo(signal);
+  logRoll(`Artefact sweep · ${detector.label}`, result.total,
+    `${result.detail} · Detector bonus +${bonus} included · DC ${dc} · ${result.outcome}${recovery}`, 'activity');
+  // All five detectors use the shared Echo recording and its Web Audio fallback.
+  if (artifactSound.checked) pdaFeedback.echo(signal);
 });
 $('system-encounter').addEventListener('submit',e=>{
   e.preventDefault();

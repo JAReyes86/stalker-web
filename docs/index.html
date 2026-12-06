@@ -88,20 +88,35 @@
                   <button class="primary full">Resolve Penetration</button>
                 </form>
                 <form id="system-artifact" aria-label="Artefact hunting" hidden>
-                  <label for="artifact-tier">ANOMALY TIER / TARGET DC</label>
-                  <select id="artifact-tier"><option value="10">Tier 1 / DC 10</option><option value="15" selected>Tier 2 / DC 15</option><option value="20">Tier 3 / DC 20</option><option value="custom">Custom DC</option></select>
-                  <div class="field-row"><div><label for="artifact-mod">DETECTOR MOD.</label><input id="artifact-mod" type="number" value="0" min="-1000" max="1000" required></div><div><label for="artifact-dc">TARGET DC</label><input id="artifact-dc" type="number" value="15" min="0" max="1000" required readonly></div></div>
-                  <p class="hint">Roll d20 + modifier. Meet DC to detect an artefact. Reach DC + 5 to extract it safely.</p>
-                  <section class="echo-detector" id="echo-detector" data-signal="idle" aria-labelledby="echo-title">
-                    <div class="echo-header">
-                      <h3 id="echo-title">Echo Detector</h3>
-                      <label class="echo-sound"><input type="checkbox" id="echo-sound"> Echo sound</label>
+                  <div class="field-row">
+                    <div>
+                      <label for="artifact-detector">DETECTOR</label>
+                      <select id="artifact-detector" aria-describedby="artifact-rules">
+                        <option value="echo" data-bonus="0">Echo</option>
+                        <option value="bear" data-bonus="1">Bear</option>
+                        <option value="grizzly" data-bonus="2">Grizzly</option>
+                        <option value="veles" data-bonus="3">Veles</option>
+                        <option value="svarog" data-bonus="4">Svarog</option>
+                      </select>
                     </div>
-                    <div class="echo-display">
-                      <div class="echo-bars" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
-                      <div class="echo-result" role="status" aria-atomic="true">
-                        <strong id="echo-signal">Standby</strong>
-                        <small id="echo-result">Ready to sweep</small>
+                    <div>
+                      <label for="artifact-tier">ANOMALY TIER</label>
+                      <select id="artifact-tier"><option value="10">Tier 1 / DC 10</option><option value="15" selected>Tier 2 / DC 15</option><option value="20">Tier 3 / DC 20</option><option value="custom">Custom DC</option></select>
+                    </div>
+                  </div>
+                  <div class="field-row"><div><label for="artifact-mod">FIELD MOD.</label><input id="artifact-mod" type="number" value="0" min="-1000" max="1000" required></div><div><label for="artifact-dc">TARGET DC</label><input id="artifact-dc" type="number" value="15" min="0" max="1000" required readonly></div></div>
+                  <p class="hint" id="artifact-rules">Roll d20 + field mod. + detector bonus (<span id="artifact-bonus">+0</span>). Meet DC to detect and DC + 5 to extract safely.</p>
+                  <section class="artifact-readout" id="artifact-readout" data-detector="echo" data-signal="idle" aria-labelledby="artifact-detector-title">
+                    <div class="artifact-readout-header">
+                      <h3 id="artifact-detector-title">Echo Detector</h3>
+                      <label class="artifact-sound"><input type="checkbox" id="artifact-sound"> Detector sound</label>
+                    </div>
+                    <div class="artifact-display">
+                      <div class="artifact-meter" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+                      <div class="artifact-result" role="status" aria-atomic="true">
+                        <strong id="artifact-signal">Standby</strong>
+                        <small id="artifact-result">Ready to sweep</small>
+                        <small id="artifact-margin"></small>
                       </div>
                     </div>
                     <button class="primary full" type="submit">Sweep for Artefacts</button>
