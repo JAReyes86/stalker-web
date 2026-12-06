@@ -579,6 +579,37 @@ try{
   })()`);
   assert.ok(feed.width>=200 && feed.height>=200 && feed.audioPaused);
   assert.deepEqual(await evaluate(measureRadio),radioBaseline);
+  await call('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'no-preference'}]});
+  const crt = await evaluate(`(() => {
+    const player = document.querySelector('#radio-player');
+    const overlay = document.querySelector('.radio-crt');
+    const bounds = player.getBoundingClientRect();
+    const roll = overlay.getAnimations({subtree:true}).find(animation => animation.animationName === 'radio-crt-roll');
+    const start = getComputedStyle(overlay, '::before').transform;
+    roll.currentTime += 300;
+    return {
+      rolling: start !== 'none' && start !== getComputedStyle(overlay, '::before').transform,
+      tearing: getComputedStyle(overlay, '::after').animationName === 'radio-crt-tear',
+      passesInput: [null, '::before', '::after'].every(pseudo => getComputedStyle(overlay, pseudo).pointerEvents === 'none') &&
+        document.elementFromPoint(bounds.left + bounds.width / 2, bounds.bottom - 12) === player
+    };
+  })()`);
+  assert.deepEqual(crt, {rolling:true, tearing:true, passesInput:true});
+  await press('interference');
+  assert.ok(await evaluate(`document.querySelector('#radio-interference').getAttribute('aria-checked') === 'false' &&
+    getComputedStyle(document.querySelector('.radio-crt')).display === 'none'`));
+  assert.equal(await evaluate(radioStatus),'ON AIR');
+  assert.deepEqual(await evaluate(measureRadio),radioBaseline);
+  await press('interference');
+  assert.ok(await evaluate(`document.querySelector('#radio-interference').getAttribute('aria-checked') === 'true' &&
+    getComputedStyle(document.querySelector('.radio-crt')).display !== 'none'`));
+  await call('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
+  assert.ok(await evaluate(`(() => {
+    const overlay = document.querySelector('.radio-crt');
+    return getComputedStyle(overlay).display !== 'none' && ['::before', '::after'].every(pseudo =>
+      getComputedStyle(overlay, pseudo).display === 'none');
+  })()`));
+  await call('Emulation.setEmulatedMedia',{features:[]});
   await press('back');
   assert.equal(await evaluate('testYouTube.time'),14);
   await press('forward');
@@ -591,16 +622,6 @@ try{
   assert.equal(await evaluate('testYouTube.time'),0);
   assert.equal(await evaluate(radioStatus),'STANDBY');
   assert.ok(await disabled('back') && await disabled('forward'));
-  assert.ok(await evaluate(`(()=>{
-    const player=document.querySelector('#radio-player'),r=player.getBoundingClientRect();
-    const texture=getComputedStyle(document.querySelector('.radio-feed-stage'),'::before');
-    return document.elementFromPoint(r.left+r.width/2,r.bottom-12)===player && texture.pointerEvents==='none';
-  })()`),'The player receives pointer input over its control area');
-  await press('interference');
-  assert.ok(await evaluate(`document.querySelector('#radio-interference').getAttribute('aria-checked')==='false' &&
-    getComputedStyle(document.querySelector('.radio-feed-stage'),'::before').display==='none'`),'The switch hides the interference layer');
-  assert.deepEqual(await evaluate(measureRadio),radioBaseline);
-  await press('interference');
   await press('play');
   await selectStation('test-playlist');
   await waitFor("testYouTube.list==='PLtest' && !document.querySelector('#radio-next').disabled");
@@ -695,7 +716,7 @@ try{
   await call('Page.reload');
   await waitFor(`${stationCount}===${presets.length}`);
   assert.deepEqual(errors,[]);
-  console.log('PDA Radio: stable desktop/mobile layout, video/playlist/live fixtures, audio transport, offline static, zero console errors');
+  console.log('PDA Radio: animated CRT and toggle, stable desktop/mobile layout, video/playlist/live fixtures, audio transport, offline static, zero console errors');
 }finally{
   clearTimeout(deadline);ws?.close();chrome.kill();server.close();
   await new Promise(r=>setTimeout(r,500));

@@ -248,25 +248,49 @@ nav button:active { transform: none; }
   padding: clamp(5px, 1vw, 12px);
   background: radial-gradient(ellipse, #1d2820, #0c100d 75%);
 }
-.radio-feed-stage::before {
-  content: '';
+.radio-crt {
   position: absolute;
   inset: 0;
+  overflow: hidden;
   pointer-events: none;
   z-index: 2;
   background:
-    repeating-linear-gradient(0deg, #98b37d24 0 1px, transparent 1px 4px),
-    repeating-conic-gradient(#b4c6a055 0% 25%, #0004 0% 50%) 0 0 / 3px 3px;
-  opacity: .35;
-  animation: radio-interference .4s steps(1) infinite;
+    radial-gradient(ellipse at center, transparent 43%, #080d0899 100%),
+    linear-gradient(90deg, #b66b4240, transparent 7% 93%, #72a88740),
+    repeating-linear-gradient(transparent 0 2px, #080f0966 2px 3px, #b6cb931a 3px 4px);
+  box-shadow: inset 1px 0 #bf76495c, inset -1px 0 #91c48b5c;
 }
-#radio:has(#radio-interference[aria-checked=false]) .radio-feed-stage::before { display: none; }
-@keyframes radio-interference {
-  30% { background-position: 0 1px, 1px 1px; opacity: .24; }
-  75% { background-position: 0 3px, -1px 0; opacity: .42; }
+#radio:has(#radio-interference[aria-checked=false]) .radio-crt { display: none; }
+.radio-crt::before, .radio-crt::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+}
+.radio-crt::before {
+  inset: 0;
+  background: linear-gradient(180deg,
+    transparent 40%, #7e9b6226 46%, #bdd49a42 50%,
+    #cee5aa66 51%, #111a119c 52%, #425a4033 55%, transparent 61%);
+  animation: radio-crt-roll 3.6s linear infinite;
+}
+.radio-crt::after {
+  inset: 0 -14px;
+  background:
+    linear-gradient(90deg, #c1865a80, #0f1a107a 23%, #94b87d66 72%, #648f7999) 0 37% / 100% 2px no-repeat,
+    linear-gradient(90deg, #597e6973, #a5bd875c 42%, #131c13a6 76%, #a7765166) 0 68% / 100% 4px no-repeat;
+  animation: radio-crt-tear 5.7s steps(1, end) infinite;
+}
+@keyframes radio-crt-roll {
+  from { transform: translateY(-62%); }
+  to { transform: translateY(62%); }
+}
+@keyframes radio-crt-tear {
+  0%, 43%, 81%, 100% { transform: translate(0); opacity: 0; }
+  40%, 78% { transform: translate(-11px, 1px) skewX(-2deg); opacity: .8; }
+  41.5%, 79.5% { transform: translate(9px, -2px) skewX(2deg); opacity: .55; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .radio-feed-stage::before { animation: none; }
+  .radio-crt::before, .radio-crt::after { display: none; }
 }
 #radio-player-slot, #radio-feed-message { grid-area: 1 / 1; position: relative; }
 #radio-player-slot { min-width: 200px; min-height: 200px; }
