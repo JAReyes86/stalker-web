@@ -1851,6 +1851,17 @@ const validCount = value => Number.isSafeInteger(value) && value >= 0 && value <
 const validMap = value => value && typeof value === 'object' && !Array.isArray(value);
 const cleanCounts = value => Object.fromEntries(Object.entries(validMap(value) ? value : {}).filter(([, count]) => validCount(count)));
 
+function normalizeTraderApiUrl(value) {
+  if (typeof value !== 'string' || !/^https?:\/\//i.test(value.trim())) return '';
+  try {
+    const url = new URL(value.trim());
+    if (url.username || url.password) return '';
+    url.pathname = url.pathname.replace(/\/+$/, '') || '/api/traders';
+    url.hash = '';
+    return url.href;
+  } catch { return ''; }
+}
+
 function initBarkeep(viewer, encyclopedia, showEncyclopedia, toast) {
   const get = id => document.getElementById(id);
   const tile = get('barkeep-app'), launcher = get('roll-apps'), workspace = get('barkeep-workspace');
@@ -1877,7 +1888,9 @@ function initBarkeep(viewer, encyclopedia, showEncyclopedia, toast) {
   const configKey = 'stalkerweb.trader-sync.v1', queueKey = 'stalkerweb.trader-sync-queue.v1';
   let config = {}, queue = [], busy = false, generation = 0;
   try { config = JSON.parse(localStorage.getItem(configKey)) || {}; queue = JSON.parse(localStorage.getItem(queueKey)) || []; } catch {}
-  if (!Array.isArray(queue)) queue = [];
+  config = {url:normalizeTraderApiUrl(config.url), key:typeof config.key === 'string' ? config.key : ''};
+  queue = Array.isArray(queue) ? queue.filter(op => normalizeTraderApiUrl(op?.url)) : [];
+  for (const op of queue) op.url = normalizeTraderApiUrl(op.url);
   const status = state => { const badge = get('trader-sync-status'); badge.textContent = state; badge.dataset.state = state; };
   const cache = () => { try { localStorage.setItem(storageKey, JSON.stringify(registry)); localStorage.setItem(queueKey, JSON.stringify(queue)); } catch { toast('Browser storage unavailable. Changes last until refresh.'); } };
   const apply = (target, op) => {
@@ -1896,30 +1909,51 @@ function initBarkeep(viewer, encyclopedia, showEncyclopedia, toast) {
     busy = true; const current = generation, url = config.url, key = config.key || '';
     status('SYNCING...');
     try {
-      const request = (method, body) => fetch(url, {method, ...(body ? {headers:{'Content-Type':'application/json', 'X-GM-Key':key}, body:JSON.stringify(body)} : {}), signal:AbortSignal.timeout(8000)});
-      let response = await request('GET');
-      if (!response.ok) throw new Error('offline');
-      let remote = await response.json();
-      if (!validMap(remote.traders) || !Number.isSafeInteger(remote.revision)) throw new Error('offline');
+      const request = async (method, body) => {
+        const options = {method, cache:'no-store', signal:AbortSignal.timeout(8000)};
+        if (body) {
+          options.headers = {'Content-Type':'application/json'};
+          if (key) options.headers['X-GM-Key'] = key;
+          options.body = JSON.stringify(body);
+        }
+        const response = await fetch(url, options);
+        if (response.status === 401 || response.status === 403) throw new Error('auth');
+        return response;
+      };
+      const readState = async response => {
+        if (!response.ok) throw new Error('offline');
+        const remote = await response.json();
+        if (!validMap(remote?.traders) || !Number.isSafeInteger(remote.revision)) throw new Error('offline');
+        return remote;
+      };
+      let remote = await readState(await request('GET'));
       let conflicts = 0;
-      while (queue.some(op => op.url === url)) {
+      while (current === generation && queue.some(op => op.url === url)) {
         const op = queue.find(op => op.url === url);
         const state = structuredClone(remote.traders); apply(state, op);
         const record = state[op.id];
         if (!record) throw new Error('offline');
         const patch = op.type === 'count' ? {stock:{[op.item]:record.stock[op.item]}} : op.type === 'reset' ? {stock:record.stock} : {defaults:record.defaults, stock:record.stock};
-        response = await request('POST', {traders:{[op.id]:patch}, revision:remote.revision});
-        if (response.status === 409) { if (++conflicts > 5) throw new Error('offline'); response = await request('GET'); if (!response.ok) throw new Error('offline'); remote = await response.json(); continue; }
-        if (response.status === 401 || response.status === 403) throw new Error('auth');
-        if (!response.ok) throw new Error('offline');
-        remote = await response.json(); conflicts = 0; queue.splice(queue.indexOf(op), 1); cache();
+        const response = await request('POST', {traders:{[op.id]:patch}, revision:remote.revision});
+        if (response.status === 409) {
+          if (++conflicts > 5) throw new Error('offline');
+          remote = await readState(await request('GET'));
+          continue;
+        }
+        remote = await readState(response);
+        conflicts = 0;
+        queue.splice(queue.indexOf(op), 1);
+        cache();
       }
       if (current !== generation) return;
-      for (const op of queue.filter(op => op.url === url)) apply(remote.traders, op);
-      for (const id of Object.keys(registry)) delete registry[id];
-      Object.assign(registry, remote.traders); cache();
+      const changed = JSON.stringify(registry) !== JSON.stringify(remote.traders);
+      if (changed) {
+        for (const id of Object.keys(registry)) delete registry[id];
+        Object.assign(registry, remote.traders);
+      }
+      cache();
       if (archive && (!registry[selected] || !archive.getEntry(selected))) selected = Object.keys(registry).find(id => archive.getEntry(id)?.category === 'Characters');
-      if (archive && selected) render();
+      if (changed && archive && selected) render();
       status('SYNCED');
     } catch (error) { if (current === generation) status(error.message === 'auth' ? 'AUTH ERROR' : 'LOCAL / OFFLINE'); }
     finally { busy = false; if (current !== generation && config.url) sync(); }
@@ -1927,8 +1961,10 @@ function initBarkeep(viewer, encyclopedia, showEncyclopedia, toast) {
   const urlInput = get('trader-api-url'), keyInput = get('trader-gm-key');
   urlInput.value = config.url || ''; keyInput.value = config.key || '';
   get('trader-sync-save').addEventListener('click', () => {
-    if (urlInput.value && (!urlInput.reportValidity() || !/^https?:\/\//i.test(urlInput.value))) { toast('Enter an HTTP or HTTPS API URL.'); return; }
-    config = {url:urlInput.value.trim(), key:keyInput.value}; generation++;
+    const url = normalizeTraderApiUrl(urlInput.value);
+    if (urlInput.value.trim() && !url) { toast('Enter an HTTP or HTTPS API URL.'); return; }
+    urlInput.value = url;
+    config = {url, key:keyInput.value}; generation++;
     try { localStorage.setItem(configKey, JSON.stringify(config)); } catch { toast('Browser storage unavailable. Settings last until refresh.'); }
     status('LOCAL / OFFLINE'); if (config.url) sync();
     toast('Trader sync settings saved.');

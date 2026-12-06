@@ -69,7 +69,7 @@ In **Settings**, download `bot_config.json` and manually place it beside `bot.py
 
 ## Trader sync
 
-In **Settings → Trader Sync**, enter the full StalkerBot endpoint (for example `https://example.com/api/traders`) and its GM key, then save. The URL and key are stored in this browser only; use HTTPS to protect the key. The tracker loads shared stock on opening and refreshes every 15 seconds while active. Its header reports synchronization, offline, and authentication status. Without a URL, stock stays local. If a configured server is unreachable or rejects the key, edits stay in local storage and are queued for that endpoint until synchronization succeeds. Revision conflicts are retried against the latest server state. Edits made while no URL is configured are local and are not automatically uploaded when a URL is later added.
+In **Settings → Trader Sync**, enter the StalkerBot base URL or full endpoint (for example `https://example.com/api/traders`) and its GM key if required, then save. The URL and key are stored in this browser only; use HTTPS to protect the key. The tracker loads shared stock on opening and refreshes every 15 seconds while active. Its header reports synchronization, offline, and authentication status. Without a URL, stock stays local. If a configured server is unreachable or rejects the key, edits stay in local storage and are queued for that endpoint until synchronization succeeds. Revision conflicts are retried against the latest server state. Edits made while no URL is configured are local and are not automatically uploaded when a URL is later added.
 
 ## Session behavior
 
