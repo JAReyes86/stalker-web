@@ -528,6 +528,50 @@ try{
     })()`);
     assert.equal(mutantImages.names.length,20); assert.deepEqual(mutantImages.failures,[]); assert.equal(mutantImages.outer,false);
 
+    for (const [width, height] of [[1240, 820], [360, 640]]) {
+      await call('Emulation.setDeviceMetricsOverride', {width, height, deviceScaleFactor:1, mobile:false});
+      const regions = await evaluate(`(async () => {
+        const category = document.getElementById('encyclopedia-category'), search = document.getElementById('encyclopedia-search');
+        search.value = ''; category.value = 'Regions'; category.dispatchEvent(new Event('change'));
+        const detail = document.getElementById('encyclopedia-detail');
+        const names = [...document.querySelectorAll('.encyclopedia-entry strong')].map(e => e.textContent);
+        const failures = [];
+        for (const button of document.querySelectorAll('.encyclopedia-entry')) {
+          button.click();
+          const img = detail.querySelector('img'), frame = detail.querySelector('.encyclopedia-region-photo');
+          const before = frame.getBoundingClientRect();
+          if (img && !img.complete) await new Promise(resolve => { img.onload = resolve; img.onerror = resolve; });
+          const after = frame.getBoundingClientRect(), bounds = detail.getBoundingClientRect();
+          if (!img?.naturalWidth || before.height !== after.height || after.width > bounds.width || !detail.querySelector('.encyclopedia-paragraph')) failures.push(button.textContent);
+        }
+        search.value = 'Sakharov'; search.dispatchEvent(new Event('input'));
+        const filtered = [...document.querySelectorAll('.encyclopedia-entry strong')].map(e => e.textContent);
+        search.value = ''; search.dispatchEvent(new Event('input'));
+        [...document.querySelectorAll('.encyclopedia-entry')].find(b => b.querySelector('strong').textContent === 'Bar').click();
+        const link = [...detail.querySelectorAll('.encyclopedia-reference')].find(a => a.textContent === 'Wild Territory');
+        link?.click();
+        return {names, failures, filtered, linked:detail.querySelector('.encyclopedia-title')?.textContent,
+          outer:document.documentElement.scrollHeight > innerHeight || document.documentElement.scrollWidth > innerWidth};
+      })()`);
+      assert.equal(regions.names.length, 19); assert.deepEqual(regions.failures, []);
+      assert.ok(regions.filtered.includes('Yantar')); assert.equal(regions.linked, 'Wild Territory'); assert.equal(regions.outer, false);
+    }
+
+    for (const [width, height] of [[1240, 820], [360, 640]]) {
+      await call('Emulation.setDeviceMetricsOverride', {width, height, deviceScaleFactor:1, mobile:false});
+      const labels = await evaluate(`(() => {
+        const category = document.getElementById('encyclopedia-category');
+        category.value = 'Mutants'; category.dispatchEvent(new Event('change'));
+        const mutants = [...document.querySelectorAll('.encyclopedia-entry')];
+        const named = mutants.some(button => button.querySelector('strong')?.textContent === 'Pseudodog');
+        const noLabels = mutants.every(button => !button.querySelector('small'));
+        category.value = 'Regions'; category.dispatchEvent(new Event('change'));
+        return {named, noLabels, otherLabel:document.querySelector('.encyclopedia-entry small')?.textContent,
+          outer:document.documentElement.scrollHeight > innerHeight || document.documentElement.scrollWidth > innerWidth};
+      })()`);
+      assert.ok(labels.named && labels.noLabels); assert.equal(labels.otherLabel, 'Regions'); assert.equal(labels.outer, false);
+    }
+
     const anomalyImages = await evaluate(`(async () => {
       const category = document.getElementById('encyclopedia-category');
       category.value = 'Anomalies';

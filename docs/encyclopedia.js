@@ -108,7 +108,9 @@ export async function initEncyclopedia(feedback, itemViewer, openItem) {
     } else {
       detail.append(...title);
       if (entry.image || entry.category === 'Anomalies') {
-        detail.append(dossierImage(entry.image, `Intel image: ${entry.title}`, 'INTEL IMAGE UNAVAILABLE'));
+        const photo = dossierImage(entry.image, `Intel image: ${entry.title}`, 'INTEL IMAGE UNAVAILABLE');
+        if (entry.category === 'Regions') photo.classList.add('encyclopedia-region-photo');
+        detail.append(photo);
       }
     }
     const prose = proseRenderer(entry);
@@ -131,7 +133,8 @@ export async function initEncyclopedia(feedback, itemViewer, openItem) {
       const button = node('button','encyclopedia-entry'); button.type = 'button';
       button.setAttribute('aria-pressed', String(entry === selected));
       if (entry === selected) selectedButton = button;
-      button.append(node('strong','',entry.title),node('small','',entry.category));
+      button.append(node('strong','',entry.title));
+      if (entry.category !== 'Mutants') button.append(node('small','',entry.category));
       button.addEventListener('click', () => { selected = entry; render(); });
       list.append(button);
     }

@@ -5,7 +5,8 @@
     "Artifacts",
     "Mutants",
     "Factions",
-    "Characters"
+    "Characters",
+    "Regions"
   ],
   "entries": [
     {
@@ -890,6 +891,264 @@
         "“The Water Electric Tornado is a variant of the Water Tornado visual anomaly that's seen around large bodies of water, that occasionally glows and shoots small bolts of lightning.",
         "The water surrounding an Electric Tornado will be electrified, causing non-lethal shock damage to the player if stepped in. Running into a tornado itself will deal higher shock damage, but won't instantly kill the player. Currently, the only known location for this anomaly is at the Lonely Grave in the Swamps."
       ]
+    },
+    {
+      "id": "region-bar",
+      "category": "Regions",
+      "title": "Bar",
+      "image": "assets/encyclopedia/images/regions/Bar.webp",
+      "body": [
+        "“The Bar was founded on the remains of an old industrial site known as \"Rostok\". The large industrial area has been divided into two parts, the eastern part being home to numerous stalkers while the western part has remained abandoned and has been since known as the Wild Territory. The Bar inherits its name from the famous 100 Rads bar which is located there, although the location is also home to other facilities, namely the Duty base where General Voronin, the leader of Duty, is established.",
+        "General trading is done with the Barkeep who can also supply an endless amount of minor quests. Some of the other stalkers in the 100 Rads Bar can also hand out quests. Snitch is in the information business and can be paid to reveal small pieces of information about the current goings-on in the Zone.”"
+      ],
+      "tags": [],
+      "references": {
+        "Wild Territory": "entry:region-wild-territory",
+        "Duty": "entry:duty",
+        "Barkeep": "entry:barkeep"
+      }
+    },
+    {
+      "id": "region-wild-territory",
+      "category": "Regions",
+      "title": "Wild Territory",
+      "image": "assets/encyclopedia/images/regions/Wild_territory.webp",
+      "body": [
+        "“\"Wild Territory\" is the name given to the western half of the Rostok plant, an old manufacturing facility which was abandoned shortly after the 1986 disaster, although in the Zone's recent years the name \"Rostok\" has been used to colloquially refer to the Wild Territory itself.",
+        "Composed of a heavily industrialized landscape, the location is sprawled with many derelict buildings, trains, and factory equipment long since abandoned. In stark contrast with the eastern half of the factory which is known for being among the safest areas of the Zone, the Wild Territory is filled to the brim with multiple types of anomalies and mutants, making it very dangerous for stalkers. In spite of this, the Wild Territory is a strategically important place in virtue of being the shortest route to Yantar from the Bar; as such, mercenaries and bandits often set up several ambush spots within to attack passing stalkers.”"
+      ],
+      "tags": [],
+      "references": {
+        "Bar": "entry:region-bar",
+        "Yantar": "entry:region-yantar"
+      }
+    },
+    {
+      "id": "region-yantar",
+      "category": "Regions",
+      "title": "Yantar",
+      "image": "assets/encyclopedia/images/regions/Yantar.webp",
+      "body": [
+        "“Yantar wasn't always a swampy, desolate place. A long time ago it was a large lake, however, its fate was sealed when it was chosen as the perfect location for a factory. The construction crew caused an accident underground and the water drained from the lake, leaving a stinking swamp in its wake.",
+        "It is not known when the X-16 lab was constructed underneath the factory and it's entirely possible that the factory itself was meant as an elaborate cover for the secret laboratory. What is known is that after breakthroughs in Lab X-18, a prototype Kaymanov emitter was set up in the lab, powered by a massive artificially grown brain, with the antenna hidden inside one of the factory buildings.",
+        "After the Zone was born in 2006, the complex fell into disrepair and was abandoned, but the emitter was still active. This has proven disastrous, as many stalkers, lured by the prospect of scavenging an intact factory, fell prey to the emitter's disastrous influence and turned into zombified stalkers, almost feral creatures extremely aggressive towards anyone not zombified.",
+        "Sometime after the Zone's appearance, the Yantar area was chosen as a prime location for the mobile science lab run by Professor Sakharov and his Ecologists. Their bunker was air-dropped into the swamp under heavy protection of the Ukrainian military and they began studying the Zone and its inhabitants.",
+        "The area proved to be a good choice, due to its relative calmness and remote location . However, the emitter's cooling systems malfunctioned in September 2011, increasing the output of the device and threatening the entire Yantar sector with its emissions. For this reason, Sakharov hired Lefty and his team to repair the cooling systems and make Yantar safe again.",
+        "Sometime between 2011 and 2012, the area became a war zone again. Apart from zombified stalkers infesting the area, the Monolith conducted a major operation in the area and invaded the X-16 laboratory to reactivate the emitter to full power. The squad never made it out of the lab, but they did achieve their objective. Subsequently, a Spetsnaz unit conducted an operation in the factory and suffered major casualties – one fatality and three wounded.”"
+      ],
+      "tags": [],
+      "references": {
+        "Monolith": "entry:monolith"
+      }
+    },
+    {
+      "id": "region-agroprom",
+      "category": "Regions",
+      "title": "Agroprom",
+      "image": "assets/encyclopedia/images/regions/Agroprom.webp",
+      "body": [
+        "“A strange, heavily contaminated area, Agroprom is home to the Agroprom Research Institute and a factory, connected to the outside world via railway tracks. It's notable for its extensive network of underground facilities, corridors and other areas. To the northwest lies a shallow lake, choked full of abandoned equipment and other debris.",
+        "Following the 1986 incident, the Research Institute was created to analyze the possibilities of agriculture on radiated soil, apparently either as a sister facility to the Dark Valley science center or a replacement for it after the construction site was abandoned.",
+        "Lab X-5 was hidden in the tunnels beneath the facility, where Project X scientists worked on the Controller Project.”"
+      ],
+      "tags": [],
+      "references": {
+        "Dark Valley": "entry:region-dark-valley"
+      }
+    },
+    {
+      "id": "region-garbage",
+      "category": "Regions",
+      "title": "Garbage",
+      "image": "assets/encyclopedia/images/regions/Garbage.webp",
+      "body": [
+        "“Described as a \"vast machinery graveyard,\" the Garbage was in fact the main dumping ground for ruined machines and vehicles, as well as irradiated junk from after the 1986 disaster. Because of this, the area is dominated by huge, heavily irradiated piles of discarded objects, among which useful items or the occasional artifact can be found. Notable sites within the Garbage area include an old train hangar, a fenced-in scrapyard, and a ruined office building.",
+        "Due to the abundance of artifacts and valuable items, the Garbage attracts numerous prospecting stalkers, among them many rookies leaving the Cordon, and inevitably, Bandits”"
+      ],
+      "tags": [],
+      "references": {
+        "Cordon": "entry:region-cordon"
+      }
+    },
+    {
+      "id": "region-cordon",
+      "category": "Regions",
+      "title": "Cordon",
+      "image": "assets/encyclopedia/images/regions/Cordon_loadscreen.webp",
+      "body": [
+        "“The Cordon is the southernmost edge of the Zone, guarded by the Military and therefore quieter than most other areas. Stalkers often refer to the Cordon as the Zone's antechamber. Most rookies stay at the Rookie village north of the actual military cordon outpost until they have enough gear and experience to head deeper into the Zone.",
+        "The single defining characteristic of the Cordon, present in all revisions, is the railroad bridge in the center of the map, dividing it into two halves. Depending on the revision, however, it can be either collapsed or still intact.”"
+      ],
+      "tags": []
+    },
+    {
+      "id": "region-dark-valley",
+      "category": "Regions",
+      "title": "Dark Valley",
+      "image": "assets/encyclopedia/images/regions/CS_intro_darkvalley.webp",
+      "body": [
+        "“Always gloomy, always misty and always rainy. Stalkers venturing into the Dark Valley are likely to find valuable artifacts, instant death, or both. A place frequented by some of the most experienced old-timers, though you may also stumble upon some common bandits. There's supposed to be an underground lab around there somewhere, so it might be worth looking for a hidden entrance along the way. No one has returned from there alive though and no one can tell for sure just what nasty surprises await you there.”"
+      ],
+      "tags": []
+    },
+    {
+      "id": "region-swamps",
+      "category": "Regions",
+      "title": "Swamps",
+      "image": "assets/encyclopedia/images/regions/SwampsHoC.webp",
+      "body": [
+        "“This ominous, seemingly endless marsh rife with dangerous mutants and anomalies both frightens and attracts stalkers. Some dream of finding a new Klondike of Artifacts there, while others want to unravel the mystery of Clear Sky, a local group that vanished without a trace.”"
+      ],
+      "tags": [],
+      "references": {
+        "Clear Sky": "entry:clear-sky"
+      }
+    },
+    {
+      "id": "region-limansk",
+      "category": "Regions",
+      "title": "Limansk",
+      "image": "assets/encyclopedia/images/regions/Limansk.webp",
+      "body": [
+        "“A secret research city, Limansk is an empty place, abandoned by its former inhabitants. The derelict buildings and vehicles that litter the city witness only the occasional bandits or Monolith patrols passing through. After the formation of the Zone, it became an even more unwelcoming place, as anomalies filled the city and its surroundings, cutting it off from the world. Only the Monolith and the Bandits found their way into the city.",
+        "When the massive blowout came in September 2011, the anomalies disappeared and stalkers poured into the city, looking for an easy way past the Brain Scorcher while clashing with Bandits and the Monolith. The Limansk war zone is a mandatory element of the player's progress towards the Chernobyl Nuclear Power Plant and a point of no return in the game.",
+        "It lies to the north of the Dead City.”"
+      ],
+      "tags": [],
+      "references": {
+        "Dead City": "entry:region-dead-city",
+        "Monolith": "entry:monolith"
+      }
+    },
+    {
+      "id": "region-dead-city",
+      "category": "Regions",
+      "title": "Dead City",
+      "image": "assets/encyclopedia/images/regions/S1510_Dead_City.webp",
+      "body": [
+        "“The city is split into two sections. We're on the Merc side. To the South beyond the square is where the bandits are. They're holed up in the school building Southwest of the city. In between the bases, there is a run down five-floor building and a few relatively intact ones. If the shit hits the fan, you can sit it out there. There are also some garages and a couple of small houses around that area. There are a couple of five-floor buildings and a dozen garages on the bandits' side too. The former city council building is on the other side of the square.”"
+      ],
+      "tags": []
+    },
+    {
+      "id": "region-deserted-hospital",
+      "category": "Regions",
+      "title": "Deserted Hospital",
+      "image": "assets/encyclopedia/images/regions/CS_limansk_hospital.webp",
+      "body": [
+        "“The actual history of the hospital is unclear, although it's almost certain that the hospital was used by the inhabitants of Limansk. In Clear Sky, it appears that an earthquake or some other phenomenon caused the hospital to sink abruptly into the soil, as evidenced by the acute structural damage and how the only entrance set on a wall is meters below ground level while being only accessible by a ditch.",
+        "The inside of the hospital lacks the Zone's normal irradiated areas and lands of anomalies, but the vast quantities of hostile stalkers make it dangerous all the same if not more. Nearly all of the hospital has been occupied by the Monolith, and most of the paths that lead further towards the Chernobyl Nuclear Power Plant are fenced off by a machine gun emplacement or some other kind of fortification.”"
+      ],
+      "tags": [],
+      "references": {
+        "Limansk": "entry:region-limansk",
+        "Monolith": "entry:monolith",
+        "Clear Sky": "entry:clear-sky"
+      }
+    },
+    {
+      "id": "region-army-warehouses",
+      "category": "Regions",
+      "title": "Army Warehouses",
+      "image": "assets/encyclopedia/images/regions/ArmyWarehouses_HoC.webp",
+      "body": [
+        "“A dreadful place. Easy to vanish without a trace there, no matter how lucky you have been in life so far. Whoever gets close to the Brain Scorcher immediately goes insane, turns into a zombie and starts stalking the Zone restlessly. A human shell is all that's left. No-one has ever returned with a sound mind.”"
+      ],
+      "tags": []
+    },
+    {
+      "id": "region-truck-cemetery",
+      "category": "Regions",
+      "title": "Truck Cemetery",
+      "image": "assets/encyclopedia/images/regions/VehicleGraveyardHoC.webp",
+      "body": [
+        "“The Truck Cemetery is a sprawling, heavily irradiated vehicle graveyard, in Garbage. It's packed with decommissioned trucks, heavy anomalies, mutants, bandits, and valuable stashes if a stalker knew where to look.”"
+      ],
+      "tags": [],
+      "references": {
+        "Garbage": "entry:region-garbage"
+      }
+    },
+    {
+      "id": "region-radar",
+      "category": "Regions",
+      "title": "Radar",
+      "image": "assets/encyclopedia/images/regions/SoC_Radar_1.webp",
+      "body": [
+        "“A dreadful place. Easy to vanish without a trace there, no matter how lucky you have been in life so far. Whoever gets close to the Brain Scorcher immediately goes insane, turns into a zombie and starts stalking the Zone restlessly. A human shell is all that's left. No-one has ever returned with a sound mind.”"
+      ],
+      "tags": []
+    },
+    {
+      "id": "region-jupiter",
+      "category": "Regions",
+      "title": "Jupiter",
+      "image": "assets/encyclopedia/images/regions/Area_around_Jupiter_CoP.webp",
+      "body": [
+        "“The area around Jupiter refers to the surroundings of the old Jupiter factory, the area's most prominent location. It comprises various abandoned industrial and military facilities, as well as residential areas. The area is frequently colloquially referred to as simply \"Jupiter\" by stalkers.",
+        "Like Zaton, Jupiter is located in the northern sector of the zone, an area up until then known only for being Strelok's preferred area to operate within the Zone. The Jupiter area is still relatively unsettled - much like Zaton, which was only settled after the Brain Scorcher was deactivated.”"
+      ],
+      "tags": [],
+      "references": {
+        "Zaton": "entry:region-zaton"
+      }
+    },
+    {
+      "id": "region-zaton",
+      "category": "Regions",
+      "title": "Zaton",
+      "image": "assets/encyclopedia/images/regions/Intro_zaton_2_1.webp",
+      "body": [
+        "“Like most areas close to the center of the Zone, Zaton was inaccessible to stalkers until the Brain Scorcher was shut down. Prior to this, the Monolith was apparently active in the area, as indicated by the presence of several of their stashes. Following the deactivation of the antennas, stalkers started exploring Zaton, which led Beard, Grouse and Nimble to establish a bar in the remains of an old tanker - the Skadovsk.",
+        "Like the Great Swamps, Zaton is mainly set in a swampy area, with a few industrial factories scattered around it and derelict, grounded boats, some dating back before the incident. From the outlying structures and a sizable number of grounded ships around, Zaton appears to be set in a branch of the Pripyat river which has been drained of its water sometime after the Chernobyl incident, most likely to contain the radiation contamination in the water.”"
+      ],
+      "tags": [],
+      "references": {
+        "Bar": "entry:region-bar",
+        "Swamps": "entry:region-swamps",
+        "Pripyat": "entry:region-pripyat",
+        "Monolith": "entry:monolith"
+      }
+    },
+    {
+      "id": "region-pripyat",
+      "category": "Regions",
+      "title": "Pripyat",
+      "image": "assets/encyclopedia/images/regions/Pripyat_CoP.webp",
+      "body": [
+        "“This used to be a town built for engineers working at the Chernobyl NPP. Quite a big place once, it is a ghost town now with mutants and zombies as the only residents. There seems to be no way to get in there: the Brain Scorcher is blocking the way.”"
+      ],
+      "tags": []
+    },
+    {
+      "id": "region-chornobyl-nuclear-powerplant",
+      "category": "Regions",
+      "title": "Chornobyl Nuclear Powerplant",
+      "image": "assets/encyclopedia/images/regions/CNPP_CoH.webp",
+      "body": [
+        "“The site of the world-famous nuclear power plant. This is the heart of the Zone. If you believe the legends, this is also the site of the Monolith - a mysterious thing capable of granting any wish.”"
+      ],
+      "tags": [],
+      "references": {
+        "Monolith": "entry:monolith"
+      }
+    },
+    {
+      "id": "region-red-forest",
+      "category": "Regions",
+      "title": "Red Forest",
+      "image": "assets/encyclopedia/images/regions/HOCredforest.webp",
+      "body": [
+        "“\"Red Forest\" is the name given to large areas of woodlands surrounding the Chernobyl Nuclear Power Plant, which turned into a ginger-brown color after the pine trees died when they absorbed high levels of ionizing radiation following the 1986 Chernobyl disaster. Forester, a well-known resident of the forest, has been living in the area for a long time, working as a park ranger. The Red Forest continued to flourish with wildlife until the emergence of the Zone in 2006, which caused wild animals to disappear; instead, mutants and anomalies became widespread within the forest.",
+        "Some time after 2006, Radar became inaccessible due to the Brain Scorcher. The surrounding area became a fortified Monolith outpost, which the fanatics use to launch regular raids on the Barrier.",
+        "The Red Forest was not affected by the antennas, but its human population remained low due to the large number of anomalies. The Second Emission in 2011 opened new paths to the Forest, allowing stalkers to scout the area and the nearby city of Limansk.”"
+      ],
+      "tags": [],
+      "references": {
+        "Limansk": "entry:region-limansk",
+        "Radar": "entry:region-radar",
+        "Monolith": "entry:monolith"
+      }
     }
   ]
 }
