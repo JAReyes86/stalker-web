@@ -82,14 +82,17 @@ export function initBarkeep(viewer, encyclopedia, showEncyclopedia, toast) {
           if (key) options.headers['X-GM-Key'] = key;
           options.body = JSON.stringify(body);
         }
-        const response = await fetch(url, options);
+        let response;
+        try { response = await fetch(url, options); }
+        catch { throw new Error('offline'); }
         if (response.status === 401 || response.status === 403) throw new Error('auth');
+        if (response.status >= 500) throw new Error('offline');
         return response;
       };
       const readState = async response => {
-        if (!response.ok) throw new Error('offline');
+        if (!response.ok) throw new Error('sync');
         const remote = await response.json();
-        if (!validMap(remote?.traders) || !Number.isSafeInteger(remote.revision)) throw new Error('offline');
+        if (!validMap(remote?.traders) || !Number.isSafeInteger(remote.revision)) throw new Error('sync');
         return remote;
       };
       let remote = await readState(await request('GET'));
@@ -98,11 +101,11 @@ export function initBarkeep(viewer, encyclopedia, showEncyclopedia, toast) {
         const op = queue.find(op => op.url === url);
         const state = structuredClone(remote.traders); apply(state, op);
         const record = state[op.id];
-        if (!record) throw new Error('offline');
+        if (!record) throw new Error('sync');
         const patch = op.type === 'count' ? {stock:{[op.item]:record.stock[op.item]}} : op.type === 'reset' ? {stock:record.stock} : {defaults:record.defaults, stock:record.stock};
         const response = await request('POST', {traders:{[op.id]:patch}, revision:remote.revision});
         if (response.status === 409) {
-          if (++conflicts > 5) throw new Error('offline');
+          if (++conflicts > 5) throw new Error('sync');
           remote = await readState(await request('GET'));
           continue;
         }
@@ -118,10 +121,12 @@ export function initBarkeep(viewer, encyclopedia, showEncyclopedia, toast) {
         Object.assign(registry, remote.traders);
       }
       cache();
-      if (archive && (!registry[selected] || !archive.getEntry(selected))) selected = Object.keys(registry).find(id => archive.getEntry(id)?.category === 'Characters');
-      if (changed && archive && selected) render();
       status('SYNCED');
-    } catch (error) { if (current === generation) status(error.message === 'auth' ? 'AUTH ERROR' : 'LOCAL / OFFLINE'); }
+      try {
+        if (archive && (!registry[selected] || !archive.getEntry(selected))) selected = Object.keys(registry).find(id => archive.getEntry(id)?.category === 'Characters');
+        if (changed && archive && selected) render();
+      } catch (error) { console.error('Unable to render synced traders', error); }
+    } catch (error) { if (current === generation) status(error.message === 'auth' ? 'AUTH ERROR' : error.message === 'offline' ? 'LOCAL / OFFLINE' : 'SYNC ERROR'); }
     finally { busy = false; if (current !== generation && config.url) sync(); }
   }
   const urlInput = get('trader-api-url'), keyInput = get('trader-gm-key');
