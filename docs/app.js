@@ -74,6 +74,7 @@ initPdaAbout();
 const titles={loot:'FIELD RECOVERY',dice:'TACTICAL UTILITIES',roster:'STALKER DATABASE',items:'ITEM VIEWER',encyclopedia:'ZONE ENCYCLOPEDIA',settings:'BOT SETTINGS',radio:'PDA RADIO'};
 const tabs=[...document.querySelectorAll('[role=tab]')];
 function activate(tab, playTabSound = true) {
+  if (tab.getAttribute('aria-controls') !== 'dice') pdaFeedback.stopEcho();
   if (playTabSound && tab.getAttribute('aria-selected') !== 'true') pdaFeedback('tab');
   for (const t of tabs) {
     const active = t === tab;
@@ -182,7 +183,7 @@ $('loot-form').addEventListener('submit',e=>{
 });
 $('copy-loot').addEventListener('click',()=>copy(state.lootText));
 function renderRolls(){const log=$('roll-log');log.replaceChildren();for(const r of rolls){const row=make('div','history-row'),info=make('div','',r.label);info.append(make('small','',`${r.time} · ${r.detail}`));row.append(info,make('strong','',String(r.total)));log.append(row);}if(!rolls.length){log.append(make('p','hint','Your session rolls will appear here.'));$('roll-latest').textContent='AWAITING INPUT';}else{const latest=$('roll-latest');latest.replaceChildren(make('span','',rolls[0].label),make('strong','',String(rolls[0].total)),make('small','',rolls[0].detail));}}
-function logRoll(label,total,detail){pdaFeedback('generate');rolls.unshift({label,total,detail,time:zoneTime(new Date())});rolls=rolls.slice(0,100);save('stalkerweb.rolls.v1',rolls);renderRolls();}
+function logRoll(label,total,detail,sound='generate'){pdaFeedback(sound);rolls.unshift({label,total,detail,time:zoneTime(new Date())});rolls=rolls.slice(0,100);save('stalkerweb.rolls.v1',rolls);renderRolls();}
 function doRoll(expression,modifier){try{const result=rollDice(expression,modifier);logRoll(`${expression}${modifier?` / mod ${modifier>0?'+':''}${modifier}`:''}`,result.total,result.detail);}catch(error){toast(error.message);}}
 $('dice-form').addEventListener('submit',e=>{e.preventDefault();doRoll($('dice-expression').value,Number($('dice-modifier').value));});
 document.querySelectorAll('[data-dice]').forEach(button=>button.addEventListener('click',()=>{$('dice-expression').value=button.dataset.dice;doRoll(button.dataset.dice,Number($('dice-modifier').value));}));
@@ -202,6 +203,7 @@ for (const tile of rollApps.querySelectorAll('[data-roll-app]')) {
   });
 }
 $('roll-apps-back').addEventListener('click', () => {
+  pdaFeedback.stopEcho();
   $(activeRollApp.dataset.rollApp).hidden = true;
   $('roll-workspace').hidden = true;
   rollApps.hidden = false;
@@ -213,10 +215,30 @@ $('artifact-tier').addEventListener('change',()=>{
   $('artifact-dc').readOnly=!custom;
   if(!custom)$('artifact-dc').value=$('artifact-tier').value;
 });
-$('system-artifact').addEventListener('submit',e=>{
-  e.preventDefault();
-  const dc=Number($('artifact-dc').value),r=artifactHunt(Number($('artifact-mod').value),dc);
-  logRoll('Artifact sweep',r.total,`${r.detail} · DC ${dc} · ${r.outcome}`);
+const artifactPool = itemViewer.artifacts.length ? itemViewer.artifacts : [
+  {name: 'Glass Bead'}, {name: 'Cinder Knot'}, {name: 'Copper Bloom'}
+];
+const echoSound = $('echo-sound');
+echoSound.addEventListener('change', () => { if (!echoSound.checked) pdaFeedback.stopEcho(); });
+$('system-artifact').addEventListener('submit', event => {
+  event.preventDefault();
+  pdaFeedback.stopEcho();
+  const dc = Number($('artifact-dc').value);
+  const result = artifactHunt(Number($('artifact-mod').value), dc);
+  const {signal} = result;
+  const recovered = signal === 'strong' ? pick(artifactPool).name : '';
+  const [label, detail] = {
+    none: ['No signal', 'Nothing detected'],
+    unstable: ['Unstable signal', 'Extraction unsafe'],
+    strong: ['Strong signal', `Recovered ${recovered}`]
+  }[signal];
+  $('echo-detector').dataset.signal = signal;
+  $('echo-signal').textContent = label;
+  $('echo-result').textContent = detail;
+  $('echo-result').title = detail;
+  const recovery = recovered ? ` · Recovered ${recovered}` : '';
+  logRoll('Artifact sweep', result.total, `${result.detail} · DC ${dc} · ${result.outcome}${recovery}`, 'activity');
+  if (echoSound.checked) pdaFeedback.echo(signal);
 });
 $('system-encounter').addEventListener('submit',e=>{
   e.preventDefault();

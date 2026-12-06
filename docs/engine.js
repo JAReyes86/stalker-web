@@ -18,10 +18,9 @@ export function penetration(pen, br) {
 // Explicit field rules for the web utilities; a single sweep gates detection and safe extraction.
 export function artifactHunt(modifier, dc, random = Math.random) {
   const result = rollDice('d20', modifier, random);
-  const outcome = result.total >= dc + 5 ? 'DETECTED · Safe extraction successful'
-    : result.total >= dc ? 'DETECTED · Extraction unsafe; artifact remains in the anomaly'
-    : 'NO SIGNAL · Nothing detected; no extraction';
-  return {...result, outcome};
+  if (result.total >= dc + 5) return {...result, signal: 'strong', outcome: 'DETECTED · Safe extraction successful'};
+  if (result.total >= dc) return {...result, signal: 'unstable', outcome: 'DETECTED · Extraction unsafe; artifact remains in the anomaly'};
+  return {...result, signal: 'none', outcome: 'NO SIGNAL · Nothing detected; no extraction'};
 }
 export function encounterCheck(modifier, dc, random = Math.random) {
   const result = rollDice('d20', modifier, random);

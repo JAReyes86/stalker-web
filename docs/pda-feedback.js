@@ -56,5 +56,7 @@ export function initPdaFeedback(doc = document, win = window) {
   sync();
   renderToggle();
   feedback.boot = () => audio.requestBoot();
+  feedback.echo = signal => { if (active()) audio.playEcho(signal); };
+  feedback.stopEcho = () => audio.stopEcho();
   return feedback;
 }

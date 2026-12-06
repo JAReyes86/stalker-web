@@ -1,4 +1,4 @@
-import {categoryLabel, rarityLabel, kg} from './loot.js';
+import {categoryLabel, isArtifactCategory, rarityLabel, kg} from './loot.js';
 
 const gmFields = {description:'Description', cost:'Cost', stats:'Stats', buffs:'Buffs', debuffs:'Debuffs'};
 
@@ -136,6 +136,8 @@ export function initItemViewer(items, icons, feedback) {
   render();
 
   return {
+    artifacts: groups.filter(([key]) => isArtifactCategory(key)).flatMap(([, entries]) =>
+      entries.filter(item => item.name.trim())),
     getItem: id => itemIndex.get(id)?.item,
     openById(id) {
       const target = itemIndex.get(id);

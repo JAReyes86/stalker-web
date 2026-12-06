@@ -41,10 +41,13 @@ class PdaAudio {
         this.resuming = Promise.resolve(this.context.resume()).then(() => {
           this.resuming = null;
           const pending = this.pending;
+          const echo = this.pendingEcho;
           this.pending = null;
+          this.pendingEcho = null;
           if (this.bootPending && this.enabled) { this.bootPending = false; this.play('boot'); }
           else if (pending) this.play(pending);
-        }, () => { this.resuming = null; this.pending = null; });
+          if (echo) this.playEcho(echo);
+        }, () => { this.resuming = null; this.pending = null; this.pendingEcho = null; });
       } else if (this.context.state === 'running' && this.bootPending) {
         this.bootPending = false;
         this.play('boot');
@@ -68,9 +71,36 @@ class PdaAudio {
 
   silence() {
     this.pending = null;
+    this.stopEcho();
     try { this.context?.suspend()?.catch(() => {}); } catch {}
     for (const source of this.sources || []) { try { source.stop(); } catch {} }
     this.sources?.clear();
+  }
+
+  stopEcho() {
+    this.pendingEcho = null;
+    for (const source of this.echoSources || []) { try { source.stop(); } catch {} }
+    this.echoSources?.clear();
+  }
+
+  playEcho(signal) {
+    this.stopEcho();
+    if (!this.enabled || signal === 'none') return;
+    this.unlock();
+    if (this.context?.state !== 'running') {
+      if (this.resuming) this.pendingEcho = signal;
+      return;
+    }
+    const strong = signal === 'strong';
+    const count = strong ? 5 : 2;
+    const spacing = strong ? 0.15 : 0.46;
+    const now = this.context.currentTime;
+    this.echoSources ??= new Set();
+    try {
+      for (let i = 0; i < count; i++) {
+        this.echoSources.add(this.voice(now + i * spacing, 0.045, strong ? 0.17 : 0.065, strong ? 1050 : 560));
+      }
+    } catch { this.stopEcho(); }
   }
 
   voice(time, duration, volume, frequency, noise = false, boot = false) {
@@ -97,9 +127,14 @@ class PdaAudio {
     envelope.connect(boot ? this.bootGain : this.master);
     this.sources ??= new Set();
     this.sources.add(source);
-    source.onended = () => { this.sources.delete(source); source.disconnect(); filter?.disconnect(); envelope.disconnect(); };
+    source.onended = () => {
+      this.sources.delete(source);
+      this.echoSources?.delete(source);
+      source.disconnect(); filter?.disconnect(); envelope.disconnect();
+    };
     source.start(time);
     source.stop(time + duration);
+    return source;
   }
 
   play(kind = 'click') {
@@ -199,6 +234,8 @@ function initPdaFeedback(doc = document, win = window) {
   sync();
   renderToggle();
   feedback.boot = () => audio.requestBoot();
+  feedback.echo = signal => { if (active()) audio.playEcho(signal); };
+  feedback.stopEcho = () => audio.stopEcho();
   return feedback;
 }
 
@@ -247,10 +284,9 @@ function penetration(pen, br) {
 // Explicit field rules for the web utilities; a single sweep gates detection and safe extraction.
 function artifactHunt(modifier, dc, random = Math.random) {
   const result = rollDice('d20', modifier, random);
-  const outcome = result.total >= dc + 5 ? 'DETECTED · Safe extraction successful'
-    : result.total >= dc ? 'DETECTED · Extraction unsafe; artifact remains in the anomaly'
-    : 'NO SIGNAL · Nothing detected; no extraction';
-  return {...result, outcome};
+  if (result.total >= dc + 5) return {...result, signal: 'strong', outcome: 'DETECTED · Safe extraction successful'};
+  if (result.total >= dc) return {...result, signal: 'unstable', outcome: 'DETECTED · Extraction unsafe; artifact remains in the anomaly'};
+  return {...result, signal: 'none', outcome: 'NO SIGNAL · Nothing detected; no extraction'};
 }
 function encounterCheck(modifier, dc, random = Math.random) {
   const result = rollDice('d20', modifier, random);
@@ -296,6 +332,7 @@ function generateLoot(data, catalog, context, searches, skill, random = Math.ran
 const rarityLabel = value => value.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
 const categoryLabels = {junk:'Junk', tool:'Tool', money:'Money', parts:'Parts', medical:'Medical', mutant_parts:'Mutant Parts', mutant_meat:'Mutant Meat'};
 const categoryLabel = value => categoryLabels[value] || (value ? rarityLabel(value) : 'Unknown');
+const isArtifactCategory = category => /^art[ei]facts?$/.test(category);
 const kg = value => `${Number(value.toFixed(3))} kg`;
 const rangeOK = r => r && Number.isSafeInteger(r.min) && Number.isSafeInteger(r.max) && r.min >= 1 && r.max >= r.min && r.max <= 100000;
 const positive = n => Number.isFinite(n) && n > 0;
@@ -306,7 +343,7 @@ function validCategoryLoot(data) {
     return source && typeof source.label === 'string' && rangeOK(source.roll_count) && source.roll_count.max <= 100 &&
       source.category_weights && Object.keys(source.category_weights).length > 0 &&
       Object.entries(source.category_weights).every(([category, weight]) => positive(weight) && Array.isArray(data.items[category]) && data.items[category].length > 0);
-  }) && Object.entries(data.items).every(([category, items]) => Array.isArray(items) && items.length > 0 && items.every(item =>
+  }) && Object.entries(data.items).every(([category, items]) => Array.isArray(items) && (items.length > 0 || isArtifactCategory(category)) && items.every(item =>
     item && typeof item.id === 'string' && typeof item.name === 'string' && positive(item.weight) &&
     Number.isFinite(item.weight_kg) && item.weight_kg >= 0 && typeof item.rarity === 'string' &&
     (item.amount == null || rangeOK(item.amount)) &&
@@ -518,6 +555,8 @@ function initItemViewer(items, icons, feedback) {
   render();
 
   return {
+    artifacts: groups.filter(([key]) => isArtifactCategory(key)).flatMap(([, entries]) =>
+      entries.filter(item => item.name.trim())),
     getItem: id => itemIndex.get(id)?.item,
     openById(id) {
       const target = itemIndex.get(id);
@@ -1846,6 +1885,7 @@ initPdaAbout();
 const titles={loot:'FIELD RECOVERY',dice:'TACTICAL UTILITIES',roster:'STALKER DATABASE',items:'ITEM VIEWER',encyclopedia:'ZONE ENCYCLOPEDIA',settings:'BOT SETTINGS',radio:'PDA RADIO'};
 const tabs=[...document.querySelectorAll('[role=tab]')];
 function activate(tab, playTabSound = true) {
+  if (tab.getAttribute('aria-controls') !== 'dice') pdaFeedback.stopEcho();
   if (playTabSound && tab.getAttribute('aria-selected') !== 'true') pdaFeedback('tab');
   for (const t of tabs) {
     const active = t === tab;
@@ -1954,7 +1994,7 @@ $('loot-form').addEventListener('submit',e=>{
 });
 $('copy-loot').addEventListener('click',()=>copy(state.lootText));
 function renderRolls(){const log=$('roll-log');log.replaceChildren();for(const r of rolls){const row=make('div','history-row'),info=make('div','',r.label);info.append(make('small','',`${r.time} · ${r.detail}`));row.append(info,make('strong','',String(r.total)));log.append(row);}if(!rolls.length){log.append(make('p','hint','Your session rolls will appear here.'));$('roll-latest').textContent='AWAITING INPUT';}else{const latest=$('roll-latest');latest.replaceChildren(make('span','',rolls[0].label),make('strong','',String(rolls[0].total)),make('small','',rolls[0].detail));}}
-function logRoll(label,total,detail){pdaFeedback('generate');rolls.unshift({label,total,detail,time:zoneTime(new Date())});rolls=rolls.slice(0,100);save('stalkerweb.rolls.v1',rolls);renderRolls();}
+function logRoll(label,total,detail,sound='generate'){pdaFeedback(sound);rolls.unshift({label,total,detail,time:zoneTime(new Date())});rolls=rolls.slice(0,100);save('stalkerweb.rolls.v1',rolls);renderRolls();}
 function doRoll(expression,modifier){try{const result=rollDice(expression,modifier);logRoll(`${expression}${modifier?` / mod ${modifier>0?'+':''}${modifier}`:''}`,result.total,result.detail);}catch(error){toast(error.message);}}
 $('dice-form').addEventListener('submit',e=>{e.preventDefault();doRoll($('dice-expression').value,Number($('dice-modifier').value));});
 document.querySelectorAll('[data-dice]').forEach(button=>button.addEventListener('click',()=>{$('dice-expression').value=button.dataset.dice;doRoll(button.dataset.dice,Number($('dice-modifier').value));}));
@@ -1974,6 +2014,7 @@ for (const tile of rollApps.querySelectorAll('[data-roll-app]')) {
   });
 }
 $('roll-apps-back').addEventListener('click', () => {
+  pdaFeedback.stopEcho();
   $(activeRollApp.dataset.rollApp).hidden = true;
   $('roll-workspace').hidden = true;
   rollApps.hidden = false;
@@ -1985,10 +2026,30 @@ $('artifact-tier').addEventListener('change',()=>{
   $('artifact-dc').readOnly=!custom;
   if(!custom)$('artifact-dc').value=$('artifact-tier').value;
 });
-$('system-artifact').addEventListener('submit',e=>{
-  e.preventDefault();
-  const dc=Number($('artifact-dc').value),r=artifactHunt(Number($('artifact-mod').value),dc);
-  logRoll('Artifact sweep',r.total,`${r.detail} · DC ${dc} · ${r.outcome}`);
+const artifactPool = itemViewer.artifacts.length ? itemViewer.artifacts : [
+  {name: 'Glass Bead'}, {name: 'Cinder Knot'}, {name: 'Copper Bloom'}
+];
+const echoSound = $('echo-sound');
+echoSound.addEventListener('change', () => { if (!echoSound.checked) pdaFeedback.stopEcho(); });
+$('system-artifact').addEventListener('submit', event => {
+  event.preventDefault();
+  pdaFeedback.stopEcho();
+  const dc = Number($('artifact-dc').value);
+  const result = artifactHunt(Number($('artifact-mod').value), dc);
+  const {signal} = result;
+  const recovered = signal === 'strong' ? pick(artifactPool).name : '';
+  const [label, detail] = {
+    none: ['No signal', 'Nothing detected'],
+    unstable: ['Unstable signal', 'Extraction unsafe'],
+    strong: ['Strong signal', `Recovered ${recovered}`]
+  }[signal];
+  $('echo-detector').dataset.signal = signal;
+  $('echo-signal').textContent = label;
+  $('echo-result').textContent = detail;
+  $('echo-result').title = detail;
+  const recovery = recovered ? ` · Recovered ${recovered}` : '';
+  logRoll('Artifact sweep', result.total, `${result.detail} · DC ${dc} · ${result.outcome}${recovery}`, 'activity');
+  if (echoSound.checked) pdaFeedback.echo(signal);
 });
 $('system-encounter').addEventListener('submit',e=>{
   e.preventDefault();

@@ -2,6 +2,7 @@
 export const rarityLabel = value => value.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
 const categoryLabels = {junk:'Junk', tool:'Tool', money:'Money', parts:'Parts', medical:'Medical', mutant_parts:'Mutant Parts', mutant_meat:'Mutant Meat'};
 export const categoryLabel = value => categoryLabels[value] || (value ? rarityLabel(value) : 'Unknown');
+export const isArtifactCategory = category => /^art[ei]facts?$/.test(category);
 export const kg = value => `${Number(value.toFixed(3))} kg`;
 const rangeOK = r => r && Number.isSafeInteger(r.min) && Number.isSafeInteger(r.max) && r.min >= 1 && r.max >= r.min && r.max <= 100000;
 const positive = n => Number.isFinite(n) && n > 0;
@@ -12,7 +13,7 @@ export function validCategoryLoot(data) {
     return source && typeof source.label === 'string' && rangeOK(source.roll_count) && source.roll_count.max <= 100 &&
       source.category_weights && Object.keys(source.category_weights).length > 0 &&
       Object.entries(source.category_weights).every(([category, weight]) => positive(weight) && Array.isArray(data.items[category]) && data.items[category].length > 0);
-  }) && Object.entries(data.items).every(([category, items]) => Array.isArray(items) && items.length > 0 && items.every(item =>
+  }) && Object.entries(data.items).every(([category, items]) => Array.isArray(items) && (items.length > 0 || isArtifactCategory(category)) && items.every(item =>
     item && typeof item.id === 'string' && typeof item.name === 'string' && positive(item.weight) &&
     Number.isFinite(item.weight_kg) && item.weight_kg >= 0 && typeof item.rarity === 'string' &&
     (item.amount == null || rangeOK(item.amount)) &&

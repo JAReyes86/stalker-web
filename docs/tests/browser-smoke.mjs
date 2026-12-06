@@ -28,6 +28,9 @@ const iconMap=JSON.parse(await readFile(join(root,'data/item_icons.json'),'utf8'
 const unassigned=Object.entries(tables.items).flatMap(([category,items])=>items.map(({id})=>({category,id})))
   .find(({id})=>!Object.hasOwn(iconMap,id));
 const viewerTables=structuredClone(tables);
+viewerTables.items.artifacts = [
+  {id:'test-artifact', name:'Catalog Artefact', weight:1, weight_kg:0.1, rarity:'common'}
+];
 Object.assign(viewerTables.items.junk.find(item=>item.id==='itm_nokia_3310'), {
   description:'Test description', cost:0, stats:{condition:'Used'}, buffs:['Portable'], debuffs:['Damaged']
 });
@@ -129,7 +132,7 @@ try{
         const submitters = [
           ['#dice-form [data-dice="2d6"]', '#dice-form .primary', '#skill-form button'],
           ['#system-armor button'],
-          ['#system-artifact button'],
+          ['#system-artifact button[type=submit]', '#system-artifact button[type=submit]', '#system-artifact button[type=submit]'],
           ['#system-encounter button']
         ];
         try {
@@ -144,10 +147,26 @@ try{
             const moduleLayout = measure(['.roller-panel', '.roll-app-bar', '#roll-forms', '.history-panel']);
             const stable = shell() === layout && outerLocked();
             const scrollReset = formScroll.scrollTop === 0;
-            const labelsRolled = [];
-            for (const selector of submitters[index]) {
-              formScroll.querySelector(selector).click();
+            const labelsRolled = [], echo = [];
+            const isEcho = modules[index].id === 'system-artifact';
+            const echoLayout = isEcho && measure(['#echo-detector', '#echo-detector button']);
+            for (const [rollIndex, selector] of submitters[index].entries()) {
+              const random = Math.random;
+              if (isEcho) Math.random = () => [0, 0.7, 0.99][rollIndex];
+              try {
+                formScroll.querySelector(selector).click();
+              } finally { Math.random = random; }
               labelsRolled.push(get('roll-latest').firstElementChild?.textContent);
+              if (isEcho) {
+                const detector = get('echo-detector');
+                const lit = [...detector.querySelectorAll('.echo-bars span')].filter(bar =>
+                  getComputedStyle(bar).boxShadow !== 'none').length;
+                echo.push({
+                  signal: detector.dataset.signal, lit, summary: get('echo-result').textContent,
+                  layoutStable: measure(['#echo-detector', '#echo-detector button']) === echoLayout &&
+                    shell() === layout && outerLocked()
+                });
+              }
             }
             const history = get('roll-log').querySelectorAll('.history-row').length - count;
             formScroll.scrollTop = formScroll.scrollHeight;
@@ -159,7 +178,7 @@ try{
             const returned = !apps.hidden && workspace.hidden && document.activeElement === tile &&
               modules.every(module => module.hidden) && shell() === layout && outerLocked();
             results.push({opened, stable, scrollReset, internalScroll, backVisible, returned, history, labelsRolled,
-              moduleLayout, sounds: audio.slice(start)});
+              moduleLayout, sounds: audio.slice(start), echo});
           }
         } finally {
           if (Audio) Audio.prototype.play = play;
@@ -173,15 +192,23 @@ try{
         'Artefact Hunting System', 'Randomized Encounter System'
       ]);
       assert.deepEqual(launcher.results.map(app => app.labelsRolled), [
-        ['2d6', '2d6', 'Skill check vs. DC 15'], ['Partial penetration / spalling'], ['Artifact sweep'], ['Zone encounter']
+        ['2d6', '2d6', 'Skill check vs. DC 15'], ['Partial penetration / spalling'],
+        ['Artifact sweep', 'Artifact sweep', 'Artifact sweep'], ['Zone encounter']
       ]);
+      const echo = launcher.results[2].echo;
+      assert.deepEqual(echo.map(({signal, lit, layoutStable}) => [signal, lit, layoutStable]), [
+        ['none', 0, true], ['unstable', 2, true], ['strong', 5, true]
+      ]);
+      assert.equal(echo[0].summary, 'Nothing detected');
+      assert.equal(echo[1].summary, 'Extraction unsafe');
+      assert.equal(echo[2].summary, url.startsWith('file:') ? 'Recovered Copper Bloom' : 'Recovered Catalog Artefact');
       for (const app of launcher.results) {
         assert.ok(app.opened && app.stable && app.returned && app.scrollReset && app.backVisible,
           `Launcher geometry and navigation at ${width}×${height}: ${JSON.stringify(app)}`);
         assert.equal(app.moduleLayout, launcher.results[0].moduleLayout);
         assert.equal(app.history, app.labelsRolled.length);
         if (!url.startsWith('file:')) {
-          assert.deepEqual(app.sounds, ['click', ...app.labelsRolled.map(() => 'generate'), 'click']);
+          assert.deepEqual(app.sounds, ['click', ...app.labelsRolled.filter(label => label !== 'Artifact sweep').map(() => 'generate'), 'click']);
         }
       }
       if (height <= 640) assert.ok(launcher.results[0].internalScroll);
@@ -607,8 +634,9 @@ try{
       assert.equal(new Set(layout.tabRows).size,1);
       assert.equal(layout.height,layout.before);
       assert.ok(layout.scrolling);
-      assert.equal(layout.groups,Object.keys(tables.items).length);
-      assert.equal(layout.cards,Object.values(tables.items).flat().length);
+      const items=url.startsWith('file:') ? tables.items : viewerTables.items;
+      assert.equal(layout.groups,Object.keys(items).length);
+      assert.equal(layout.cards,Object.values(items).flat().length);
       assert.equal(layout.active,'tab-items');
       await evaluate("document.getElementById('tab-loot').click()");
     }
@@ -659,7 +687,7 @@ try{
       for(const text of ['Test description','0','Condition: Used','Portable','Damaged'])assert.ok(item.details.some(value=>value.includes(text)));
     }
     assert.deepEqual(errors,[]);
-    console.log(`${url}: Dice & Checks launcher, loot categories and species, Item viewer, Encyclopedia (${factions.length} faction patches), desktop and mobile shell, zero console errors`);
+    console.log(`${url}: Dice & Checks launcher and Echo Detector, loot categories and species, Item viewer, Encyclopedia (${factions.length} faction patches), desktop and mobile shell, zero console errors`);
   }
   invalidLoot=true;
   await call('Page.navigate',{url:`http://127.0.0.1:${server.address().port}/`});

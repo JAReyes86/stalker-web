@@ -91,8 +91,21 @@
                   <label for="artifact-tier">ANOMALY TIER / TARGET DC</label>
                   <select id="artifact-tier"><option value="10">Tier 1 / DC 10</option><option value="15" selected>Tier 2 / DC 15</option><option value="20">Tier 3 / DC 20</option><option value="custom">Custom DC</option></select>
                   <div class="field-row"><div><label for="artifact-mod">DETECTOR MOD.</label><input id="artifact-mod" type="number" value="0" min="-1000" max="1000" required></div><div><label for="artifact-dc">TARGET DC</label><input id="artifact-dc" type="number" value="15" min="0" max="1000" required readonly></div></div>
-                  <p class="hint">Field rule: d20 + modifier. Meet DC to detect an artefact; beat DC by 5 to extract it safely. Otherwise extraction remains unsafe; a failed sweep finds no signal.</p>
-                  <button class="primary full">Sweep for Artefacts</button>
+                  <p class="hint">Roll d20 + modifier. Meet DC to detect an artefact. Reach DC + 5 to extract it safely.</p>
+                  <section class="echo-detector" id="echo-detector" data-signal="idle" aria-labelledby="echo-title">
+                    <div class="echo-header">
+                      <h3 id="echo-title">Echo Detector</h3>
+                      <label class="echo-sound"><input type="checkbox" id="echo-sound"> Echo sound</label>
+                    </div>
+                    <div class="echo-display">
+                      <div class="echo-bars" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+                      <div class="echo-result" role="status" aria-atomic="true">
+                        <strong id="echo-signal">Standby</strong>
+                        <small id="echo-result">Ready to sweep</small>
+                      </div>
+                    </div>
+                    <button class="primary full" type="submit">Sweep for Artefacts</button>
+                  </section>
                 </form>
                 <form id="system-encounter" aria-label="Randomized encounter" hidden>
                   <label for="encounter-location">LOCATION / THREAT DC</label>

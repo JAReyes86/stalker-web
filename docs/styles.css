@@ -96,6 +96,48 @@
 .panel-bar.roll-app-bar { min-height: 48px; }
 .roll-app-bar h2 { color: #dfbe83; overflow-wrap: anywhere; }
 .roll-app-bar button { flex: none; padding: 6px 9px; font-size: 11px; }
+
+.echo-detector {
+  --echo-signal: #a8dcff;
+  padding: 10px;
+  border: 1px solid #ac874a;
+  border-radius: 4px;
+  background: linear-gradient(120deg, #514122, #332c20);
+  box-shadow: inset 0 1px #e9c07740, inset 0 -2px #110f0b80;
+}
+.echo-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.echo-header h3 { margin: 0; color: #ffdea0; font-size: 14px; font-weight: 700; }
+.echo-sound { display: flex; flex: none; align-items: center; gap: 5px; color: #f1dfb9; letter-spacing: 0; cursor: pointer; }
+.echo-sound input { width: 14px; height: 14px; margin: 0; accent-color: #e4b464; }
+.echo-display {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  padding: 7px 9px;
+  border: 1px solid #0c0e0d;
+  background: #151c20;
+  box-shadow: inset 0 1px 5px #000a;
+}
+.echo-bars { display: flex; align-items: end; gap: 3px; }
+.echo-bars span { width: 6px; height: 8px; border: 1px solid #54626a; border-radius: 2px; background: #2b383f; }
+.echo-bars span:nth-child(2) { height: 12px; }
+.echo-bars span:nth-child(3) { height: 16px; }
+.echo-bars span:nth-child(4) { height: 20px; }
+.echo-bars span:nth-child(5) { height: 24px; }
+.echo-detector[data-signal="unstable"] { --echo-signal: #ffbb70; }
+.echo-detector[data-signal="unstable"] .echo-bars span:nth-child(-n+2),
+.echo-detector[data-signal="strong"] .echo-bars span {
+  background: var(--echo-signal);
+  border-color: var(--echo-signal);
+  box-shadow: 0 0 6px var(--echo-signal);
+}
+.echo-result { line-height: 1.25; }
+.echo-result strong, .echo-result small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.echo-result strong { color: var(--echo-signal); }
+.echo-result small { color: #c0cad1; }
+.echo-detector[data-signal="idle"], .echo-detector[data-signal="none"] { --echo-signal: #bdc8ce; }
+.echo-detector .primary { margin: 8px 0 0; padding: 7px; }
 @media(max-width:420px) {
   .panel-bar.roll-app-bar { min-height: 60px; }
 }

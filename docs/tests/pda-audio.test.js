@@ -8,12 +8,12 @@ function environment(stored = null) {
     constructor() { this.state = 'suspended'; this.currentTime = 1; this.sampleRate = 44100; }
     resume() { this.state = 'running'; return Promise.resolve(); }
     suspend() { this.state = 'suspended'; return Promise.resolve(); }
-    createGain() { return {gain:{value:0,setValueAtTime(){},linearRampToValueAtTime(){},exponentialRampToValueAtTime(){}},connect(){},disconnect(){}}; }
+    createGain() { return {gain:{value:0,setValueAtTime(){},linearRampToValueAtTime(value){this.peak=value;},exponentialRampToValueAtTime(){}},connect(){},disconnect(){}}; }
     createBuffer() { return {getChannelData:() => new Float32Array(1764)}; }
     createBiquadFilter() { return {frequency:{},connect(){},disconnect(){}}; }
     createBufferSource() { return this.createOscillator(); }
     createOscillator() {
-      const node = {frequency:{setValueAtTime(){},exponentialRampToValueAtTime(){}},connect(){},disconnect(){},start(time){this.startTime=time;},stop(time){this.stopTime=time;}};
+      const node = {frequency:{setValueAtTime(){},exponentialRampToValueAtTime(){}},connect(envelope){this.envelope=envelope;},disconnect(){},start(time){this.startTime=time;},stop(time){this.stopTime=time;}};
       sources.push(node);
       return node;
     }
@@ -82,6 +82,36 @@ test('silence cuts pending generation audio on blur and allows a later unlock', 
   assert.equal(audio.sources.size, 0);
   audio.unlock();
   assert.equal(audio.context.state, 'running');
+});
+
+test('Echo ticks are bounded and a reroll or cancellation stops the previous cadence', async () => {
+  const {host,sources} = environment();
+  const audio = new PdaAudio(host);
+  audio.playEcho('none');
+  assert.equal(sources.length, 0);
+  audio.playEcho('unstable');
+  const weak = sources.slice();
+  assert.equal(weak.length, 2);
+  audio.playEcho('strong');
+  const strong = sources.slice(weak.length);
+  assert.equal(strong.length, 5);
+  assert.ok(strong[1].startTime - strong[0].startTime < weak[1].startTime - weak[0].startTime);
+  assert.ok(strong[0].envelope.gain.peak > weak[0].envelope.gain.peak);
+  assert.ok(weak.every(source => source.stopTime === undefined));
+  audio.stopEcho();
+  assert.ok(strong.every(source => source.stopTime === undefined));
+
+  let resume;
+  await audio.resuming;
+  audio.silence();
+  audio.context.resume = () => new Promise(resolve => {
+    resume = () => { audio.context.state = 'running'; resolve(); };
+  });
+  audio.playEcho('strong');
+  audio.setEnabled(false);
+  resume();
+  await audio.resuming;
+  assert.equal(sources.length, 7);
 });
 
 test('the first keyboard action waits for resume, and blur discards pending audio', async () => {

@@ -39,10 +39,13 @@ export class PdaAudio {
         this.resuming = Promise.resolve(this.context.resume()).then(() => {
           this.resuming = null;
           const pending = this.pending;
+          const echo = this.pendingEcho;
           this.pending = null;
+          this.pendingEcho = null;
           if (this.bootPending && this.enabled) { this.bootPending = false; this.play('boot'); }
           else if (pending) this.play(pending);
-        }, () => { this.resuming = null; this.pending = null; });
+          if (echo) this.playEcho(echo);
+        }, () => { this.resuming = null; this.pending = null; this.pendingEcho = null; });
       } else if (this.context.state === 'running' && this.bootPending) {
         this.bootPending = false;
         this.play('boot');
@@ -66,9 +69,36 @@ export class PdaAudio {
 
   silence() {
     this.pending = null;
+    this.stopEcho();
     try { this.context?.suspend()?.catch(() => {}); } catch {}
     for (const source of this.sources || []) { try { source.stop(); } catch {} }
     this.sources?.clear();
+  }
+
+  stopEcho() {
+    this.pendingEcho = null;
+    for (const source of this.echoSources || []) { try { source.stop(); } catch {} }
+    this.echoSources?.clear();
+  }
+
+  playEcho(signal) {
+    this.stopEcho();
+    if (!this.enabled || signal === 'none') return;
+    this.unlock();
+    if (this.context?.state !== 'running') {
+      if (this.resuming) this.pendingEcho = signal;
+      return;
+    }
+    const strong = signal === 'strong';
+    const count = strong ? 5 : 2;
+    const spacing = strong ? 0.15 : 0.46;
+    const now = this.context.currentTime;
+    this.echoSources ??= new Set();
+    try {
+      for (let i = 0; i < count; i++) {
+        this.echoSources.add(this.voice(now + i * spacing, 0.045, strong ? 0.17 : 0.065, strong ? 1050 : 560));
+      }
+    } catch { this.stopEcho(); }
   }
 
   voice(time, duration, volume, frequency, noise = false, boot = false) {
@@ -95,9 +125,14 @@ export class PdaAudio {
     envelope.connect(boot ? this.bootGain : this.master);
     this.sources ??= new Set();
     this.sources.add(source);
-    source.onended = () => { this.sources.delete(source); source.disconnect(); filter?.disconnect(); envelope.disconnect(); };
+    source.onended = () => {
+      this.sources.delete(source);
+      this.echoSources?.delete(source);
+      source.disconnect(); filter?.disconnect(); envelope.disconnect();
+    };
     source.start(time);
     source.stop(time + duration);
+    return source;
   }
 
   play(kind = 'click') {
