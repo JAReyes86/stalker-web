@@ -9,6 +9,8 @@ import {createServer} from 'node:http';
 import assert from 'node:assert/strict';
 
 const root=fileURLToPath(new URL('../',import.meta.url));
+const encyclopedia=JSON.parse(await readFile(join(root,'data/encyclopedia.json'),'utf8'));
+const factions=encyclopedia.entries.filter(entry=>entry.category==='Factions');
 const presets=JSON.parse(await readFile(join(root,'data/radio_stations.json'),'utf8'));
 const streams=presets.filter(station=>station.url && !station.url.includes('youtube.com'));
 presets.push(
@@ -34,6 +36,12 @@ const server=createServer(async(req,res)=>{
     if(name==='/data/radio_stations.json'){
       res.setHeader('Content-Type','application/json');
       res.end(JSON.stringify(presets));return;
+    }
+    if(invalidLoot && name==='/data/encyclopedia.json'){
+      const {image,...entry}=factions[0];
+      const entries=encyclopedia.entries.map(candidate=>candidate.id===entry.id?entry:candidate);
+      res.setHeader('Content-Type','application/json');
+      res.end(JSON.stringify({...encyclopedia,entries}));return;
     }
     const path=resolve(root,'.'+(name==='/'?'/index.html':name));
     if(relative(root,path).startsWith('..'))throw new Error('Outside web root');
@@ -109,6 +117,70 @@ try{
       return {names,failures,outer:document.documentElement.scrollHeight>innerHeight||document.documentElement.scrollWidth>innerWidth};
     })()`);
     assert.equal(mutantImages.names.length,20); assert.deepEqual(mutantImages.failures,[]); assert.equal(mutantImages.outer,false);
+
+    await call('Emulation.setDeviceMetricsOverride',{width:1240,height:820,deviceScaleFactor:1,mobile:false});
+    const factionDossiers=await evaluate(`(async()=>{
+      const category=document.getElementById('encyclopedia-category');
+      category.value='Factions'; category.dispatchEvent(new Event('change'));
+      const detail=document.getElementById('encyclopedia-detail');
+      const buttons=[...document.querySelectorAll('.encyclopedia-entry')].map(button=>button.querySelector('strong').textContent);
+      const dossiers=[];
+      for(let index=0;index<buttons.length;index++){
+        document.querySelectorAll('.encyclopedia-entry')[index].click();
+        const patch=detail.querySelector('.encyclopedia-patch');
+        const img=patch.querySelector('img');
+        const before=patch.getBoundingClientRect().toJSON();
+        await img.decode();
+        const after=patch.getBoundingClientRect().toJSON();
+        const summary=detail.querySelector('.encyclopedia-summary');
+        const identity=detail.querySelector('.encyclopedia-faction-header > div').getBoundingClientRect();
+        const inset=detail.getBoundingClientRect().right-after.right;
+        dossiers.push({
+          title:detail.querySelector('.encyclopedia-title').textContent,
+          subtitle:detail.querySelector('.encyclopedia-subtitle').textContent,
+          summary:summary.textContent,
+          body:[...detail.querySelectorAll('.encyclopedia-paragraph')].map(p=>p.textContent),
+          tags:[...detail.querySelectorAll('.encyclopedia-tags .faction-tag')].map(tag=>tag.textContent),
+          image:img.getAttribute('src'),
+          loaded:img.naturalWidth>0,
+          stable:JSON.stringify(before)===JSON.stringify(after),
+          positioned:after.left>=identity.right && after.top===identity.top &&
+            after.bottom<=summary.getBoundingClientRect().top && inset>0 && inset<50
+        });
+      }
+      const patch=detail.querySelector('.encyclopedia-patch');
+      const before=patch.getBoundingClientRect().toJSON();
+      const img=patch.querySelector('img');
+      img.src='data:image/webp;base64,broken';
+      await img.decode().catch(()=>{});
+      const fallback=patch.querySelector('.encyclopedia-photo-fallback');
+      if(fallback.hidden)await new Promise(resolve=>img.addEventListener('error',resolve,{once:true}));
+      return {buttons,dossiers,fallback:!fallback.hidden && img.hidden &&
+        JSON.stringify(before)===JSON.stringify(patch.getBoundingClientRect().toJSON())};
+    })()`);
+    assert.deepEqual(factionDossiers.buttons,factions.map(entry=>entry.title));
+    assert.deepEqual(factionDossiers.dossiers,factions.map(({id,category,...entry})=>({
+      ...entry,loaded:true,stable:true,positioned:true
+    })));
+    assert.equal(factionDossiers.fallback,true);
+
+    await call('Emulation.setDeviceMetricsOverride',{width:360,height:640,deviceScaleFactor:1,mobile:false});
+    const factionMobile=await evaluate(`(()=>{
+      const entries=document.querySelectorAll('.encyclopedia-entry');
+      entries[0].click();
+      const detail=document.getElementById('encyclopedia-detail');
+      const patch=detail.querySelector('.encyclopedia-patch').getBoundingClientRect();
+      const header=detail.querySelector('.encyclopedia-faction-header').getBoundingClientRect();
+      const title=detail.querySelector('.encyclopedia-title').getBoundingClientRect();
+      const positioned=patch.left>=title.right && patch.right<=header.right && patch.width>0;
+      detail.scrollTop=detail.scrollHeight;
+      const internal=detail.scrollTop>0 && detail.scrollWidth<=detail.clientWidth;
+      document.querySelectorAll('.encyclopedia-entry')[1].click();
+      return {positioned,internal,reset:detail.scrollTop===0,outer:scrollX!==0 || scrollY!==0 ||
+        document.documentElement.scrollHeight>innerHeight || document.documentElement.scrollWidth>innerWidth};
+    })()`);
+    assert.deepEqual(factionMobile,{positioned:true,internal:true,reset:true,outer:false});
+    await call('Emulation.clearDeviceMetricsOverride');
 
     const settings=await evaluate(`(async()=>{
       document.getElementById('tab-settings').click();
@@ -273,13 +345,22 @@ try{
       for(const text of ['Test description','0','Condition: Used','Portable','Damaged'])assert.ok(item.details.some(value=>value.includes(text)));
     }
     assert.deepEqual(errors,[]);
-    console.log(`${url}: loot categories and species, Item viewer filters and icons, desktop and mobile shell, zero console errors`);
+    console.log(`${url}: loot categories and species, Item viewer, Encyclopedia (${factions.length} faction patches), desktop and mobile shell, zero console errors`);
   }
   invalidLoot=true;
   await call('Page.navigate',{url:`http://127.0.0.1:${server.address().port}/`});
   for(let i=0;i<100;i++){if(await evaluate("document.getElementById('loot-source-status')?.textContent.includes('offline fallback')"))break;await new Promise(r=>setTimeout(r,50));}
   assert.ok(await evaluate("document.getElementById('loot-source-status').textContent.includes('offline fallback')"));
   assert.equal(await evaluate("document.getElementById('loot-type').options.length"),3);
+  const unassignedPatch=await evaluate(`(async()=>{
+    document.getElementById('tab-encyclopedia').click();
+    const category=document.getElementById('encyclopedia-category');
+    for(let i=0;i<100&&!category.options.length;i++)await new Promise(r=>setTimeout(r,20));
+    category.value='Factions'; category.dispatchEvent(new Event('change'));
+    const patch=document.querySelector('.encyclopedia-patch');
+    return !patch.querySelector('img') && !patch.querySelector('.encyclopedia-photo-fallback').hidden;
+  })()`);
+  assert.equal(unassignedPatch,true);
   assert.deepEqual(errors,[]);
   console.log('Invalid JSON schema: full bundled fallback active, zero console errors');
 
@@ -360,7 +441,7 @@ try{
   await waitFor('testRadioMedia.currentTime<2 && !testRadioMedia.seeking');
   assert.ok(await disabled('previous') && await disabled('next'));
   await press('stop');
-  assert.ok(await evaluate('testRadioMedia.paused && !testRadioMedia.hasAttribute("src")'));
+  await waitFor('testRadioMedia.paused && testRadioMedia.currentTime===0');
   await press('play');
   await waitFor(`${radioStatus}==='ON AIR'`);
   await selectStation(streams[1].id);
@@ -448,8 +529,17 @@ try{
   const playerRect=mobileBaseline.rects[4];
   const transportRect=mobileBaseline.rects[5];
   assert.ok(playerRect.width>=200 && playerRect.height>=200);
-  assert.ok(transportRect.top>=playerRect.bottom && transportRect.bottom<=mobileBaseline.rects[6].bottom,
+  assert.ok(transportRect.top>=playerRect.bottom,
     JSON.stringify({playerRect,transportRect,layout:mobileBaseline.rects[6]}));
+  assert.ok(await evaluate(`(()=>{
+    const layout=document.querySelector('.radio-layout');
+    const transport=document.querySelector('.radio-transport');
+    const bounds=layout.getBoundingClientRect();
+    layout.scrollTop=Math.max(0,transport.getBoundingClientRect().bottom-bounds.bottom);
+    const controls=transport.getBoundingClientRect();
+    layout.scrollTop=0;
+    return controls.top>=bounds.top && controls.bottom<=bounds.bottom+1;
+  })()`),'Mobile radio controls are reachable within the scrollable panel');
   assert.equal(mobileBaseline.outer,false);
   await selectStation('zone-campfire');
   await waitFor(`${radioStatus}==='ON AIR'`);

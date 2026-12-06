@@ -72,18 +72,144 @@
       ]
     },
     {
+      "id": "bandits",
+      "category": "Factions",
+      "title": "Bandits",
+      "subtitle": "Zone raiders // Criminal gangs",
+      "image": "assets/patches/bandits.webp",
+      "summary": "Loose bands of raiders prey on stalkers across the Zone.",
+      "body": [
+        "Bandits are raiders and marauders of the Zone, ranging from petty thugs and gangsters to organized crime syndicates. Apart from Freedom, which treats them with marginal contempt, everyone hates the Bandits due to their nefarious acts of robbing and exploiting stalkers. Most Bandits are unorganized and leaderless; there are only a few known Bandit leaders and camps, and even then their groups are still fairly disorganized, with underlings always trying to take control by overthrowing the previous leader. Their unit size is mediocre, and their equipment is cheap and shoddy; because of this they've adapted to a guerilla style of warfare, ambushing small groups with large numbers by camping in locations just off the normal paths."
+      ],
+      "tags": [
+        "Bandits",
+        "Raiders"
+      ]
+    },
+    {
+      "id": "clear-sky",
+      "category": "Factions",
+      "title": "Clear Sky",
+      "subtitle": "C-Consciousness breakaway // Research faction",
+      "image": "assets/patches/clearsky.webp",
+      "summary": "Former C-Consciousness researchers and their allies study how to contain or destroy the Zone.",
+      "body": [
+        "Clear Sky is one of the most secretive faction within the Zone, and was originally composed of former researchers of the C-Consciousness who broke away from them in order to conduct their own research on how to either destroy or contain the Zone. The other members of the faction were ordinary stalkers who joined their cause for their own reasons."
+      ],
+      "tags": [
+        "Clear Sky",
+        "C-Consciousness",
+        "Research"
+      ]
+    },
+    {
       "id": "duty",
       "category": "Factions",
       "title": "Duty",
       "subtitle": "Rostok // Paramilitary faction",
+      "image": "assets/patches/duty.webp",
       "summary": "Duty holds fortified ground and seeks to contain the Zone and its dangers.",
       "body": [
-        "Its fighters guard approaches to Rostok and confront mutants and other threats to the outside world.",
-        "Visitors should expect checkpoints, strict discipline, and little patience for reckless conduct near their posts."
+        "Duty was founded by former military expedition survivors and stalkers concerned about the looming horrors of the Zone. They follow a strict military code (such as no smoking, maintaining one's weapons, etc) and operate in a military fashion. Their goal is to contain and destroy the Zone, viewing it as an tumor that will spread to the outside world. They do this by killing mutants, eliminating all who oppose them or exploit the free, and burning down or drowning mutant dens. They are neutral toward other Zone factions, save for the Bandits and their long-time nemesis Freedom. They have deep connections within the Military, and Military Stalkers."
       ],
       "tags": [
         "Rostok",
         "Duty"
+      ]
+    },
+    {
+      "id": "freedom",
+      "category": "Factions",
+      "title": "Freedom",
+      "subtitle": "Free access // Stalker faction",
+      "image": "assets/patches/freedom.webp",
+      "summary": "Freedom fights to keep the Zone and its artifacts open to everyone.",
+      "body": [
+        "Freedom fights for free access to the Zone and its artifacts, believing that nobody can own it and seeing it as a scientific marvel. Their organization is anarchistic in contrast to the regimented, highly disciplined atmosphere of Duty, where members of Freedom have a much more relaxed, informal attitude. They appear to have a more casual command structure, often referring to each other as \"bro\", with a number of members shown making regular recreational use of alcohol and marijuana. This further reflects their status as a clan of like-minded free spirits, unlike the ex-military soldiers of Duty."
+      ],
+      "tags": [
+        "Freedom",
+        "Artifacts"
+      ]
+    },
+    {
+      "id": "ecologists",
+      "category": "Factions",
+      "title": "Ecologists / Scientists",
+      "subtitle": "Ukrainian scientists // Research teams",
+      "image": "assets/patches/ecologist.webp",
+      "summary": "Government scientists study the Zone and rely on stalkers for protection and fieldwork.",
+      "body": [
+        "Ecologists (or Scientists) are Ukrainian scientists sent into the Zone on behalf of the government, but seem to be affiliated with outside organizations (namely foreign governments). Their main purpose is the study of all aspects of the Zone, using scientific methods to further explain what the Zone is, and its purpose. The Ecologists are neutral to all factions, and are not involved in any of their conflicts. Due to the Military's slipping grip on the Zone, the Ecologists rely on opportunistic Dutyers, Loners, and Mercenaries to provide them protection, and to perform errands that may require combat."
+      ],
+      "tags": [
+        "Ecologists",
+        "Scientists",
+        "Research"
+      ]
+    },
+    {
+      "id": "loners",
+      "category": "Factions",
+      "title": "Loners / Free Stalkers",
+      "subtitle": "Independent stalkers // Nomadic groups",
+      "image": "assets/patches/loners.webp",
+      "summary": "Independent stalkers make a living in the Zone and usually stay clear of faction rivalries.",
+      "body": [
+        "Loners are a nomadic semi-unified group of stalkers who simply live off the Zone for various reasons, being riches, as an escape from the Mainland, scientific endeavors, etc. Loners are neutral toward almost all other factions and (mostly) themselves, but do have complications with the Military, Bandits, and to a lesser extent Mercenaries. Most Loners are only concerned with the riches of the Zone, and do not pay attention to the other factions' hatred for each other - provided, of course, they do not threaten them. Because of this, Loners are often recruited by various factions for various reasons."
+      ],
+      "tags": [
+        "Loners",
+        "Free Stalkers",
+        "Neutral"
+      ]
+    },
+    {
+      "id": "mercenaries",
+      "category": "Factions",
+      "title": "Mercenaries",
+      "subtitle": "Contract soldiers // Private military force",
+      "image": "assets/patches/mercenary.webp",
+      "summary": "Professional soldiers take on paid contracts throughout the Zone.",
+      "body": [
+        "Mercenaries are a private military force operating within the Zone. They are professional soldiers who will do just about anything in the Zone, ranging from retrieval, assassinations, body-guarding, etc. Though, of course, it must be for the right price. Mercenaries are usually neutral toward other factions as they are a source of income, unless they interfere with their operations."
+      ],
+      "tags": [
+        "Mercenaries",
+        "Contracts"
+      ]
+    },
+    {
+      "id": "military",
+      "category": "Factions",
+      "title": "Military",
+      "subtitle": "Zone perimeter // Ukrainian military",
+      "image": "assets/patches/military.webp",
+      "summary": "The Ukrainian military guards access to the Zone, while corruption keeps unofficial trade moving.",
+      "body": [
+        "Manned by the Ukrainian military, they \"contained\" the Zone after the Second Disaster in order to prevent the looting of artifacts, and to prevent the unauthorized entering of any individuals. They allegedly enforce this rule with a \"Shoot-on-sight\" declaration. In an ironic twist, because of major corruption within their ranks, they themselves are the reason why stalkers continue to operate, and why artifacts from the Zone continued to flow to the outside world. Overtly, the Military are hostile to all stalkers, to keep up appearances; but they also make shady dealings with them at the same time.",
+        "Sub-group: Military Stalkers are stalkers who joined or were recruited for the Military, or military soldiers who underwent extensive training for the conditions of the Zone. They work in alone or in small groups executing clandestine operations deep in the Zone."
+      ],
+      "tags": [
+        "Military",
+        "Military Stalkers",
+        "Second Disaster"
+      ]
+    },
+    {
+      "id": "monolith",
+      "category": "Factions",
+      "title": "Monolith",
+      "subtitle": "Wish Granter // Zone center",
+      "image": "assets/patches/monolith.webp",
+      "summary": "A faction devoted to the Wish Granter defends the Zone's center and attacks rival groups.",
+      "body": [
+        "The Monolith were originally ordinary stalkers who believed in the power of the Wish Granter. Prior to Clear Sky, the faction reportedly made an exodus to the Zone's center and disappeared. After the Second Emission, they became active and began raids against the other factions, namely Freedom and their Barrier. The Monolith are the front line soldiers of the C-Consciousness, and would kill anything that dare reach the sacred crystal. Although capable of higher reasoning and emotion, they nevertheless carry out orders with fanatic effectiveness. The Monolith faction has no allies, and actively attacks all other factions."
+      ],
+      "tags": [
+        "Monolith",
+        "Wish Granter",
+        "C-Consciousness"
       ]
     },
     {

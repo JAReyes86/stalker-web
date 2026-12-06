@@ -319,12 +319,31 @@ nav button { white-space: nowrap; }
 .encyclopedia-entry strong,.encyclopedia-entry small { display:block; }
 .encyclopedia-entry small { margin-top:4px; }
 .encyclopedia-empty { padding:10px; }
-.encyclopedia-detail { flex:1; min-height:0; overflow-y:auto; overflow-wrap:anywhere; padding:22px; scrollbar-gutter:stable; }
+.encyclopedia-detail { flex:1; min-height:0; overflow-y:auto; overscroll-behavior:contain; overflow-wrap:anywhere; padding:22px; scrollbar-gutter:stable; }
+.encyclopedia-detail:focus-visible { outline:2px solid var(--amber); outline-offset:-2px; }
 .encyclopedia-title { font: 500 26px 'Arial Narrow',sans-serif; margin:14px 0 4px; }
 .encyclopedia-subtitle { color:var(--amber); font-size:11px; letter-spacing:.5px; }
 .encyclopedia-photo { height:180px; max-width:320px; margin:16px 0; display:grid; place-items:center; border:1px solid #59654d; background:#111712; padding:6px; }
 .encyclopedia-photo img { width:100%; height:100%; object-fit:contain; }
 .encyclopedia-photo-fallback { color:#8b928a; font-size:10px; letter-spacing:1px; }
+.encyclopedia-faction-header {
+  display:grid;
+  grid-template-columns:minmax(0, 1fr) min(38%, 180px);
+  align-items:start;
+  gap:clamp(8px, 2vw, 22px);
+  margin-bottom:14px;
+}
+.encyclopedia-faction-header .encyclopedia-subtitle { margin-bottom:0; }
+.encyclopedia-photo.encyclopedia-patch {
+  height:auto;
+  aspect-ratio:5 / 4;
+  grid-template:minmax(0, 1fr) / minmax(0, 1fr);
+  margin:0;
+  padding:clamp(4px, 1vw, 9px);
+  border-radius:2px;
+  background:radial-gradient(ellipse, #293125, #111712 78%);
+}
+.encyclopedia-patch .encyclopedia-photo-fallback { text-align:center; letter-spacing:.4px; }
 .encyclopedia-summary { border-left:3px solid var(--amber); background:#292e24; padding:12px 15px; color:#d0d4c7; }
 .encyclopedia-paragraph { color:#b8c0b3; }
 .encyclopedia-tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:20px; }

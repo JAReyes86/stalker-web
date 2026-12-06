@@ -18,16 +18,45 @@ export async function initEncyclopedia(feedback) {
   const node = (tag, cls, text) => { const el = document.createElement(tag); if (cls) el.className = cls; if (text != null) el.textContent = text; return el; };
   for (const name of ['All', ...data.categories]) category.add(new Option(name, name === 'All' ? '' : name));
   let selected = null;
+  let displayed;
+
+  function dossierImage(path, alt, unavailable) {
+    const frame = node('figure','encyclopedia-photo');
+    const fallback = node('span','encyclopedia-photo-fallback',unavailable);
+    frame.append(fallback);
+    if (path) {
+      const img = node('img');
+      img.alt = alt;
+      fallback.hidden = true;
+      img.addEventListener('error', () => { img.hidden = true; fallback.hidden = false; }, {once:true});
+      frame.prepend(img);
+      img.src = path;
+    }
+    return frame;
+  }
+
   function dossier(entry) {
+    if (entry === displayed) return;
+    displayed = entry;
     detail.replaceChildren();
+    detail.scrollTop = 0;
     if (!entry) { detail.append(node('p','hint','No matching entries. Adjust your filters to search the archive.')); return; }
-    detail.append(node('span','faction-tag',entry.category), node('h2','encyclopedia-title',entry.title), node('p','encyclopedia-subtitle',entry.subtitle || ''));
-    if (entry.image) {
-      const frame = node('figure','encyclopedia-photo');
-      const img = node('img'); img.alt = `Intel image: ${entry.title}`;
-      const fallback = node('span','encyclopedia-photo-fallback','INTEL IMAGE UNAVAILABLE'); fallback.hidden = true;
-      img.addEventListener('error', () => { img.hidden = true; fallback.hidden = false; });
-      frame.append(img, fallback); detail.append(frame); img.src = entry.image;
+    const title = [
+      node('span','faction-tag',entry.category),
+      node('h2','encyclopedia-title',entry.title),
+      node('p','encyclopedia-subtitle',entry.subtitle || '')
+    ];
+    if (entry.category === 'Factions') {
+      const header = node('header','encyclopedia-faction-header');
+      const identity = node('div');
+      identity.append(...title);
+      const patch = dossierImage(entry.image, `${entry.title} faction patch`, 'PATCH UNAVAILABLE');
+      patch.classList.add('encyclopedia-patch');
+      header.append(identity, patch);
+      detail.append(header);
+    } else {
+      detail.append(...title);
+      if (entry.image) detail.append(dossierImage(entry.image, `Intel image: ${entry.title}`, 'INTEL IMAGE UNAVAILABLE'));
     }
     if (entry.summary) detail.append(node('p','encyclopedia-summary',entry.summary));
     for (const paragraph of Array.isArray(entry.body) ? entry.body : []) detail.append(node('p','encyclopedia-paragraph',paragraph));

@@ -44,11 +44,16 @@ for entry in json.loads((WEB / "data/encyclopedia.json").read_text(encoding="utf
     if not value:
         continue
     path = PurePosixPath(value)
-    if not re.fullmatch(r"assets/encyclopedia/(?:[\w .-]+/)*[\w .-]+\.(png|webp|jpg|jpeg|svg)", value, re.I) or ".." in path.parts:
+    image_match = re.fullmatch(
+        r"(assets/encyclopedia)/(?:[\w .-]+/)*[\w .-]+\.(?:png|webp|jpg|jpeg|svg)|(assets/patches)/[\w.-]+\.webp",
+        value, re.I,
+    )
+    if not image_match or ".." in path.parts:
         raise ValueError(f"Invalid encyclopedia image path: {value!r}")
+    asset_directory = WEB / (image_match.group(1) or image_match.group(2)).lower()
     source = (WEB / path).resolve()
-    if not source.is_relative_to(WEB / "assets/encyclopedia"):
-        raise ValueError(f"Encyclopedia image is outside assets/encyclopedia: {value!r}")
+    if not source.is_relative_to(asset_directory):
+        raise ValueError(f"Encyclopedia image is outside {asset_directory.relative_to(WEB)}: {value!r}")
     if source.is_file():
         destination = OUT / path
         destination.parent.mkdir(parents=True, exist_ok=True)
