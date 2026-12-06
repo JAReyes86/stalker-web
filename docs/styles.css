@@ -429,7 +429,11 @@ nav button:active { transform: none; }
 .screen:has(.pda-boot:not([hidden])) > :not(.pda-boot){opacity:.55;transition:opacity .75s ease-in-out}.screen.boot-ready:has(.pda-boot:not([hidden])) > :not(.pda-boot){opacity:1}
 @media(prefers-reduced-motion:reduce){.screen:has(.pda-boot:not([hidden])) > :not(.pda-boot){transition:none}}
 
-.settings-panel { flex: 1; }
+.settings-layout { display: grid; grid-template-columns: minmax(100px, 190px) minmax(0, 1fr); gap: 12px; flex: 1; min-height: 0; min-width: 0; }
+.settings-rail { min-width: 0; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 4px; }
+.settings-rail button { text-align: left; width: 100%; border-color: transparent; border-left: 2px solid transparent; background: #1c211d; overflow-wrap: anywhere; }
+.settings-rail button[aria-selected=true] { color: #e0c28a; background: #30392b; border-left-color: var(--amber); }
+.settings-panel { min-width: 0; }
 .settings-body { flex: 1; }
 .settings-body h2 { margin-bottom: 10px; color: var(--amber); }
 .settings-body .hint { margin-bottom: 10px; }
@@ -461,7 +465,7 @@ nav button:active { transform: none; }
 .loot-parameter input:focus-visible + .loot-switch-state { outline: 2px solid var(--amber); outline-offset: 2px; }
 .loot-parameter input:checked + .loot-switch-state > :first-child,
 .loot-parameter input:not(:checked) + .loot-switch-state > :last-child { display: none; }
-#settings-form { margin-top: 20px; }
+#settings-form { min-width: 0; }
 .settings-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .settings-actions .primary { margin: 0; }
 

@@ -209,9 +209,13 @@
         </section>
         <section id="settings" role="tabpanel" aria-labelledby="tab-settings" hidden>
           <div class="page-heading"><h1>Settings</h1></div>
-          <div class="panel settings-panel">
-            <div class="panel-body settings-body" tabindex="0" role="region" aria-label="Settings controls">
-              <section aria-labelledby="loot-parameters-heading">
+          <div class="settings-layout">
+            <div class="settings-rail" role="tablist" aria-label="Settings sections" aria-orientation="vertical">
+              <button type="button" role="tab" id="settings-tab-loot" aria-controls="settings-loot" aria-selected="true" tabindex="0">Loot</button>
+              <button type="button" role="tab" id="settings-tab-dispatch" aria-controls="settings-dispatch" aria-selected="false" tabindex="-1">Dispatch &amp; Clock</button>
+            </div>
+            <div class="panel settings-panel"><div class="panel-body settings-body" tabindex="0" role="region" aria-label="Settings controls">
+              <section id="settings-loot" role="tabpanel" aria-labelledby="settings-tab-loot">
                 <h2 id="loot-parameters-heading">Loot Parameters</h2>
                 <label class="loot-parameter">
                   <span>Toolkits on dead stalkers</span>
@@ -229,7 +233,7 @@
                   <span class="loot-switch-state" aria-hidden="true"><span>OFF</span><span>ON</span></span>
                 </label>
               </section>
-              <form id="settings-form" aria-labelledby="bot-configuration-heading">
+              <form id="settings-form" aria-labelledby="bot-configuration-heading"><div id="settings-dispatch" role="tabpanel" aria-labelledby="settings-tab-dispatch" hidden>
                 <h2 id="bot-configuration-heading">Bot dispatch &amp; clock parameters</h2>
                 <p class="hint">Independent newsfeed dispatch interval (seconds)</p>
                 <div class="field-row"><div><label for="dispatch-min">MINIMUM</label><input id="dispatch-min" type="number" min="1" max="86400" step="any" value="10" required></div><div><label for="dispatch-max">MAXIMUM</label><input id="dispatch-max" type="number" min="1" max="86400" step="any" value="300" required></div></div>
@@ -239,8 +243,8 @@
                 <p class="hint">After this much idle time, the next scheduled dispatch bumps the Zone clock by one hour. Channel selection uses /setchannel; faction filters are not supported.</p>
                 <p class="hint">RATE LIMIT SAFEGUARD / Discord Retry-After delays and bounded retries remain active.</p>
                 <div class="settings-actions"><button type="button" id="settings-reset">Reset to Defaults</button><button type="button" id="settings-copy">Copy Config JSON</button><button type="submit" class="primary">Download bot_config.json</button></div>
-              </form>
-            </div>
+              </div></form>
+            </div></div>
           </div>
         </section>
         <section id="radio" role="tabpanel" aria-labelledby="tab-radio" hidden>

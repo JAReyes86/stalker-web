@@ -89,7 +89,7 @@ clock();setInterval(clock,1000);
 initPdaRadio(pdaFeedback, toast);
 initPdaAbout();
 const titles={loot:'FIELD RECOVERY',dice:'TACTICAL UTILITIES',roster:'STALKER DATABASE',items:'ITEM VIEWER',encyclopedia:'ZONE ENCYCLOPEDIA',settings:'BOT SETTINGS',radio:'PDA RADIO'};
-const tabs=[...document.querySelectorAll('[role=tab]')];
+const tabs=[...document.querySelectorAll('nav[aria-label="PDA modules"] [role=tab]')];
 function activate(tab, playTabSound = true) {
   if (tab.getAttribute('aria-controls') !== 'dice') pdaFeedback.stopEcho();
   if (playTabSound && tab.getAttribute('aria-selected') !== 'true') pdaFeedback('tab');
@@ -109,6 +109,33 @@ function revealTab(tab) {
   else if (bounds.right > viewport.right) nav.scrollLeft += bounds.right - viewport.right;
 }
 tabs.forEach((tab,index)=>{tab.addEventListener('click',()=>activate(tab));tab.addEventListener('keydown',event=>{let next;if(event.key==='ArrowRight')next=(index+1)%tabs.length;if(event.key==='ArrowLeft')next=(index+tabs.length-1)%tabs.length;if(event.key==='Home')next=0;if(event.key==='End')next=tabs.length-1;if(next!==undefined){event.preventDefault();const target=tabs[next];activate(target);target.focus({preventScroll:true});revealTab(target);}});});
+const settingsTabs = [...document.querySelectorAll('.settings-rail [role=tab]')];
+function activateSettings(tab) {
+  if (tab.getAttribute('aria-selected') === 'true') return;
+  for (const item of settingsTabs) {
+    const active = item === tab;
+    item.setAttribute('aria-selected', String(active));
+    item.tabIndex = active ? 0 : -1;
+    $(item.getAttribute('aria-controls')).hidden = !active;
+  }
+  document.querySelector('.settings-body').scrollTop = 0;
+  pdaFeedback('tab');
+}
+settingsTabs.forEach((tab, index) => {
+  tab.addEventListener('click', () => activateSettings(tab));
+  tab.addEventListener('keydown', event => {
+    let next;
+    if (event.key === 'ArrowDown') next = (index + 1) % settingsTabs.length;
+    if (event.key === 'ArrowUp') next = (index + settingsTabs.length - 1) % settingsTabs.length;
+    if (event.key === 'Home') next = 0;
+    if (event.key === 'End') next = settingsTabs.length - 1;
+    if (next !== undefined) {
+      event.preventDefault();
+      activateSettings(settingsTabs[next]);
+      settingsTabs[next].focus({preventScroll: true});
+    }
+  });
+});
 for(const select of document.querySelectorAll('.faction-select')) {if(select.dataset.all)select.add(new Option(select.dataset.all,''));for(const [key,name]of Object.entries(factions))select.add(new Option(name,key));}
 $('loot-faction').querySelector('option[value=unisg]')?.remove();
 $('loot-faction').querySelector('option[value=""]').textContent = 'Unspecified faction';

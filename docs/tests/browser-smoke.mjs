@@ -89,7 +89,7 @@ try{
     else if(m.method==='Network.responseReceived'&&m.params.response.status===404&&
       m.params.response.url.startsWith(origin+'/'))missing.push(m.params.response.url);
   });
-  const call=(method,params={})=>new Promise((resolve,reject)=>{const n=++id;pending.set(n,{resolve,reject});ws.send(JSON.stringify({id:n,method,params}));});
+  const call=(method,params={})=>new Promise((resolve,reject)=>{const n=++id;const context=new Error(method);pending.set(n,{resolve,reject:error=>{context.message+=`: ${error.message}`;reject(context);}});ws.send(JSON.stringify({id:n,method,params}));});
   const evaluate=async(expression,userGesture=false)=>{const r=await call('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true,userGesture});assert.ok(!r.exceptionDetails,JSON.stringify(r.exceptionDetails));return r.result.value;};
   const waitFor=async expression=>{
     for(let i=0;i<140;i++){
@@ -406,7 +406,7 @@ try{
       const textOnly=!detail.querySelector('figure') && detail.textContent.includes('Sakharov');
       const category=document.getElementById('encyclopedia-category'); category.value='Mutants'; category.dispatchEvent(new Event('change'));
       const empty=detail.textContent.includes('No matching entries'); search.value=''; search.dispatchEvent(new Event('input'));
-      return {loaded,fallback,before,after,textOnly,empty,filtered:detail.textContent.includes('Blind dog'),order:[...document.querySelectorAll('[role=tab]')].map(x=>x.id),outer:document.documentElement.scrollHeight>innerHeight||document.documentElement.scrollWidth>innerWidth};
+      return {loaded,fallback,before,after,textOnly,empty,filtered:detail.textContent.includes('Blind dog'),order:[...document.querySelectorAll('nav[aria-label="PDA modules"] [role=tab]')].map(x=>x.id),outer:document.documentElement.scrollHeight>innerHeight||document.documentElement.scrollWidth>innerWidth};
     })()`);
     assert.ok(archive.loaded && archive.fallback && archive.before===archive.after && archive.textOnly && archive.empty && archive.filtered && !archive.outer, JSON.stringify(archive));
     assert.deepEqual(archive.order,['tab-loot','tab-dice','tab-roster','tab-items','tab-encyclopedia','tab-radio','tab-settings']);
@@ -583,10 +583,13 @@ try{
 
     const settings=await evaluate(`(async()=>{
       document.getElementById('tab-settings').click();
+      document.getElementById('settings-tab-dispatch').click();
       document.getElementById('dispatch-min').value='25';
+      document.getElementById('settings-tab-loot').click();
+      document.getElementById('settings-tab-dispatch').click();
       let copied=''; Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async value=>{copied=value;}}});
       document.getElementById('settings-copy').click(); await Promise.resolve();
-      const tabs=[...document.querySelectorAll('[role=tab]')].map(t=>t.getBoundingClientRect().top);
+      const tabs=[...document.querySelectorAll('nav[aria-label="PDA modules"] [role=tab]')].map(t=>t.getBoundingClientRect().top);
       const result={config:JSON.parse(copied),aligned:tabs.every(y=>y===tabs[0]),scroll:document.documentElement.scrollHeight>innerHeight};
       document.getElementById('settings-reset').click();
       result.reset=document.getElementById('dispatch-min').value;
@@ -595,24 +598,65 @@ try{
     assert.equal(settings.config.dispatch_min_seconds,25); assert.equal(settings.config.dispatch_max_seconds,300);
     assert.equal(settings.config.reply_min_seconds,2); assert.equal(settings.config.idle_minutes,10);
     assert.ok(settings.aligned && !settings.scroll); assert.equal(settings.reset,'10');
-    const seen=new Set();
-    for(const [type,source] of Object.entries(tables.sources)){
-      await evaluate(`document.getElementById('loot-type').value=${JSON.stringify(type)};document.getElementById('loot-type').dispatchEvent(new Event('change'));`);
-      const mods=type==='stash'?[tables.modifiers.stash_tiers['1']]:type==='corpse'?[tables.modifiers.corpse_tiers['1'],tables.modifiers.ranks.novice]:[];
-      const categoryWeights=Object.fromEntries(Object.entries(source.category_weights).map(([key,value])=>[key,mods.reduce((w,m)=>w*(m.category_multipliers?.[key]??1),value)]));
-      const total=Object.values(categoryWeights).reduce((a,b)=>a+b,0);let start=0;
-      for(const [category,weight] of Object.entries(categoryWeights)){
-        const expected=tables.items[category][0],ticket=(start+weight/2)/total;
-        const values=[0,...Array.from({length:source.roll_count.min},()=>[ticket,0,...(expected.amount?[0]:[])]).flat()];
-        const report=await evaluate(`(()=>{const original=Math.random,values=${JSON.stringify(values)};Math.random=()=>values.shift()??0;document.getElementById('loot-form').dispatchEvent(new Event('submit',{cancelable:true}));Math.random=original;return document.getElementById('loot-result').textContent;})()`);
-        assert.ok(report.includes(expected.name),`${url}: missing ${category}: ${report}`);assert.ok(report.includes('Total haul weight:'));seen.add(category);start+=weight;
-        const label=({junk:'Junk',tool:'Tool',money:'Money',parts:'Parts',medical:'Medical',mutant_parts:'Mutant Parts',mutant_meat:'Mutant Meat'})[category];
-        const check=await evaluate(`(async()=>{let text='';Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async value=>{text=value;}}});document.getElementById('copy-loot').click();await Promise.resolve();return {badges:Array.from(document.querySelectorAll('#loot-result .category-badge'),e=>e.textContent),text};})()`);
-        assert.ok(check.badges.length&&check.badges.every(b=>b===label),`${type}/${category} badge`);
-        assert.ok(check.text.includes('['+label+']'),`${type}/${category} clipboard`);
+    await call('Emulation.setDeviceMetricsOverride',{width:360,height:640,deviceScaleFactor:1,mobile:false});
+    const settingsMobile=await evaluate(`(()=>{
+      document.getElementById('tab-settings').click();
+      const loot=document.getElementById('settings-tab-loot'), dispatch=document.getElementById('settings-tab-dispatch');
+      loot.click();
+      const control=document.querySelector('[data-loot-parameter=corpseToolkits]');
+      const original=control.checked; control.click();
+      const rail=document.querySelector('.settings-rail').getBoundingClientRect();
+      const panel=document.querySelector('.settings-panel');
+      const pane=panel.getBoundingClientRect();
+      const shell=()=>JSON.stringify([...document.querySelectorAll('.screen, .topbar, .statusbar, .settings-rail, .settings-panel')].map(el=>el.getBoundingClientRect().toJSON()));
+      const before=shell();
+      loot.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowDown',bubbles:true}));
+      const stable=before===shell();
+      const keyboard=document.activeElement===dispatch && dispatch.getAttribute('aria-selected')==='true';
+      const body=document.querySelector('.settings-body'); body.scrollTop=body.scrollHeight;
+      const internal=body.scrollTop>0 && body.scrollWidth<=body.clientWidth;
+      dispatch.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowUp',bubbles:true}));
+      const preserved=control.checked!==original && document.activeElement===loot;
+      control.click();
+      const outer=document.documentElement.scrollHeight>innerHeight || document.documentElement.scrollWidth>innerWidth;
+      document.getElementById('tab-loot').click();
+      return {keyboard,internal,preserved,outer,stable,columns:rail.right<=pane.left};
+    })()`);
+    assert.deepEqual(settingsMobile,{keyboard:true,internal:true,preserved:true,outer:false,stable:true,columns:true});
+    await call('Emulation.clearDeviceMetricsOverride');
+    // A zero roll selects the first regular category and triggers the separate
+    // magazine roll for stashes and corpses. Weight boundaries are covered by the unit suite.
+    for (const [type, regularBadge, bonus] of [
+      ['stash', 'Junk', true], ['corpse', 'Junk', true], ['mutant', 'Mutant Parts', false]
+    ]) {
+      const result=await evaluate(`(async()=>{
+        const type=document.getElementById('loot-type');
+        type.value=${JSON.stringify(type)};
+        type.dispatchEvent(new Event('change'));
+        const random=Math.random;
+        try {
+          Math.random=()=>0;
+          document.getElementById('loot-form').dispatchEvent(new Event('submit',{cancelable:true}));
+        } finally { Math.random=random; }
+        let text='';
+        Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async value=>{text=value;}}});
+        document.getElementById('copy-loot').click();
+        await Promise.resolve();
+        const drops=[...document.querySelectorAll('#loot-result .drop-title')].map(title=>({
+          name:title.firstChild.textContent,badge:title.querySelector('.category-badge').textContent
+        }));
+        return {drops,text,weight:document.querySelector('#loot-result .haul-weight')?.textContent};
+      })()`);
+      assert.deepEqual(result.drops.map(drop=>drop.badge),bonus?[regularBadge,'Ammo']:[regularBadge],type);
+      for (const {name,badge} of result.drops) {
+        assert.ok(result.text.split('\n').some(line=>line.includes('['+badge+']') && line.includes(name)),name);
+      }
+      assert.match(result.weight,/haul weight:/i);
+      if (bonus) {
+        const magazines=[...(tables.items.ammo ?? []),...(tables.viewer_items.ammo ?? [])];
+        assert.ok(magazines.some(item=>item.magazine_bonus && item.name===result.drops[1].name));
       }
     }
-    assert.equal(seen.size,7);
     for(const [type,ids,expected] of [['corpse',['loot-faction','loot-rank','loot-tier'],['Duty','Master','Tier 3 (Elite / Gear)']],['stash',['stash-tier'],['Tier 3 (High-Value / Secure)']]]){
       const value=await evaluate(`(async()=>{document.getElementById('loot-type').value=${JSON.stringify(type)};document.getElementById('loot-type').dispatchEvent(new Event('change'));const ids=${JSON.stringify(ids)},values=${JSON.stringify(type==='corpse'?['duty','master','3']:['3'])};ids.forEach((id,i)=>document.getElementById(id).value=values[i]);document.getElementById('loot-form').dispatchEvent(new Event('submit',{cancelable:true}));let text='';Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async v=>text=v}});document.getElementById('copy-loot').click();await Promise.resolve();return {heading:document.querySelector('.report-heading').textContent,text,visible:ids.every(id=>document.getElementById(id).getClientRects().length>0),outer:document.documentElement.scrollHeight>innerHeight};})()`);
       assert.ok(value.visible);assert.equal(value.outer,false);for(const label of expected){assert.ok(value.heading.includes(label));assert.ok(value.text.includes(label));}
@@ -622,7 +666,8 @@ try{
     assert.equal(options.length,18,JSON.stringify(options));assert.equal(options[0],'All Mutants');
     for(const species of options.slice(1)){
       const drops=await evaluate(`document.getElementById('loot-source').value=${JSON.stringify(species)};document.getElementById('loot-form').dispatchEvent(new Event('submit',{cancelable:true}));Array.from(document.querySelectorAll('.drop-title'),e=>e.firstChild.textContent)`);
-      const allowed=[...tables.items.mutant_parts,...tables.items.mutant_meat].filter(i=>i.mutant===species).map(i=>i.name);assert.ok(drops.length&&drops.every(name=>allowed.includes(name)),species);
+      const allowed=[...tables.items.mutant_parts,...tables.items.mutant_meat,
+        ...(tables.viewer_items.mutant_parts ?? []),...(tables.viewer_items.mutant_meat ?? [])].filter(i=>i.mutant===species).map(i=>i.name);assert.ok(drops.length&&drops.every(name=>allowed.includes(name)),species);
     }
     for(const species of ['Boar','Chimera','Bloodsucker','Pseudodog','Blind Dog','Flesh']){
       const meat=tables.items.mutant_meat.find(item=>item.mutant===species);
@@ -648,7 +693,7 @@ try{
     for(const [width,height] of [[1240,820],[360,640]]){
       await call('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:false});
       const stability=await evaluate(`(async()=>{
-        const tabs=[...document.querySelectorAll('[role=tab]')];
+        const tabs=[...document.querySelectorAll('nav[aria-label="PDA modules"] [role=tab]')];
         const frame=document.querySelector('.device'),nav=document.querySelector('nav');
         const measure=()=>[frame,nav].flatMap(element=>{
           const r=element.getBoundingClientRect();return [r.x,r.y,r.width,r.height];
@@ -692,16 +737,24 @@ try{
         return {outer:document.documentElement.scrollHeight>innerHeight||document.documentElement.scrollWidth>innerWidth,
           height:device.getBoundingClientRect().height, before, scrolling:list.scrollTop>0,
           groups:list.querySelectorAll('.item-group').length, active:document.activeElement.id,
-          cards:list.querySelectorAll('.item-card').length, tabRows:[...document.querySelectorAll('[role=tab]')].map(tab=>tab.getBoundingClientRect().top)};
+          cards:list.querySelectorAll('.item-card').length, tabRows:[...document.querySelectorAll('nav[aria-label="PDA modules"] [role=tab]')].map(tab=>tab.getBoundingClientRect().top)};
       })()`);
       assert.equal(layout.outer,false);
       assert.equal(new Set(layout.tabRows).size,1);
       assert.equal(layout.height,layout.before);
       assert.ok(layout.scrolling);
-      const items=structuredClone(url.startsWith('file:') ? tables.items : viewerTables.items);
-      items.artifacts=[...artifacts,...(items.artifacts || [])];
-      assert.equal(layout.groups,Object.keys(items).length);
-      assert.equal(layout.cards,Object.values(items).flat().length);
+      const catalog=url.startsWith('file:') ? tables : viewerTables;
+      const categories=new Set([...Object.keys(catalog.items),...Object.keys(catalog.viewer_items)]);
+      const groups=new Set(['artifacts']);
+      for (const [category, entries] of Object.entries(catalog.items)) {
+        for (const item of entries) groups.add(categories.has(item.viewer_category) ? item.viewer_category : category);
+      }
+      for (const [category, entries] of Object.entries(catalog.viewer_items)) {
+        if (entries.length) groups.add(category);
+      }
+      const ids=new Set([...Object.values(catalog.items).flat(),...Object.values(catalog.viewer_items).flat(),...artifacts].map(item=>item.id));
+      assert.equal(layout.groups,groups.size);
+      assert.equal(layout.cards,ids.size);
       assert.equal(layout.active,'tab-items');
       await evaluate("document.getElementById('tab-loot').click()");
     }
@@ -1154,7 +1207,16 @@ try{
   const savedId=await evaluate("document.querySelector('#radio-station').value");
   const reloadWithStationCount = async count => {
     const previousPage = await evaluate('performance.timeOrigin');
+    const loaded=new Promise(resolve=>{
+      function onMessage(event) {
+        if (JSON.parse(event.data).method!=='Page.loadEventFired') return;
+        ws.removeEventListener('message',onMessage);
+        resolve();
+      }
+      ws.addEventListener('message',onMessage);
+    });
     await call('Page.reload');
+    await loaded;
     await waitFor(`performance.timeOrigin !== ${previousPage} && ${stationCount}===${count}`);
   };
   await reloadWithStationCount(presets.length+1);
