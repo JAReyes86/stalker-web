@@ -281,6 +281,7 @@ nav button:active { transform: none; }
   border: 1px solid #43563c;
   border-radius: 2px;
 }
+.radio-track { grid-column: 1 / -1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: #e6f2c9; background: #101810; padding: 4px 7px; font-size: 11px; letter-spacing: .5px; }
 .radio-transport button { margin: 0; padding: 9px 5px; font-size: 12px; }
 @media(max-width:780px) {
   #radio > .page-heading { display: none; }
