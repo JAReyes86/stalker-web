@@ -38,7 +38,7 @@ const server=createServer(async(req,res)=>{
     const path=resolve(root,'.'+(name==='/'?'/index.html':name));
     if(relative(root,path).startsWith('..'))throw new Error('Outside web root');
     const body=await readFile(path);
-    res.setHeader('Content-Type',({'.js':'text/javascript','.json':'application/json','.html':'text/html','.css':'text/css','.png':'image/png'})[extname(path)]||'application/octet-stream');res.end(body);
+    res.setHeader('Content-Type',({'.js':'text/javascript','.json':'application/json','.html':'text/html','.css':'text/css','.png':'image/png','.svg':'image/svg+xml'})[extname(path)]||'application/octet-stream');res.end(body);
   }catch{res.statusCode=404;res.end();}
 });
 await new Promise(r=>server.listen(0,'127.0.0.1',r));
@@ -75,6 +75,24 @@ try{
     assert.ok(startup.visible && startup.quote && startup.inside && !startup.scroll, JSON.stringify(startup));
     await new Promise(r=>setTimeout(r,2800));
     assert.equal(await evaluate("document.getElementById('pda-boot').hidden"),true);
+
+    const archive = await evaluate(`(async()=>{
+      document.getElementById('tab-encyclopedia').click();
+      for(let i=0;i<100&&!document.querySelector('.encyclopedia-entry');i++) await new Promise(r=>setTimeout(r,20));
+      const detail=document.getElementById('encyclopedia-detail'), img=detail.querySelector('img');
+      if (!img.complete) await new Promise(r=>{img.onload=r;img.onerror=r;});
+      const loaded=img.naturalWidth>0, frame=detail.querySelector('figure'), before=frame.getBoundingClientRect().height;
+      img.src='data:image/png;base64,broken';
+      await new Promise(r=>setTimeout(r,100));
+      const fallback=!detail.querySelector('.encyclopedia-photo-fallback').hidden, after=frame.getBoundingClientRect().height;
+      const search=document.getElementById('encyclopedia-search'); search.value='Sakharov'; search.dispatchEvent(new Event('input'));
+      const textOnly=!detail.querySelector('figure') && detail.textContent.includes('Sakharov');
+      const category=document.getElementById('encyclopedia-category'); category.value='Mutants'; category.dispatchEvent(new Event('change'));
+      const empty=detail.textContent.includes('No matching entries'); search.value=''; search.dispatchEvent(new Event('input'));
+      return {loaded,fallback,before,after,textOnly,empty,filtered:detail.textContent.includes('Blind Dog'),order:[...document.querySelectorAll('[role=tab]')].map(x=>x.id),outer:document.documentElement.scrollHeight>innerHeight||document.documentElement.scrollWidth>innerWidth};
+    })()`);
+    assert.ok(archive.loaded && archive.fallback && archive.before===archive.after && archive.textOnly && archive.empty && archive.filtered && !archive.outer, JSON.stringify(archive));
+    assert.deepEqual(archive.order,['tab-loot','tab-dice','tab-roster','tab-items','tab-encyclopedia','tab-radio','tab-settings']);
 
     const settings=await evaluate(`(async()=>{
       document.getElementById('tab-settings').click();

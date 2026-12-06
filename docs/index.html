@@ -28,8 +28,9 @@
         <button role="tab" aria-selected="false" aria-controls="dice" id="tab-dice" tabindex="-1"><span>02</span> Dice &amp; Checks</button>
         <button role="tab" aria-selected="false" aria-controls="roster" id="tab-roster" tabindex="-1"><span>03</span> Stalker Roster</button>
         <button role="tab" aria-selected="false" aria-controls="items" id="tab-items" tabindex="-1"><span>04</span> Item viewer</button>
-        <button role="tab" aria-selected="false" aria-controls="settings" id="tab-settings" tabindex="-1"><span>05</span> Settings</button>
+        <button role="tab" aria-selected="false" aria-controls="encyclopedia" id="tab-encyclopedia" tabindex="-1"><span>05</span> Encyclopedia</button>
         <button role="tab" aria-selected="false" aria-controls="radio" id="tab-radio" tabindex="-1"><span>06</span> PDA Radio</button>
+        <button role="tab" aria-selected="false" aria-controls="settings" id="tab-settings" tabindex="-1"><span>07</span> Settings</button>
       </nav>
       <div class="workspace">
         <section id="loot" role="tabpanel" aria-labelledby="tab-loot">
@@ -104,6 +105,13 @@
           </div>
           <p id="item-count" class="item-count" role="status"></p>
           <div id="item-list" class="item-list" tabindex="0" role="region" aria-label="Item results"></div>
+        </section>
+        <section id="encyclopedia" role="tabpanel" aria-labelledby="tab-encyclopedia" hidden>
+          <div class="page-heading"><div><p class="eyebrow">ZONE ARCHIVE / FIELD INTELLIGENCE</p><h1>Encyclopedia</h1></div></div>
+          <div class="encyclopedia-layout">
+            <div class="panel encyclopedia-index"><div class="panel-bar"><h2>Archive index</h2></div><div class="encyclopedia-filters"><label for="encyclopedia-category">CATEGORY</label><select id="encyclopedia-category"></select><label for="encyclopedia-search">SEARCH ARCHIVE</label><input id="encyclopedia-search" type="search" placeholder="Name, location or tag"></div><div id="encyclopedia-list" class="encyclopedia-list" tabindex="0" aria-label="Encyclopedia entries"></div></div>
+            <article class="panel encyclopedia-dossier" aria-label="Entry dossier"><div class="panel-bar"><h2>Field dossier</h2></div><div id="encyclopedia-detail" class="encyclopedia-detail" aria-live="polite"></div></article>
+          </div>
         </section>
         <section id="settings" role="tabpanel" aria-labelledby="tab-settings" hidden>
           <div class="page-heading"><div><p class="eyebrow">SYSTEM / BOT CONFIGURATION</p><h1>Settings</h1><p>Configure the bot and export its host settings.</p></div></div>

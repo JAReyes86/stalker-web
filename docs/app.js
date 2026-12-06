@@ -2,6 +2,7 @@ import {validCategoryLoot, mutantSpecies, generateCategoryLoot, formatLootReport
 import {bundledLoot, bundledItemIcons} from './loot-fallback.js';
 import {initItemViewer, validItemIcons} from './item-viewer.js';
 import {initPdaFeedback} from './pda-feedback.js';
+import {initEncyclopedia} from './encyclopedia.js';
 import {initPdaRadio} from './pda-radio.js';
 import {factions, sampleNames} from './sample-data.js';
 import {pick, rollDice, penetration, artifactHunt, encounterCheck, generateLoot} from './engine.js';
@@ -68,7 +69,8 @@ const zoneTime = date => new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:
 function clock(){ $('clock').textContent=zoneTime(new Date()); $('clock').title='Zone clock · Europe/Kyiv · live real time'; }
 clock();setInterval(clock,1000);
 initPdaRadio(pdaFeedback, toast);
-const titles={loot:'FIELD RECOVERY',dice:'TACTICAL UTILITIES',roster:'STALKER DATABASE',items:'ITEM VIEWER',settings:'BOT SETTINGS',radio:'PDA RADIO'};
+initEncyclopedia(pdaFeedback);
+const titles={loot:'FIELD RECOVERY',dice:'TACTICAL UTILITIES',roster:'STALKER DATABASE',items:'ITEM VIEWER',encyclopedia:'ZONE ENCYCLOPEDIA',settings:'BOT SETTINGS',radio:'PDA RADIO'};
 const tabs=[...document.querySelectorAll('[role=tab]')];
 function activate(tab){if(tab.getAttribute('aria-selected')!=='true')pdaFeedback('tab');for(const t of tabs){const active=t===tab;t.setAttribute('aria-selected',active);t.tabIndex=active?0:-1;$(t.getAttribute('aria-controls')).hidden=!active;}$('active-title').textContent=titles[tab.getAttribute('aria-controls')];}
 tabs.forEach((tab,index)=>{tab.addEventListener('click',()=>activate(tab));tab.addEventListener('keydown',event=>{let next;if(event.key==='ArrowRight')next=(index+1)%tabs.length;if(event.key==='ArrowLeft')next=(index+tabs.length-1)%tabs.length;if(event.key==='Home')next=0;if(event.key==='End')next=tabs.length-1;if(next!==undefined){event.preventDefault();const target=tabs[next],nav=target.parentElement;activate(target);target.focus({preventScroll:true});const bounds=target.getBoundingClientRect(),viewport=nav.getBoundingClientRect();if(bounds.left<viewport.left)nav.scrollLeft+=bounds.left-viewport.left;else if(bounds.right>viewport.right)nav.scrollLeft+=bounds.right-viewport.right;}});});

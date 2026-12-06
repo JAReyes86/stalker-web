@@ -13,13 +13,17 @@
       "category": "Characters",
       "title": "Barkeep",
       "subtitle": "100 Rads Bar // Rostok",
-      "image": "assets/encyclopedia/barkeep.webp",
+      "image": "assets/encyclopedia/rostok.svg",
       "summary": "Owner of the 100 Rads Bar and one of the most reliable information brokers in the central Zone.",
       "body": [
         "Runs the main neutral hub at Rostok under Duty protection.",
         "Offers high-risk contracts deeper north and trades rare supplies for hard-to-find artifacts."
       ],
-      "tags": ["Rostok", "Trader", "Neutral"]
+      "tags": [
+        "Rostok",
+        "Trader",
+        "Neutral"
+      ]
     },
     {
       "id": "rp-combat-basics",
@@ -27,11 +31,91 @@
       "title": "Combat & Ballistics Overview",
       "subtitle": "Server Ruleset // Field Manual",
       "image": "",
-      "summary": "Quick reference for armor tiers, penetration, and turn order during encounters.",
+      "summary": "A shared framework for keeping dangerous encounters clear, fair, and grounded in the fiction.",
       "body": [
-        "Always check your suit's ballistic rating before pushing past the Barrier."
+        "Before a scene begins, agree on the stakes and any house rules with the group. Describe what your stalker attempts, then let the game master resolve uncertain outcomes.",
+        "In combat, state your intent and position clearly. Respect turn order, track ammunition and injuries, and give other players room to respond."
       ],
-      "tags": ["Rules", "Combat"]
+      "tags": [
+        "Rules",
+        "Combat"
+      ]
+    },
+    {
+      "id": "burner",
+      "category": "Anomalies",
+      "title": "Burner",
+      "subtitle": "Thermal anomaly // Open ground",
+      "summary": "A pocket of intense heat that erupts when disturbed.",
+      "body": [
+        "A shimmer in the air or scorched vegetation may reveal a burner before it flares. Toss a bolt ahead and watch for a burst of flame.",
+        "Give the hot zone a wide berth; a safe route can shift after an emission."
+      ],
+      "tags": [
+        "Thermal",
+        "Hazard"
+      ]
+    },
+    {
+      "id": "medusa",
+      "category": "Artifacts",
+      "title": "Medusa",
+      "subtitle": "Gravitational fields // Common artifact",
+      "summary": "A strange formation prized for its protective properties.",
+      "body": [
+        "Medusas form around gravitational anomalies, where an apparently simple retrieval can become a fatal mistake.",
+        "Use a detector and probe a route before reaching for the artifact. Buyers value a living courier more than a heroic story."
+      ],
+      "tags": [
+        "Gravitational",
+        "Trade"
+      ]
+    },
+    {
+      "id": "blind-dog",
+      "category": "Mutants",
+      "title": "Blind Dog",
+      "subtitle": "Pack hunter // Throughout the Zone",
+      "summary": "A small mutant whose greatest danger is the pack around it.",
+      "body": [
+        "Blind dogs rely on senses other than sight and can overwhelm an isolated stalker with speed and numbers.",
+        "Listen for movement in the grass, keep an escape route open, and avoid pursuing one animal into a larger pack."
+      ],
+      "tags": [
+        "Wildlife",
+        "Pack"
+      ]
+    },
+    {
+      "id": "duty",
+      "category": "Factions",
+      "title": "Duty",
+      "subtitle": "Rostok // Paramilitary faction",
+      "summary": "Duty holds fortified ground and seeks to contain the Zone and its dangers.",
+      "body": [
+        "Its fighters guard approaches to Rostok and confront mutants and other threats to the outside world.",
+        "Visitors should expect checkpoints, strict discipline, and little patience for reckless conduct near their posts."
+      ],
+      "tags": [
+        "Rostok",
+        "Duty"
+      ]
+    },
+    {
+      "id": "sakharov",
+      "category": "Characters",
+      "title": "Prof. Sakharov",
+      "subtitle": "Mobile laboratory // Yantar",
+      "summary": "A leading scientist studying the Zone from the relative safety of the Yantar bunker.",
+      "body": [
+        "Sakharov coordinates research into anomalies, radiation, and the Zone’s stranger effects. Stalkers often serve as his eyes and hands in the field.",
+        "His work offers a reason to recover samples and measurements, but even a well-equipped expedition must contend with the hazards outside the bunker."
+      ],
+      "tags": [
+        "Yantar",
+        "Ecologists",
+        "Scientist"
+      ]
     }
   ]
 }

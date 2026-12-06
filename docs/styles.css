@@ -305,3 +305,25 @@ nav button:active { transform: none; }
 }
 #radio-dialog::backdrop { background: #000b; }
 #radio-dialog h2 { font-size: 17px; margin-bottom: 16px; }
+
+/* The archive keeps its own scroll regions inside the fixed PDA shell. */
+nav button { white-space: nowrap; }
+.encyclopedia-layout { display:grid; grid-template-columns:minmax(200px, 300px) minmax(0, 1fr); gap:18px; flex:1; min-height:0; }
+.encyclopedia-filters { padding:14px 16px 0; }
+.encyclopedia-filters input,.encyclopedia-filters select { margin:6px 0 12px; }
+.encyclopedia-list { min-height:0; overflow-y:auto; padding:0 10px 10px; }
+.encyclopedia-entry { display:block; width:100%; text-align:left; margin:3px 0; padding:10px; background:transparent; border-color:transparent; }
+.encyclopedia-entry[aria-pressed=true] { border-color:#626e48; background:#303a2b; }
+.encyclopedia-entry strong,.encyclopedia-entry small { display:block; }
+.encyclopedia-entry small { margin-top:4px; }
+.encyclopedia-empty { padding:10px; }
+.encyclopedia-detail { flex:1; min-height:0; overflow-y:auto; overflow-wrap:anywhere; padding:22px; scrollbar-gutter:stable; }
+.encyclopedia-title { font: 500 26px 'Arial Narrow',sans-serif; margin:14px 0 4px; }
+.encyclopedia-subtitle { color:var(--amber); font-size:11px; letter-spacing:.5px; }
+.encyclopedia-photo { height:180px; max-width:320px; margin:16px 0; display:grid; place-items:center; border:1px solid #59654d; background:#111712; padding:6px; }
+.encyclopedia-photo img { width:100%; height:100%; object-fit:contain; }
+.encyclopedia-photo-fallback { color:#8b928a; font-size:10px; letter-spacing:1px; }
+.encyclopedia-summary { border-left:3px solid var(--amber); background:#292e24; padding:12px 15px; color:#d0d4c7; }
+.encyclopedia-paragraph { color:#b8c0b3; }
+.encyclopedia-tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:20px; }
+@media(max-width:600px) { .encyclopedia-layout { grid-template-columns:minmax(120px, 40%) minmax(0, 1fr); gap:8px; } .encyclopedia-filters,.encyclopedia-detail { padding:10px; } .encyclopedia-photo { height:120px; } }
