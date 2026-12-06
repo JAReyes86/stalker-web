@@ -364,7 +364,7 @@
   <dialog id="trader-stock-dialog" class="trader-dialog" aria-labelledby="trader-stock-title">
     <div class="item-dialog-header"><h2 id="trader-stock-title">Manage Stock</h2><button type="button" data-close-trader-dialog="trader-stock-dialog" aria-label="Close">✕</button></div>
     <div class="trader-dialog-body"><p class="hint">Set default quantities. Existing current stock stays unchanged until restored.</p>
-      <label for="trader-item">ITEM VIEWER ITEM</label><select id="trader-item"></select>
+      <label for="trader-item">ITEM VIEWER ITEM</label><select id="trader-item"><option value="">Choose an item</option></select>
       <div class="trader-add-item"><div><label for="trader-default">DEFAULT STOCK</label><input id="trader-default" type="number" min="0" max="999999" value="1"></div><button id="trader-item-add" type="button">Add item</button></div>
       <div id="trader-stock-setup" class="trader-stock-setup"></div>
       <div class="trader-dialog-actions"><button id="trader-stock-cancel" type="button">Cancel</button><button id="trader-stock-save" class="primary" type="button">Save stock setup</button></div>

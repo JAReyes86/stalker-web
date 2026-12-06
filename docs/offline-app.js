@@ -1917,14 +1917,17 @@ function initBarkeep(viewer, encyclopedia, showEncyclopedia, toast) {
           if (key) options.headers['X-GM-Key'] = key;
           options.body = JSON.stringify(body);
         }
-        const response = await fetch(url, options);
+        let response;
+        try { response = await fetch(url, options); }
+        catch { throw new Error('offline'); }
         if (response.status === 401 || response.status === 403) throw new Error('auth');
+        if (response.status >= 500) throw new Error('offline');
         return response;
       };
       const readState = async response => {
-        if (!response.ok) throw new Error('offline');
+        if (!response.ok) throw new Error('sync');
         const remote = await response.json();
-        if (!validMap(remote?.traders) || !Number.isSafeInteger(remote.revision)) throw new Error('offline');
+        if (!validMap(remote?.traders) || !Number.isSafeInteger(remote.revision)) throw new Error('sync');
         return remote;
       };
       let remote = await readState(await request('GET'));
@@ -1933,11 +1936,11 @@ function initBarkeep(viewer, encyclopedia, showEncyclopedia, toast) {
         const op = queue.find(op => op.url === url);
         const state = structuredClone(remote.traders); apply(state, op);
         const record = state[op.id];
-        if (!record) throw new Error('offline');
+        if (!record) throw new Error('sync');
         const patch = op.type === 'count' ? {stock:{[op.item]:record.stock[op.item]}} : op.type === 'reset' ? {stock:record.stock} : {defaults:record.defaults, stock:record.stock};
         const response = await request('POST', {traders:{[op.id]:patch}, revision:remote.revision});
         if (response.status === 409) {
-          if (++conflicts > 5) throw new Error('offline');
+          if (++conflicts > 5) throw new Error('sync');
           remote = await readState(await request('GET'));
           continue;
         }
@@ -1953,10 +1956,12 @@ function initBarkeep(viewer, encyclopedia, showEncyclopedia, toast) {
         Object.assign(registry, remote.traders);
       }
       cache();
-      if (archive && (!registry[selected] || !archive.getEntry(selected))) selected = Object.keys(registry).find(id => archive.getEntry(id)?.category === 'Characters');
-      if (changed && archive && selected) render();
       status('SYNCED');
-    } catch (error) { if (current === generation) status(error.message === 'auth' ? 'AUTH ERROR' : 'LOCAL / OFFLINE'); }
+      try {
+        if (archive && (!registry[selected] || !archive.getEntry(selected))) selected = Object.keys(registry).find(id => archive.getEntry(id)?.category === 'Characters');
+        if (changed && archive && selected) render();
+      } catch (error) { console.error('Unable to render synced traders', error); }
+    } catch (error) { if (current === generation) status(error.message === 'auth' ? 'AUTH ERROR' : error.message === 'offline' ? 'LOCAL / OFFLINE' : 'SYNC ERROR'); }
     finally { busy = false; if (current !== generation && config.url) sync(); }
   }
   const urlInput = get('trader-api-url'), keyInput = get('trader-gm-key');
@@ -2059,13 +2064,17 @@ function initBarkeep(viewer, encyclopedia, showEncyclopedia, toast) {
     if (!id || Object.hasOwn(registry, id) || archive.getEntry(id)?.category !== 'Characters') return;
     registry[id] = {defaults:{}, stock:{}}; selected = id; save({type:'add', id}); get('trader-add-dialog').close(); render(); get('trader-manage').click();
   });
-  get('trader-manage').addEventListener('click', () => { draft = {...registry[selected].defaults}; renderSetup(); get('trader-stock-dialog').showModal(); });
-  get('trader-item-add').addEventListener('click', () => {
+  get('trader-manage').addEventListener('click', () => { draft = {...registry[selected].defaults}; get('trader-item').value = ''; renderSetup(); get('trader-stock-dialog').showModal(); });
+  const addSelectedItem = () => {
     const id = get('trader-item').value, input = get('trader-default');
-    if (!items.has(id) || input.value === '' || !validCount(input.valueAsNumber)) { input.reportValidity(); return; }
-    draft[id] = input.valueAsNumber; renderSetup();
-  });
+    if (!items.has(id)) { toast('Choose an item to add.'); return false; }
+    if (input.value === '' || !validCount(input.valueAsNumber)) { input.reportValidity(); return false; }
+    draft[id] = input.valueAsNumber; get('trader-item').value = ''; renderSetup();
+    return true;
+  };
+  get('trader-item-add').addEventListener('click', addSelectedItem);
   get('trader-stock-save').addEventListener('click', () => {
+    if (get('trader-item').value && !addSelectedItem()) return;
     if (Object.values(draft).some(value => !validCount(value))) { toast('Enter whole default quantities from 0 to 999999.'); return; }
     const record = registry[selected], previous = record.stock;
     record.defaults = {...draft}; record.stock = Object.fromEntries(Object.entries(draft).map(([id, count]) => [id, Object.hasOwn(previous, id) ? previous[id] : count]));

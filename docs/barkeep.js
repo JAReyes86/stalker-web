@@ -229,13 +229,17 @@ export function initBarkeep(viewer, encyclopedia, showEncyclopedia, toast) {
     if (!id || Object.hasOwn(registry, id) || archive.getEntry(id)?.category !== 'Characters') return;
     registry[id] = {defaults:{}, stock:{}}; selected = id; save({type:'add', id}); get('trader-add-dialog').close(); render(); get('trader-manage').click();
   });
-  get('trader-manage').addEventListener('click', () => { draft = {...registry[selected].defaults}; renderSetup(); get('trader-stock-dialog').showModal(); });
-  get('trader-item-add').addEventListener('click', () => {
+  get('trader-manage').addEventListener('click', () => { draft = {...registry[selected].defaults}; get('trader-item').value = ''; renderSetup(); get('trader-stock-dialog').showModal(); });
+  const addSelectedItem = () => {
     const id = get('trader-item').value, input = get('trader-default');
-    if (!items.has(id) || input.value === '' || !validCount(input.valueAsNumber)) { input.reportValidity(); return; }
-    draft[id] = input.valueAsNumber; renderSetup();
-  });
+    if (!items.has(id)) { toast('Choose an item to add.'); return false; }
+    if (input.value === '' || !validCount(input.valueAsNumber)) { input.reportValidity(); return false; }
+    draft[id] = input.valueAsNumber; get('trader-item').value = ''; renderSetup();
+    return true;
+  };
+  get('trader-item-add').addEventListener('click', addSelectedItem);
   get('trader-stock-save').addEventListener('click', () => {
+    if (get('trader-item').value && !addSelectedItem()) return;
     if (Object.values(draft).some(value => !validCount(value))) { toast('Enter whole default quantities from 0 to 999999.'); return; }
     const record = registry[selected], previous = record.stock;
     record.defaults = {...draft}; record.stock = Object.fromEntries(Object.entries(draft).map(([id, count]) => [id, Object.hasOwn(previous, id) ? previous[id] : count]));
