@@ -579,6 +579,52 @@ try{
     assert.deepEqual([linked.selected, linked.selectedRail, linked.initial, linked.changed, linked.barkeep, linked.retained, linked.restored, linked.unchanged, linked.configured],
       ['Sidorovich', 'true', '3 in stock', '4 in stock', '12 in stock', '4 in stock', '3 in stock', '3 in stock', '5 in stock']);
 
+
+    const backup = await evaluate(`(async () => {
+      // Capture the browser-generated download without writing to the user's Downloads folder.
+      const click = HTMLAnchorElement.prototype.click, create = URL.createObjectURL;
+      let file, name;
+      URL.createObjectURL = blob => { file = blob; return create.call(URL, blob); };
+      HTMLAnchorElement.prototype.click = function () { name = this.download; };
+      try {
+        document.getElementById('trader-export').click();
+        return {name, payload:JSON.parse(await file.text())};
+      } finally {
+        HTMLAnchorElement.prototype.click = click;
+        URL.createObjectURL = create;
+      }
+    })()`);
+    assert.equal(backup.name, 'trader-stocks.json');
+    assert.equal(backup.payload.traders.barkeep.stock.medkit, 7);
+    assert.equal(backup.payload.traders['character-sidorovich'].stock.bread, 5);
+
+    const importBackup = async (file, confirm) => {
+      await evaluate(`(() => {
+        window.confirm = () => ${confirm};
+        const transfer = new DataTransfer();
+        transfer.items.add(new File([${JSON.stringify(file)}], 'trader-stocks.json', {type:'application/json'}));
+        const input = document.getElementById('trader-import-file');
+        input.files = transfer.files;
+        input.dispatchEvent(new Event('change'));
+      })()`);
+      await waitFor("!document.getElementById('trader-import').disabled");
+    };
+    const localStock = "JSON.parse(localStorage.getItem('stalkerweb.traders.v1')).barkeep.stock";
+    await importBackup('{', true);
+    assert.match(await evaluate("document.getElementById('toast').textContent"), /valid JSON/);
+    await importBackup(JSON.stringify({traders:{barkeep:{defaults:{medkit:6}, stock:{medkit:-1}}}}), true);
+    assert.match(await evaluate("document.getElementById('toast').textContent"), /whole quantities/);
+    const apiSnapshot = {revision:4, updated_at:'2026-01-01T00:00:00Z',
+      traders:{barkeep:{defaults:{medkit:6}, stock:{medkit:3, custom_item:2}, display_name:'Barkeep'}}};
+    await importBackup(JSON.stringify(apiSnapshot), false);
+    assert.equal(await evaluate(localStock + '.medkit'), 7);
+    await importBackup(JSON.stringify(apiSnapshot), true);
+    assert.deepEqual(await evaluate(localStock), {medkit:3, custom_item:2});
+    assert.equal(await evaluate("document.querySelector('#barkeep-inventory output').textContent"), '3 in stock');
+    assert.equal(await evaluate("document.querySelector('[data-trader-id=character-sidorovich]') === null"), true);
+    await importBackup(JSON.stringify(backup.payload), true);
+    await evaluate('delete window.confirm');
+
     await call('Emulation.setDeviceMetricsOverride', {width:360, height:640, deviceScaleFactor:1, mobile:false});
     const mobileTrader = await evaluate(`(() => {
       const get = id => document.getElementById(id);
@@ -1621,85 +1667,6 @@ try{
   assert.match(await evaluate("document.querySelector('#radio-name').textContent"),/Test Signal/);
   await evaluate("document.querySelector('#radio-remove').click()");
   await reloadWithStationCount(presets.length);
-  // Exercise the real tracker UI against a mocked revision-aware API at mobile size.
-  await call('Emulation.setDeviceMetricsOverride',{width:360,height:640,deviceScaleFactor:1,mobile:false});
-  await evaluate(`(() => {
-    window.realTraderFetch = window.fetch;
-    window.remoteTrader = {traders:{barkeep:{defaults:{medkit:6},stock:{medkit:3}}},revision:0};
-    window.traderRequests = []; window.traderMode = 'ok';
-    window.fetch = async (url, options = {}) => {
-      if (url !== 'https://sync.example/api/traders') return window.realTraderFetch(url, options);
-      window.traderRequests.push({method:options.method, key:options.headers?.['X-GM-Key'], contentType:options.headers?.['Content-Type'], body:options.body && JSON.parse(options.body)});
-      if (window.traderMode === 'offline') throw new Error('offline');
-      if (window.traderMode === 'read-auth') return new Response('',{status:401});
-      if (options.method === 'POST') {
-        if (window.traderMode === 'auth') return new Response('',{status:403});
-        const body = JSON.parse(options.body);
-        if (body.revision !== window.remoteTrader.revision) return new Response('',{status:409});
-        for (const [id, patch] of Object.entries(body.traders)) {
-          const rec = window.remoteTrader.traders[id] ||= {defaults:{},stock:{}};
-          if (patch.defaults) { rec.defaults = patch.defaults; rec.stock = Object.fromEntries(Object.entries(patch.defaults).map(([k,v])=>[k,rec.stock[k] ?? v])); }
-          Object.assign(rec.stock, patch.stock || {});
-        }
-        window.remoteTrader.revision++;
-      }
-      return new Response(JSON.stringify(window.remoteTrader),{status:200,headers:{'Content-Type':'application/json'}});
-    };
-    document.querySelector('#tab-dice').click(); document.querySelector('#barkeep-app').click();
-  })()`);
-  assert.equal(await evaluate("document.querySelector('#trader-sync-status').textContent"),'LOCAL / OFFLINE');
-  assert.equal(await evaluate('window.traderRequests.length'),0);
-  await evaluate(`(() => { document.querySelector('#tab-settings').click(); document.querySelector('#settings-tab-sync').click(); document.querySelector('#trader-api-url').value='http://sync.example'; document.querySelector('#trader-sync-save').click(); })()`);
-  assert.match(await evaluate("document.querySelector('#toast').textContent"), /Enter an HTTPS API URL/);
-  assert.equal(await evaluate("localStorage.getItem('stalkerweb.trader-sync.v1')"),null);
-  await evaluate(`(() => { document.querySelector('#tab-settings').click(); document.querySelector('#settings-tab-sync').click(); document.querySelector('#trader-api-url').value='https://sync.example///'; document.querySelector('#trader-gm-key').value='secret'; document.querySelector('#trader-sync-save').click(); })()`);
-  await waitFor("document.querySelector('#trader-sync-status').textContent === 'SYNCED'");
-  assert.deepEqual(await evaluate("JSON.parse(localStorage.getItem('stalkerweb.trader-sync.v1'))"),{url:'https://sync.example/api/traders',key:'secret'});
-  assert.equal(await evaluate("document.querySelector('#barkeep-inventory [data-item-id=medkit] output').textContent"),'3 in stock');
-  await evaluate(`(() => { document.querySelector('#tab-dice').click(); document.querySelector('#barkeep-inventory [data-item-id=medkit] .barkeep-stock button:last-child').click(); })()`);
-  await waitFor("window.remoteTrader.traders.barkeep.stock.medkit === 4 && document.querySelector('#trader-sync-status').textContent === 'SYNCED'");
-  assert.equal(await evaluate("window.traderRequests.find(r=>r.method==='POST').key"),'secret');
-  await evaluate(`window.traderMode='auth'; document.querySelector('#barkeep-inventory [data-item-id=medkit] .barkeep-stock button:last-child').click()`);
-  await waitFor("document.querySelector('#trader-sync-status').textContent === 'AUTH ERROR'");
-  assert.equal(await evaluate("document.querySelector('#barkeep-inventory [data-item-id=medkit] output').textContent"),'5 in stock');
-  await evaluate(`window.traderMode='ok'; document.querySelector('#barkeep-back').click(); document.querySelector('#barkeep-app').click()`);
-  await waitFor("window.remoteTrader.traders.barkeep.stock.medkit === 5 && document.querySelector('#trader-sync-status').textContent === 'SYNCED'");
-  await evaluate(`window.traderMode='offline'; document.querySelector('#barkeep-inventory [data-item-id=medkit] .barkeep-stock button:last-child').click()`);
-  await waitFor("document.querySelector('#trader-sync-status').textContent === 'LOCAL / OFFLINE'");
-  assert.equal(await evaluate("document.querySelector('#barkeep-inventory [data-item-id=medkit] output').textContent"),'6 in stock');
-  await evaluate(`window.traderMode='ok'; document.querySelector('#barkeep-back').click(); document.querySelector('#barkeep-app').click()`);
-  await waitFor("window.remoteTrader.traders.barkeep.stock.medkit === 6 && document.querySelector('#trader-sync-status').textContent === 'SYNCED'");
-  await evaluate(`window.traderMode='read-auth'; document.querySelector('#barkeep-back').click(); document.querySelector('#barkeep-app').click()`);
-  await waitFor("document.querySelector('#trader-sync-status').textContent === 'AUTH ERROR'");
-  assert.equal(await evaluate("document.querySelector('#barkeep-inventory [data-item-id=medkit] output').textContent"),'6 in stock');
-  await evaluate(`(() => {
-    window.traderMode = 'ok';
-    document.querySelector('#tab-settings').click();
-    document.querySelector('#trader-api-url').value = 'https://sync.example/api/traders/';
-    document.querySelector('#trader-gm-key').value = '';
-    document.querySelector('#trader-sync-save').click();
-  })()`);
-  await waitFor("document.querySelector('#trader-sync-status').textContent === 'SYNCED'");
-  await evaluate(`document.querySelector('#tab-dice').click(); document.querySelector('#barkeep-inventory [data-item-id=medkit] .barkeep-stock button:first-child').click()`);
-  await waitFor("window.remoteTrader.traders.barkeep.stock.medkit === 5 && document.querySelector('#trader-sync-status').textContent === 'SYNCED'");
-  assert.deepEqual(await evaluate("window.traderRequests.filter(r => r.method === 'POST').map(r => [r.key ?? null, r.contentType]).at(-1)"),[null,'application/json']);
-  await evaluate(`(() => {
-    const get = id => document.getElementById(id);
-    get('trader-add').click(); get('trader-character').value = 'character-sidorovich';
-    get('trader-add-form').requestSubmit();
-  })()`);
-  await waitFor("window.remoteTrader.traders['character-sidorovich'] && document.querySelector('#trader-sync-status').textContent === 'SYNCED'");
-  await evaluate(`(() => {
-    const get = id => document.getElementById(id);
-    get('trader-item').value = 'bread'; get('trader-default').value = '3';
-    get('trader-item-add').click(); get('trader-stock-save').click();
-  })()`);
-  await waitFor("window.remoteTrader.traders['character-sidorovich'].stock.bread === 3 && document.querySelector('#trader-sync-status').textContent === 'SYNCED'");
-  await evaluate(`document.querySelector('[data-trader-id=barkeep]').click(); document.querySelector('#barkeep-reset').click()`);
-  await waitFor("window.remoteTrader.traders.barkeep.stock.medkit === 6 && document.querySelector('#trader-sync-status').textContent === 'SYNCED'");
-  assert.equal(await evaluate("JSON.parse(localStorage.getItem('stalkerweb.traders.v1'))['character-sidorovich'].stock.bread"),3);
-  assert.equal(await evaluate("document.documentElement.scrollWidth === innerWidth && document.documentElement.scrollHeight === innerHeight && scrollX === 0 && scrollY === 0"),true);
-  await evaluate(`document.querySelector('#tab-settings').click(); document.querySelector('#trader-api-url').value=''; document.querySelector('#trader-sync-save').click(); window.fetch=window.realTraderFetch`);
   assert.deepEqual(errors,[]);
   console.log('PDA bezel and radio: constant PWR glow, system info and changelog, bounded skips and toast, stable desktop/mobile layout, zero console errors');
 }finally{

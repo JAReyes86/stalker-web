@@ -803,7 +803,7 @@ nav button { white-space: nowrap; }
 .settings-rail .trader-rail-entry[aria-pressed=true] { color:#e0c28a; background:#30392b; border-left-color:var(--amber); }
 .trader-rail-portrait { flex:none; width:36px; height:36px; object-fit:cover; border:1px solid #59654d; }
 .trader-placeholder { display:grid; place-items:center; color:#a7b69a; }
-#trader-add { padding:8px 5px; font-size:11px; }
+#trader-add, #trader-import, #trader-export { padding:8px 5px; font-size:11px; }
 .trader-content { min-width:0; min-height:0; }
 .trader-actions { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:4px; }
 .trader-dialog { width:min(600px, 94vw); max-height:85dvh; padding:0; color:var(--text); background:#1b201b; border:1px solid #7e8759; overflow:auto; }
@@ -831,7 +831,3 @@ nav button { white-space: nowrap; }
   .trader-content .barkeep-stock button { width:26px; }
   .trader-content .barkeep-count { font-size:10px; }
 }
-
-.trader-sync-status { color: #a9b99c; border: 1px solid #59654d; padding: 3px 5px; font-size: 10px; letter-spacing: .04em; white-space: nowrap; }
-.trader-sync-status[data-state="AUTH ERROR"] { color: #e5a17c; }
-.trader-sync-status[data-state="SYNCED"] { color: #b8d496; }

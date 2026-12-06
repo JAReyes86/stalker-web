@@ -69,9 +69,13 @@ After editing JSON or JS modules, run `python docs/build_offline.py` to regenera
 
 In **Settings**, download `bot_config.json` and manually place it beside `bot.py` on the StalkerBot host.
 
+## Trader stock backups
+
+In **Applications → Trader Stock Tracker**, use **Export JSON** to download a backup and **Import JSON** to restore it or move it to another browser. Import replaces this browser's trader registry after confirmation. You can also save a StalkerBot `GET /api/traders` response as a JSON file and import it here. The tracker supports whole quantities from 0 to 999999. Stock edits save locally as you go and work offline.
+
 ## Session behavior
 
-Generated drops and unpinned NPCs are temporary. Only the last 100 dice/check entries and up to 50 pinned NPCs are saved in this browser's localStorage, with separate versioned keys. No synchronization or network writes. Storage failures leave the session usable and show a notice. Clear Log deletes only roll history; contacts have individual Remove buttons. Clipboard buttons use the browser clipboard API with a manual fallback.
+Generated drops and unpinned NPCs are temporary. Only the last 100 dice/check entries and up to 50 pinned NPCs are saved in this browser's localStorage, with separate versioned keys. Storage failures leave the session usable and show a notice. Clear Log deletes only roll history; contacts have individual Remove buttons. Clipboard buttons use the browser clipboard API with a manual fallback.
 
 The bezel PWR and footer link lights glow while the page is visible and focused, and pulse dimly in standby. NET and header signal lights flicker for 220 ms on actions. Reduced-motion preferences replace pulsing/flicker with steady light changes. These are local UI indicators, not network connectivity measurements. The header SFX toggle defaults on and saves its preference separately in `stalkerweb.sfx.v1`. Quiet relay chirps, mechanical clicks and generation rattles use native Web Audio synthesis with no downloaded audio. Audio unlocks on a pointer or keyboard gesture; muting or leaving the page stops pending sounds. Browsers without audio or storage remain usable.
 
