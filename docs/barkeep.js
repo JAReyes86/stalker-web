@@ -17,11 +17,12 @@ const validMap = value => value && typeof value === 'object' && !Array.isArray(v
 const cleanCounts = value => Object.fromEntries(Object.entries(validMap(value) ? value : {}).filter(([, count]) => validCount(count)));
 
 export function normalizeTraderApiUrl(value) {
-  if (typeof value !== 'string' || !/^https?:\/\//i.test(value.trim())) return '';
+  if (typeof value !== 'string' || !/^https:\/\//i.test(value.trim())) return '';
   try {
     const url = new URL(value.trim());
     if (url.username || url.password) return '';
-    url.pathname = url.pathname.replace(/\/+$/, '') || '/api/traders';
+    const path = url.pathname.replace(/\/+$/, '');
+    url.pathname = path.endsWith('/api/traders') ? path : `${path}/api/traders`;
     url.hash = '';
     return url.href;
   } catch { return ''; }
@@ -75,7 +76,7 @@ export function initBarkeep(viewer, encyclopedia, showEncyclopedia, toast) {
     status('SYNCING...');
     try {
       const request = async (method, body) => {
-        const options = {method, cache:'no-store', signal:AbortSignal.timeout(8000)};
+        const options = {method, cache:'no-store', redirect:'error', signal:AbortSignal.timeout(8000)};
         if (body) {
           options.headers = {'Content-Type':'application/json'};
           if (key) options.headers['X-GM-Key'] = key;
@@ -127,7 +128,7 @@ export function initBarkeep(viewer, encyclopedia, showEncyclopedia, toast) {
   urlInput.value = config.url || ''; keyInput.value = config.key || '';
   get('trader-sync-save').addEventListener('click', () => {
     const url = normalizeTraderApiUrl(urlInput.value);
-    if (urlInput.value.trim() && !url) { toast('Enter an HTTP or HTTPS API URL.'); return; }
+    if (urlInput.value.trim() && !url) { toast('Enter an HTTPS API URL.'); return; }
     urlInput.value = url;
     config = {url, key:keyInput.value}; generation++;
     try { localStorage.setItem(configKey, JSON.stringify(config)); } catch { toast('Browser storage unavailable. Settings last until refresh.'); }

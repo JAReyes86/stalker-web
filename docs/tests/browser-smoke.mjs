@@ -1649,6 +1649,9 @@ try{
   })()`);
   assert.equal(await evaluate("document.querySelector('#trader-sync-status').textContent"),'LOCAL / OFFLINE');
   assert.equal(await evaluate('window.traderRequests.length'),0);
+  await evaluate(`(() => { document.querySelector('#tab-settings').click(); document.querySelector('#settings-tab-sync').click(); document.querySelector('#trader-api-url').value='http://sync.example'; document.querySelector('#trader-sync-save').click(); })()`);
+  assert.match(await evaluate("document.querySelector('#toast').textContent"), /Enter an HTTPS API URL/);
+  assert.equal(await evaluate("localStorage.getItem('stalkerweb.trader-sync.v1')"),null);
   await evaluate(`(() => { document.querySelector('#tab-settings').click(); document.querySelector('#settings-tab-sync').click(); document.querySelector('#trader-api-url').value='https://sync.example///'; document.querySelector('#trader-gm-key').value='secret'; document.querySelector('#trader-sync-save').click(); })()`);
   await waitFor("document.querySelector('#trader-sync-status').textContent === 'SYNCED'");
   assert.deepEqual(await evaluate("JSON.parse(localStorage.getItem('stalkerweb.trader-sync.v1'))"),{url:'https://sync.example/api/traders',key:'secret'});
@@ -1680,7 +1683,22 @@ try{
   await evaluate(`document.querySelector('#tab-dice').click(); document.querySelector('#barkeep-inventory [data-item-id=medkit] .barkeep-stock button:first-child').click()`);
   await waitFor("window.remoteTrader.traders.barkeep.stock.medkit === 5 && document.querySelector('#trader-sync-status').textContent === 'SYNCED'");
   assert.deepEqual(await evaluate("window.traderRequests.filter(r => r.method === 'POST').map(r => [r.key ?? null, r.contentType]).at(-1)"),[null,'application/json']);
-  assert.equal(await evaluate("document.documentElement.scrollWidth === innerWidth && document.documentElement.scrollHeight === innerHeight"),true);
+  await evaluate(`(() => {
+    const get = id => document.getElementById(id);
+    get('trader-add').click(); get('trader-character').value = 'character-sidorovich';
+    get('trader-add-form').requestSubmit();
+  })()`);
+  await waitFor("window.remoteTrader.traders['character-sidorovich'] && document.querySelector('#trader-sync-status').textContent === 'SYNCED'");
+  await evaluate(`(() => {
+    const get = id => document.getElementById(id);
+    get('trader-item').value = 'bread'; get('trader-default').value = '3';
+    get('trader-item-add').click(); get('trader-stock-save').click();
+  })()`);
+  await waitFor("window.remoteTrader.traders['character-sidorovich'].stock.bread === 3 && document.querySelector('#trader-sync-status').textContent === 'SYNCED'");
+  await evaluate(`document.querySelector('[data-trader-id=barkeep]').click(); document.querySelector('#barkeep-reset').click()`);
+  await waitFor("window.remoteTrader.traders.barkeep.stock.medkit === 6 && document.querySelector('#trader-sync-status').textContent === 'SYNCED'");
+  assert.equal(await evaluate("JSON.parse(localStorage.getItem('stalkerweb.traders.v1'))['character-sidorovich'].stock.bread"),3);
+  assert.equal(await evaluate("document.documentElement.scrollWidth === innerWidth && document.documentElement.scrollHeight === innerHeight && scrollX === 0 && scrollY === 0"),true);
   await evaluate(`document.querySelector('#tab-settings').click(); document.querySelector('#trader-api-url').value=''; document.querySelector('#trader-sync-save').click(); window.fetch=window.realTraderFetch`);
   assert.deepEqual(errors,[]);
   console.log('PDA bezel and radio: constant PWR glow, system info and changelog, bounded skips and toast, stable desktop/mobile layout, zero console errors');

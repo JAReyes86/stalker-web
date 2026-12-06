@@ -7,8 +7,8 @@ test('trader sync accepts a base host or endpoint with trailing slashes', () => 
   for (const value of ['https://sync.example', 'https://sync.example///', endpoint, ` ${endpoint}/// `]) {
     assert.equal(normalizeTraderApiUrl(value), endpoint);
   }
-  assert.equal(normalizeTraderApiUrl('http://localhost:8080/'), 'http://localhost:8080/api/traders');
-  for (const value of ['', undefined, 'https://', 'ftp://sync.example', 'https://user:pass@sync.example']) {
+  assert.equal(normalizeTraderApiUrl('https://sync.example/bot/'), 'https://sync.example/bot/api/traders');
+  for (const value of ['', undefined, 'https://', 'http://localhost:8080/', 'ftp://sync.example', 'https://user:pass@sync.example']) {
     assert.equal(normalizeTraderApiUrl(value), '');
   }
 });
