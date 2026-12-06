@@ -47,7 +47,7 @@ Tests: `node --test docs/tests/*.test.js` (Node 18+). The static site itself req
 
 ## Public JSON contract
 
-Keep files UTF-8 JSON. Web loot tables belong in `docs/data/loot_tables.json`. The copy script reads public files only from `docs/data/`. It maintains the deployment manifest. Invalid/missing datasets fall back independently. Source labels show which ones are samples. The bot importer produces the names schema below; transfer its output explicitly when updating the web roster. The web modules are Loot & Skinning, Dice & Checks, Stalker Roster, and Item viewer.
+Keep files UTF-8 JSON. Web loot tables belong in `docs/data/loot_tables.json`. The copy script reads public files only from `docs/data/`. It maintains the deployment manifest. Invalid/missing datasets fall back independently. Source labels show which ones are samples. The bot importer produces the names schema below; transfer its output explicitly when updating the web roster. The web modules are Loot & Skinning, Applications, Stalker Roster, and Item viewer.
 
 `npc_names.json`: all twelve canonical faction keys are required. Each value needs nonempty `first` and `last` string arrays, or a nonempty `monikers` string array. First/last pairs take precedence; moniker-only factions generate callsigns. Names are up to 150 characters per component. Optional `groups` contain compatible first/last pools; the roster selects a group before generating a name, preserving rank/title pairings.
 
@@ -78,7 +78,7 @@ The bezel's **INFO** button opens system information and the repository changelo
 Dice supports `NdX±M` (1–100 dice, 2–100000 sides, combined modifier ±10000). Skill checks use d20 + modifier ≥ DC. Armor checks reproduce only the PEN − BR classification: ≥0 full (100%), −1…−15 partial (50%), −16…−30 deflect (15%), below −30 ricochet (0%). These percentages precede any plate effects resolved by the GM.
 
 
-Dice & Checks opens to a grid of roll apps. Open a tile to use its form and the shared roll history, then use **Back to Apps** to switch tools. Forms and history scroll inside the fixed viewport PDA. On mobile the active app appears above history.
+Applications opens to a grid of roll apps. Open a tile to use its form and the shared roll history, then use **Back to Apps** to switch tools. Forms and history scroll inside the fixed viewport PDA. On mobile the active app appears above history.
 
 Artifact hunting and randomized encounters use explicit web field rules (shown on each form), not imported bot tables. An artifact sweep rolls d20 + detector modifier: meet the selected tier DC (10/15/20, or custom) to detect; meet DC + 5 for safe extraction. Detection without that margin leaves extraction unsafe. An encounter check rolls d20 + threat modifier against the location DC (sheltered 18, open Zone 14, hostile 10): below DC is quiet, meeting DC finds a nearby contact, DC + 5 brings hostile contact. Positive threat modifiers increase danger; vigilance/concealment bonuses are entered as negative modifiers.
 

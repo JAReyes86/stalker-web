@@ -13,21 +13,105 @@
       "id": "barkeep",
       "category": "Characters",
       "title": "Barkeep",
-      "subtitle": "100 Rads Bar // Rostok",
-      "image": "assets/encyclopedia/rostok.svg",
-      "summary": "Owner of the 100 Rads Bar and one of the most reliable information brokers in the central Zone.",
+      "image": "assets/encyclopedia/images/character/BarKeep_HoC.webp",
       "body": [
-        "Runs the main neutral hub at Rostok under Duty protection.",
-        "Offers high-risk contracts deeper north and trades rare supplies for hard-to-find artifacts."
+        "“Neither a saint, nor a scoundrel. The Barkeep knows his worth and is respected by all stalkers. Rumor has it he is hiding in the Zone from some dark events in his past. After his encounter with an anomaly, he started limping slightly and decided to change jobs. He set up a bar for the Duty faction, and the place gradually turned into the meeting point for all the Zone's veterans. The Barkeep has numerous connections both in the Zone and in the outside world.",
+        "A very successful trader and proprietor of the 100 Rads bar in Rostok, Barkeep enjoys respect and influence in the Zone. During the events of Shadow of Chernobyl, he cooperates with Sidorovich in a mutual bid to open the roads heading towards the center of the Zone. From his jobs, Barkeep appears to have the same or almost the same reputation as that of Sidorovich as he has artifact and business dealings with outside clients, including the Military. According to him, he used to own a restaurant back in Ukraine where he was constantly harassed by the mob for protection rackets in 1994. He has a personal vendetta against the same mob who previously extorted him, since they now have an operation in the Zone of selling artifacts to the outside world, and gives a mission to wipe them out.”"
       ],
-      "tags": [
-        "Rostok",
-        "Trader",
-        "Neutral"
+      "tags": []
+    },
+    {
+      "id": "character-sidorovich",
+      "category": "Characters",
+      "title": "Sidorovich",
+      "image": "assets/encyclopedia/images/character/Sidorovich_Stalker2.webp",
+      "body": [
+        "“Sidorovich is a trader established in the outskirts of the Rookie Village in the Cordon. He is known throughout the Zone and the underground market for being the only reliable connection to the zone of alienation from the outside world. He achieves this with the help of the commanders of the nearby checkpoint. There is a common saying amongst stalkers that if Sidorovich can't complete one's shopping list, no one in the Zone can.",
+        "Sidorovich was one of the first people to enter the Zone. At that time, detectors did not exist and the life expectancy for the average stalker was significantly lower, prompting him to never wander to the Garbage and stay behind to conduct business, saying that he's not the fighting type and won't survive long outside, and also that he's too old to wander around the Zone.",
+        "Over the years, Sidorovich established a reputation as a reliable trader and one of the main pillars of the Zone's black market, and began establishing connections with the military,[quote. 7] which enabled him to establish a fragile peace between the military and the free stalkers. He expresses concerns for the stalkers' behavior and hostility towards the military, as it threatens the stability of his business.",
+        "Sidorovich is very mercantile, and primarily views the Zone as a business opportunity, to the point he views the center of the Zone as an opportunity to make even more money rather than being interested by the mysticism of the area as most stalkers are. He also describes himself as essential for the Zone's black market, in addition to being a peacemaker.",
+        "He has a large number of clients both inside and outside the Zone, such as jewellers, the defense industry, the fur industry and clinics. He also employs a large number of stalkers, such as couriers and diggers, or simply regular stalkers to find items and fulfill his orders. Stalkers regularly trade with him for various goods such as artifacts. He also helps set up tourist expeditions into the Zone, by hiring stalkers to ensure the safety of the areas.”"
       ],
-      "references": {
-        "Duty": "entry:duty"
-      }
+      "tags": []
+    },
+    {
+      "id": "character-beard",
+      "category": "Characters",
+      "title": "Beard",
+      "image": "assets/encyclopedia/images/character/Hoc_beard.webp",
+      "body": [
+        "“He is the bartender on the Skadovsk and also runs an artifact trading business with clients outside the Zone. He was one of the first stalkers to arrive at Zaton, eventually establishing a camp and bar in the Skadovsk with the help of Grouse, among others.",
+        "He has been involved in a conflict with the local Bandits leader, Sultan, who has been attempting to take over the Skadovsk and Beard's business for some time. In spite of this, Beard also welcomes Bandits aboard the ship, stating that not all of them are bad people. He also does not get along with Owl, partly because of the latter having relations with Sultan's bandits, but also because of Beard's monopoly on the artifact trade in Zaton.”"
+      ],
+      "tags": []
+    },
+    {
+      "id": "character-owl",
+      "category": "Characters",
+      "title": "Owl",
+      "image": "assets/encyclopedia/images/character/Owl_HoC.webp",
+      "body": [
+        "“Owl can be found at the upper level of the Skadovsk. He has the largest selection of goods out of any trader on the ship, as he sells a variety of armors, weapons, and ammunition. Initially, he does not deal with medical supplies but starts buying and selling them after completion of the mission Missing Stalkers. His wares and discounts depend on the player's stand in the Bandits/Loners faction war in Zaton.”"
+      ],
+      "tags": []
+    },
+    {
+      "id": "character-sultan",
+      "category": "Characters",
+      "title": "Sultan",
+      "image": "assets/encyclopedia/images/character/Hoc_sultan.webp",
+      "body": [
+        "“According to himself, Sultan has been through a lot of trouble. When he was in high school, Tolyan, his closest friend, became addicted to narcotics, quickly going from cannabis to heroin and, finally, cocaine. Apparently, he eventually overdosed, due to taking drugs of a very low quality. Sultan decided to avenge him, by tracking down and killing his dealers. He was soon caught by the police and imprisoned. While incarcerated, he took part in the more violent prison gang wars where he was, apparently, stabbed in his stomach with a shiv.",
+        "After being released, he tried starting a \"business\", but was soon rearrested. After being freed, he decided to \"leave all that shit behind\" and set his sights on the Zone. There, he joined the Bandits, rising through the ranks rapidly, eventually becoming the kingpin.",
+        "In general, Sultan's Bandits are less chaotic and aggressive, and are even open to negotiations. Sultan espouses his ideal of the Bandits being more than petty thieves and murderers, instead viewing them as enforcers for his peculiar brand of order. In his own words, the Bandits' main job is to watch over stalkers, especially those who severely underestimate the Zone's dangers.",
+        "And since his arrival in Zaton, Sultan and his Bandits had been trying to take over the Skadovsk from Beard and his stalkers, using tactics ranging from shady dealings to outright violence.”"
+      ],
+      "tags": []
+    },
+    {
+      "id": "character-voronin",
+      "category": "Characters",
+      "title": "Voronin",
+      "image": "assets/encyclopedia/images/character/CoH_Voronin.webp",
+      "body": [
+        "“One of the Duty founders and their leading idea-monger. Responsible for the faction's sacred code. He recruited almost all of Duty key members. He is a strict and intolerant man with little time to waste, acting agitated and with little patience whenever interacting with the player.",
+        "Voronin came into power after General Krylov. After becoming the leader of Duty, Voronin made a cease-fire pact with the Freedom faction, essentially an agreement to avoid open conflict. While some rogue elements of Duty disobey these orders, he takes no action against them. He most likely made the pact as Duty cannot hold both their territories and the Barrier at the same time. That being the case, the two factions struck a deal to preserve themselves.”"
+      ],
+      "tags": []
+    },
+    {
+      "id": "character-wolf",
+      "category": "Characters",
+      "title": "Wolf",
+      "image": "assets/encyclopedia/images/character/Wolf_HoC.webp",
+      "body": [
+        "“Head of the rookie camp. An old stalker planning to bail out.",
+        "Wolf takes care of rookie stalkers at the rookie village in the Cordon. He plans to get out of the Zone one day, but never makes it out since there is always something holding him back, such as an emission or a military raid. He has several right hand men, including Petruha. He also has a brother named Hound, who is also a stalker.",
+        "He seems to despise mercenaries.”"
+      ],
+      "tags": []
+    },
+    {
+      "id": "sakharov",
+      "category": "Characters",
+      "title": "Professor Sakharov",
+      "image": "",
+      "body": [
+        "“Veteran researcher of the Zone. Participated in the first expeditions in 2007.",
+        "Sakharov was giving lectures on genetics at an unspecified university before he eventually moved to the Zone, becoming the head of a scientific expedition established in the remains of Lake Yantar. He employs a number of stalkers for a variety of jobs, such as protection and field research, though he is also known to work with Duty and the military.”"
+      ],
+      "tags": []
+    },
+    {
+      "id": "character-professor-hermann",
+      "category": "Characters",
+      "title": "Professor Hermann",
+      "image": "assets/encyclopedia/images/character/Prof_hermann_hoc.webp",
+      "body": [
+        "“Professor Hermann is a scientist working for the Ukrainian Ministry of Education and leader of the recent expedition of the Ecologists to the northern parts of the zone. He used to visit Sakharov's bunker in Yantar but eventually insisted to the head members of the Ministry of Education that a second research bunker must be available at all times, especially considering the recent predicament of the Brain Scorcher being disabled. After successfully persuading the Ministry of Education after a long argument with the head members, his bunker was dropped into the zone's northern area without military protection, owing this to Operation Fairway. This forced him to hire stalkers for field work and mercenaries for protection.",
+        "As the more cynical side of the scientific operation, he goes strictly by the book, but can be a cowardly man at times, especially when confronted with force. He sheepishly allows Black and his men to 'protect' the laboratory, and routinely refuses to send Topol and his men out without appropriate protection. Since Black refuses to lend his own men, until the player happens upon the Lab their work is at a standstill and no major breakthrough has been made.”"
+      ],
+      "tags": []
     },
     {
       "id": "rp-combat-basics",
@@ -246,25 +330,6 @@
       "references": {
         "Second Emission": "entry:emission",
         "Freedom": "entry:freedom"
-      }
-    },
-    {
-      "id": "sakharov",
-      "category": "Characters",
-      "title": "Prof. Sakharov",
-      "subtitle": "Mobile laboratory // Yantar",
-      "summary": "A leading scientist studying the Zone from the relative safety of the Yantar bunker.",
-      "body": [
-        "Sakharov coordinates research into anomalies, radiation, and the Zone’s stranger effects. Stalkers often serve as his eyes and hands in the field.",
-        "His work offers a reason to recover samples and measurements, but even a well-equipped expedition must contend with the hazards outside the bunker."
-      ],
-      "tags": [
-        "Yantar",
-        "Ecologists",
-        "Scientist"
-      ],
-      "references": {
-        "radiation": "entry:radiation"
       }
     },
     {

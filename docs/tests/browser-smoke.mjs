@@ -70,7 +70,7 @@ const chrome=spawn(process.env.CHROME_PATH||'C:/Program Files/Google/Chrome/Appl
   '--remote-debugging-port=0',`--user-data-dir=${profile}`,'about:blank'
 ],{windowsHide:true,stdio:['ignore','ignore','pipe']});
 let ws;
-const deadline=setTimeout(()=>{chrome.kill();server.close();console.error('Browser check timed out');process.exit(1);},45000);
+const deadline=setTimeout(()=>{chrome.kill();server.close();console.error('Browser check timed out');process.exit(1);},90000);
 try{
   const endpoint=await new Promise((resolve,reject)=>{
     let log='';chrome.stderr.on('data',chunk=>{log+=chunk;const m=log.match(/DevTools listening on (ws:\/\/[^\s]+)/);if(m)resolve(m[1]);});chrome.on('error',reject);
@@ -536,6 +536,34 @@ try{
       assert.equal(panes.outer, false);
       if (width === 360) assert.ok(panes.regions[0].top < panes.regions[1].top && panes.regions[1].top < panes.regions[2].top);
       else assert.ok(panes.regions[0].left < panes.regions[1].left && panes.regions[1].left < panes.regions[2].left);
+    }
+    await call('Emulation.setDeviceMetricsOverride', {width:1240, height:820, deviceScaleFactor:1, mobile:false});
+
+    for (const [width, height] of [[1240, 820], [360, 640]]) {
+      await call('Emulation.setDeviceMetricsOverride', {width, height, deviceScaleFactor:1, mobile:false});
+      const characters = await evaluate(`(async () => {
+        const category = document.getElementById('encyclopedia-category');
+        category.value = 'Characters'; category.dispatchEvent(new Event('change'));
+        const detail = document.getElementById('encyclopedia-detail');
+        const buttons = [...document.querySelectorAll('.encyclopedia-entry')];
+        const failures = [];
+        for (const button of buttons) {
+          button.click();
+          const img = detail.querySelector('img'), frame = detail.querySelector('figure');
+          const before = frame?.getBoundingClientRect().height;
+          if (img && !img.complete) await new Promise(resolve => { img.onload = resolve; img.onerror = resolve; });
+          if ((button.textContent !== 'Professor Sakharov' && !img?.naturalWidth) ||
+              (button.textContent === 'Professor Sakharov' && img) ||
+              (frame && before !== frame.getBoundingClientRect().height) ||
+              !detail.querySelector('.encyclopedia-paragraph') || button.querySelector('small')) failures.push(button.textContent);
+        }
+        return {names:buttons.map(button => button.textContent), failures,
+          outer:document.documentElement.scrollHeight > innerHeight || document.documentElement.scrollWidth > innerWidth,
+          label:document.getElementById('tab-dice').textContent.trim(), heading:document.querySelector('#dice h1').textContent};
+      })()`);
+      assert.deepEqual(characters.names, encyclopedia.entries.filter(entry => entry.category === 'Characters').map(entry => entry.title));
+      assert.equal(characters.names.length, 9); assert.deepEqual(characters.failures, []);
+      assert.equal(characters.outer, false); assert.equal(characters.label, '02 Applications'); assert.equal(characters.heading, 'Applications');
     }
     await call('Emulation.setDeviceMetricsOverride', {width:1240, height:820, deviceScaleFactor:1, mobile:false});
 
@@ -1074,7 +1102,7 @@ try{
     for (const value of ['Mama’s Beads', 'Healing speed', 'Radiation emitted', 'Thermal']) assert.ok(guide.details.includes(value));
     assert.deepEqual(errors,[]);
     assert.deepEqual(missing,[]);
-    console.log(`${url}: Dice & Checks launcher, AHS field tints and recovery dialog, Echo Detector, loot categories and species, Item Viewer and artifact guide, Encyclopedia (${factions.length} faction patches), desktop and mobile shell, zero console errors or local 404s`);
+    console.log(`${url}: Applications launcher, AHS field tints and recovery dialog, Echo Detector, loot categories and species, Item Viewer and artifact guide, Encyclopedia (${factions.length} faction patches), desktop and mobile shell, zero console errors or local 404s`);
   }
   invalidLoot=true;
   await call('Page.navigate',{url:`http://127.0.0.1:${server.address().port}/`});
