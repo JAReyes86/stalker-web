@@ -24,6 +24,7 @@ presets.push(
   {id:'test-direct-list',name:'Direct audio list',freq:'105',tag:'TEST',url:brokenStream,tracks:[streams[0].url]}
 );
 const tables=JSON.parse(await readFile(join(root,'data/loot_tables.json'),'utf8'));
+const artifacts=JSON.parse(await readFile(join(root,'data/artifacts.json'),'utf8'));
 const iconMap=JSON.parse(await readFile(join(root,'data/item_icons.json'),'utf8'));
 const unassigned=Object.entries(tables.items).flatMap(([category,items])=>items.map(({id})=>({category,id})))
   .find(({id})=>!Object.hasOwn(iconMap,id));
@@ -59,7 +60,7 @@ const server=createServer(async(req,res)=>{
     const path=resolve(root,'.'+(name==='/'?'/index.html':name));
     if(relative(root,path).startsWith('..'))throw new Error('Outside web root');
     const body=await readFile(path);
-    res.setHeader('Content-Type',({'.js':'text/javascript','.json':'application/json','.html':'text/html','.css':'text/css','.png':'image/png','.webp':'image/webp','.svg':'image/svg+xml','.gif':'image/gif','.ogg':'audio/ogg'})[extname(path)]||'application/octet-stream');res.end(body);
+    res.setHeader('Content-Type',({'.js':'text/javascript','.json':'application/json','.html':'text/html','.css':'text/css','.png':'image/png','.jpg':'image/jpeg','.webp':'image/webp','.svg':'image/svg+xml','.gif':'image/gif','.ogg':'audio/ogg'})[extname(path)]||'application/octet-stream');res.end(body);
   }catch{res.statusCode=404;res.end();}
 });
 await new Promise(r=>server.listen(0,'127.0.0.1',r));
@@ -77,13 +78,16 @@ try{
   const pages=await (await fetch(`http://127.0.0.1:${new URL(endpoint).port}/json/list`)).json();
   ws=new WebSocket(pages.find(p=>p.type==='page').webSocketDebuggerUrl);
   await new Promise((resolve,reject)=>{ws.addEventListener('open',resolve,{once:true});ws.addEventListener('error',reject,{once:true});});
-  let id=0;const pending=new Map(),errors=[];
+  let id=0;const pending=new Map(),errors=[],missing=[];
+  const origin=`http://127.0.0.1:${server.address().port}`;
   ws.addEventListener('message',e=>{
     const m=JSON.parse(e.data);
     if(m.id){const p=pending.get(m.id);pending.delete(m.id);m.error?p.reject(m.error):p.resolve(m.result);}
     else if(m.method==='Runtime.exceptionThrown')errors.push(m.params.exceptionDetails);
     else if(m.method==='Log.entryAdded'&&m.params.entry.level==='error')errors.push(m.params.entry.text);
     else if(m.method==='Runtime.consoleAPICalled'&&m.params.type==='error')errors.push(m.params.args);
+    else if(m.method==='Network.responseReceived'&&m.params.response.status===404&&
+      m.params.response.url.startsWith(origin+'/'))missing.push(m.params.response.url);
   });
   const call=(method,params={})=>new Promise((resolve,reject)=>{const n=++id;pending.set(n,{resolve,reject});ws.send(JSON.stringify({id:n,method,params}));});
   const evaluate=async(expression,userGesture=false)=>{const r=await call('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true,userGesture});assert.ok(!r.exceptionDetails,JSON.stringify(r.exceptionDetails));return r.result.value;};
@@ -95,7 +99,7 @@ try{
     const status=await evaluate("document.querySelector('#radio-status')?.textContent");
     assert.fail(`Condition timed out (radio status ${status}): ${expression}`);
   };
-  await call('Runtime.enable');await call('Log.enable');await call('Page.enable');
+  await call('Runtime.enable');await call('Log.enable');await call('Page.enable');await call('Network.enable');
   await call('Emulation.setFocusEmulationEnabled',{enabled:true});
   for(const url of [`http://127.0.0.1:${server.address().port}/`,pathToFileURL(join(root,'index.html')).href]){
     await call('Page.navigate',{url});
@@ -149,7 +153,7 @@ try{
             const scrollReset = formScroll.scrollTop === 0;
             const labelsRolled = [], echo = [];
             const isEcho = modules[index].id === 'system-artifact';
-            const echoLayout = isEcho && measure(['#echo-detector', '#echo-detector button']);
+            const echoLayout = isEcho && measure(['#artifact-readout', '#artifact-readout button']);
             for (const [rollIndex, selector] of submitters[index].entries()) {
               const random = Math.random;
               if (isEcho) Math.random = () => [0, 0.7, 0.99][rollIndex];
@@ -158,12 +162,12 @@ try{
               } finally { Math.random = random; }
               labelsRolled.push(get('roll-latest').firstElementChild?.textContent);
               if (isEcho) {
-                const detector = get('echo-detector');
-                const lit = [...detector.querySelectorAll('.echo-bars span')].filter(bar =>
+                const detector = get('artifact-readout');
+                const lit = [...detector.querySelectorAll('.artifact-meter span')].filter(bar =>
                   getComputedStyle(bar).boxShadow !== 'none').length;
                 echo.push({
-                  signal: detector.dataset.signal, lit, summary: get('echo-result').textContent,
-                  layoutStable: measure(['#echo-detector', '#echo-detector button']) === echoLayout &&
+                  signal: detector.dataset.signal, lit, summary: get('artifact-result').textContent,
+                  layoutStable: measure(['#artifact-readout', '#artifact-readout button']) === echoLayout &&
                     shell() === layout && outerLocked()
                 });
               }
@@ -193,7 +197,7 @@ try{
       ]);
       assert.deepEqual(launcher.results.map(app => app.labelsRolled), [
         ['2d6', '2d6', 'Skill check vs. DC 15'], ['Partial penetration / spalling'],
-        ['Artifact sweep', 'Artifact sweep', 'Artifact sweep'], ['Zone encounter']
+        ['Artefact sweep · Echo', 'Artefact sweep · Echo', 'Artefact sweep · Echo'], ['Zone encounter']
       ]);
       const echo = launcher.results[2].echo;
       assert.deepEqual(echo.map(({signal, lit, layoutStable}) => [signal, lit, layoutStable]), [
@@ -201,14 +205,14 @@ try{
       ]);
       assert.equal(echo[0].summary, 'Nothing detected');
       assert.equal(echo[1].summary, 'Extraction unsafe');
-      assert.equal(echo[2].summary, url.startsWith('file:') ? 'Recovered Copper Bloom' : 'Recovered Catalog Artefact');
+      assert.equal(echo[2].summary, `Recovered ${artifacts.at(-1).name}`);
       for (const app of launcher.results) {
         assert.ok(app.opened && app.stable && app.returned && app.scrollReset && app.backVisible,
           `Launcher geometry and navigation at ${width}×${height}: ${JSON.stringify(app)}`);
         assert.equal(app.moduleLayout, launcher.results[0].moduleLayout);
         assert.equal(app.history, app.labelsRolled.length);
         if (!url.startsWith('file:')) {
-          assert.deepEqual(app.sounds, ['click', ...app.labelsRolled.filter(label => label !== 'Artifact sweep').map(() => 'generate'), 'click']);
+          assert.deepEqual(app.sounds, ['click', ...app.labelsRolled.filter(label => !label.startsWith('Artefact sweep')).map(() => 'generate'), 'click']);
         }
       }
       if (height <= 640) assert.ok(launcher.results[0].internalScroll);
@@ -223,7 +227,7 @@ try{
         const sweep = () => get('system-artifact').querySelector('button[type=submit]').click();
         window.echoProbe = {ticks: [], stopped: 0, sweep, restore() {
           Object.assign(prototype, {start, stop});
-          get('echo-sound').checked = false;
+          get('artifact-sound').checked = false;
           get('artifact-mod').value = 0;
           delete window.echoProbe;
         }};
@@ -240,7 +244,7 @@ try{
         };
         get('tab-dice').click();
         document.querySelector('[data-roll-app="system-artifact"]').click();
-        get('echo-sound').checked = true;
+        get('artifact-sound').checked = true;
         get('artifact-mod').value = 30;
         sweep();
       })()`, true);
@@ -250,13 +254,13 @@ try{
         await waitFor('echoProbe.ticks.length === 10');
         const stoppedOnReroll = await evaluate('echoProbe.stopped');
         const muted = await evaluate(`(() => {
-          document.getElementById('echo-sound').click();
+          document.getElementById('artifact-sound').click();
           echoProbe.sweep();
           return echoProbe.stopped;
         })()`, true);
         assert.ok(stoppedOnReroll > 0 && muted > stoppedOnReroll);
         assert.equal(await evaluate('echoProbe.ticks.length'), 10);
-        await evaluate(`document.getElementById('echo-sound').click(); echoProbe.sweep();`, true);
+        await evaluate(`document.getElementById('artifact-sound').click(); echoProbe.sweep();`, true);
         await waitFor('echoProbe.ticks.length === 15');
         const result = await evaluate(`(() => {
           const {ticks} = echoProbe;
@@ -694,7 +698,8 @@ try{
       assert.equal(new Set(layout.tabRows).size,1);
       assert.equal(layout.height,layout.before);
       assert.ok(layout.scrolling);
-      const items=url.startsWith('file:') ? tables.items : viewerTables.items;
+      const items=structuredClone(url.startsWith('file:') ? tables.items : viewerTables.items);
+      items.artifacts=[...artifacts,...(items.artifacts || [])];
       assert.equal(layout.groups,Object.keys(items).length);
       assert.equal(layout.cards,Object.values(items).flat().length);
       assert.equal(layout.active,'tab-items');
@@ -746,8 +751,32 @@ try{
     if(url.startsWith('http:')){
       for(const text of ['Test description','0','Condition: Used','Portable','Damaged'])assert.ok(item.details.some(value=>value.includes(text)));
     }
+    const guide = await evaluate(`(async () => {
+      const category = document.getElementById('item-category');
+      const search = document.getElementById('item-search');
+      category.value = 'artifacts';
+      search.value = 'thermal';
+      search.dispatchEvent(new Event('input'));
+      const thermalCount = document.querySelectorAll('#item-list .item-card').length;
+      search.value = 'XT-T6-H3';
+      search.dispatchEvent(new Event('input'));
+      document.querySelector('#item-list .item-card').click();
+      const dialog = document.getElementById('item-dialog');
+      const images = [...dialog.querySelectorAll('img')];
+      await Promise.all(images.map(image => image.decode()));
+      const details = dialog.textContent;
+      document.getElementById('item-dialog-close').click();
+      const paths = ${JSON.stringify([...new Set(artifacts.flatMap(({icon, alternate_icons = []}) => [icon, ...alternate_icons]))])};
+      await Promise.all(paths.map(path => { const image = new Image(); image.src = path; return image.decode(); }));
+      return {thermalCount, details, images:images.length, checked:paths.length};
+    })()`);
+    assert.equal(guide.thermalCount, artifacts.filter(item=>item.anomaly_type==='Thermal').length);
+    assert.equal(guide.images, 2);
+    assert.equal(guide.checked, 63);
+    for (const value of ['Mama’s Beads', 'Healing speed', 'Radiation emitted', 'Thermal']) assert.ok(guide.details.includes(value));
     assert.deepEqual(errors,[]);
-    console.log(`${url}: Dice & Checks launcher and Echo Detector, loot categories and species, Item viewer, Encyclopedia (${factions.length} faction patches), desktop and mobile shell, zero console errors`);
+    assert.deepEqual(missing,[]);
+    console.log(`${url}: Dice & Checks launcher and Echo Detector, loot categories and species, Item Viewer and artifact guide, Encyclopedia (${factions.length} faction patches), desktop and mobile shell, zero console errors or local 404s`);
   }
   invalidLoot=true;
   await call('Page.navigate',{url:`http://127.0.0.1:${server.address().port}/`});

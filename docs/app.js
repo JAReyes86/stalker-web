@@ -1,6 +1,6 @@
 import {validCategoryLoot, mutantSpecies, generateCategoryLoot, formatLootReport, rarityLabel, categoryLabel, kg, lootItemNotes} from './loot.js';
-import {bundledLoot, bundledItemIcons, bundledJobs, bundledPortraits} from './loot-fallback.js';
-import {initItemViewer, validItemIcons} from './item-viewer.js';
+import {bundledLoot, bundledItemIcons, bundledArtifacts, bundledJobs, bundledPortraits} from './loot-fallback.js';
+import {initItemViewer, validItemIcons, validArtifacts} from './item-viewer.js';
 import {initPdaFeedback} from './pda-feedback.js';
 import {initEncyclopedia} from './encyclopedia.js';
 import {initPdaRadio} from './pda-radio.js';
@@ -105,12 +105,13 @@ async function loadLoot(){
 }
 // A manifest gives hosts without directory listings an explicit, reliable data location.
 async function loadData(){
-  if(location.protocol==='file:')return {names:{data:sampleNames,sample:true},loot:{data:bundledLoot,sample:true},catalog:{data:{},sample:true},icons:{data:bundledItemIcons},jobs:{data:bundledJobs},portraits:{data:bundledPortraits}};
+  if(location.protocol==='file:')return {names:{data:sampleNames,sample:true},loot:{data:bundledLoot,sample:true},catalog:{data:{},sample:true},icons:{data:bundledItemIcons},artifacts:{data:bundledArtifacts},jobs:{data:bundledJobs},portraits:{data:bundledPortraits}};
   let manifest=null;try{const r=await fetch('./data-manifest.json',{cache:'no-store'});if(r.ok)manifest=await r.json();}catch{}
   async function get(file,fallback,validate){if(manifest?.files?.includes(file)){try{const r=await fetch(new URL(`data/${file}`,location.href),{cache:'no-store'});const d=await r.json();if(r.ok&&validate(d))return {data:d,sample:false};}catch{}return {data:fallback,sample:true};}return {data:fallback,sample:true};}
-  const [names,loot,catalog,icons,jobs,portraits]=await Promise.all([
+  const [names,loot,catalog,icons,artifacts,jobs,portraits]=await Promise.all([
     get('npc_names.json',sampleNames,validNames),loadLoot(),get('items.json',{},validCatalog),
     manifest?.files?.includes('item_icons.json') ? get('item_icons.json',bundledItemIcons,validItemIcons) : {data:bundledItemIcons},
+    get('artifacts.json',bundledArtifacts,validArtifacts),
     get('stalker_jobs.json',bundledJobs,groups=>Array.isArray(groups)&&groups.length===bundledJobs.length&&
       groups.every((group,index)=>group?.category===bundledJobs[index].category&&Array.isArray(group.jobs)&&
         group.jobs.length>0&&group.jobs.every(job=>safeString(job?.title,150)&&safeString(job.description)))),
@@ -119,10 +120,10 @@ async function loadData(){
         kits.every(kit=>safeString(kit?.id,150)&&safeString(kit.label,150)&&
           /^assets\/portraits\/3d\/[a-z0-9_-]+\.png$/.test(kit.image))))
   ]);
-  return {names,loot,catalog,icons,jobs,portraits};
+  return {names,loot,catalog,icons,artifacts,jobs,portraits};
 }
 const data=await loadData();
-const itemViewer = initItemViewer(data.loot.data.items, data.icons.data, pdaFeedback);
+const itemViewer = initItemViewer(data.loot.data.items, data.icons.data, pdaFeedback, data.artifacts.data);
 initEncyclopedia(pdaFeedback, itemViewer, id => {
   const tab = $('tab-items');
   activate(tab, false);
@@ -216,7 +217,8 @@ $('artifact-tier').addEventListener('change',()=>{
   $('artifact-dc').readOnly=!custom;
   if(!custom)$('artifact-dc').value=$('artifact-tier').value;
 });
-const artifactPool = itemViewer.artifacts.length ? itemViewer.artifacts : [
+const artifactPool = data.artifacts.data.length ? data.artifacts.data : itemViewer.artifacts;
+const fallbackArtifacts = [
   {name: 'Glass Bead'}, {name: 'Cinder Knot'}, {name: 'Copper Bloom'}
 ];
 const artifactDetector = $('artifact-detector');
@@ -269,11 +271,11 @@ $('system-artifact').addEventListener('submit', event => {
   const dc = Number($('artifact-dc').value);
   const result = artifactHunt(Number($('artifact-mod').value) + bonus, dc);
   const {signal} = result;
-  const recovered = signal === 'strong' ? pick(artifactPool).name : '';
+  const recovered = signal === 'strong' ? pick(artifactPool.length ? artifactPool : fallbackArtifacts).name : '';
   const [label, detail] = {
     none: ['No signal', 'Nothing detected'],
     unstable: ['Unstable signal', 'Extraction unsafe'],
-    strong: ['Strong signal', 'Artefact recovered']
+    strong: ['Strong signal', `Recovered ${recovered}`]
   }[signal];
   const margin = {
     none: `+${dc - result.total} to detect`,

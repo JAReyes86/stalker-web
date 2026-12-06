@@ -211,6 +211,7 @@
 .artifact-result strong, .artifact-result small { display: block; }
 .artifact-result strong { color: var(--detector-signal); }
 .artifact-result small { color: #c0cad1; line-height: 1.25; }
+.artifact-result :is(strong, #artifact-result) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 #artifact-margin { min-height: 1.25em; }
 #artifact-bonus { font-variant-numeric: tabular-nums; }
 .artifact-readout[data-signal="idle"], .artifact-readout[data-signal="none"] { --detector-signal: #bdc8ce; }
@@ -416,7 +417,8 @@ nav button:active { transform: none; }
 #changelog code { color: #e0c28a; }
 #changelog-status { margin: 0; }
 #item-dialog-content { padding: 18px; overflow-wrap: anywhere; }
-.item-dialog-visual { width: 100px; margin-bottom: 15px; }
+.item-dialog-visuals { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 15px; }
+.item-dialog-visual { width: 100px; }
 #item-dialog .item-details { gap: 10px 14px; font-size: 12px; }
 
 /* Startup stays entirely within the clipped PDA display. */

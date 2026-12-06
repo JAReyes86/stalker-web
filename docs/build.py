@@ -22,7 +22,7 @@ files = []
 # Remove obsolete feed data from an earlier package.
 (OUT / "data" / "pda_chatter.json").unlink(missing_ok=True)
 # Explicit allowlist: never publish SQLite files, bot state, or arbitrary data/ files.
-for name in ("loot_tables.json", "items.json", "npc_names.json", "item_icons.json", "radio_stations.json",
+for name in ("loot_tables.json", "items.json", "npc_names.json", "item_icons.json", "artifacts.json", "radio_stations.json",
              "encyclopedia.json", "stalker_jobs.json", "stalker_portraits.json"):
     source = WEB / "data" / name
     destination = OUT / "data" / name
@@ -44,6 +44,20 @@ if "item_icons.json" in files:
         if not source.is_relative_to(asset_directory):
             raise ValueError(f"Item icon is outside {asset_directory.relative_to(WEB)}: {value!r}")
         destination = OUT / path
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(source, destination)
+# Copy the artwork indexed by the artifact guide.
+artifacts = json.loads((WEB / "data/artifacts.json").read_text(encoding="utf-8"))
+for entry in artifacts:
+    paths = [entry["icon"]] if entry.get("icon") else []
+    paths.extend(entry.get("alternate_icons", []))
+    for value in paths:
+        if not re.fullmatch(r"assets/icons/artifacts/[a-z0-9-]+\.(png|jpe?g|webp)", value):
+            raise ValueError(f"Invalid artifact icon path: {value!r}")
+        source = (WEB / value).resolve()
+        if not source.is_relative_to(WEB / "assets/icons/artifacts"):
+            raise ValueError(f"Artifact icon is outside assets/icons/artifacts: {value!r}")
+        destination = OUT / value
         destination.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(source, destination)
 # Copy only indexed portraits into the packaged site.

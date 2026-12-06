@@ -9,6 +9,21 @@ export function validItemIcons(mapping) {
       !path.split('/').some(part => part === '..' || part === '.'));
 }
 
+const isArtifactIcon = path => typeof path === 'string' &&
+  /^assets\/icons\/artifacts\/[a-z0-9-]+\.(png|jpe?g|webp)$/.test(path);
+
+export function validArtifacts(entries) {
+  return Array.isArray(entries) && entries.every(item =>
+    typeof item?.id === 'string' && item.id.trim() &&
+    typeof item.name === 'string' && item.name.trim() &&
+    typeof item.description === 'string' &&
+    (item.rarity == null || typeof item.rarity === 'string') &&
+    (item.icon == null || isArtifactIcon(item.icon)) &&
+    (item.alternate_icons == null ||
+      (Array.isArray(item.alternate_icons) && item.alternate_icons.every(isArtifactIcon)))) &&
+    new Set(entries.map(item => item.id)).size === entries.length;
+}
+
 function itemElement(tag, className, text) {
   const element = document.createElement(tag);
   if (className) element.className = className;
@@ -28,24 +43,27 @@ function itemValue(value) {
   return String(value).trim();
 }
 
-function itemCard(item, category, icon, open) {
-  const card = itemElement('button', 'item-card');
-  card.type = 'button';
-  card.dataset.itemId = item.id;
-  card.addEventListener('click', () => open(item, category, icon));
-  const visual = itemElement('div', 'item-visual');
+function itemVisual(category, icon, inDialog = false) {
+  const visual = itemElement('div', inDialog ? 'item-visual item-dialog-visual' : 'item-visual');
   const placeholder = itemElement('span', 'item-placeholder', categoryLabel(category));
   visual.append(placeholder);
   if (icon) {
     const image = itemElement('img');
     image.alt = '';
-    image.loading = 'lazy';
+    if (!inDialog) image.loading = 'lazy';
     image.addEventListener('load', () => { image.classList.add('loaded'); placeholder.hidden = true; }, {once:true});
     image.addEventListener('error', () => { image.remove(); placeholder.hidden = false; }, {once:true});
     visual.append(image);
     image.src = icon;
   }
+  return visual;
+}
 
+function itemCard(item, category, icon, open) {
+  const card = itemElement('button', 'item-card');
+  card.type = 'button';
+  card.dataset.itemId = item.id;
+  card.addEventListener('click', () => open(item, category, icon));
   const info = itemElement('div', 'item-info');
   const badges = itemElement('div', 'item-badges');
   badges.append(itemElement('span', 'category-badge', categoryLabel(category)));
@@ -54,16 +72,17 @@ function itemCard(item, category, icon, open) {
     rarity.dataset.rarity = item.rarity;
     badges.append(rarity);
   }
+  if (item.anomaly_type) badges.append(itemElement('span', 'category-badge', item.anomaly_type));
   info.append(itemElement('h3', '', item.name), itemElement('small', 'item-id', item.id), badges);
 
   const summary = item.summary || item.note || item.description?.split(/[.!?]/)[0] || item.tag || categoryLabel(category);
   info.append(itemElement('p', 'item-summary', summary));
   if (Number.isFinite(item.weight_kg)) info.append(itemElement('small', '', kg(item.weight_kg)));
-  card.append(visual, info);
+  card.append(itemVisual(category, icon), info);
   return card;
 }
 
-export function initItemViewer(items, icons, feedback) {
+export function initItemViewer(items, icons, feedback, artifacts = []) {
   const dialog = document.getElementById('item-dialog');
   const content = document.getElementById('item-dialog-content');
   const closeButton = document.getElementById('item-dialog-close');
@@ -75,30 +94,26 @@ export function initItemViewer(items, icons, feedback) {
   function open(item, category, icon) {
     opener = document.activeElement;
     document.getElementById('item-dialog-title').textContent = item.name;
-    const visual = itemElement('div', 'item-visual item-dialog-visual');
-    const placeholder = itemElement('span', 'item-placeholder', categoryLabel(category));
-    visual.append(placeholder);
-    if (icon) {
-      const image = itemElement('img');
-      image.alt = '';
-      image.addEventListener('load', () => { image.classList.add('loaded'); placeholder.hidden = true; });
-      image.addEventListener('error', () => { image.remove(); placeholder.hidden = false; });
-      visual.append(image);
-      image.src = icon;
+    const visuals = itemElement('div', 'item-dialog-visuals');
+    for (const path of [icon, ...(item.alternate_icons || [])]) {
+      visuals.append(itemVisual(category, path, true));
     }
     const details = itemElement('dl', 'item-details');
     const fields = [
       ['ID', item.id], ['Category', categoryLabel(category)], ['Rarity', item.rarity && rarityLabel(item.rarity)],
+      ['Anomaly type', item.anomaly_type], ['Tier', item.tier], ['Series', item.series],
       ['Weight', Number.isFinite(item.weight_kg) ? kg(item.weight_kg) : ''],
       ['Amount', item.amount && (item.amount.min === item.amount.max ? item.amount.min : `${item.amount.min}–${item.amount.max}`)],
       ['Tags', [item.tag, item.tags]], ['Notes', [item.note, item.notes]],
-      ...Object.entries(gmFields).map(([key, label]) => [label, item[key]])
+      ...Object.entries(gmFields).map(([key, label]) => [label,
+        isArtifactCategory(category) && key === 'stats' && Array.isArray(item.stats) ? item.stats.join('\n') : item[key]]),
+      ['Field applications', item.applications]
     ];
     for (const [label, value] of fields) {
       const text = itemValue(value);
       if (text) details.append(itemElement('dt', '', label), itemElement('dd', '', text));
     }
-    content.replaceChildren(visual, details);
+    content.replaceChildren(visuals, details);
     dialog.showModal();
     feedback('click');
   }
@@ -106,8 +121,13 @@ export function initItemViewer(items, icons, feedback) {
   for (const [key, entries] of Object.entries(items)) {
     for (const item of entries) groups.get(groups.has(item.viewer_category) ? item.viewer_category : key).push(item);
   }
+  if (artifacts.length) {
+    const key = [...groups.keys()].find(isArtifactCategory) || 'artifacts';
+    const importedIds = new Set(artifacts.map(item => item.id));
+    groups.set(key, [...artifacts, ...(groups.get(key) || []).filter(item => !importedIds.has(item.id))]);
+  }
   const itemIndex = new Map([...groups].flatMap(([key, entries]) => entries.map(item => [item.id, {item, key}])));
-  const iconFor = id => Object.hasOwn(icons, id) ? icons[id] : null;
+  const iconFor = item => item.icon || (Object.hasOwn(icons, item.id) ? icons[item.id] : null);
   const category = document.getElementById('item-category');
   const search = document.getElementById('item-search');
   const list = document.getElementById('item-list');
@@ -121,13 +141,14 @@ export function initItemViewer(items, icons, feedback) {
     let count = 0;
     for (const [key, entries] of groups) {
       if (category.value && key !== category.value) continue;
-      const matches = entries.filter(item => [item.name, item.id, item.summary]
+      const matches = entries.filter(item => [item.name, item.id, item.summary, item.anomaly_type,
+        item.rarity && rarityLabel(item.rarity), item.tier]
         .some(value => typeof value === 'string' && value.toLowerCase().includes(query)));
       if (!matches.length) continue;
       const group = itemElement('section', 'item-group');
       const grid = itemElement('div', 'item-grid');
       for (const item of matches) {
-        grid.append(itemCard(item, key, iconFor(item.id), open));
+        grid.append(itemCard(item, key, iconFor(item), open));
       }
       group.append(itemElement('h2', '', categoryLabel(key)), grid);
       fragment.append(group);
@@ -156,7 +177,7 @@ export function initItemViewer(items, icons, feedback) {
       const card = list.querySelector(`[data-item-id="${CSS.escape(id)}"]`);
       list.scrollTop += card.getBoundingClientRect().top - list.getBoundingClientRect().top;
       card.focus({preventScroll:true});
-      open(target.item, target.key, iconFor(id));
+      open(target.item, target.key, iconFor(target.item));
     }
   };
 }

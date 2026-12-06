@@ -1,0 +1,1023 @@
+[
+  {
+    "id": "XT-T1-F1",
+    "anomaly_type": "Thermal",
+    "series": "F1",
+    "tier": "Tier 1",
+    "name": "Fireball",
+    "description": "“Crystallizes in the anomaly Burner and its variant Circus, nice to keep one around to prevent burns of all kinds.”\n\n-Artifact Application for the Modern Battlefield and Kitchen, 2019 (2nd ed. 2024)\n\nThis precipitate forms as a lumpy sphere of reddish crystal between 4-8(12)cm in diameter. Its surface can appear to glow yellow- or white-hot due to a strange light refraction effect.",
+    "applications": "Good protection against thermal anomalies. This artifact is valued for its ability to maintain a temperature below 321.15 Kelvin (48.0 degrees Celsius) within an approximate radius of 1.13 meters, virtually regardless of its surroundings. Absorbed thermal energy in excess of these temperatures are re-radiated as gamma waves, so an appropriate container for the conditions is recommended.",
+    "stats": [
+      "7% Protection against thermal anomalies.",
+      "Radiation output: 1800 mSv"
+    ],
+    "notes": "Even though Fireball is a thermal artifact, it can be handled without fear of being burned, maintaining its surface temperature at a constant 3.14 C.",
+    "rarity": "uncommon",
+    "weight_kg": 0.5,
+    "cost": 8200,
+    "icon": "assets/icons/artifacts/fireball.png"
+  },
+  {
+    "id": "XT-T1-F2",
+    "anomaly_type": "Thermal",
+    "series": "F2",
+    "tier": "Tier 1",
+    "name": "Flame",
+    "description": "The Flame may be found in any thermal/heat anomaly fields. This artifact is extremely valuable, but emits radiation.",
+    "applications": "It provides better protection than a fireball against thermal anomalies, making it a favorite among artifact hunters and scientists throughout the area. However, it also emits higher levels of radiation. Caution is advised.",
+    "stats": [
+      "16% Protection against thermal anomalies",
+      "Radiation output: 6000 mSv"
+    ],
+    "rarity": "rare",
+    "weight_kg": 0.5,
+    "cost": 12400,
+    "icon": "assets/icons/artifacts/flame.png"
+  },
+  {
+    "id": "XT-T3-F3",
+    "anomaly_type": "Thermal",
+    "series": "F3",
+    "tier": "Tier 1",
+    "name": "Itcher",
+    "description": "From the exterior looks ball it consists of two layers, the first one the surface, is dense metamorphic rock with deep scars covering the entire body, the inside there is a small orange-yellow flame it turns red once it absorbs the sufficient amount of heat, it seems to absorb it.",
+    "stats": [
+      "25% Protection against thermal anomalies",
+      "Radiation output: 8000 mSv"
+    ],
+    "rarity": "very_rare",
+    "weight_kg": 0.5,
+    "cost": 18700,
+    "icon": "assets/icons/artifacts/itcher.png"
+  },
+  {
+    "id": "XT-T4-H1",
+    "anomaly_type": "Thermal",
+    "series": "H1",
+    "tier": "Tier 1",
+    "name": "Eye",
+    "description": "Shaped like a Prince Rupert’s drop. Glows intensely yellow-orange, the colors swirling within like a lava lamp.",
+    "stats": [
+      "Emits 3000mSv/hr radiation (Hazardous).",
+      "Healing speed = 100x current metabolism. A bullet wound and fractured legs that would take weeks to recover will take days."
+    ],
+    "notes": "Speeds healing better than Droplets. Created uncommonly in any thermal anomaly from common materials.",
+    "rarity": "uncommon",
+    "weight_kg": 0.5,
+    "cost": 9000,
+    "icon": "assets/icons/artifacts/eye.png"
+  },
+  {
+    "id": "XT-T5-H2",
+    "anomaly_type": "Thermal",
+    "series": "H2",
+    "tier": "Tier 1",
+    "name": "Flame",
+    "description": "The Flame may be found in any thermal/heat anomaly fields. This artifact is extremely valuable, but emits radiation. The effect of the radiation is not healed by the artifact.",
+    "stats": [
+      "Healing speed is approximately 1000x the user’s current metabolism (A bullet wound will close to a scar in maybe 2 hours, even less depending on the severity) , but it cannot regrow lost parts or heal scars.",
+      "Radiation dosage = 8000 mSv/hr (Dangerous)"
+    ],
+    "rarity": "rare",
+    "weight_kg": 0.5,
+    "cost": 12900,
+    "icon": "assets/icons/artifacts/flame.png"
+  },
+  {
+    "id": "XT-T6-H3",
+    "anomaly_type": "Thermal",
+    "series": "H3",
+    "tier": "Tier 1",
+    "name": "Mama’s Beads",
+    "description": "The thermal nature of Mama's Beads is no longer a secret, but its shape still puzzles scientific minds. The shape of the Mama's Beads bears a striking resemblance to the double helix structure of DNA. The emissions produced by pulses in its thicker sections increase the metabolism of living beings, which helps wounds heal quicker.\n\nMuch about this artifact remains a complete mystery to scientists. At the same time, it is known for certain that emissions produced by pulses in its thicker sections force blood in open wounds to clot quicker, forming a protective scab. One of the most noticeable effects of this artifact is the increased speed of wound healing. Emits radiation.",
+    "stats": [
+      "Healing speed: 10,000x body’s metabolism, a bullet wound can heal in a few minutes.",
+      "Radiation emitted: 10,000 mSv/hr"
+    ],
+    "rarity": "very_rare",
+    "weight_kg": 0.5,
+    "cost": 20000,
+    "icon": "assets/icons/artifacts/mamas-beads.png",
+    "alternate_icons": [
+      "assets/icons/artifacts/mamas-beads-2.png"
+    ]
+  },
+  {
+    "id": "XT-T8-M1",
+    "anomaly_type": "Thermal",
+    "series": "M1",
+    "tier": "Miscellaneous",
+    "name": "Crystal",
+    "description": "A semi-transparent reddish crystal, glowing a dull red in dim light. It exhibits a trigonal mineral structure similar to Rhodochrosite but does not fracture.",
+    "stats": [
+      "Radiation absorption: 2000 mSv",
+      "Thermal Protection: 4%"
+    ],
+    "notes": "When combined, Crystals can make the use of anti-radiative medications nearly redundant as they can quickly remove radiation. It can also be used alongside hazardous radiation-emitting artifacts to render them safe. This is invaluable for those artifacts requiring skin contact. It also provides a minimum thermal protection.",
+    "rarity": "common",
+    "weight_kg": 0.5,
+    "cost": 5000,
+    "icon": "assets/icons/artifacts/crystal.png"
+  },
+  {
+    "id": "XT-T8-M2",
+    "anomaly_type": "Thermal",
+    "series": "M2",
+    "tier": "Miscellaneous",
+    "name": "Pin",
+    "description": "A small artefact formed by thermal anomalies in the zone, the look of this artefact suggests that it was an organ of an vascular plant.",
+    "stats": [
+      "Thermal protection: 10%",
+      "Radiation output: 5400 mSv"
+    ],
+    "notes": "It provides better protection than a fireball but less protection than a flame, a good middle term artefact, although harder to obtain.",
+    "rarity": "uncommon",
+    "weight_kg": 0.5,
+    "cost": 8000,
+    "icon": "assets/icons/artifacts/pin.png"
+  },
+  {
+    "id": "XT-T9-M3",
+    "anomaly_type": "Thermal",
+    "series": "M3",
+    "tier": "Miscellaneous",
+    "name": "Droplets",
+    "description": "“This one also looks like Prince Rupert’s drop, and also increases the body's metabolism, although the wound healing effect is reduced. Some think it’s an inactive Eye but I am of the opinion it’s something else entirely.”\n\nFrom the exterior looks like a tear-like shade compound with a glossy surface, covered in cracks. They do not emit any light and can easily blend in with rubble.",
+    "stats": [
+      "Healing speed: 15x",
+      "Radiation output: 1000 mSv"
+    ],
+    "rarity": "common",
+    "weight_kg": 0.5,
+    "cost": 5000,
+    "icon": "assets/icons/artifacts/droplets.jpg"
+  },
+  {
+    "id": "XT-T10-M4",
+    "anomaly_type": "Thermal",
+    "series": "M4",
+    "tier": "Miscellaneous",
+    "name": "Sun",
+    "description": "A rare artifact that is very appreciated by collectors, its exterior shell is unremarkable, but if cracked like geode, reveals a swirling luminous core that emits a constant source of yellow light.",
+    "stats": [
+      "Thermal protection: 18% During Day time/5% During Night time.",
+      "Ballistic protection: 7% During Day time/2% During Night time.",
+      "Radiation Output: 5800 mSv."
+    ],
+    "notes": "It is noted that this artifact actually “Enjoys” the light of sun, and as such, during daytime its capabilities are increased, during night however it loses a lot of its power.",
+    "rarity": "rare",
+    "weight_kg": 0.5,
+    "cost": 12000,
+    "icon": "assets/icons/artifacts/sun.png"
+  },
+  {
+    "id": "XT-T11-M5",
+    "anomaly_type": "Thermal",
+    "series": "M5",
+    "tier": "Miscellaneous",
+    "name": "Heart",
+    "description": "A bizarrely shaped artifact, whose crystalline core resembles a miniature human circulatory system. Due to its shape, it is known that artifact collectors pay a good sum of price for them.",
+    "stats": [
+      "Radiation absorption: 1800 mSv",
+      "Healing speed: 20x",
+      "Eases at some degree Psy damage and helps with traumas."
+    ],
+    "notes": "Some stalkers say this artefact will find its way in the hands of stalkers that have gone through much pain, and that it will help them ease it. Nobody knows for certain, but it is scientifically true that this artifact provides decent healing capabilities.",
+    "rarity": "uncommon",
+    "weight_kg": 0.5,
+    "cost": 8100,
+    "icon": "assets/icons/artifacts/heart.png"
+  },
+  {
+    "id": "XT-T12-M6",
+    "anomaly_type": "Thermal",
+    "series": "M6",
+    "tier": "Miscellaneous",
+    "name": "Signet",
+    "description": "An artefact that appears to be a warped metal nut, occasionally also called an “amulet”. The latter comes from the fact that a lot of stalkers tend to keep their signets, as they say it helps them relax from the fights they endure after a raid in the zone.",
+    "stats": [
+      "Healing speed: 300x",
+      "Radiation output: 7500 mSv"
+    ],
+    "notes": "From time to time the artefact will shine in red-pink colours, this will indicate that it is using its healing capabilities.",
+    "rarity": "rare",
+    "weight_kg": 0.5,
+    "cost": 12300,
+    "icon": "assets/icons/artifacts/signet.png"
+  },
+  {
+    "id": "XT-T13-M7",
+    "anomaly_type": "Thermal",
+    "series": "M7",
+    "tier": "Miscellaneous",
+    "name": "Scar",
+    "description": "“The Scar is almost invincible to the naked eye, the image that you are seeing is a drawing next to the artefact, bet you can’t see it.”\n\nThe artefact resembles a scar left by a knife in the skin, although is hard to see, as it is almost transparent and requires concentration to see the artefact.",
+    "stats": [
+      "Psy protection: 4%",
+      "Radiation output: 1000 mSv"
+    ],
+    "notes": "The artifact differs from most thermal artifacts in that it offers minimal, but still some, psionic protection. It is unknown why this artifact does not appear in anomalous electric fields, but it is a welcome addition for stalkers who hunt artifacts in anomalous thermal fields.",
+    "rarity": "common",
+    "weight_kg": 0.5,
+    "cost": 5000,
+    "icon": "assets/icons/artifacts/scar.png"
+  },
+  {
+    "id": "XT-E1-ESR1",
+    "anomaly_type": "Electrostatic",
+    "series": "ESR1",
+    "tier": "Tier 1",
+    "name": "Sparkler",
+    "description": "A bright representative of the electrostatic family of artifacts, this artifact can smooth fluctuations in electric field density. Emits radiation.",
+    "stats": [
+      "Stamina Endurance and Recovery: 50%",
+      "Electro Protection: 7%",
+      "Radiation output: 2500 mSv"
+    ],
+    "notes": "It is a good artifact to use as it allows the user to run for longer and maintain endurance while walking. Gives certain protection against electro anomalies.",
+    "rarity": "uncommon",
+    "weight_kg": 0.5,
+    "cost": 8300,
+    "icon": "assets/icons/artifacts/sparkler.jpg"
+  },
+  {
+    "id": "XT-E2-ESR2",
+    "anomaly_type": "Electrostatic",
+    "series": "ESR2",
+    "tier": "Tier 1",
+    "name": "Battery",
+    "description": "The origin of this item remains a scientific enigma. It is only known that its composition includes dielectric elements, but scientists have yet to identify the exact physical conditions required for its formation. The artifact is popular in the Zone and valued by its residents and visitors for its restorative abilities. Emits radiation.",
+    "stats": [
+      "Stamina Endurance and Recovery: 70%",
+      "Electro Protection: 15%",
+      "Radiation output: 6000 mSv"
+    ],
+    "rarity": "rare",
+    "weight_kg": 0.5,
+    "cost": 12500,
+    "icon": "assets/icons/artifacts/battery.png"
+  },
+  {
+    "id": "XT-E3-ESR3",
+    "anomaly_type": "Electrostatic",
+    "series": "ESR3",
+    "tier": "Tier 1",
+    "name": "Flash",
+    "description": "Thanks to its heavily crystallized molecules, this electrostatic artifact is a powerful absorbent of electric charges, able to protect its bearer from electric shocks. Emits radiation.",
+    "stats": [
+      "Stamina Endurance and Recovery: 100%",
+      "Electro Protection: 25%",
+      "Radiation output: 10000 mSv"
+    ],
+    "notes": "Of similar appearance to a Moonlight, this artifact is a powerful resistor and it is very well known to protect its bearer from lethal doses of electrocharges.",
+    "rarity": "very_rare",
+    "weight_kg": 0.5,
+    "cost": 19400,
+    "icon": "assets/icons/artifacts/flash.jpg"
+  },
+  {
+    "id": "XT-E4-PS1",
+    "anomaly_type": "Electrostatic",
+    "series": "PS1",
+    "tier": "Tier 1",
+    "name": "Snowflake",
+    "description": "It can form in any electro anomaly, although it was found only in the north, now it has become slightly more common.",
+    "stats": [
+      "Psy Protection: 7%",
+      "Radiation output: 2000 mSv"
+    ],
+    "notes": "Often two Snowflakes will be found close together for some reason. A pair of snowflakes always appears physically identical.",
+    "rarity": "uncommon",
+    "weight_kg": 0.5,
+    "cost": 9000,
+    "icon": "assets/icons/artifacts/snowflake.jpg"
+  },
+  {
+    "id": "XT-E5-PS2",
+    "anomaly_type": "Electrostatic",
+    "series": "PS2",
+    "tier": "Tier 1",
+    "name": "Moonlight",
+    "description": "This unique electrostatic artifact can resonate under the influence of psy-waves. Some stalkers have learned to synchronize their brainwaves to the artifact so that it resonates in opposite phases, thus absorbing psy-storms. The Moonlight can serve a good purpose to stalkers needing to go through psi fields such as Symbiont in the Red Forest. Also very helpful against Controllers as the increased protection can reduce the damage dealt by psychic attacks and the surrounding psi-field. Emits radiation.",
+    "stats": [
+      "Psy Protection: 16%",
+      "Radiation output: 5700 mSv"
+    ],
+    "notes": "It is noted that during emissions or psy-storms, the artefacts tends to shine in a blue-ish colour, it is unknown the why of this.",
+    "rarity": "rare",
+    "weight_kg": 0.5,
+    "cost": 12700,
+    "icon": "assets/icons/artifacts/moonlight.jpg"
+  },
+  {
+    "id": "XT-E6-PS3",
+    "anomaly_type": "Electrostatic",
+    "series": "PS3",
+    "tier": "Tier 1",
+    "name": "Seraphim",
+    "description": "This artifact didn’t had any valuable at first, until after one emission back in 2020, affected it, and the stalkers that had it, suddenly were falling ill of radiation..and one more thing, Scientist found out that it had powerful protection against psy fields and psy attacks, although its “awaken” took the life of some stalkers, it also saved the lives of more.",
+    "stats": [
+      "Psy Protection: 25%",
+      "Radiation output: 9000 mSv"
+    ],
+    "rarity": "very_rare",
+    "weight_kg": 0.5,
+    "cost": 18600,
+    "icon": "assets/icons/artifacts/seraphim.png"
+  },
+  {
+    "id": "XT-E7-M1",
+    "anomaly_type": "Electrostatic",
+    "series": "M1",
+    "tier": "Miscellaneous",
+    "name": "Tapeworm",
+    "description": "This artefact is pure silicon dioxide, twisted into an unusual shape and colour due to the electro anomalies. It has one peculiar “skill”, when the bearer of the artifact gets hit, it will send a powerful shock towards the attacker, this artifact is heavily valuable in mutant hunters, rumor has it, even Duty uses this one..",
+    "stats": [
+      "Stamina endurance and Recovery: 25%",
+      "Electro protection: 4%",
+      "Once the bearer gets hit, it will discharge a powerful shock, similar to the one of an electro anomaly to the attacker. Requires several minutes to recharge.",
+      "Radiation output: 5000 mSv"
+    ],
+    "notes": "Is very valued by hunters around the zone, even a rumor spreaded by loners say that some duty hunting squads have this artefact as to reduce the risk of any surprise attack, of course nothing has been confirmed..nor denied, by duty high command.",
+    "rarity": "rare",
+    "weight_kg": 0.5,
+    "cost": 13000,
+    "icon": "assets/icons/artifacts/tapeworm.png"
+  },
+  {
+    "id": "XT-E8-M2",
+    "anomaly_type": "Electrostatic",
+    "series": "M2",
+    "tier": "Miscellaneous",
+    "name": "Medal",
+    "description": "An artefact consisting of a small hoop embedded with four triangular shapes, with a small central sphere embedded in the middle. “The medal” provides minimal help with stamina recovery, but in exchange, it doesn’t produce any radiation to its bearer.",
+    "stats": [
+      "Stamina endurance and recovery: 30%"
+    ],
+    "notes": "The medal has successfully dodged any attempts at logically explaining its inner workings, so maybe there is more to research about this artefact.",
+    "rarity": "common",
+    "weight_kg": 0.5,
+    "cost": 5000,
+    "icon": "assets/icons/artifacts/medal.png"
+  },
+  {
+    "id": "XT-E9-M3",
+    "anomaly_type": "Electrostatic",
+    "series": "M3",
+    "tier": "Miscellaneous",
+    "name": "Shell",
+    "description": "“This artifact used to be considered uncommon trash, devoid of any useful properties. However, scientists recently discovered that if kept in constant contact with the body, it has an excellent stimulating effect on the nervous system, replenishing the bearer's energy when exposed to high heat.”\n\nSometimes known as \"Flame battery\" or \"Fire battery.\" When wearing this artifact the denaturalization of proteins happens slower. In other words, the flesh is able to endure higher temperatures and burns less. It has become an expensive and rare thing",
+    "stats": [
+      "Electro Protection: 5%",
+      "After getting hit with an electro shock or a thermal anomaly, the bearer will be granted a 60% Stamina recovery and endurance for a period of 2 hours. Bearer will be immune to the damaging effects of said hit.",
+      "Radiation output: 2500 mSv"
+    ],
+    "notes": "The Shell may be found in electrical anomaly fields, often well-camouflaged. Best located in afternoon or early evening hours. There is the chance to find “red” shells, those are the ones called “flame battery”.",
+    "rarity": "uncommon",
+    "weight_kg": 0.5,
+    "cost": 8000,
+    "icon": "assets/icons/artifacts/shell.png"
+  },
+  {
+    "id": "XT-E10-M4",
+    "anomaly_type": "Electrostatic",
+    "series": "M4",
+    "tier": "Miscellaneous",
+    "name": "Bat",
+    "description": "A beautiful and rare artefact, consisting of two irregularly shaped “wings” protecting a lustrous spherical core. It doesn’t emit any radiation and is surprisingly one of the few artefacts that is quite heavy.",
+    "stats": [
+      "Electro Protection: 18%",
+      "Radiation output: 6000 mSv"
+    ],
+    "notes": "Providing only electro protection although better than a battery, the lack of Stamina endurance and recovery makes it less likely to be usable by Stalkers, it is still a welcome addition, plus the “beauty” of the artifact adds a good price to it. A treasure in artifact hunting.",
+    "rarity": "rare",
+    "weight_kg": 2.5,
+    "cost": 18000,
+    "icon": "assets/icons/artifacts/bat.png"
+  },
+  {
+    "id": "XT-E11-M5",
+    "anomaly_type": "Electrostatic",
+    "series": "M5",
+    "tier": "Miscellaneous",
+    "name": "Generator",
+    "description": "The anomalous disk same to the medal does not have any radiation output, some theorize that they are somewhat related, although no experiment with the two has shown any results.",
+    "stats": [
+      "Electro Protection: 5%",
+      "It regenerates passively the battery of all the electronic devices within a 4 meter radius."
+    ],
+    "notes": "Recently it has been known that this artefact passively regenerates the battery and energy of any electronic device within a 4 meter radius, although the rest of the artefacts from the electro family are capable of such, the generator is the only one that does it without requiring putting it in a AAM or a specialized device to do so.",
+    "rarity": "uncommon",
+    "weight_kg": 0.5,
+    "cost": 8200,
+    "icon": "assets/icons/artifacts/generator.png"
+  },
+  {
+    "id": "XT-E12-M6",
+    "anomaly_type": "Electrostatic",
+    "series": "M6",
+    "tier": "Miscellaneous",
+    "name": "Electron",
+    "description": "“The artefact is the one on top, yeah, little bastard uh.”\n\nThe artefact is the product of electrical anomalies, despite its small size, it is rather heavy, and because of that most stalkers tend to ignore it when they go hunting, it provides a small protection against electro anomalies.",
+    "stats": [
+      "Electro protection: 6%",
+      "Radiation output: 1500 mSv"
+    ],
+    "notes": "Although not a valuable artefact and some even say is one of the worst you can find in the electro anomalies, it still gives you a small protection against electrical anomalous fields, and as such it will always be welcome.",
+    "rarity": "common",
+    "weight_kg": 1.75,
+    "cost": 5000,
+    "icon": "assets/icons/artifacts/electron.png"
+  },
+  {
+    "id": "XT-E13-M7",
+    "anomaly_type": "Electrostatic",
+    "series": "M7",
+    "tier": "Miscellaneous",
+    "name": "Ring",
+    "description": "“Yes, it is THAT small this one too.”\n\nA very small artefact, although bigger than the electron, it consists of two ring-shapped materials of organic nature, hence the name of the artefact. When the ring spins, it never stops, defying the first law of thermodynamics",
+    "stats": [
+      "Electro Protection: 20%",
+      "Radiation output: 7600 mSv"
+    ],
+    "notes": "This artefact suffers the same syndrome as the seraphim, as it was deemed useless until an emission seemed to activate its Electro protective capabilities.",
+    "rarity": "rare",
+    "weight_kg": 0.5,
+    "cost": 11500,
+    "icon": "assets/icons/artifacts/ring.png"
+  },
+  {
+    "id": "XT-E14-M8",
+    "anomaly_type": "Electrostatic",
+    "series": "M8",
+    "tier": "Miscellaneous",
+    "name": "Moon",
+    "description": "An artefact shaped like a lunar crescent, the exterior shell generates a dim light that seems to help the user recover. It also provides some ballistic protection.",
+    "stats": [
+      "Stamina recovery and endurance: 70% Night time/25% Day time",
+      "Ballistic protection: 16% Night time/ 4% Day time",
+      "Radiation output: 4800 mSv"
+    ],
+    "notes": "This artefact has the same quality as the sun artefact, it is more effective during night time, it is theorized that both artefacts must be related in one way or the other. Although it hasn’t been confirmed by any scientific studies.",
+    "rarity": "rare",
+    "weight_kg": 0.5,
+    "cost": 12500,
+    "icon": "assets/icons/artifacts/moon.png"
+  },
+  {
+    "id": "XT-C1-CH1",
+    "anomaly_type": "Gas",
+    "series": "CH1",
+    "tier": "Tier 1",
+    "name": "Kolobok",
+    "description": "This artefact forms as a precipitate from chemical anomalies contaminated with dissolved insects and corroded heavy metals.",
+    "stats": [
+      "Chemical Protection: 7%",
+      "Radiation output: 1200 mSv"
+    ],
+    "notes": "It is to be noted that some, not all, koloboks can lose their greenish colour after being taken from the anomalous field. The ones that keep their green colour are more valuable for collection.",
+    "rarity": "uncommon",
+    "weight_kg": 0.5,
+    "cost": 8000,
+    "icon": "assets/icons/artifacts/kolobok.jpg"
+  },
+  {
+    "id": "XT-C2-CH2",
+    "anomaly_type": "Gas",
+    "series": "CH2",
+    "tier": "Tier 1",
+    "name": "Sandstone",
+    "description": "This artefact forms on rare occasions in chemical anomalous fields. Provides better chemical protection than the kolobok, but also emits more radiation.",
+    "stats": [
+      "Chemical Protection: 15%",
+      "Radiation output: 4500 mSv"
+    ],
+    "notes": "It is said that the first Sandstone artefacts that appeared in the zone required the chemical fields to be in sand environments for it to appear, as of now, that remains just a rumor.",
+    "rarity": "rare",
+    "weight_kg": 0.5,
+    "cost": 12800,
+    "icon": "assets/icons/artifacts/sandstone.png"
+  },
+  {
+    "id": "XT-C3-CH3",
+    "anomaly_type": "Gas",
+    "series": "CH3",
+    "tier": "Tier 1",
+    "name": "Sourpuss",
+    "description": "A hollow, spherical artefact resembling a transparent parchment of some sorts, Covered with a thing layer of a substance that is soft to touch.",
+    "stats": [
+      "Chemical Protection: 25%",
+      "Radiation output: 9000 mSv"
+    ],
+    "notes": "The sourpusses that are found and end in the hands of the ecologists are greatly used to enhance their SEVA and SPP family suits, and as such, it is paid well for one of them.",
+    "rarity": "very_rare",
+    "weight_kg": 0.5,
+    "cost": 19000,
+    "icon": "assets/icons/artifacts/sourpuss.png"
+  },
+  {
+    "id": "XT-C4-RA1",
+    "anomaly_type": "Gas",
+    "series": "RA1",
+    "tier": "Tier 1",
+    "name": "Thistle/Thorn",
+    "description": "“Previously known as Thorn, this artefact has proved to be useful in eliminating radioactive particles from the body.”\n\nDespite their prickly appearance, Thistles/thorns are incapable of penetrating any flesh or damaging the body in any way.",
+    "stats": [
+      "Radiation absorption: 3400 mSv"
+    ],
+    "notes": "“Thorns” were believed to be extinct, but recent emissions have shown that this is not the case as more artifact hunters find them in their hunts.",
+    "rarity": "uncommon",
+    "weight_kg": 0.5,
+    "cost": 4900,
+    "icon": "assets/icons/artifacts/thistle-thorn.jpg"
+  },
+  {
+    "id": "XT-C5-RA2",
+    "anomaly_type": "Gas",
+    "series": "RA2",
+    "tier": "Tier 1",
+    "name": "Black Angel",
+    "description": "Despite its name, the Black angel is not of black colour but rather green-ish, it is formed of anomalous minerals that twist in this peculiar form.",
+    "stats": [
+      "Radiation absorption: 7800 mSv"
+    ],
+    "notes": "Although it is not a thermal artefact and does not emit heat, it is unknown why, when placed near a container of water, the water begins to boil almost instantly.",
+    "rarity": "rare",
+    "weight_kg": 0.45,
+    "cost": 12400,
+    "icon": "assets/icons/artifacts/black-angel.png"
+  },
+  {
+    "id": "XT-C6-RA3",
+    "anomaly_type": "Gas",
+    "series": "RA3",
+    "tier": "Tier 1",
+    "name": "Bubble",
+    "description": "“A compound of several hollow organic formations, this artifact emits a gaseous substance that can neutralize radioactive particles inside the body without harming it. Because of its effectiveness this artifact is extremely valuable.”\n\nAlso known as Balloon. Formed in Fruit Punch from bones. Excellent absorber of radiation.",
+    "stats": [
+      "Radiation absorption: 12600 mSv"
+    ],
+    "notes": "Being extremely valuable due to its capabilities to heal radiation sickness and other hazards, it also allows exploration to parts considered too radioactive in the zone, the light this artifact emits is enough to read a book in the night.",
+    "rarity": "very_rare",
+    "weight_kg": 0.45,
+    "cost": 20000,
+    "icon": "assets/icons/artifacts/bubble.jpg"
+  },
+  {
+    "id": "XT-C7-M1",
+    "anomaly_type": "Gas",
+    "series": "M1",
+    "tier": "Miscellaneous",
+    "name": "Atom",
+    "description": "A rare and unusual artefact that resembles the old Bohr model of an atom, Not radioactive although it seems it attracts thermal anomalies to the user, Caution its advised.",
+    "stats": [
+      "Radiation absorption: 6000 mSv",
+      "Thermal Protection: -6%"
+    ],
+    "notes": "It is valuable both for collectors due to its unique shape, and scientists for experiments as the artefact can be used to conclude thermal anomalous research due to it “attracting” such anomalies.",
+    "rarity": "rare",
+    "weight_kg": 0.75,
+    "cost": 11400,
+    "icon": "assets/icons/artifacts/atom.png"
+  },
+  {
+    "id": "XT-C8-M2",
+    "anomaly_type": "Gas",
+    "series": "M2",
+    "tier": "Miscellaneous",
+    "name": "Bracalet",
+    "description": "This artefact of this peculiar form emits a constant green light if is not in a LLMC or AAM device it is formed of common species of bryophytes plants under the chemical exposure. It explains its organic nature.",
+    "stats": [
+      "Chemical protection: 4%"
+    ],
+    "notes": "one of the most common artefacts an artefact hunter can find in the chemical anomalous fields, provides a minimal chemical protection but that can help in the search of future artefacts.",
+    "rarity": "common",
+    "weight_kg": 0.45,
+    "cost": 5000,
+    "icon": "assets/icons/artifacts/bracalet.png"
+  },
+  {
+    "id": "XT-C9-M3",
+    "anomaly_type": "Gas",
+    "series": "M3",
+    "tier": "Miscellaneous",
+    "name": "Cell",
+    "description": "Formed in chemical anomalies, Its interior structure spins perpetually on its axis as long as it is not disturbed, curiously this artefact works in a different way of radiation absorption, as it \"transforms\" the radiation in conventional pain.",
+    "stats": [
+      "Radiation absorption is effective up to 4000 mSv, it will be storing the radiation and the artefact will glow in a white colour, that is when the radiation absorbed will be transferred to the body of the bearer in some sort of pain. How much pain the bearer will feel will depend on how much radiation the bearer absorbed, in case it reaches 4000 mSv the artifact will do it automatically since it's not capable of storing more radiation."
+    ],
+    "notes": "Some stalkers will bring this artefact with them, and some say that if the artefact “transforms” enough radiation into pain, it will be like getting shot at, just without the bleeding.",
+    "rarity": "uncommon",
+    "weight_kg": 0.45,
+    "cost": 8000,
+    "icon": "assets/icons/artifacts/cell.png"
+  },
+  {
+    "id": "XT-C10-M4",
+    "anomaly_type": "Gas",
+    "series": "M4",
+    "tier": "Miscellaneous",
+    "name": "Lobster Eyes",
+    "description": "As the name suggests, this artefact has the shape of two eggs fused together, the outer surface is very thick, the high density of its formation might be the reason behind its deep colour.",
+    "stats": [
+      "Chemical Protection: 19%",
+      "Radiation output: 7500 mSv"
+    ],
+    "notes": "This artefact is known to come in different colours, the photo shown is just the most “natural” combination of the lobsters eyes, although it emits radiation, it has a good chemical protection and additionally, due to its bright colours is very well valuable in the collectionist market.",
+    "rarity": "rare",
+    "weight_kg": 0.45,
+    "cost": 12350,
+    "icon": "assets/icons/artifacts/lobster-eyes.png"
+  },
+  {
+    "id": "XT-C11-M5",
+    "anomaly_type": "Gas",
+    "series": "M5",
+    "tier": "Miscellaneous",
+    "name": "Slug",
+    "description": "Formed by the fruit punch anomaly, slugs are another of the common artefacts most stalkers will find when doing artefact hunting, although small radiation protection, it is still better than none.",
+    "stats": [
+      "Radiation absorption: 2000 mSv"
+    ],
+    "notes": "Most stalkers tend to not sell their Slugs until they find another artefact with better radioactive healing, in their own words, after a full day of job in the zone, there is nothing better than to sleep with something that will eliminate any glowing particles that your body might have absorbed.",
+    "rarity": "common",
+    "weight_kg": 0.45,
+    "cost": 5500,
+    "icon": "assets/icons/artifacts/slug.jpg"
+  },
+  {
+    "id": "XT-C12-M6",
+    "anomaly_type": "Gas",
+    "series": "M6",
+    "tier": "Miscellaneous",
+    "name": "Slime",
+    "description": "It is certain that this artifact is created by the anomaly called \"Fruit Punch\". When carried on the belt, the wounds recover faster,, although the body of its owner becomes more vulnerable to electro anomalies.",
+    "stats": [
+      "Healing speed: 15x",
+      "Electro protection: -8%"
+    ],
+    "notes": "This artefact completely ignores the law that most chemical artefact follow of “Chemical protection/Radiation absorption”, it is unknown why.",
+    "rarity": "common",
+    "weight_kg": 0.45,
+    "cost": 4500,
+    "icon": "assets/icons/artifacts/slime.jpg"
+  },
+  {
+    "id": "XT-C13-M7",
+    "anomaly_type": "Gas",
+    "series": "M7",
+    "tier": "Miscellaneous",
+    "name": "Stone Blood",
+    "description": "A formation of compressed fossilized plants, soil and animal debris. It absorbs chemical hazards but makes the bearer more susceptible to thermal anomalies, it surprisingly doesn’t emit radiation.",
+    "stats": [
+      "Chemical protection: 12%",
+      "Thermal protection: -10%"
+    ],
+    "notes": "It has been seen that even the artefact can catch on fire if the thermal anomaly is powerful enough, so it is heavily advised to be careful in thermal anomalous fields if you plan to use this artefact.",
+    "rarity": "uncommon",
+    "weight_kg": 0.45,
+    "cost": 7600,
+    "icon": "assets/icons/artifacts/stone-blood.png"
+  },
+  {
+    "id": "XT-G1-WC1",
+    "anomaly_type": "Gravitational",
+    "series": "WC1",
+    "tier": "Tier 1",
+    "name": "Fountain",
+    "description": "Formed in gravitational anomalies, Its bizarre shape makes it rather valuable by collectors even if it is not as rare as the lobster’s eyes or the bat.",
+    "stats": [
+      "Weight carry increased by 25KG and helps the user to jump slightly more than usual.",
+      "Radiation output: 2800 mSv"
+    ],
+    "notes": "There are rumors of fountains of not only the yellow-ish colour we appreciate in the picture, but also of red, blue and greenish colours, although it has yet to be found one of those in scientific installations.",
+    "rarity": "uncommon",
+    "weight_kg": 0.5,
+    "cost": 8200,
+    "icon": "assets/icons/artifacts/fountain.png"
+  },
+  {
+    "id": "XT-G2-WC2",
+    "anomaly_type": "Gravitational",
+    "series": "WC2",
+    "tier": "Tier 1",
+    "name": "Night Star",
+    "description": "“This wonderful artifact is formed by the Springboard anomaly. The use of the artifact demands the neutralization of deadly radiation. Expensive and rare, this artifact is extremely interesting for scientific expeditions and other research activity in the Zone.”\n\nThis glowing artifact can generate a local directed low-gravity field, increasing maximum load. Emits radiation.",
+    "stats": [
+      "Weight carry increased by 50KGs, it helps the user to jump higher than the Fountain.",
+      "Radiation output: 5000 mSv"
+    ],
+    "notes": "It is known several factions have some of these artefacts stashed in their bases, as when it's time to move several things from one place to another, these artefacts do wonders in helping the human body to carry much more.",
+    "rarity": "rare",
+    "weight_kg": 0.45,
+    "cost": 12900,
+    "icon": "assets/icons/artifacts/night-star.jpg"
+  },
+  {
+    "id": "XT-G3-WC3",
+    "anomaly_type": "Gravitational",
+    "series": "WC3",
+    "tier": "Tier 1",
+    "name": "Gold Fish",
+    "description": "The result of a superinteraction between a large number of gravitational fields, Goldfish produces its own powerful internally directed gravitational field. One effect of this renders items within its range almost weightless. This artifact is most effective for reducing carried weight, which explains why it is always in great demand. One of the rarest non-unique artifacts in the Zone",
+    "stats": [
+      "Weight carry increased by an incredible amount of 100KG and it allows the user to high as twice as normal with its normal weight.",
+      "Radiation output: 9000 mSv"
+    ],
+    "notes": "The best artefact to carry stuff around the zone, it is comparable the weight carried as the one of an exoskeleton.",
+    "rarity": "very_rare",
+    "weight_kg": 0.5,
+    "cost": 20000,
+    "icon": "assets/icons/artifacts/gold-fish.jpg"
+  },
+  {
+    "id": "XT-G4-OVP1",
+    "anomaly_type": "Gravitational",
+    "series": "OVP1",
+    "tier": "Tier 1",
+    "name": "Spring",
+    "description": "Two copper disks the size of a saucer, about a quarter inch thick, with a space of a foot and a half between them. There's nothing else. I mean absolutely nothing, just empty space. You can stick your hand in them.",
+    "stats": [
+      "Overall Protection: 7%",
+      "Radiation output: 2900 mSv"
+    ],
+    "notes": "This artifact is very well searched by hitman and mutant hunters alike, as it gives overall protection against every conventional attack, be it bullets, mutant attacks, explosives, etc. Is the only artefact of its type that can be found in the south of the zone, the ones better than this, empty and full empty, are only available from the redforest and upwards or underground locations.",
+    "rarity": "uncommon",
+    "weight_kg": 0.45,
+    "cost": 9000,
+    "icon": "assets/icons/artifacts/spring.jpg"
+  },
+  {
+    "id": "XT-G5-OVP2",
+    "anomaly_type": "Gravitational",
+    "series": "OVP2",
+    "tier": "Tier 1",
+    "name": "Empty",
+    "description": "Similar to the spring in appearance, although with better qualities, the empty artefact disks are semi-transparent with a certain brown tone, same as the spring, there is nothing in between the two disks.",
+    "stats": [
+      "Overall Protection: 15%",
+      "Radiation output: 5800 mSv"
+    ],
+    "notes": "The empty artefact looks very similar to the spring artefact, but it is easy to see the difference once you remember that the empty only appears in the north, and the spring only in the south.",
+    "rarity": "rare",
+    "weight_kg": 0.6,
+    "cost": 13500,
+    "icon": "assets/icons/artifacts/empty.png"
+  },
+  {
+    "id": "XT-G6-OVP3",
+    "anomaly_type": "Gravitational",
+    "series": "OVP3",
+    "tier": "Tier 1",
+    "name": "Full Empty",
+    "description": "Similar to the empty, this time, instead of “emptiness” in the space between both disks, there is a unique gravitational field between them, all atoms that enter this gravitational field become interactive to the field thus realising photons (Emits light).",
+    "stats": [
+      "Overall Protection: 25%",
+      "Radiation output: 10000 mSv"
+    ],
+    "notes": "Due to the particularity of how this artefact generates light, scientists refer to it as the “galaxy” effect. It is said that a full empty is capable of stopping a full 9x19mm round shot out of a pistol completely before it reaches its bearer.",
+    "rarity": "very_rare",
+    "weight_kg": 0.45,
+    "cost": 20000,
+    "icon": "assets/icons/artifacts/full-empty.png"
+  },
+  {
+    "id": "XT-G7-M1",
+    "anomaly_type": "Gravitational",
+    "series": "M1",
+    "tier": "Miscellaneous",
+    "name": "Wrenched",
+    "description": "The Wrenched is a common artifact. This bizarrely-shaped artifact made from rusted metal appears in gravitational anomaly clusters. It gives minor protection against cuts and absorbs some decent radiation.",
+    "stats": [
+      "Rupture protection: 4%",
+      "Radiation absorbed: 2800mSv"
+    ],
+    "notes": "One of the best friends for hunters and ecologists guards alike, although minimal cut protection and radiation absorption it is more than enough to help in most encounters in the south of the zone.",
+    "rarity": "uncommon",
+    "weight_kg": 0.5,
+    "cost": 7500,
+    "icon": "assets/icons/artifacts/wrenched.jpg"
+  },
+  {
+    "id": "XT-G8-M2",
+    "anomaly_type": "Gravitational",
+    "series": "M2",
+    "tier": "Miscellaneous",
+    "name": "Jellyfish",
+    "description": "Commonly found in any gravitational anomaly. Formed from compressed dirt or concrete. This gravitational artifact slows down any incoming projectile.",
+    "stats": [
+      "Ballistic protection: 5%",
+      "Radiation output: 2000 mSv"
+    ],
+    "notes": "Rather common artefact, it is searched as a “must have” by hitmen around the zone.",
+    "rarity": "common",
+    "weight_kg": 0.5,
+    "cost": 4500,
+    "icon": "assets/icons/artifacts/jellyfish.jpg"
+  },
+  {
+    "id": "XT-G9-M3",
+    "anomaly_type": "Gravitational",
+    "series": "M3",
+    "tier": "Miscellaneous",
+    "name": "Stone Flower",
+    "description": "This artifact is made up of a granite-like stone deformed by an extreme gravitational force, resulting in a crystallized formation that has not been explained by science to date. Can provide moderate protection against psy-emissions and is weakly radioactive.",
+    "stats": [
+      "Psy Protection: 11%",
+      "Radiation emitted: 1800 mSv"
+    ],
+    "notes": "here are two distinct forms based on the quality of granite caught in the anomaly, either a squidlike shape (voids hollow) or that of a lotus root (voids filled with opalescent crystal). The squid form is worn by some stalkers as a worry-stone and the lotus form is usually traded to collectors and jewelers.",
+    "rarity": "uncommon",
+    "weight_kg": 0.55,
+    "cost": 8000,
+    "icon": "assets/icons/artifacts/stone-flower.jpg",
+    "alternate_icons": [
+      "assets/icons/artifacts/stone-flower-2.jpg"
+    ]
+  },
+  {
+    "id": "XT-G10-M4",
+    "anomaly_type": "Gravitational",
+    "series": "M4",
+    "tier": "Miscellaneous",
+    "name": "Phantom Star",
+    "description": "This artefact looks like a plasma-like substance suspended within a striated transparent shell.",
+    "stats": [
+      "Rupture protection: 18%",
+      "Radiation output: 6000 mSv"
+    ],
+    "notes": "This artefact is heavier than most, although it provides a very good protection against mutant attacks.",
+    "rarity": "rare",
+    "weight_kg": 1.25,
+    "cost": 12400,
+    "icon": "assets/icons/artifacts/phantom-star.png"
+  },
+  {
+    "id": "XT-G11-M5",
+    "anomaly_type": "Gravitational",
+    "series": "M5",
+    "tier": "Miscellaneous",
+    "name": "Spike",
+    "description": "A common artefact found in gravitational anomalies, that resembles petrified wood or bone.",
+    "stats": [
+      "Explosive protection: 5%",
+      "Radiation output: 1600 mSv"
+    ],
+    "notes": "Spike artefacts sometimes are used by military stalkers when they find a mine they need to deactivate, although minimal, the protection it gives against explosion and shrapnel is more than enough to save your face and by that end, your life.",
+    "rarity": "common",
+    "weight_kg": 0.45,
+    "cost": 4700,
+    "icon": "assets/icons/artifacts/spike.png"
+  },
+  {
+    "id": "XT-G12-M6",
+    "anomaly_type": "Gravitational",
+    "series": "M6",
+    "tier": "Miscellaneous",
+    "name": "Lamp",
+    "description": "A glassy almost transparent artefact, gives a good amount of ballistic protection, but only that.",
+    "stats": [
+      "Bullet protection: 17%",
+      "Radiation output: 4900 mSv"
+    ],
+    "notes": "It is said some warriors of freedom have this artefact in their belts once the monolith launches an attack at the barrier, and it is more confirmed that duty soldiers have killed some freedom stalkers that had in their hands this artefact.",
+    "rarity": "rare",
+    "weight_kg": 0.65,
+    "cost": 13000,
+    "icon": "assets/icons/artifacts/lamp.png"
+  },
+  {
+    "id": "XT-G13-M7",
+    "anomaly_type": "Gravitational",
+    "series": "M7",
+    "tier": "Miscellaneous",
+    "name": "Sponge",
+    "description": "The sponge is in an always \"flotating\" state, as is always 60cm from the ground, the why of this nature is still unknown, and the artefact always “moves” more like any other artefact, making question some scientists if this artefact is..somewhat alive, in a sense.",
+    "stats": [
+      "Explosive protection: 18%",
+      "Radiation output: 5000 mSv"
+    ],
+    "notes": "The sponge provides excellent protection against explosive ordinance and thus it is heavily recommended that any EOD specialist in the zone tries to buy one or get one.",
+    "rarity": "rare",
+    "weight_kg": 0.45,
+    "cost": 12000,
+    "icon": "assets/icons/artifacts/sponge.png"
+  },
+  {
+    "id": "XT-G14-M8",
+    "anomaly_type": "Gravitational",
+    "series": "M8",
+    "tier": "Miscellaneous",
+    "name": "Gravi",
+    "description": "The gravi is formed from metallic substances exposed to prolonged gravitation, this causes the artefact to have several properties but the most useful one, is it reduces the weight of all items in close proximity.",
+    "stats": [
+      "Increases Weight Carry by 15kg",
+      "Radiation output: 1800mSv"
+    ],
+    "notes": "the most common artefact that will help you carry some additional weight, this artefact is always a welcome addition to the “arsenal” of a stalker.",
+    "rarity": "common",
+    "weight_kg": 0.45,
+    "cost": 5000,
+    "icon": "assets/icons/artifacts/gravi.png"
+  },
+  {
+    "id": "XT-G15-M9",
+    "anomaly_type": "Gravitational",
+    "series": "M9",
+    "tier": "Miscellaneous",
+    "name": "Black Spray",
+    "description": "A rather rare artefact, it is formed from vascular plants under exposure to gravitational fields although some psy energy is also found in the artefact.",
+    "stats": [
+      "Weight Carry increased by 75KG.",
+      "Radiation output: 7000 mSv",
+      "-10% Psy protection. It is heavily recommended that the STALKERs that insist in using this artifact have a high Psy protection as AAMs are not capable of eliminating this negative effect."
+    ],
+    "notes": "Just under the Gold Fish when it comes to Weight carry capacity, it doesn’t help the user with the jump height in a natural way.",
+    "rarity": "rare",
+    "weight_kg": 0.5,
+    "cost": 13000,
+    "icon": "assets/icons/artifacts/black-spray.png"
+  },
+  {
+    "id": "artifact-the-heart-of-oasis",
+    "name": "The Heart of Oasis",
+    "rarity": "unique",
+    "stats": [
+      "Inherits the healing properties of the Oasis.",
+      "Extremely radioactive."
+    ],
+    "description": "“It appears that the Heart is a crystallized plant, which has acquired the healing properties of the Oasis. Unlike the Oasis itself, however, this artifact is extremely radioactive.”\n\nA well known artifact that is often described among the Zone's legendaries. Even then, there are many Stalkers who wish to find this stone - believing it to be real. One rumor says that this artifact was brought to the Ecologist’s mobile lab at Jupiter, by an unknown stalker, although the current location of said artifact is unknown. But it is believed the Heart of the Oasis “regenerates” and that there are more than just one.\n\nIt is speculated that one Heart of Oasis is under the possession of a Monolith 'supersoldier' known as Eidolon, The Champion of Monolith.",
+    "weight_kg": 0.5,
+    "icon": "assets/icons/artifacts/the-heart-of-oasis.png"
+  },
+  {
+    "id": "artifact-compass",
+    "name": "Compass",
+    "rarity": "unique",
+    "anomaly_type": "Space Anomaly",
+    "stats": [
+      "Locates gaps in anomaly fields and can guide its bearer through them.",
+      "Very few know how to handle it properly."
+    ],
+    "description": "“A rare artifact - it's been several years since one was found. The artifact can locate gaps in anomaly fields, effectively acting as a compass. It is believed that it can help one traverse the most complex anomaly fields completely unharmed. However, very few know how to handle it properly.”\n\nCreated rarely in the Space Anomaly, only one Compass is known to exist. Forester claimed that this artifact was given to him by the zone itself which allowed him to traverse out of a Space Anomaly. He is also the only known person who learned to tap the Compass' true power of navigation.",
+    "weight_kg": 0.5,
+    "icon": "assets/icons/artifacts/compass.png"
+  },
+  {
+    "id": "artifact-scarlet-flower",
+    "name": "Scarlet Flower",
+    "rarity": "unique",
+    "stats": [
+      "Provides immense health regeneration.",
+      "Produces virtually no emissions."
+    ],
+    "description": "A mysterious artifact of unknown origin. Produces virtually no emissions, it is known that this artefact provides immense health regeneration, it has been some time since someone discovered one.",
+    "weight_kg": 0.5,
+    "icon": "assets/icons/artifacts/scarlet-flower.png"
+  },
+  {
+    "id": "artifact-volat-emerald",
+    "name": "Volat Emerald",
+    "rarity": "unique",
+    "stats": [
+      "Reported to protect against most anomalous hazards. This is unconfirmed."
+    ],
+    "description": "A mysterious artifact of unknown origin. It is said it gives protection against most anomalous hazards, although it is yet to be confirmed.",
+    "weight_kg": 0.5,
+    "icon": "assets/icons/artifacts/volat-emerald.png"
+  },
+  {
+    "id": "artifact-death-lamp",
+    "name": "Death Lamp",
+    "rarity": "unique",
+    "stats": [
+      "Reports associate touching it with madness and disappearances."
+    ],
+    "description": "“Big, Red, Cursed” are the words stalkers have described this artefact, this unlike the previous one before that are very difficult to find or have been some time without someone finding one, this one has actually been seeing somewhat recently, but no stalker picks it up, due to the histories surrounding this artefact, stalkers disappearing, going crazy just by touching it, when one is discovered, its left or in case of the most veteran stalkers. Shoot in the moment.",
+    "weight_kg": 7.5,
+    "icon": "assets/icons/artifacts/death-lamp.png"
+  },
+  {
+    "id": "artifact-firefly",
+    "name": "Firefly",
+    "rarity": "unique",
+    "stats": [
+      "Speeds up tissue and organ regeneration and normalizes metabolic processes.",
+      "Rumored to revive a recently deceased stalker."
+    ],
+    "description": "Firefly emits an unknown type of energy which interacts with fields unknown to science, considerably speeding up regeneration of tissue and organs in living beings, as well as normalizing metabolic processes. This artifact can literally get a badly wounded stalker back on his feet in seconds. It is even rumored to have the power to bring a recently dead Stalker back to life. Unfortunately, Firefly is extremely rare",
+    "weight_kg": 1.5,
+    "icon": "assets/icons/artifacts/firefly.jpg"
+  },
+  {
+    "id": "artifact-anomalous-bread",
+    "name": "Anomalous Bread",
+    "rarity": "unique",
+    "stats": [
+      "Makes the body self-sufficient without food or water."
+    ],
+    "description": "A joke by most stalkers, the anomalous bread is an incredible unique artefact, as it doesn’t give any of the usual “protections” or benefits an artefact has, this one, literally, maintains your body. This means, you don’t have to drink, you don’t have to eat, your body becomes self sufficient thanks to this artefact, started as a joke, became one of the most appreciated ones in the zone, extremely rare and we only know about their effects when they were “somewhat” common back in 2018.",
+    "weight_kg": 0.2,
+    "icon": "assets/icons/artifacts/anomalous-bread.png"
+  }
+]
