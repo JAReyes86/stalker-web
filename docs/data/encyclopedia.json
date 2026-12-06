@@ -1,0 +1,37 @@
+{
+  "categories": [
+    "RP Guide",
+    "Anomalies",
+    "Artifacts",
+    "Mutants",
+    "Factions",
+    "Characters"
+  ],
+  "entries": [
+    {
+      "id": "barkeep",
+      "category": "Characters",
+      "title": "Barkeep",
+      "subtitle": "100 Rads Bar // Rostok",
+      "image": "assets/encyclopedia/barkeep.webp",
+      "summary": "Owner of the 100 Rads Bar and one of the most reliable information brokers in the central Zone.",
+      "body": [
+        "Runs the main neutral hub at Rostok under Duty protection.",
+        "Offers high-risk contracts deeper north and trades rare supplies for hard-to-find artifacts."
+      ],
+      "tags": ["Rostok", "Trader", "Neutral"]
+    },
+    {
+      "id": "rp-combat-basics",
+      "category": "RP Guide",
+      "title": "Combat & Ballistics Overview",
+      "subtitle": "Server Ruleset // Field Manual",
+      "image": "",
+      "summary": "Quick reference for armor tiers, penetration, and turn order during encounters.",
+      "body": [
+        "Always check your suit's ballistic rating before pushing past the Barrier."
+      ],
+      "tags": ["Rules", "Combat"]
+    }
+  ]
+}
