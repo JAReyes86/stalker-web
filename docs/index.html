@@ -223,7 +223,7 @@
                   <span class="loot-switch-state" aria-hidden="true"><span>OFF</span><span>ON</span></span>
                 </label>
                 <label class="loot-parameter">
-                  <span>Toolkits in stashes</span>
+                  <span>Toolkits in stashes and containers</span>
                   <input type="checkbox" role="switch" data-loot-parameter="stashToolkits" checked>
                   <span class="loot-switch-state" aria-hidden="true"><span>OFF</span><span>ON</span></span>
                 </label>
@@ -232,6 +232,24 @@
                   <input type="checkbox" role="switch" data-loot-parameter="corpseWeapons" checked>
                   <span class="loot-switch-state" aria-hidden="true"><span>OFF</span><span>ON</span></span>
                 </label>
+                <label class="loot-parameter">
+                  <span>Faction patches on dead stalkers</span>
+                  <input type="checkbox" role="switch" data-loot-parameter="corpsePatches" checked>
+                  <span class="loot-switch-state" aria-hidden="true"><span>OFF</span><span>ON</span></span>
+                </label>
+                <label class="loot-parameter">
+                  <span>Scientific gear on dead stalkers</span>
+                  <input type="checkbox" role="switch" data-loot-parameter="corpseScience" checked>
+                  <span class="loot-switch-state" aria-hidden="true"><span>OFF</span><span>ON</span></span>
+                </label>
+                <div id="loot-spawn-settings" class="loot-spawn-settings" hidden>
+                  <h2>Spawn chances</h2>
+                  <p class="hint" id="loot-spawn-help">Higher weights make a category more likely. Zero disables it. Tier, rank, and item eligibility still apply. Bonus magazines use a separate percentage.</p>
+                  <label for="loot-spawn-source">Loot source</label>
+                  <select id="loot-spawn-source" aria-describedby="loot-spawn-help"></select>
+                  <div id="loot-spawn-sliders" class="loot-spawn-sliders"></div>
+                  <button type="button" id="loot-spawn-reset">Reset to Defaults</button>
+                </div>
               </section>
               <form id="settings-form" aria-labelledby="bot-configuration-heading"><div id="settings-dispatch" role="tabpanel" aria-labelledby="settings-tab-dispatch" hidden>
                 <h2 id="bot-configuration-heading">Bot dispatch &amp; clock parameters</h2>

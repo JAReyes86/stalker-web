@@ -134,6 +134,8 @@ test('corpse faction rules cover patches, scientific equipment, and explicit all
   assert.deepEqual(roll('',0).items,[]);
   assert.equal(roll('ecologists',0).items[0].id,scanner.id);
   assert.equal(roll('ecologists',.99).items[0].id,science.id);
+  assert.deepEqual(roll('ecologists',.99,{corpseScience:false}).items,[]);
+  assert.deepEqual(roll('bandit',0,{corpsePatches:false}).items,[]);
   assert.equal(roll('bandit',.99,{corpseToolkits:true}).items[0].id,kit.id);
   data.items.medical = [{...science,corpse_factions:['bandit']}];
   assert.equal(roll('bandit',.99).items[0].id,science.id);
@@ -177,4 +179,39 @@ test('Discord report includes quantity, weights, rarity, notes and tags',()=>{
   const text=formatLootReport('Blind Dog · 1 search',{items:[{name:'Test drop',quantity:3,weight_kg:.02,totalWeight:.06,rarity:'very_rare',note:'Grants x1 stash location on use',tag:'Scientific Equipment'}],totalWeight:.06,checks:[]});
   for(const part of ['Total haul weight: 0.06 kg','3 × Test drop','0.02 kg each; 0.06 kg total','Very Rare','Grants x1 stash location on use','Scientific Equipment'])assert.ok(text.includes(part));
   assert.ok(!text.includes('undefined'));
+});
+
+test('spawn profiles isolate stash tiers and containers and suppress bonus loot when all weights are zero', () => {
+  const item = (name, extra = {}) => ({id:name,name,weight:1,...extra});
+  const data = {
+    sources:{stash:{label:'Stash',roll_count:{min:1,max:1},category_weights:{junk:40,tool:10},ammo_bonus_chance:1}},
+    items:{junk:[item('Junk')],tool:[item('Toolkit')],ammo:[item('Magazine',{magazine_bonus:true})]}
+  };
+  const spawn_weights = {
+    'stash-1':{junk:0,tool:0},
+    'stash-2':{junk:0,tool:50,bonus_magazine:0},
+    'stash-3':{junk:50,tool:0,bonus_magazine:0},
+    container:{junk:0,tool:10,bonus_magazine:100}
+  };
+  const drops = context => generateCategoryLoot(data,{source_type:'stash',spawn_weights,...context},1,()=>0)
+    .items.map(drop=>drop.name);
+  assert.deepEqual(drops({stash_tier:'1'}),[]);
+  assert.deepEqual(drops({stash_tier:'2'}),['Toolkit']);
+  assert.deepEqual(drops({stash_tier:'2',loot_parameters:{stashToolkits:false}}),[]);
+  assert.deepEqual(drops({stash_tier:'3'}),['Junk']);
+  assert.deepEqual(drops({source_key:'container',stash_tier:'1'}),['Toolkit','Magazine']);
+});
+
+test('mutant sliders independently filter hides, other parts and meat for the chosen species', () => {
+  const data = {
+    sources:{mutant:tables.sources.mutant},
+    items:{mutant_parts:tables.items.mutant_parts,mutant_meat:tables.items.mutant_meat}
+  };
+  const drops = mutant => generateCategoryLoot(data,{
+    source_type:'mutant',source_key:'Boar',spawn_weights:{mutant}
+  },1,()=>0).items.map(drop=>drop.name);
+  assert.deepEqual(drops({mutant_hides:100,mutant_parts:0,mutant_meat:0}),['Boar pelt']);
+  assert.deepEqual(drops({mutant_hides:0,mutant_parts:100,mutant_meat:0}),['Boar leg']);
+  assert.deepEqual(drops({mutant_hides:0,mutant_parts:0,mutant_meat:100}),['Boar chop']);
+  assert.deepEqual(drops({mutant_hides:0,mutant_parts:0,mutant_meat:0}),[]);
 });

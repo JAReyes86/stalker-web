@@ -624,6 +624,51 @@ try{
     })()`);
     assert.deepEqual(settingsMobile,{keyboard:true,internal:true,preserved:true,outer:false,stable:true,columns:true});
     await call('Emulation.clearDeviceMetricsOverride');
+    await call('Emulation.setDeviceMetricsOverride',{width:360,height:640,deviceScaleFactor:1,mobile:false});
+    const spawn=await evaluate(`(()=>{
+      const get=id=>document.getElementById(id);
+      get('tab-settings').click();
+      get('settings-tab-loot').click();
+      const source=get('loot-spawn-source');
+      const select=value=>{source.value=value;source.dispatchEvent(new Event('change',{bubbles:true}));};
+      const slider=()=>get('loot-spawn-junk');
+      const baseline=slider().value;
+      const profiles=[...source.options].map(option=>option.value);
+      select('container');
+      for (const input of document.querySelectorAll('#loot-spawn-sliders input')) {
+        if (input.id==='loot-spawn-bonus_magazine') continue;
+        input.value=0;
+        input.dispatchEvent(new Event('input',{bubbles:true}));
+      }
+      const readout=slider().getAttribute('aria-valuetext');
+      const pane=document.querySelector('.settings-body');
+      pane.scrollTop=pane.scrollHeight;
+      const internal=pane.scrollTop>0 && pane.scrollWidth<=pane.clientWidth;
+      const outer=document.documentElement.scrollWidth>innerWidth || document.documentElement.scrollHeight>innerHeight;
+      select('stash-1');
+      const independent=slider().value===baseline;
+      select('mutant');
+      const skinning=[...document.querySelectorAll('#loot-spawn-sliders label')].map(label=>label.textContent);
+      select('container');
+      const stored=JSON.parse(localStorage.getItem('stalkerweb.loot-spawn-weights.v1')).container.junk===0 && slider().value==='0';
+      get('tab-loot').click();
+      get('loot-type').value='stash';
+      get('loot-type').dispatchEvent(new Event('change'));
+      get('loot-source').value='container';
+      get('loot-source').dispatchEvent(new Event('change'));
+      const hiddenTier=get('stash-fields').hidden;
+      get('loot-form').requestSubmit();
+      const empty=get('loot-result').textContent.includes('No usable items recovered.') && !document.querySelector('#loot-result .drop-row');
+      get('tab-settings').click();
+      get('loot-spawn-reset').click();
+      const reset=slider().value===baseline;
+      get('tab-loot').click();
+      return {profiles,readout,internal,outer,independent,skinning,stored,hiddenTier,empty,reset};
+    })()`);
+    assert.deepEqual(spawn,{profiles:['stash-1','stash-2','stash-3','container','corpse','mutant'],
+      readout:'0 weight',internal:true,outer:false,independent:true,skinning:['Hides','Parts','Meat'],
+      stored:true,hiddenTier:true,empty:true,reset:true});
+    await call('Emulation.clearDeviceMetricsOverride');
     // A zero roll selects the first regular category and triggers the separate
     // magazine roll for stashes and corpses. Weight boundaries are covered by the unit suite.
     for (const [type, regularBadge, bonus] of [

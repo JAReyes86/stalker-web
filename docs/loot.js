@@ -11,7 +11,9 @@ const validChance = value => Number.isFinite(value) && value >= 0 && value <= 1;
 export const defaultLootParameters = Object.freeze({
   corpseToolkits: false,
   stashToolkits: true,
-  corpseWeapons: true
+  corpseWeapons: true,
+  corpsePatches: true,
+  corpseScience: true
 });
 
 const isToolkit = item => /\btool ?kits?\b/i.test(item.name) || item.id === 'itm_gunsmith_tools';
@@ -34,10 +36,13 @@ function eligibleDrop(item, category, context) {
   if (source !== 'corpse') return true;
   if (category === 'weapons' && !(rules?.corpseWeapons ?? defaultLootParameters.corpseWeapons)) return false;
   if (isToolkit(item) && !(rules?.corpseToolkits ?? defaultLootParameters.corpseToolkits)) return false;
-  if (item.id.startsWith('patch_')) return Boolean(faction) && patchFactions[item.id] === faction;
+  if (item.id.startsWith('patch_')) return (rules?.corpsePatches ?? true) && Boolean(faction) && patchFactions[item.id] === faction;
+  const isScientific = item.tag === 'Scientific Equipment' || scientificEquipment.has(item.id);
+  const ecologistOnly = item.corpse_factions?.length === 1 && item.corpse_factions[0] === 'ecologists';
+  if ((isScientific || ecologistOnly) && !(rules?.corpseScience ?? true)) return false;
   if (item.corpse_factions) return item.corpse_factions.includes(faction);
   if (item.id.endsWith('_patch')) return false;
-  if (item.tag === 'Scientific Equipment' || scientificEquipment.has(item.id)) return faction === 'ecologists';
+  if (isScientific) return faction === 'ecologists';
   return true;
 }
 
@@ -78,16 +83,44 @@ function weighted(entries, random) {
   return (entries.find(([, weight]) => (ticket -= weight) < 0) || entries.at(-1))[0];
 }
 const factor = value => positive(value) ? value : 1;
+export function lootSpawnProfile(context) {
+  if (context.source_type !== 'stash') return context.source_type;
+  if (context.source_key === 'container') return 'container';
+  return ['1', '2', '3'].includes(String(context.stash_tier)) ? 'stash-' + context.stash_tier : 'stash-1';
+}
+
+const magazineChanceKey = 'bonus_magazine';
+const hideWeightKey = 'mutant_hides';
+const isHide = item => /\b(?:hide|pelt|skin|fur)\b/i.test(item.name);
+const validSpawnWeight = value => Number.isFinite(value) && value >= 0 && value <= 100;
+
+export function lootSpawnDefaults(data, profile) {
+  const type = profile === 'corpse' || profile === 'mutant' ? profile : 'stash';
+  const {category_weights: base, ammo_bonus_chance: chance} = data.sources[type];
+  if (type === 'mutant') {
+    return {[hideWeightKey]:base.mutant_parts ?? 0, mutant_parts:base.mutant_parts ?? 0, mutant_meat:base.mutant_meat ?? 0};
+  }
+  const defaults = {...base};
+  for (const [category, entries] of Object.entries(data.items)) {
+    if (entries.length && !category.startsWith('mutant_')) defaults[category] ??= 0;
+  }
+  defaults[magazineChanceKey] = (chance ?? 0) * 100;
+  return defaults;
+}
 export function lootWeights(data, context) {
-  const source = data.sources[context.source_type];
   const config = data.modifiers || {};
-  const modifiers = context.source_type === 'stash' ? [config.stash_tiers?.[context.stash_tier]] :
+  const modifiers = context.source_type === 'stash' && context.source_key !== 'container' ? [config.stash_tiers?.[context.stash_tier]] :
     context.source_type === 'corpse' ? [config.corpse_tiers?.[context.tier], config.ranks?.[context.rank], config.factions?.[context.faction]] : [];
   const active = modifiers.filter(m => m && typeof m === 'object');
   const bonus = active.reduce((sum,m) => sum + (Number.isSafeInteger(m.roll_bonus) && m.roll_bonus >= 0 && m.roll_bonus <= 20 ? m.roll_bonus : 0),0);
-  const categories = Object.entries(source.category_weights).map(([key,weight]) => [key,active.reduce((w,m)=>w*factor(m.category_multipliers?.[key]),weight)]);
+  const profile = lootSpawnProfile(context);
+  const defaults = lootSpawnDefaults(data, profile);
+  const overrides = context.spawn_weights?.[profile];
+  const configured = key => validSpawnWeight(overrides?.[key]) ? overrides[key] : defaults[key];
+  const categories = Object.keys(defaults).filter(key => key !== magazineChanceKey && key !== hideWeightKey)
+    .map(key => [key, active.reduce((weight, modifier) => weight * factor(modifier.category_multipliers?.[key]), configured(key))]);
   const itemWeight = item => active.reduce((w,m)=>w*factor(m.rarity_multipliers?.[item.rarity])*factor(m.item_multipliers?.[item.id]),factor(item.weight));
-  return {bonus,categories,itemWeight};
+  return {bonus,categories,itemWeight,hideWeight:configured(hideWeightKey),magazineChance:configured(magazineChanceKey) / 100};
 }
 export function generateCategoryLoot(data, context, searches, random = Math.random) {
   const source = data.sources[context.source_type];
@@ -96,12 +129,26 @@ export function generateCategoryLoot(data, context, searches, random = Math.rand
   if (context.source_type === 'mutant' && species !== 'all' && !mutantSpecies(data).includes(species)) throw new Error('Choose a mutant species.');
   const roll = (min, max) => Math.floor(random() * (max - min + 1)) + min;
   const weights = lootWeights(data, context);
-  const candidatesByCategory = new Map(weights.categories.map(([category]) => [
-    category, (data.items[category] || []).filter(item =>
-      item.magazine_bonus == null && eligibleDrop(item, category, context))
-  ]));
-  const availableCategories = weights.categories.filter(([category]) => candidatesByCategory.get(category).length);
-  const ammoBonuses = source.ammo_bonus_chance && context.source_type !== 'mutant'
+  const candidatesByCategory = new Map();
+  const availableCategories = [];
+  for (const [category, weight] of weights.categories) {
+    const candidates = (data.items[category] || []).filter(item =>
+      item.magazine_bonus == null && eligibleDrop(item, category, context));
+    if (!candidates.length) continue;
+    let weightedItems = candidates.map(item => [item, weights.itemWeight(item)]);
+    let categoryWeight = weight;
+    if (context.source_type === 'mutant' && category === 'mutant_parts' && weights.hideWeight !== weight) {
+      // Split the original parts pool by each species' item weights, preserving its default odds.
+      const baselineTotal = weightedItems.reduce((sum, [, value]) => sum + value, 0);
+      weightedItems = weightedItems.map(([item, value]) => [item, value * (isHide(item) ? weights.hideWeight : weight)])
+        .filter(([, value]) => value > 0);
+      categoryWeight = weightedItems.reduce((sum, [, value]) => sum + value, 0) / baselineTotal;
+    }
+    if (categoryWeight <= 0) continue;
+    availableCategories.push([category, categoryWeight]);
+    candidatesByCategory.set(category, weightedItems);
+  }
+  const ammoBonuses = weights.magazineChance > 0 && weights.categories.some(([, weight]) => weight > 0)
     ? (data.items.ammo || []).filter(item => item.magazine_bonus && eligibleDrop(item, 'ammo', context))
       .map(item => [item, weights.itemWeight(item)])
     : [];
@@ -117,7 +164,7 @@ export function generateCategoryLoot(data, context, searches, random = Math.rand
       for (let draw = 0; draw < count; draw++) {
         const category = weighted(availableCategories, random);
         const candidates = candidatesByCategory.get(category);
-        const definition = weighted(candidates.map(item => [item, weights.itemWeight(item)]), random);
+        const definition = weighted(candidates, random);
         addDrop(definition, category, definition.amount ? roll(definition.amount.min, definition.amount.max) : 1);
       }
     }
@@ -125,7 +172,7 @@ export function generateCategoryLoot(data, context, searches, random = Math.rand
   // Resolve bonus magazines after the regular rolls so the base searches consume the same random draws.
   if (ammoBonuses.length) {
     for (let search = 0; search < searches; search++) {
-      if (random() < source.ammo_bonus_chance) addDrop(weighted(ammoBonuses, random), 'ammo', 1);
+      if (random() < weights.magazineChance) addDrop(weighted(ammoBonuses, random), 'ammo', 1);
     }
   }
   const drops = [...items.values()].map(item => ({

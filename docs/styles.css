@@ -429,7 +429,7 @@ nav button:active { transform: none; }
 .screen:has(.pda-boot:not([hidden])) > :not(.pda-boot){opacity:.55;transition:opacity .75s ease-in-out}.screen.boot-ready:has(.pda-boot:not([hidden])) > :not(.pda-boot){opacity:1}
 @media(prefers-reduced-motion:reduce){.screen:has(.pda-boot:not([hidden])) > :not(.pda-boot){transition:none}}
 
-.settings-layout { display: grid; grid-template-columns: minmax(100px, 190px) minmax(0, 1fr); gap: 12px; flex: 1; min-height: 0; min-width: 0; }
+.settings-layout { display: grid; grid-template-columns: clamp(96px, 24%, 190px) minmax(0, 1fr); gap: 12px; flex: 1; min-height: 0; min-width: 0; }
 .settings-rail { min-width: 0; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 4px; }
 .settings-rail button { text-align: left; width: 100%; border-color: transparent; border-left: 2px solid transparent; background: #1c211d; overflow-wrap: anywhere; }
 .settings-rail button[aria-selected=true] { color: #e0c28a; background: #30392b; border-left-color: var(--amber); }
@@ -465,6 +465,13 @@ nav button:active { transform: none; }
 .loot-parameter input:focus-visible + .loot-switch-state { outline: 2px solid var(--amber); outline-offset: 2px; }
 .loot-parameter input:checked + .loot-switch-state > :first-child,
 .loot-parameter input:not(:checked) + .loot-switch-state > :last-child { display: none; }
+.loot-spawn-settings { margin-top: 22px; }
+.loot-spawn-settings select { margin-bottom: 10px; }
+.loot-spawn-sliders { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr)); gap: 6px 12px; min-width: 0; margin-bottom: 12px; }
+.loot-spawn-slider { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 6px; min-width: 0; padding: 4px 7px; background: #202520; border: 1px solid var(--line); }
+.loot-spawn-slider label { letter-spacing: 0; font-size: 11px; }
+.loot-spawn-value { color: var(--amber); font-size: 11px; }
+.loot-spawn-slider input { grid-column: 1 / -1; margin: 0; padding: 0; height: 22px; accent-color: var(--amber); }
 #settings-form { min-width: 0; }
 .settings-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .settings-actions .primary { margin: 0; }

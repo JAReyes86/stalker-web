@@ -389,7 +389,9 @@ const validChance = value => Number.isFinite(value) && value >= 0 && value <= 1;
 const defaultLootParameters = Object.freeze({
   corpseToolkits: false,
   stashToolkits: true,
-  corpseWeapons: true
+  corpseWeapons: true,
+  corpsePatches: true,
+  corpseScience: true
 });
 
 const isToolkit = item => /\btool ?kits?\b/i.test(item.name) || item.id === 'itm_gunsmith_tools';
@@ -412,10 +414,13 @@ function eligibleDrop(item, category, context) {
   if (source !== 'corpse') return true;
   if (category === 'weapons' && !(rules?.corpseWeapons ?? defaultLootParameters.corpseWeapons)) return false;
   if (isToolkit(item) && !(rules?.corpseToolkits ?? defaultLootParameters.corpseToolkits)) return false;
-  if (item.id.startsWith('patch_')) return Boolean(faction) && patchFactions[item.id] === faction;
+  if (item.id.startsWith('patch_')) return (rules?.corpsePatches ?? true) && Boolean(faction) && patchFactions[item.id] === faction;
+  const isScientific = item.tag === 'Scientific Equipment' || scientificEquipment.has(item.id);
+  const ecologistOnly = item.corpse_factions?.length === 1 && item.corpse_factions[0] === 'ecologists';
+  if ((isScientific || ecologistOnly) && !(rules?.corpseScience ?? true)) return false;
   if (item.corpse_factions) return item.corpse_factions.includes(faction);
   if (item.id.endsWith('_patch')) return false;
-  if (item.tag === 'Scientific Equipment' || scientificEquipment.has(item.id)) return faction === 'ecologists';
+  if (isScientific) return faction === 'ecologists';
   return true;
 }
 
@@ -456,16 +461,44 @@ function weighted(entries, random) {
   return (entries.find(([, weight]) => (ticket -= weight) < 0) || entries.at(-1))[0];
 }
 const factor = value => positive(value) ? value : 1;
+function lootSpawnProfile(context) {
+  if (context.source_type !== 'stash') return context.source_type;
+  if (context.source_key === 'container') return 'container';
+  return ['1', '2', '3'].includes(String(context.stash_tier)) ? 'stash-' + context.stash_tier : 'stash-1';
+}
+
+const magazineChanceKey = 'bonus_magazine';
+const hideWeightKey = 'mutant_hides';
+const isHide = item => /\b(?:hide|pelt|skin|fur)\b/i.test(item.name);
+const validSpawnWeight = value => Number.isFinite(value) && value >= 0 && value <= 100;
+
+function lootSpawnDefaults(data, profile) {
+  const type = profile === 'corpse' || profile === 'mutant' ? profile : 'stash';
+  const {category_weights: base, ammo_bonus_chance: chance} = data.sources[type];
+  if (type === 'mutant') {
+    return {[hideWeightKey]:base.mutant_parts ?? 0, mutant_parts:base.mutant_parts ?? 0, mutant_meat:base.mutant_meat ?? 0};
+  }
+  const defaults = {...base};
+  for (const [category, entries] of Object.entries(data.items)) {
+    if (entries.length && !category.startsWith('mutant_')) defaults[category] ??= 0;
+  }
+  defaults[magazineChanceKey] = (chance ?? 0) * 100;
+  return defaults;
+}
 function lootWeights(data, context) {
-  const source = data.sources[context.source_type];
   const config = data.modifiers || {};
-  const modifiers = context.source_type === 'stash' ? [config.stash_tiers?.[context.stash_tier]] :
+  const modifiers = context.source_type === 'stash' && context.source_key !== 'container' ? [config.stash_tiers?.[context.stash_tier]] :
     context.source_type === 'corpse' ? [config.corpse_tiers?.[context.tier], config.ranks?.[context.rank], config.factions?.[context.faction]] : [];
   const active = modifiers.filter(m => m && typeof m === 'object');
   const bonus = active.reduce((sum,m) => sum + (Number.isSafeInteger(m.roll_bonus) && m.roll_bonus >= 0 && m.roll_bonus <= 20 ? m.roll_bonus : 0),0);
-  const categories = Object.entries(source.category_weights).map(([key,weight]) => [key,active.reduce((w,m)=>w*factor(m.category_multipliers?.[key]),weight)]);
+  const profile = lootSpawnProfile(context);
+  const defaults = lootSpawnDefaults(data, profile);
+  const overrides = context.spawn_weights?.[profile];
+  const configured = key => validSpawnWeight(overrides?.[key]) ? overrides[key] : defaults[key];
+  const categories = Object.keys(defaults).filter(key => key !== magazineChanceKey && key !== hideWeightKey)
+    .map(key => [key, active.reduce((weight, modifier) => weight * factor(modifier.category_multipliers?.[key]), configured(key))]);
   const itemWeight = item => active.reduce((w,m)=>w*factor(m.rarity_multipliers?.[item.rarity])*factor(m.item_multipliers?.[item.id]),factor(item.weight));
-  return {bonus,categories,itemWeight};
+  return {bonus,categories,itemWeight,hideWeight:configured(hideWeightKey),magazineChance:configured(magazineChanceKey) / 100};
 }
 function generateCategoryLoot(data, context, searches, random = Math.random) {
   const source = data.sources[context.source_type];
@@ -474,12 +507,26 @@ function generateCategoryLoot(data, context, searches, random = Math.random) {
   if (context.source_type === 'mutant' && species !== 'all' && !mutantSpecies(data).includes(species)) throw new Error('Choose a mutant species.');
   const roll = (min, max) => Math.floor(random() * (max - min + 1)) + min;
   const weights = lootWeights(data, context);
-  const candidatesByCategory = new Map(weights.categories.map(([category]) => [
-    category, (data.items[category] || []).filter(item =>
-      item.magazine_bonus == null && eligibleDrop(item, category, context))
-  ]));
-  const availableCategories = weights.categories.filter(([category]) => candidatesByCategory.get(category).length);
-  const ammoBonuses = source.ammo_bonus_chance && context.source_type !== 'mutant'
+  const candidatesByCategory = new Map();
+  const availableCategories = [];
+  for (const [category, weight] of weights.categories) {
+    const candidates = (data.items[category] || []).filter(item =>
+      item.magazine_bonus == null && eligibleDrop(item, category, context));
+    if (!candidates.length) continue;
+    let weightedItems = candidates.map(item => [item, weights.itemWeight(item)]);
+    let categoryWeight = weight;
+    if (context.source_type === 'mutant' && category === 'mutant_parts' && weights.hideWeight !== weight) {
+      // Split the original parts pool by each species' item weights, preserving its default odds.
+      const baselineTotal = weightedItems.reduce((sum, [, value]) => sum + value, 0);
+      weightedItems = weightedItems.map(([item, value]) => [item, value * (isHide(item) ? weights.hideWeight : weight)])
+        .filter(([, value]) => value > 0);
+      categoryWeight = weightedItems.reduce((sum, [, value]) => sum + value, 0) / baselineTotal;
+    }
+    if (categoryWeight <= 0) continue;
+    availableCategories.push([category, categoryWeight]);
+    candidatesByCategory.set(category, weightedItems);
+  }
+  const ammoBonuses = weights.magazineChance > 0 && weights.categories.some(([, weight]) => weight > 0)
     ? (data.items.ammo || []).filter(item => item.magazine_bonus && eligibleDrop(item, 'ammo', context))
       .map(item => [item, weights.itemWeight(item)])
     : [];
@@ -495,7 +542,7 @@ function generateCategoryLoot(data, context, searches, random = Math.random) {
       for (let draw = 0; draw < count; draw++) {
         const category = weighted(availableCategories, random);
         const candidates = candidatesByCategory.get(category);
-        const definition = weighted(candidates.map(item => [item, weights.itemWeight(item)]), random);
+        const definition = weighted(candidates, random);
         addDrop(definition, category, definition.amount ? roll(definition.amount.min, definition.amount.max) : 1);
       }
     }
@@ -503,7 +550,7 @@ function generateCategoryLoot(data, context, searches, random = Math.random) {
   // Resolve bonus magazines after the regular rolls so the base searches consume the same random draws.
   if (ammoBonuses.length) {
     for (let search = 0; search < searches; search++) {
-      if (random() < source.ammo_bonus_chance) addDrop(weighted(ammoBonuses, random), 'ammo', 1);
+      if (random() < weights.magazineChance) addDrop(weighted(ammoBonuses, random), 'ammo', 1);
     }
   }
   const drops = [...items.values()].map(item => ({
@@ -2170,40 +2217,114 @@ $('data-status').textContent=(data.names.sample||data.loot.sample)?'DATA / SAMPL
 function nameFor(faction){let p=data.names.data.factions[faction];const groups=Object.values(p.groups||{}).filter(g=>nonemptyStrings(g.first)&&nonemptyStrings(g.last));if(groups.length)p=pick(groups);if(nonemptyStrings(p.first)&&nonemptyStrings(p.last))return `${pick(p.first)} ${pick(p.last)}`;return pick(p.monikers);}
 const categoryLoot=validCategoryLoot(data.loot.data);
 const recoveryTables = {...data.loot.data, items: itemViewer.items};
+const spawnWeightsKey = 'stalkerweb.loot-spawn-weights.v1';
+let spawnWeights = {};
+try { spawnWeights = JSON.parse(localStorage.getItem(spawnWeightsKey)) ?? {}; } catch {}
+if (typeof spawnWeights !== 'object' || Array.isArray(spawnWeights)) spawnWeights = {};
+
+if (categoryLoot) {
+  const source = $('loot-spawn-source');
+  const sliders = $('loot-spawn-sliders');
+  const labels = {mutant_hides:'Hides', mutant_parts:'Parts', mutant_meat:'Meat', bonus_magazine:'Bonus magazine'};
+  const groups = [
+    ['Stashes', [['stash-1','Tier 1 Stashes'], ['stash-2','Tier 2 Stashes'], ['stash-3','Tier 3 Stashes']]],
+    ['Containers & Bodies', [['container','Containers'], ['corpse','Dead Bodies']]],
+    ['Mutant Loot', [['mutant','Mutant Loot (Skinning)']]]
+  ];
+  for (const [label, profiles] of groups) {
+    const group = make('optgroup');
+    group.label = label;
+    for (const [profile, name] of profiles) group.append(new Option(name, profile));
+    source.append(group);
+  }
+  function renderSpawnSliders() {
+    const profile = source.value;
+    const defaults = lootSpawnDefaults(recoveryTables, profile);
+    sliders.replaceChildren();
+    for (const [category, baseline] of Object.entries(defaults)) {
+      const row = make('div', 'loot-spawn-slider');
+      const input = make('input');
+      input.type = 'range';
+      input.id = 'loot-spawn-' + category;
+      input.min = '0';
+      input.max = '100';
+      const stored = spawnWeights[profile]?.[category];
+      input.value = Number.isFinite(stored) && stored >= 0 && stored <= 100 ? stored : baseline;
+      const label = make('label', '', labels[category] || categoryLabel(category));
+      label.htmlFor = input.id;
+      const value = make('span', 'loot-spawn-value');
+      value.setAttribute('aria-hidden', 'true');
+      const update = () => {
+        value.textContent = input.value + (category === 'bonus_magazine' ? '%' : ' wt');
+        input.setAttribute('aria-valuetext', input.value + (category === 'bonus_magazine' ? ' percent' : ' weight'));
+      };
+      update();
+      input.addEventListener('input', () => {
+        update();
+        spawnWeights[profile] = {...spawnWeights[profile], [category]:input.valueAsNumber};
+        save(spawnWeightsKey, spawnWeights);
+      });
+      input.addEventListener('change', () => pdaFeedback('click'));
+      row.append(label, value, input);
+      sliders.append(row);
+    }
+  }
+  source.addEventListener('change', renderSpawnSliders);
+  $('loot-spawn-reset').addEventListener('click', () => {
+    spawnWeights = {};
+    save(spawnWeightsKey, spawnWeights);
+    renderSpawnSliders();
+    toast('Spawn weights reset to defaults.');
+  });
+  renderSpawnSliders();
+  $('loot-spawn-settings').hidden = false;
+}
+
 const typeLabels={container:'Stashes & containers',stalker:'Dead stalkers & bodies',mutant:'Mutant skinning',stash:'Stashes & containers',corpse:'Dead stalkers & bodies'};
 const sourceTypes=categoryLoot?Object.keys(data.loot.data.sources):[...new Set(data.loot.data.pools.map(p=>p.source_type))];
 for(const type of sourceTypes)$('loot-type').add(new Option(typeLabels[type]||human(type),type));
+const stashRules = {
+  stash: 'Stash tier shapes drops. Adjust spawn weights, toolkit drops, and bonus magazines in Settings.',
+  container: 'Containers use their own spawn weights. Adjust toolkit drops and bonus magazines in Settings.'
+};
 function sources(){
   const type=$('loot-type').value,select=$('loot-source');select.replaceChildren();
   if(categoryLoot){
-    const options=type==='mutant'?[['all','All Mutants'],...mutantSpecies(recoveryTables).map(s=>[s,s])]:[[type,typeLabels[type]]];
+    const options=type==='mutant'?[['all','All Mutants'],...mutantSpecies(recoveryTables).map(s=>[s,s])]:type==='stash'?[['stash','Stashes'],['container','Containers']]:[[type,typeLabels[type]]];
     for(const [value,label] of options)select.add(new Option(label,value));
   }else for(const key of new Set(data.loot.data.pools.filter(p=>p.source_type===type).map(p=>p.source_key)))select.add(new Option(human(key),key));
   $('corpse-fields').hidden=type!==(categoryLoot?'corpse':'stalker');
-  $('stash-fields').hidden=!categoryLoot||type!=='stash';
+  $('stash-fields').hidden=!categoryLoot||type!=='stash'||select.value==='container';
   $('loot-skill').closest('div').hidden=categoryLoot;
   $('loot-skill').disabled=categoryLoot||type!=='mutant';
   $('loot-region').hidden=categoryLoot;
   document.querySelector('label[for="loot-region"]').hidden=categoryLoot;
   const rulesBySource = {
     corpse: 'Rank and tier shape drops. A search can also yield a bonus magazine. Select a faction for its patch or Ecologist equipment. Adjust toolkit and weapon drops in Settings.',
-    stash: 'Stash tier shapes drops. A search can also yield a bonus magazine. Adjust toolkit drops in Settings.',
+    stash: stashRules[select.value],
     mutant: 'Skinning draws from the selected species.'
   };
   $('loot-rules').textContent=categoryLoot?rulesBySource[type]:'Matching base, faction, rank, region and tier pools stack. Skinning: d20 + modifier ≥ harvest DC.';
 }
-$('loot-type').addEventListener('change',sources);sources();
+$('loot-type').addEventListener('change',sources);
+$('loot-source').addEventListener('change', () => {
+  if (!categoryLoot || $('loot-type').value !== 'stash') return;
+  const container = $('loot-source').value === 'container';
+  $('stash-fields').hidden = container;
+  $('loot-rules').textContent = stashRules[$('loot-source').value];
+});
+sources();
 $('loot-form').addEventListener('submit',e=>{
   e.preventDefault();
   try{
     const context={source_type:$('loot-type').value,source_key:$('loot-source').value,region:$('loot-region').value.trim().toLowerCase()};
     if(context.source_type==='stalker')Object.assign(context,{faction:$('loot-faction').value,rank:$('loot-rank').value,tier:Number($('loot-tier').value)||null});
     if(context.source_type==='corpse')Object.assign(context,{faction:$('loot-faction').value,rank:$('loot-rank').value,tier:$('loot-tier').value});
-    if(context.source_type==='stash')context.stash_tier=$('stash-tier').value;
+    if(context.source_type==='stash' && context.source_key!=='container')context.stash_tier=$('stash-tier').value;
     const count=Number($('loot-count').value),skill=Number($('loot-skill').value);
     if(!Number.isInteger(count)||count<1||count>20||!Number.isInteger(skill)||Math.abs(skill)>20)throw new Error('Use 1–20 searches and a skinning modifier from −20 to +20.');
-    const report=categoryLoot?generateCategoryLoot(recoveryTables,{...context,loot_parameters:lootParameters},count):generateLoot(data.loot.data,catalog,context,count,skill);
-    const details=context.source_type==='corpse'?[$('loot-faction').selectedOptions[0].textContent,$('loot-rank').selectedOptions[0].textContent,$('loot-tier').selectedOptions[0].textContent]:context.source_type==='stash'?[$('stash-tier').selectedOptions[0].textContent]:[];
+    const report=categoryLoot?generateCategoryLoot(recoveryTables,{...context,loot_parameters:lootParameters,spawn_weights:spawnWeights},count):generateLoot(data.loot.data,catalog,context,count,skill);
+    const details=context.source_type==='corpse'?[$('loot-faction').selectedOptions[0].textContent,$('loot-rank').selectedOptions[0].textContent,$('loot-tier').selectedOptions[0].textContent]:context.stash_tier?[$('stash-tier').selectedOptions[0].textContent]:[];
     const heading=[ $('loot-source').selectedOptions[0].textContent, ...details, `${count} search${count===1?'':'es'}` ].join(' · ');
     state.lootText=formatLootReport(heading,report);
     const result=$('loot-result');result.replaceChildren(make('h3','report-heading',heading));
