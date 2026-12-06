@@ -1,7 +1,23 @@
 {
+  "detector_advanced": "assets/icons/devices/detector_advanced.png",
+  "detector_anomaly": "assets/icons/devices/detector_anomaly.png",
+  "detector_elite": "assets/icons/devices/detector_elite.png",
+  "detector_geiger": "assets/icons/devices/detector_geiger.png",
+  "detector_radio": "assets/icons/devices/detector_radio.png",
+  "detector_scientific": "assets/icons/devices/detector_scientific.png",
+  "detector_simple": "assets/icons/devices/detector_simple.png",
+  "device_flashlight": "assets/icons/devices/device_flashlight.png",
+  "device_pda_1": "assets/icons/devices/device_pda_1.png",
+  "device_pda_2": "assets/icons/devices/device_pda_2.png",
+  "device_pda_3": "assets/icons/devices/device_pda_3.png",
+  "device_torch_dummy": "assets/icons/devices/device_torch_dummy.png",
+  "device_torch_nv_1": "assets/icons/devices/device_torch_nv_1.png",
+  "device_torch_nv_2": "assets/icons/devices/device_torch_nv_2.png",
+  "device_torch_nv_3": "assets/icons/devices/device_torch_nv_3.png",
   "itm_book": "data:nj_book1",
   "itm_flash_drive_sensitive": "data:nj_flashdrive1",
   "itm_newspaper": "data:nj_newspaper1",
+  "itm_old_headlamp": "assets/icons/devices/headlamp.png",
   "itm_old_newspaper": "data:nj_newspaper2",
   "itm_paper_note": "data:nj_note1"
 }

@@ -5,7 +5,7 @@ const gmFields = {description:'Description', cost:'Cost', stats:'Stats', buffs:'
 export function validItemIcons(mapping) {
   return mapping && typeof mapping === 'object' && !Array.isArray(mapping) &&
     Object.values(mapping).every(path => typeof path === 'string' &&
-      /^assets\/items\/(?:[\w .-]+\/)*[\w .-]+\.(png|webp)$/i.test(path) &&
+      /^assets\/(?:items|icons\/devices)\/(?:[\w .-]+\/)*[\w .-]+\.(png|webp)$/i.test(path) &&
       !path.split('/').some(part => part === '..' || part === '.'));
 }
 
@@ -48,13 +48,17 @@ function itemCard(item, category, icon, open) {
 
   const info = itemElement('div', 'item-info');
   const badges = itemElement('div', 'item-badges');
-  const rarity = itemElement('span', 'rarity-badge', rarityLabel(item.rarity));
-  rarity.dataset.rarity = item.rarity;
-  badges.append(itemElement('span', 'category-badge', categoryLabel(category)), rarity);
+  badges.append(itemElement('span', 'category-badge', categoryLabel(category)));
+  if (item.rarity) {
+    const rarity = itemElement('span', 'rarity-badge', rarityLabel(item.rarity));
+    rarity.dataset.rarity = item.rarity;
+    badges.append(rarity);
+  }
   info.append(itemElement('h3', '', item.name), itemElement('small', 'item-id', item.id), badges);
 
   const summary = item.summary || item.note || item.description?.split(/[.!?]/)[0] || item.tag || categoryLabel(category);
-  info.append(itemElement('p', 'item-summary', summary), itemElement('small', '', kg(item.weight_kg)));
+  info.append(itemElement('p', 'item-summary', summary));
+  if (Number.isFinite(item.weight_kg)) info.append(itemElement('small', '', kg(item.weight_kg)));
   card.append(visual, info);
   return card;
 }
@@ -84,8 +88,8 @@ export function initItemViewer(items, icons, feedback) {
     }
     const details = itemElement('dl', 'item-details');
     const fields = [
-      ['ID', item.id], ['Category', categoryLabel(category)], ['Rarity', rarityLabel(item.rarity)],
-      ['Weight', kg(item.weight_kg)],
+      ['ID', item.id], ['Category', categoryLabel(category)], ['Rarity', item.rarity && rarityLabel(item.rarity)],
+      ['Weight', Number.isFinite(item.weight_kg) ? kg(item.weight_kg) : ''],
       ['Amount', item.amount && (item.amount.min === item.amount.max ? item.amount.min : `${item.amount.min}–${item.amount.max}`)],
       ['Tags', [item.tag, item.tags]], ['Notes', [item.note, item.notes]],
       ...Object.entries(gmFields).map(([key, label]) => [label, item[key]])
@@ -98,14 +102,17 @@ export function initItemViewer(items, icons, feedback) {
     dialog.showModal();
     feedback('click');
   }
-  const groups = Object.entries(items);
-  const itemIndex = new Map(groups.flatMap(([key, entries]) => entries.map(item => [item.id, {item, key}])));
+  const groups = new Map(Object.keys(items).map(key => [key, []]));
+  for (const [key, entries] of Object.entries(items)) {
+    for (const item of entries) groups.get(groups.has(item.viewer_category) ? item.viewer_category : key).push(item);
+  }
+  const itemIndex = new Map([...groups].flatMap(([key, entries]) => entries.map(item => [item.id, {item, key}])));
   const iconFor = id => Object.hasOwn(icons, id) ? icons[id] : null;
   const category = document.getElementById('item-category');
   const search = document.getElementById('item-search');
   const list = document.getElementById('item-list');
   const status = document.getElementById('item-count');
-  const total = groups.reduce((count, [, entries]) => count + entries.length, 0);
+  const total = [...groups.values()].reduce((count, entries) => count + entries.length, 0);
   for (const [key] of groups) category.add(new Option(categoryLabel(key), key));
 
   function render() {
@@ -114,7 +121,8 @@ export function initItemViewer(items, icons, feedback) {
     let count = 0;
     for (const [key, entries] of groups) {
       if (category.value && key !== category.value) continue;
-      const matches = entries.filter(item => [item.name, item.id].some(value => value.toLowerCase().includes(query)));
+      const matches = entries.filter(item => [item.name, item.id, item.summary]
+        .some(value => typeof value === 'string' && value.toLowerCase().includes(query)));
       if (!matches.length) continue;
       const group = itemElement('section', 'item-group');
       const grid = itemElement('div', 'item-grid');
@@ -136,7 +144,7 @@ export function initItemViewer(items, icons, feedback) {
   render();
 
   return {
-    artifacts: groups.filter(([key]) => isArtifactCategory(key)).flatMap(([, entries]) =>
+    artifacts: [...groups].filter(([key]) => isArtifactCategory(key)).flatMap(([, entries]) =>
       entries.filter(item => item.name.trim())),
     getItem: id => itemIndex.get(id)?.item,
     openById(id) {

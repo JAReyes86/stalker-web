@@ -130,6 +130,7 @@
       {
         "id": "itm_old_headlamp",
         "name": "Old headlamp",
+        "viewer_category": "device",
         "weight_kg": 0.14,
         "rarity": "common",
         "weight": 10
@@ -196,6 +197,8 @@
       {
         "id": "detector_simple",
         "name": "Basic Anomaly Detector",
+        "viewer_category": "device",
+        "summary": "Echo Detector",
         "weight_kg": 0.32,
         "rarity": "uncommon",
         "weight": 7,
@@ -204,6 +207,8 @@
       {
         "id": "detector_advanced",
         "name": "Advanced Anomaly Detector",
+        "viewer_category": "device",
+        "summary": "Bear Detector",
         "weight_kg": 0.36,
         "rarity": "rare",
         "weight": 4,
@@ -212,6 +217,8 @@
       {
         "id": "detector_elite",
         "name": "Elite Anomaly Detector",
+        "viewer_category": "device",
+        "summary": "Veles Detector",
         "weight_kg": 0.4,
         "rarity": "very_rare",
         "weight": 2,
@@ -841,6 +848,73 @@
           "corpse",
           "stash"
         ]
+      }
+    ],
+    "device": [
+      {
+        "id": "detector_scientific",
+        "name": "Svarog Detector",
+        "description": ""
+      },
+      {
+        "id": "detector_anomaly",
+        "name": "Anomaly Detector",
+        "description": ""
+      },
+      {
+        "id": "detector_radio",
+        "name": "RF Receiver",
+        "description": ""
+      },
+      {
+        "id": "detector_geiger",
+        "name": "Dosimeter",
+        "description": ""
+      },
+      {
+        "id": "device_flashlight",
+        "name": "Flashlight",
+        "description": ""
+      },
+      {
+        "id": "device_torch_dummy",
+        "name": "Headlamp",
+        "description": ""
+      },
+      {
+        "id": "device_pda_1",
+        "name": "Basic PDA",
+        "description": ""
+      },
+      {
+        "id": "device_pda_2",
+        "name": "Advanced PDA",
+        "description": ""
+      },
+      {
+        "id": "device_pda_3",
+        "name": "Elite PDA",
+        "description": ""
+      },
+      {
+        "id": "device_torch_nv_1",
+        "name": "First-Generation Night Vision",
+        "description": ""
+      },
+      {
+        "id": "device_torch_nv_2",
+        "name": "Second-Generation Night Vision",
+        "description": ""
+      },
+      {
+        "id": "device_torch_nv_3",
+        "name": "Third-Generation Night Vision",
+        "description": ""
+      },
+      {
+        "id": "device_weather_radar",
+        "name": "Weather Radar",
+        "description": ""
       }
     ],
     "tool": [

@@ -215,11 +215,10 @@ def resolve_override(value, indexes):
             return indexes[pack][0][section]
     elif isinstance(value, str):
         path = PurePosixPath(value)
-        if (re.fullmatch(r"assets/items/(?:[\w .-]+/)*[\w .-]+\.(png|webp)", value, re.I)
-                and path.as_posix() == value and path.parts[:2] == ("assets", "items")
-                and len(path.parts) >= 3 and path.parts[2] != "generated"
+        match = re.fullmatch(r"(assets/(?:items|icons/devices))/(?:[\w .-]+/)*[\w .-]+\.(png|webp)", value, re.I)
+        if (match and path.as_posix() == value and path.parts[:3] != ("assets", "items", "generated")
                 and ".." not in path.parts and (WEB / value).is_file()
-                and (WEB / value).resolve().is_relative_to(WEB / "assets/items")):
+                and (WEB / value).resolve().is_relative_to(WEB / match.group(1).lower())):
             return value
     raise ValueError(f"invalid or missing override {value!r}")
 

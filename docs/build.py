@@ -36,11 +36,13 @@ if "item_icons.json" in files:
     icons = json.loads((WEB / "data/item_icons.json").read_text(encoding="utf-8"))
     for value in sorted(set(icons.values())):
         path = PurePosixPath(value)
-        if not re.fullmatch(r"assets/items/(?:[\w .-]+/)*[\w .-]+\.(png|webp)", value, re.I) or ".." in path.parts:
+        match = re.fullmatch(r"(assets/(?:items|icons/devices))/(?:[\w .-]+/)*[\w .-]+\.(png|webp)", value, re.I)
+        if not match or ".." in path.parts or path.as_posix() != value:
             raise ValueError(f"Invalid item icon path: {value!r}")
+        asset_directory = WEB / match.group(1).lower()
         source = (WEB / path).resolve()
-        if not source.is_relative_to(WEB / "assets/items"):
-            raise ValueError(f"Item icon is outside assets/items: {value!r}")
+        if not source.is_relative_to(asset_directory):
+            raise ValueError(f"Item icon is outside {asset_directory.relative_to(WEB)}: {value!r}")
         destination = OUT / path
         destination.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(source, destination)

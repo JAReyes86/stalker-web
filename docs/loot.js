@@ -8,16 +8,23 @@ const rangeOK = r => r && Number.isSafeInteger(r.min) && Number.isSafeInteger(r.
 const positive = n => Number.isFinite(n) && n > 0;
 export function validCategoryLoot(data) {
   if (!data?.sources || !data?.items || Array.isArray(data.items)) return false;
-  return ['stash', 'corpse', 'mutant'].every(key => {
+  const sourceKeys = ['stash', 'corpse', 'mutant'];
+  const viewerOnlyDevices = sourceKeys.every(key => !Object.hasOwn(data.sources[key]?.category_weights || {}, 'device'));
+  return sourceKeys.every(key => {
     const source = data.sources[key];
     return source && typeof source.label === 'string' && rangeOK(source.roll_count) && source.roll_count.max <= 100 &&
       source.category_weights && Object.keys(source.category_weights).length > 0 &&
       Object.entries(source.category_weights).every(([category, weight]) => positive(weight) && Array.isArray(data.items[category]) && data.items[category].length > 0);
-  }) && Object.entries(data.items).every(([category, items]) => Array.isArray(items) && (items.length > 0 || isArtifactCategory(category)) && items.every(item =>
-    item && typeof item.id === 'string' && typeof item.name === 'string' && positive(item.weight) &&
-    Number.isFinite(item.weight_kg) && item.weight_kg >= 0 && typeof item.rarity === 'string' &&
-    (item.amount == null || rangeOK(item.amount)) &&
-    (!['mutant_parts','mutant_meat'].includes(category) || typeof item.mutant === 'string')));
+  }) && Object.entries(data.items).every(([category, items]) => {
+    const optionalStats = category === 'device' && viewerOnlyDevices;
+    return Array.isArray(items) && (items.length > 0 || isArtifactCategory(category)) && items.every(item =>
+      item && typeof item.id === 'string' && typeof item.name === 'string' &&
+      (positive(item.weight) || (optionalStats && item.weight == null)) &&
+      ((Number.isFinite(item.weight_kg) && item.weight_kg >= 0) || (optionalStats && item.weight_kg == null)) &&
+      (typeof item.rarity === 'string' || (optionalStats && item.rarity == null)) &&
+      (item.amount == null || rangeOK(item.amount)) &&
+      (!['mutant_parts','mutant_meat'].includes(category) || typeof item.mutant === 'string'));
+  });
 }
 export function mutantSpecies(data) {
   return [...new Set(['mutant_parts','mutant_meat'].flatMap(category =>
