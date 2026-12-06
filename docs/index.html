@@ -40,7 +40,7 @@
         </section>
         <section id="dice" role="tabpanel" aria-labelledby="tab-dice" hidden>
           <div class="page-heading"><h1>Applications</h1></div>
-          <div class="panel-body roll-apps" id="roll-apps" role="group" aria-label="Roll apps">
+          <div class="panel-body roll-apps" id="roll-apps" role="group" aria-label="Applications">
             <button class="roll-app" type="button" data-roll-app="system-standard" aria-controls="roll-workspace" aria-labelledby="roll-title-standard" aria-describedby="roll-summary-standard">
               <span class="roll-app-icon" aria-hidden="true">D20</span>
               <strong id="roll-title-standard">Standard Dice &amp; Skill Check</strong>
@@ -61,7 +61,20 @@
               <strong id="roll-title-encounter">Randomized Encounter System</strong>
               <small id="roll-summary-encounter">Check for Zone contacts</small>
             </button>
+            <button class="roll-app" id="barkeep-app" type="button" aria-controls="barkeep-workspace">
+              <span class="roll-app-icon" aria-hidden="true">BAR</span>
+              <strong>Barkeep</strong><small>Trade supplies at the 100 Rads Bar</small>
+            </button>
           </div>
+          <section class="panel barkeep-workspace" id="barkeep-workspace" aria-labelledby="barkeep-title" hidden>
+            <div class="panel-bar roll-app-bar"><h2 id="barkeep-title" tabindex="-1">Barkeep</h2><button class="secondary" id="barkeep-back" type="button" aria-controls="roll-apps">← Back to Apps</button></div>
+            <div class="barkeep-header">
+              <img id="barkeep-portrait" alt="" hidden>
+              <div><strong>100 Rads Bar · Rostok</strong><br><button id="barkeep-lore" class="text-button" type="button" hidden>View character dossier ↗</button></div>
+              <button id="barkeep-reset" class="secondary" type="button">Restore defaults</button>
+            </div>
+            <div id="barkeep-inventory" class="panel-body barkeep-inventory" aria-label="Barkeep inventory"></div>
+          </section>
           <div class="two-column" id="roll-workspace" hidden>
             <div class="panel roller-panel">
               <div class="panel-bar roll-app-bar">

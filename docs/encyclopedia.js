@@ -154,4 +154,8 @@ export async function initEncyclopedia(feedback, itemViewer, openItem) {
   search.addEventListener('click', () => feedback());
   search.addEventListener('input', render);
   render();
+  return {
+    getEntry: id => archive.get(id),
+    openById: id => { const entry = archive.get(id); if (entry) openEntry(entry); }
+  };
 }

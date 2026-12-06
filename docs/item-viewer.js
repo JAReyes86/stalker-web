@@ -200,6 +200,11 @@ export function initItemViewer(items, icons, feedback, artifacts = [], additions
     artifacts: [...groups].filter(([key]) => isArtifactCategory(key)).flatMap(([, entries]) =>
       entries.filter(item => item.name.trim())),
     getItem: id => itemIndex.get(id)?.item,
+    getIcon: id => { const item = itemIndex.get(id)?.item; return item ? iconFor(item) : null; },
+    openDetails(id) {
+      const target = itemIndex.get(id);
+      if (target) open(target.item, target.key, iconFor(target.item));
+    },
     openById(id) {
       const target = itemIndex.get(id);
       if (!target) return;

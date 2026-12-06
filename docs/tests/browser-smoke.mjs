@@ -494,6 +494,65 @@ try{
     await call('Input.dispatchMouseEvent',{type:'mouseReleased',x:1,y:1,button:'left',clickCount:1});
     await waitFor(`!(${aboutOpen})`);
 
+    for (const [width, height] of [[1240, 820], [360, 640]]) {
+      await call('Emulation.setDeviceMetricsOverride', {width, height, deviceScaleFactor:1, mobile:false});
+      const trader = await evaluate(`(async () => {
+        const get = id => document.getElementById(id);
+        const audio = [], Audio = location.protocol === 'file:' ? null : (await import('/pda-audio.js')).PdaAudio;
+        const play = Audio?.prototype.play;
+        if (Audio) Audio.prototype.play = function(kind) { audio.push(kind); return play.call(this, kind); };
+        get('tab-dice').click(); get('barkeep-app').click(); get('barkeep-reset').click();
+        const workspace = get('barkeep-workspace'), inventory = get('barkeep-inventory');
+        const card = inventory.querySelector('[data-item-id="medkit"]');
+        const buttons = card.querySelectorAll('.barkeep-stock button'), count = card.querySelector('output');
+        const shell = () => JSON.stringify(['.device', '.screen', 'nav', '.workspace', '.statusbar', '#barkeep-workspace'].map(s => document.querySelector(s).getBoundingClientRect().toJSON()));
+        const before = shell(), initial = count.textContent;
+        buttons[1].click(); const increased = count.textContent;
+        for (let i = 0; i < 10; i++) buttons[0].click();
+        const zero = count.textContent, out = card.classList.contains('out-of-stock');
+        buttons[0].click(); const clamped = count.textContent === zero;
+        buttons[1].click(); const restocked = count.textContent;
+        get('barkeep-reset').click(); const reset = count.textContent;
+        const portrait = get('barkeep-portrait');
+        if (!portrait.complete) await new Promise(resolve => { portrait.onload = resolve; portrait.onerror = resolve; });
+        const images = [...inventory.querySelectorAll('.item-visual img')];
+        for (const img of images) img.loading = 'eager';
+        await Promise.all(images.map(img => img.complete ? Promise.resolve() : new Promise(resolve => { img.onload = resolve; img.onerror = resolve; })));
+        card.querySelector('.barkeep-item-name').click();
+        const details = get('item-dialog').open && get('item-dialog-title').textContent === 'First-aid kit';
+        get('item-dialog-close').click();
+        const result = {initial, increased, zero, out, clamped, restocked, reset, portrait:portrait.naturalWidth > 0,
+          images:images.every(img => img.naturalWidth > 0), details, sounds:audio.filter(kind => kind === 'click').length,
+          cards:inventory.querySelectorAll('.barkeep-card').length, stable:shell() === before,
+          locked:document.documentElement.scrollWidth === innerWidth && document.documentElement.scrollHeight === innerHeight && !scrollX && !scrollY,
+          overflow:inventory.scrollWidth > inventory.clientWidth};
+        get('barkeep-back').click(); if (Audio) Audio.prototype.play = play; result.back = !get('roll-apps').hidden && workspace.hidden && document.activeElement.id === 'barkeep-app';
+        return result;
+      })()`);
+      assert.deepEqual([trader.initial, trader.increased, trader.zero, trader.restocked, trader.reset], ['6 in stock', '7 in stock', '0 · Out of stock', '1 in stock', '6 in stock']);
+      assert.ok(trader.out && trader.clamped && trader.portrait && trader.images && trader.details && (url.startsWith('file:') || trader.sounds >= 5) && trader.cards >= 30 && trader.stable && trader.locked && !trader.overflow && trader.back, JSON.stringify(trader));
+    }
+    await call('Emulation.setDeviceMetricsOverride', {width:1240, height:820, deviceScaleFactor:1, mobile:false});
+    await evaluate(`(() => { document.getElementById('barkeep-app').click(); document.querySelector('[data-item-id="medkit"] .barkeep-stock button:last-child').click(); })()`);
+    const priorPage = await evaluate('performance.timeOrigin');
+    const traderReload = new Promise(resolve => {
+      function onMessage(event) { if (JSON.parse(event.data).method === 'Page.loadEventFired') { ws.removeEventListener('message', onMessage); resolve(); } }
+      ws.addEventListener('message', onMessage);
+    });
+    await call('Page.reload'); await traderReload;
+    await waitFor(`performance.timeOrigin !== ${priorPage} && document.querySelector('#barkeep-inventory [data-item-id="medkit"]')`);
+    await waitFor("document.getElementById('pda-boot').hidden");
+    const persisted = await evaluate(`(() => {
+      document.getElementById('tab-dice').click(); document.getElementById('barkeep-app').click();
+      const count = document.querySelector('#barkeep-inventory [data-item-id="medkit"] output').textContent;
+      document.getElementById('barkeep-reset').click();
+      document.getElementById('barkeep-lore').click();
+      return {count, tab:document.getElementById('tab-encyclopedia').getAttribute('aria-selected'), title:document.querySelector('.encyclopedia-title')?.textContent};
+    })()`);
+    assert.deepEqual(persisted, {count:'7 in stock', tab:'true', title:'Barkeep'});
+    // Return the archive to its first entry for the image fallback check below.
+    await evaluate(`(() => { const category = document.getElementById('encyclopedia-category'); category.value = ''; category.dispatchEvent(new Event('change')); })()`);
+
     const archive = await evaluate(`(async()=>{
       document.getElementById('tab-encyclopedia').click();
       for(let i=0;i<100&&!document.querySelector('.encyclopedia-entry');i++) await new Promise(r=>setTimeout(r,20));

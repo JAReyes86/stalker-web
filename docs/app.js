@@ -3,6 +3,7 @@ import {bundledLoot, bundledItemIcons, bundledArtifacts, bundledJobs, bundledPor
 import {initItemViewer, itemDetails, itemVisual, validItemIcons, validArtifacts, validViewerItems} from './item-viewer.js';
 import {initPdaFeedback} from './pda-feedback.js';
 import {initEncyclopedia} from './encyclopedia.js';
+import {initBarkeep} from './barkeep.js';
 import {initPdaRadio} from './pda-radio.js';
 import {initPdaAbout} from './pda-about.js';
 import {initRoster} from './roster.js';
@@ -176,12 +177,13 @@ async function loadData(){
 const data=await loadData();
 const itemViewer = initItemViewer(data.loot.data.items, data.icons.data, pdaFeedback,
   data.artifacts.data, data.loot.data.viewer_items);
-initEncyclopedia(pdaFeedback, itemViewer, id => {
+const encyclopedia = initEncyclopedia(pdaFeedback, itemViewer, id => {
   const tab = $('tab-items');
   activate(tab, false);
   revealTab(tab);
   itemViewer.openById(id);
 });
+initBarkeep(itemViewer, encyclopedia, () => { const tab = $('tab-encyclopedia'); activate(tab, false); revealTab(tab); }, toast);
 const catalog=Object.fromEntries(Object.entries(data.catalog.data).flatMap(([category,items])=>Object.entries(items).map(([key,value])=>[`${category}:${key}`,value])));
 $('loot-source-status').textContent=data.loot.sample?'Bundled loot tables (offline fallback)':'Loaded data/loot_tables.json';
 $('data-status').textContent=(data.names.sample||data.loot.sample)?'DATA / SAMPLE POOLS ACTIVE':'DATA / IMPORTED POOLS';
