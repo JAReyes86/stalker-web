@@ -4,6 +4,7 @@ import {initItemViewer, validItemIcons} from './item-viewer.js';
 import {initPdaFeedback} from './pda-feedback.js';
 import {initEncyclopedia} from './encyclopedia.js';
 import {initPdaRadio} from './pda-radio.js';
+import {initPdaAbout} from './pda-about.js';
 import {factions, sampleNames} from './sample-data.js';
 import {pick, rollDice, penetration, artifactHunt, encounterCheck, generateLoot} from './engine.js';
 
@@ -69,6 +70,7 @@ const zoneTime = date => new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:
 function clock(){ $('clock').textContent=zoneTime(new Date()); $('clock').title='Zone clock · Europe/Kyiv · live real time'; }
 clock();setInterval(clock,1000);
 initPdaRadio(pdaFeedback, toast);
+initPdaAbout();
 const titles={loot:'FIELD RECOVERY',dice:'TACTICAL UTILITIES',roster:'STALKER DATABASE',items:'ITEM VIEWER',encyclopedia:'ZONE ENCYCLOPEDIA',settings:'BOT SETTINGS',radio:'PDA RADIO'};
 const tabs=[...document.querySelectorAll('[role=tab]')];
 function activate(tab, playTabSound = true) {

@@ -20,7 +20,7 @@ def build_offline():
         'export const bundledEncyclopedia = ' + json.dumps(encyclopedia, ensure_ascii=False, separators=(',', ':')) + ';\n',
         encoding='utf-8')
     modules = ['pda-audio.js', 'pda-feedback.js', 'sample-data.js', 'engine.js', 'loot.js', 'loot-fallback.js',
-               'item-viewer.js', 'pda-radio.js', 'encyclopedia.js', 'app.js']
+               'item-viewer.js', 'pda-radio.js', 'encyclopedia.js', 'pda-about.js', 'app.js']
     code = []
     for name in modules:
         source = (WEB / name).read_text(encoding='utf-8')

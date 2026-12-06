@@ -13,7 +13,8 @@
   <div class="outside-label"><span>STALKERWEB</span><span>PERSONAL DIGITAL ASSISTANT / FIELD TERMINAL</span><span>VER. 1.0</span></div>
   <main class="device">
     <div class="screw tl"></div><div class="screw tr"></div><div class="screw bl"></div><div class="screw br"></div>
-    <aside class="bezel" aria-hidden="true"><div class="brand">ПДА</div><div class="led green pda-power"></div><small>PWR</small><div class="led amber" data-pda-activity></div><small>NET</small><div class="led red"></div><small>ERR</small><div class="grip"></div><span class="serial">S.W. / 1986</span></aside>
+    <aside class="bezel" aria-hidden="true"><div class="brand">ПДА</div><div class="led pda-power"></div><small>PWR</small><div class="led amber" data-pda-activity></div><small>NET</small><div class="led red"></div><small>ERR</small><div class="grip"></div><span class="serial">S.W. / 1986</span></aside>
+    <button type="button" id="about-button" aria-label="Open About Me and changelog" aria-haspopup="dialog" aria-controls="about-dialog">INFO</button>
     <div class="screen">
       <div id="pda-boot" class="pda-boot" role="status" aria-label="PDA starting up. Click or press any key to skip.">
         <div class="boot-center">
@@ -181,7 +182,7 @@
           </div>
         </section>
       </div>
-      <footer class="statusbar"><span><i class="pda-power" aria-hidden="true"></i> PDA LINK ESTABLISHED</span><span id="data-status">INITIALIZING DATA</span><span>PRIVATE PvE NETWORK</span></footer>
+      <footer class="statusbar"><span><i class="pda-link-light" aria-hidden="true"></i> PDA LINK ESTABLISHED</span><span id="data-status">INITIALIZING DATA</span><span>PRIVATE PvE NETWORK</span></footer>
     </div>
     <div class="right-bezel" aria-hidden="true"><span>STALKER</span><div class="hardware-button"></div></div>
   </main>
@@ -201,6 +202,20 @@
         <button type="button" id="radio-cancel">Cancel</button>
       </div>
     </form>
+  </dialog>
+  <dialog id="about-dialog" aria-labelledby="about-title">
+    <header class="item-dialog-header">
+      <h2 id="about-title">About Me / System Info</h2>
+      <button type="button" id="about-close" aria-label="Close system info" autofocus>✕</button>
+    </header>
+    <div class="about-body">
+      <p><strong>StalkerWeb</strong> is a browser PDA by JAReyes86 and the companion to StalkerBot. It provides loot, dice, roster, encyclopedia, and radio tools for S.T.A.L.K.E.R. roleplay. Inspired by GSC Game World’s S.T.A.L.K.E.R. series.</p>
+      <p><a href="https://github.com/JAReyes86/stalker-web">JAReyes86/stalker-web</a></p>
+      <h3 id="changelog-title">Changelog</h3>
+      <div id="changelog" role="region" aria-labelledby="changelog-title" tabindex="0">
+        <p id="changelog-status" role="status"></p>
+      </div>
+    </div>
   </dialog>
   <div id="toast" role="status" aria-live="polite"></div>
 </body>

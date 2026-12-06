@@ -10,7 +10,8 @@ OUT = WEB.parent / "dist"
 OUT.mkdir(exist_ok=True)
 build_offline()
 for name in ("index.html", "styles.css", "bootstrap.js", "offline-app.js", "loot.js", "loot-fallback.js",
-             "item-viewer.js", "encyclopedia.js", "app.js", "pda-audio.js", "pda-feedback.js", "pda-radio.js", "engine.js", "sample-data.js"):
+             "item-viewer.js", "encyclopedia.js", "app.js", "pda-audio.js", "pda-feedback.js", "pda-radio.js",
+             "pda-about.js", "engine.js", "sample-data.js"):
     shutil.copyfile(WEB / name, OUT / name)
 (OUT / "data").mkdir(exist_ok=True)
 files = []

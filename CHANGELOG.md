@@ -23,6 +23,13 @@ Unreleased, then move them into a dated release or milestone when delivered.
 ### Added
 
 - This repository-wide changelog and a link from the root README.
+- An INFO button on the PDA bezel opens system information and this changelog.
+
+### Fixed
+
+- The bezel's green PWR bloom stays lit in standby.
+- PDA Radio skips unavailable YouTube, SoundCloud, and direct-audio playlist
+  tracks, shows an on-screen notice, and stops when a full pass fails.
 
 ## 2026-12-05 — Loot modifiers and category badges
 

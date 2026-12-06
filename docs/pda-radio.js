@@ -120,6 +120,12 @@ function radioStreamUrl(value) {
   } catch { return null; }
 }
 
+function radioDirectTracks(station) {
+  const alternates = Array.isArray(station.tracks) ? station.tracks : [];
+  return [...new Set([station.url, ...alternates].map(radioStreamUrl).filter(url =>
+    url && !radioYouTubeSource(url) && !radioSpotifySource(url) && !radioSoundCloudSource(url)))];
+}
+
 function radioFreqLabel(freq) {
   if (!freq) return '— MHz';
   return /\bMHz$/i.test(freq) ? freq : `${freq} MHz`;
@@ -279,6 +285,7 @@ export function initPdaRadio(feedback, toast) {
     const saved = savedFor(station);
     const current = {playing: autoplay, stopped: !autoplay};
     attempt = current;
+    let consecutiveFailures = 0;
     const settle = (value, playing = false) => {
       if (attempt !== current) return;
       clearTimeout(current.timer);
@@ -298,12 +305,27 @@ export function initPdaRadio(feedback, toast) {
         else lost();
       }, timeout);
     };
+    const skipUnavailable = (count, index, advance, unavailable) => {
+      if (attempt !== current) return;
+      if (count < 2) { unavailable(); return; }
+      if (++consecutiveFailures >= count) {
+        dispose('SIGNAL LOST');
+        showFeedMessage('No playable tracks found. Select Play to retry or tune to another frequency.');
+        return;
+      }
+      const resume = current.playing;
+      clearTimeout(current.timer);
+      current.timer = undefined;
+      if (resume) wait(12000);
+      toast('SIGNAL LOST — Skipping unavailable track…');
+      advance((index + 1) % count, resume);
+    };
 
     try {
       const youtube = radioYouTubeSource(station.url);
       if (youtube) {
         const {videoId, playlistId, index, live} = youtube;
-        const initialIndex = progress.stations[station.id] ? saved.playlistIndex : (index ?? 0);
+        const initialIndex = progress.stations[station.id]?.url === station.url ? saved.playlistIndex : (index ?? 0);
         const playlist = {listType: 'playlist', list: playlistId, index: initialIndex, startSeconds: saved.positionSeconds};
         let trackIndex = initialIndex, position = saved.positionSeconds, trackCount = 0;
         let player;
@@ -325,14 +347,17 @@ export function initPdaRadio(feedback, toast) {
             if (value !== trackIndex) { trackIndex = value; position = 0; saveProgress(); }
           }
           const time = player.getCurrentTime?.();
-          if (Number.isFinite(time) && time >= 0 && current.playing && player.getPlayerState?.() === 1) position = time;
+          if (Number.isFinite(time) && time >= 0 && current.playing && player.getPlayerState?.() === 1) {
+            if (time > position) consecutiveFailures = 0;
+            position = time;
+          }
           trackReadout(player.getVideoData?.()?.title, playlistId ? trackIndex : -1, trackCount);
         };
         current.play = () => {
           wait(12000);
           if (ready) player.playVideo();
         };
-        current.pause = () => { if (ready) player.pauseVideo(); };
+        current.pause = () => { if (ready) { settle('PAUSED'); player.pauseVideo(); } };
         current.setVolume = value => { if (ready) player.setVolume(value * 100); };
         current.isMuted = () => ready && (player.isMuted?.() || player.getVolume?.() === 0);
         const cue = () => {
@@ -362,6 +387,7 @@ export function initPdaRadio(feedback, toast) {
           return {previous: position > 0 && length > 1, next: position >= 0 && position < length - 1};
         };
         current.skip = direction => {
+          consecutiveFailures = 0;
           wait(12000);
           if (direction === 'next') player.nextVideo();
           else player.previousVideo();
@@ -407,15 +433,28 @@ export function initPdaRadio(feedback, toast) {
                     current.stopped = false;
                     onAir();
                   } else if (!current.stopped) {
-                    if (event.data === 2) settle('PAUSED');
-                    else if (event.data === 0 && !current.tracks()?.next) settle('STANDBY');
+                    if (event.data === 2 && !consecutiveFailures) settle('PAUSED');
+                    else if (event.data === 0 && !consecutiveFailures && !current.tracks()?.next) settle('STANDBY');
                     else if (event.data === 3) wait(12000);
                   }
                   refreshTrack();
                   if (event.data === 2 || event.data === 0) saveProgress();
                   syncTransport();
                 },
-                onError: () => settle('SIGNAL BLOCKED'),
+                onError: event => {
+                  if (attempt !== current) return;
+                  const length = playlistId && event.target.getPlaylist?.()?.length || 0;
+                  const failed = event.target.getPlaylistIndex?.();
+                  skipUnavailable(length, Number.isInteger(failed) && failed >= 0 ? failed : trackIndex, (next, resume) => {
+                    trackIndex = next;
+                    position = 0;
+                    playlist.index = next;
+                    playlist.startSeconds = 0;
+                    saveProgress();
+                    if (resume) event.target.playVideoAt(next);
+                    else cue();
+                  }, unavailable);
+                },
                 onAutoplayBlocked: () => { if (current.playing) settle('PRESS PLAY'); }
               }
             });
@@ -431,6 +470,8 @@ export function initPdaRadio(feedback, toast) {
         let soundTitle = station.name;
         let widgetVolume = level() * 100;
         let nextVolumeCheck = 0;
+        let soundRevision = 0;
+        let soundErrorTimer;
         current.snapshot = () => ({playlistIndex: Math.max(0, index), positionSeconds: Math.max(0, position / 1000)});
         const unavailable = () => {
           if (attempt !== current) return;
@@ -438,7 +479,7 @@ export function initPdaRadio(feedback, toast) {
           showFeedMessage(`${spotify ? 'Spotify' : 'SoundCloud'} unavailable. Select Play to retry.`);
         };
         current.play = () => { current.stopped = false; wait(12000); if (ready) controller.play(); };
-        current.pause = () => { if (ready) controller.pause(); };
+        current.pause = () => { if (ready) { settle('PAUSED'); controller.pause(); } };
         current.reset = () => {
           current.stopped = true;
           if (ready) {
@@ -450,6 +491,7 @@ export function initPdaRadio(feedback, toast) {
           settle('STANDBY');
         };
         current.dispose = () => {
+          clearTimeout(soundErrorTimer);
           if (controller) {
             try { controller.pause(); } catch {}
             if (spotify) { try { controller.destroy(); } catch {} }
@@ -465,15 +507,20 @@ export function initPdaRadio(feedback, toast) {
           current.seekTarget = delta => ready && !current.stopped && duration > 0 ? radioSeekTarget(position, delta * 1000, 0, duration) : null;
           current.seek = value => { position = value; controller.seekTo(value); syncTransport(); };
           current.tracks = () => ({previous: ready && index > 0, next: ready && index >= 0 && index < count - 1});
-          current.skip = direction => { if (direction === 'next') controller.next(); else controller.prev(); };
+          current.skip = direction => {
+            consecutiveFailures = 0;
+            if (direction === 'next') controller.next();
+            else controller.prev();
+          };
         }
         if (autoplay) wait(12000);
         showFeedMessage(`Connecting to ${spotify ? 'Spotify' : 'SoundCloud'}…`);
         const refreshSound = () => {
-          controller.getSounds(sounds => { if (attempt === current) { count = sounds?.length || 0; trackReadout(soundTitle, index, count); syncTransport(); } });
-          controller.getCurrentSoundIndex(value => { if (attempt === current && Number.isInteger(value) && value >= 0) { if (index !== value) { index = value; position = 0; saveProgress(); } trackReadout(soundTitle, index, count); syncTransport(); } });
-          controller.getCurrentSound(sound => { if (attempt === current) { soundTitle = sound?.title || station.name; trackReadout(soundTitle, index, count); } });
-          controller.getDuration(value => { if (attempt === current) { duration = value || 0; syncTransport(); } });
+          const revision = ++soundRevision;
+          const fresh = () => attempt === current && revision === soundRevision;
+          controller.getCurrentSoundIndex(value => { if (fresh() && Number.isInteger(value) && value >= 0) { if (index !== value) { index = value; position = 0; saveProgress(); } trackReadout(soundTitle, index, count); syncTransport(); } });
+          controller.getCurrentSound(sound => { if (fresh()) { soundTitle = sound?.title || station.name; trackReadout(soundTitle, index, count); } });
+          controller.getDuration(value => { if (fresh()) { duration = value || 0; syncTransport(); } });
         };
         (spotify ? loadSpotify() : loadSoundCloud()).then(api => {
           if (attempt !== current) return;
@@ -505,7 +552,7 @@ export function initPdaRadio(feedback, toast) {
           } else {
             element.title = 'SoundCloud player';
             element.allow = 'autoplay';
-            element.src = `https://w.soundcloud.com/player/?${new URLSearchParams({url: soundcloud, visual: 'true', auto_play: String(autoplay)})}`;
+            element.src = `https://w.soundcloud.com/player/?${new URLSearchParams({url: soundcloud, visual: 'true'})}`;
             controller = window.SC.Widget(element);
             const events = window.SC.Widget.Events;
             controller.bind(events.READY, () => {
@@ -523,9 +570,10 @@ export function initPdaRadio(feedback, toast) {
               syncTransport();
             });
             controller.bind(events.PLAY, () => { if (attempt === current) { current.stopped = false; refreshSound(); onAir(); } });
-            controller.bind(events.PAUSE, () => { if (attempt === current && !current.stopped) { settle('PAUSED'); saveProgress(); } });
+            controller.bind(events.PAUSE, () => { if (attempt === current && !current.stopped && !consecutiveFailures) { settle('PAUSED'); saveProgress(); } });
             controller.bind(events.PLAY_PROGRESS, event => {
               if (attempt !== current) return;
+              if (current.playing && event.currentPosition > position) consecutiveFailures = 0;
               position = event.currentPosition;
               syncTransport();
               const now = performance.now();
@@ -537,8 +585,33 @@ export function initPdaRadio(feedback, toast) {
                 syncMeter();
               });
             });
-            controller.bind(events.FINISH, () => { if (attempt === current) { refreshSound(); settle('STANDBY'); } });
-            if (events.ERROR) controller.bind(events.ERROR, unavailable);
+            controller.bind(events.FINISH, () => {
+              if (attempt !== current) return;
+              refreshSound();
+              if (!consecutiveFailures && index >= count - 1) settle('STANDBY');
+            });
+            if (events.ERROR) controller.bind(events.ERROR, () => {
+              if (attempt !== current || soundErrorTimer !== undefined) return;
+              if (count < 2) { unavailable(); return; }
+              // A widget can emit ERROR before PLAY updates its current sound.
+              const recover = failed => {
+                if (soundErrorTimer !== timer) return;
+                clearTimeout(timer);
+                soundErrorTimer = undefined;
+                skipUnavailable(count, Number.isInteger(failed) && failed >= 0 ? failed : index, (next, resume) => {
+                  soundRevision++;
+                  index = next;
+                  position = duration = 0;
+                  saveProgress();
+                  trackReadout(station.name, index, count);
+                  controller.skip(next);
+                  if (resume) controller.play();
+                }, unavailable);
+              };
+              const timer = setTimeout(recover, 250);
+              soundErrorTimer = timer;
+              controller.getCurrentSoundIndex(recover);
+            });
           }
         }).catch(unavailable);
         return;
@@ -561,14 +634,26 @@ export function initPdaRadio(feedback, toast) {
         return;
       }
 
-      // Each tune owns its media element so delayed events cannot affect a new station.
-      const media = new Audio();
-      const listeners = new AbortController();
-      current.snapshot = () => ({playlistIndex: 0, positionSeconds: Number.isFinite(media.currentTime) ? media.currentTime : 0});
-      current.reset = () => { media.pause(); try { media.currentTime = 0; } catch {} current.stopped = true; saveProgress(); settle('STANDBY'); };
+      const tracks = radioDirectTracks(station);
+      let trackIndex = saved.playlistIndex < tracks.length ? saved.playlistIndex : 0;
+      let media, listeners, resumeAt = saved.playlistIndex === trackIndex ? saved.positionSeconds : 0;
+      current.snapshot = () => ({playlistIndex: trackIndex, positionSeconds: resumeAt || media?.currentTime || 0});
+      current.reset = () => {
+        current.stopped = true;
+        resumeAt = 0;
+        media.pause();
+        try { media.currentTime = 0; } catch {}
+        saveProgress();
+        settle('STANDBY');
+      };
       current.play = () => {
         wait(12000);
-        media.play().catch(lost);
+        const signal = listeners.signal;
+        media.play().catch(error => {
+          if (signal.aborted || current.stopped || error.name === 'AbortError') return;
+          if (error.name === 'NotAllowedError') settle('PRESS PLAY');
+          else trackFailed();
+        });
       };
       current.pause = () => media.pause();
       current.setVolume = value => { media.volume = value; };
@@ -584,30 +669,60 @@ export function initPdaRadio(feedback, toast) {
       };
       current.seek = time => { media.currentTime = time; };
       current.dispose = () => {
+        if (!media) return;
         listeners.abort();
         media.pause();
         media.removeAttribute('src');
         media.load();
       };
-      const listen = (event, handler) => media.addEventListener(event, handler, {signal: listeners.signal});
-      listen('playing', onAir);
-      listen('volumechange', syncMeter);
-      listen('pause', () => { settle('PAUSED'); saveProgress(); });
-      listen('loadedmetadata', () => { if (saved.positionSeconds && Number.isFinite(media.duration)) media.currentTime = Math.min(saved.positionSeconds, media.duration); });
-      listen('waiting', () => { if (!media.paused) wait(5000); });
-      listen('stalled', () => { if (!media.paused) wait(5000); });
-      listen('error', lost);
-      listen('ended', () => dispose());
-      for (const event of ['loadedmetadata', 'progress', 'seeked']) listen(event, syncTransport);
-      let lastTime = 0;
-      listen('timeupdate', () => {
-        if (!media.paused && !media.seeking && media.currentTime > lastTime) onAir();
-        lastTime = media.currentTime;
-        syncTransport();
-      });
-      media.volume = level();
-      media.src = station.url;
-      current.play();
+      current.tracks = () => ({previous: trackIndex > 0, next: trackIndex < tracks.length - 1});
+      current.skip = direction => {
+        consecutiveFailures = 0;
+        openTrack(trackIndex + (direction === 'next' ? 1 : -1), current.playing);
+      };
+      const trackFailed = () => {
+        if (!current.stopped) skipUnavailable(tracks.length, trackIndex, openTrack, lost);
+      };
+      function openTrack(index, resume, position = 0) {
+        current.dispose();
+        trackIndex = index;
+        resumeAt = position;
+        // Each track owns its media element so delayed events cannot skip another track.
+        media = new Audio();
+        listeners = new AbortController();
+        const listen = (event, handler) => media.addEventListener(event, handler, {signal: listeners.signal});
+        listen('playing', onAir);
+        listen('volumechange', syncMeter);
+        listen('pause', () => { if (!media.error && !current.stopped) { settle('PAUSED'); saveProgress(); } });
+        listen('loadedmetadata', () => {
+          if (resumeAt && Number.isFinite(media.duration)) media.currentTime = Math.min(resumeAt, media.duration);
+          resumeAt = 0;
+        });
+        listen('waiting', () => { if (!media.paused) wait(5000); });
+        listen('stalled', () => { if (!media.paused) wait(5000); });
+        listen('error', trackFailed);
+        listen('ended', () => {
+          if (current.tracks().next) openTrack(trackIndex + 1, true);
+          else dispose();
+        });
+        for (const event of ['loadedmetadata', 'progress', 'seeked']) listen(event, syncTransport);
+        let lastTime = 0;
+        listen('timeupdate', () => {
+          if (!media.paused && !media.seeking && media.currentTime > lastTime) {
+            consecutiveFailures = 0;
+            onAir();
+          }
+          lastTime = media.currentTime;
+          syncTransport();
+        });
+        media.volume = level();
+        media.src = tracks[trackIndex];
+        trackReadout(station.name, trackIndex, tracks.length);
+        saveProgress();
+        if (resume) current.play();
+        else syncTransport();
+      }
+      openTrack(trackIndex, autoplay, resumeAt);
     } catch { lost(); }
   }
 

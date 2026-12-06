@@ -32,9 +32,12 @@
 .roll-log,.panel-body,.roster-stack{scrollbar-width:thin;scrollbar-color:#515b42 #151915;overscroll-behavior:contain}
 input[readonly]{color:var(--muted)}
 /* Hardware feedback changes light only, never shell or control dimensions. */
-.pda-power{transition:opacity .35s,box-shadow .35s;box-shadow:0 0 7px #8caa6160}
-.led.pda-power{box-shadow:0 0 0 3px #131613,0 0 8px 2px #90b45ab0,0 0 15px 4px #84a95352}
-.device[data-power=standby] .pda-power{animation:pda-standby 3s ease-in-out infinite}
+.pda-link-light{transition:opacity .35s;box-shadow:0 0 7px #8caa6160}
+.led.pda-power{
+  background:radial-gradient(circle at 40% 35%,#e1f9af,#a5c971 48%,#709344);
+  box-shadow:0 0 0 3px #131613,0 0 8px 2px #a0ce70b0,0 0 16px 4px #84b65365;
+}
+.device[data-power=standby] .pda-link-light{animation:pda-standby 3s ease-in-out infinite}
 .pda-activity .led.amber{animation:pda-data .22s linear}
 .pda-activity .signal{animation:pda-signal .22s linear}
 .sfx-toggle{flex:none;width:62px;padding:5px 4px;font-size:9px;letter-spacing:.4px;color:#b3bf9f;background:#171c17;border-color:#48513e}
@@ -44,7 +47,7 @@ input[readonly]{color:var(--muted)}
 @keyframes pda-data{0%,40%,75%{background:#e5bd69;box-shadow:0 0 10px #d5aa55b0,0 0 0 3px #131613}22%,60%,100%{background:#87713f;box-shadow:0 0 2px #b18e4830,0 0 0 3px #131613}}
 @keyframes pda-signal{0%,40%,75%{color:#d4e7a6;text-shadow:0 0 6px #a1c76b}22%,60%,100%{color:#879775;text-shadow:none}}
 @media(prefers-reduced-motion:reduce){
-  .device[data-power=standby] .pda-power{animation:none;opacity:.35}
+  .device[data-power=standby] .pda-link-light{animation:none;opacity:.35}
   .pda-activity .led.amber{animation:none;background:#e5bd69;box-shadow:0 0 8px #d5aa5580,0 0 0 3px #131613}
   .pda-activity .signal{animation:none;color:#d4e7a6}
 }
@@ -157,6 +160,57 @@ nav button:active { transform: none; }
 #item-dialog::backdrop { background: #000b; }
 .item-dialog-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px; border-bottom: 1px solid var(--line); }
 .item-dialog-header h2 { font-size: 17px; }
+#about-button {
+  position: absolute;
+  z-index: 4;
+  top: 1px;
+  left: 50%;
+  translate: -50% 0;
+  width: 66px;
+  height: 18px;
+  padding: 0;
+  border-color: #181c18;
+  border-radius: 3px;
+  background: linear-gradient(#4c5345, #282e27);
+  box-shadow: 0 2px #101411, inset 0 1px #ffffff24;
+  color: #e0c28a;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+#about-button:hover { background: linear-gradient(#59634f, #333b2e); }
+#about-button:active { box-shadow: inset 0 2px 3px #0009; }
+#about-dialog {
+  width: min(610px, 92vw);
+  max-height: 90vh;
+  max-height: 90dvh;
+  overflow: hidden;
+  padding: 0;
+  border: 1px solid #7e8759;
+  background: #1b201b;
+  color: var(--text);
+  box-shadow: 0 18px 50px #000a;
+}
+#about-dialog[open] { display: flex; flex-direction: column; }
+#about-dialog::backdrop { background: #000b; }
+#about-dialog .item-dialog-header { flex: none; background: #242a21; }
+.about-body { min-height: 0; overflow-y: auto; padding: 16px 18px; }
+.about-body a { color: #e0c28a; }
+#changelog-title { margin-bottom: 8px; color: var(--amber); }
+#changelog {
+  height: min(45dvh, 350px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
+  padding: 12px;
+  border: 1px solid #41483e;
+  background: #131713;
+  line-height: 1.55;
+}
+#changelog h3 { margin: 16px 0 6px; color: #d5ddbd; }
+#changelog h4 { margin: 10px 0 4px; color: #b4c397; }
+#changelog ul { margin: 0 0 12px; padding-left: 22px; }
+#changelog code { color: #e0c28a; }
+#changelog-status { margin: 0; }
 #item-dialog-content { padding: 18px; overflow-wrap: anywhere; }
 .item-dialog-visual { width: 100px; margin-bottom: 15px; }
 #item-dialog .item-details { gap: 10px 14px; font-size: 12px; }
