@@ -1,6 +1,6 @@
 import {bundledEncyclopedia} from './loot-fallback.js';
 
-export async function initEncyclopedia(feedback) {
+export async function initEncyclopedia(feedback, itemViewer, openItem) {
   let data = bundledEncyclopedia;
   if (location.protocol !== 'file:') {
     try {
@@ -16,9 +16,63 @@ export async function initEncyclopedia(feedback) {
   const list = document.getElementById('encyclopedia-list');
   const detail = document.getElementById('encyclopedia-detail');
   const node = (tag, cls, text) => { const el = document.createElement(tag); if (cls) el.className = cls; if (text != null) el.textContent = text; return el; };
+  const archive = new Map(data.entries.filter(Boolean).map(entry => [entry.id, entry]));
   for (const name of ['All', ...data.categories]) category.add(new Option(name, name === 'All' ? '' : name));
   let selected = null;
   let displayed;
+
+  const entryBody = entry => Array.isArray(entry.body) ? entry.body : [];
+  const entryTags = entry => Array.isArray(entry.tags) ? entry.tags : [];
+  const searchQuery = () => search.value.trim().toLocaleLowerCase();
+  function matchSearch(entry, query) {
+    return !query || [entry.title, entry.category, entry.subtitle, entry.summary, ...entryBody(entry), ...entryTags(entry)]
+      .join(' ').toLocaleLowerCase().includes(query);
+  }
+
+  function openEntry(entry) {
+    if (category.value && category.value !== entry.category) category.value = entry.category;
+    if (!matchSearch(entry, searchQuery())) search.value = '';
+    selected = entry;
+    const button = render();
+    list.scrollTop += button.getBoundingClientRect().top - list.getBoundingClientRect().top;
+    detail.focus({preventScroll:true});
+    feedback();
+  }
+
+  function proseRenderer(entry) {
+    // Map the wording of this entry to stable IDs in either catalog.
+    const links = new Map();
+    for (const [label, target] of Object.entries(entry.references || {})) {
+      if (!label || typeof target !== 'string') continue;
+      const [kind, id] = target.split(':');
+      if (kind === 'entry' && id !== entry.id && archive.has(id)) {
+        const destination = archive.get(id);
+        links.set(label.toLowerCase(), {href:'#encyclopedia-detail', title:destination.title, open:() => openEntry(destination)});
+      } else if (kind === 'item') {
+        const item = itemViewer.getItem(id);
+        if (item) links.set(label.toLowerCase(), {href:'#items', title:item.name, open:() => openItem(id)});
+      }
+    }
+    const labels = [...links.keys()].sort((a, b) => b.length - a.length);
+    const pattern = labels.length && new RegExp(
+      '\\b(?:' + labels.map(label => label.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')\\b', 'gi'
+    );
+    return (className, text) => {
+      const paragraph = node('p', className);
+      let offset = 0;
+      for (const match of pattern ? text.matchAll(pattern) : []) {
+        const destination = links.get(match[0].toLowerCase());
+        const link = node('a', 'encyclopedia-reference', match[0]);
+        link.href = destination.href;
+        link.title = destination.title;
+        link.addEventListener('click', event => { event.preventDefault(); destination.open(); });
+        paragraph.append(text.slice(offset, match.index), link);
+        offset = match.index + match[0].length;
+      }
+      paragraph.append(text.slice(offset));
+      return paragraph;
+    };
+  }
 
   function dossierImage(path, alt, unavailable) {
     const frame = node('figure','encyclopedia-photo');
@@ -41,11 +95,8 @@ export async function initEncyclopedia(feedback) {
     detail.replaceChildren();
     detail.scrollTop = 0;
     if (!entry) { detail.append(node('p','hint','No matching entries. Adjust your filters to search the archive.')); return; }
-    const title = [
-      node('span','faction-tag',entry.category),
-      node('h2','encyclopedia-title',entry.title),
-      node('p','encyclopedia-subtitle',entry.subtitle || '')
-    ];
+    const title = [node('span','faction-tag',entry.category), node('h2','encyclopedia-title',entry.title)];
+    if (entry.subtitle) title.push(node('p','encyclopedia-subtitle',entry.subtitle));
     if (entry.category === 'Factions') {
       const header = node('header','encyclopedia-faction-header');
       const identity = node('div');
@@ -56,28 +107,36 @@ export async function initEncyclopedia(feedback) {
       detail.append(header);
     } else {
       detail.append(...title);
-      if (entry.image) detail.append(dossierImage(entry.image, `Intel image: ${entry.title}`, 'INTEL IMAGE UNAVAILABLE'));
+      if (entry.image || entry.category === 'Anomalies') {
+        detail.append(dossierImage(entry.image, `Intel image: ${entry.title}`, 'INTEL IMAGE UNAVAILABLE'));
+      }
     }
-    if (entry.summary) detail.append(node('p','encyclopedia-summary',entry.summary));
-    for (const paragraph of Array.isArray(entry.body) ? entry.body : []) detail.append(node('p','encyclopedia-paragraph',paragraph));
-    const tags = node('div','encyclopedia-tags');
-    for (const tag of Array.isArray(entry.tags) ? entry.tags : []) tags.append(node('span','faction-tag',tag));
-    detail.append(tags);
+    const prose = proseRenderer(entry);
+    if (entry.summary) detail.append(prose('encyclopedia-summary', entry.summary));
+    for (const paragraph of entryBody(entry)) detail.append(prose('encyclopedia-paragraph', paragraph));
+    if (entryTags(entry).length) {
+      const tags = node('div','encyclopedia-tags');
+      for (const tag of entryTags(entry)) tags.append(node('span','faction-tag',tag));
+      detail.append(tags);
+    }
   }
   function render() {
-    const query = search.value.trim().toLocaleLowerCase();
-    const entries = data.entries.filter(e => e && (!category.value || e.category === category.value) && [e.title,e.category,e.subtitle,e.summary,...(Array.isArray(e.body)?e.body:[]),...(Array.isArray(e.tags)?e.tags:[])].join(' ').toLocaleLowerCase().includes(query));
+    const query = searchQuery();
+    const entries = data.entries.filter(entry => entry && (!category.value || entry.category === category.value) && matchSearch(entry, query));
     if (!entries.includes(selected)) selected = entries[0] || null;
     list.replaceChildren();
     if (!entries.length) list.append(node('p','hint encyclopedia-empty','No entries found.'));
+    let selectedButton;
     for (const entry of entries) {
       const button = node('button','encyclopedia-entry'); button.type = 'button';
       button.setAttribute('aria-pressed', String(entry === selected));
+      if (entry === selected) selectedButton = button;
       button.append(node('strong','',entry.title),node('small','',entry.category));
       button.addEventListener('click', () => { selected = entry; render(); });
       list.append(button);
     }
     dossier(selected);
+    return selectedButton;
   }
   category.addEventListener('change', render);
   search.addEventListener('click', () => feedback());

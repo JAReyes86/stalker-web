@@ -45,7 +45,7 @@ for entry in json.loads((WEB / "data/encyclopedia.json").read_text(encoding="utf
         continue
     path = PurePosixPath(value)
     image_match = re.fullmatch(
-        r"(assets/encyclopedia)/(?:[\w .-]+/)*[\w .-]+\.(?:png|webp|jpg|jpeg|svg)|(assets/patches)/[\w.-]+\.webp",
+        r"(assets/encyclopedia)/(?:[\w .-]+/)*[\w .-]+\.(?:png|webp|jpg|jpeg|svg|gif)|(assets/patches)/[\w.-]+\.webp",
         value, re.I,
     )
     if not image_match or ".." in path.parts:

@@ -23,7 +23,10 @@
         "Rostok",
         "Trader",
         "Neutral"
-      ]
+      ],
+      "references": {
+        "Duty": "entry:duty"
+      }
     },
     {
       "id": "rp-combat-basics",
@@ -48,13 +51,19 @@
       "subtitle": "Thermal anomaly // Open ground",
       "summary": "A pocket of intense heat that erupts when disturbed.",
       "body": [
+        "“While inactive, the anomaly manifests itself as a barely visible cloud of hot air. When triggered by an object or a living being it instantly heats up to lethal temperatures approaching 1500K. At nighttime, it can be revealed by powerful detectors or by throwing metal objects into the trigger area. Forms three types of artifacts: Droplets, Fireball and Crystal”",
         "A shimmer in the air or scorched vegetation may reveal a burner before it flares. Toss a bolt ahead and watch for a burst of flame.",
         "Give the hot zone a wide berth; a safe route can shift after an emission."
       ],
       "tags": [
         "Thermal",
         "Hazard"
-      ]
+      ],
+      "image": "assets/encyclopedia/images/anomaly/Cop_an_burner.webp",
+      "references": {
+        "bolt": "item:itm_bolts",
+        "emission": "entry:emission"
+      }
     },
     {
       "id": "medusa",
@@ -84,7 +93,10 @@
       "tags": [
         "Bandits",
         "Raiders"
-      ]
+      ],
+      "references": {
+        "Freedom": "entry:freedom"
+      }
     },
     {
       "id": "clear-sky",
@@ -115,7 +127,12 @@
       "tags": [
         "Rostok",
         "Duty"
-      ]
+      ],
+      "references": {
+        "Bandits": "entry:bandits",
+        "Freedom": "entry:freedom",
+        "the Military": "entry:military"
+      }
     },
     {
       "id": "freedom",
@@ -130,7 +147,10 @@
       "tags": [
         "Freedom",
         "Artifacts"
-      ]
+      ],
+      "references": {
+        "Duty": "entry:duty"
+      }
     },
     {
       "id": "ecologists",
@@ -146,7 +166,13 @@
         "Ecologists",
         "Scientists",
         "Research"
-      ]
+      ],
+      "references": {
+        "Military": "entry:military",
+        "Dutyers": "entry:duty",
+        "Loners": "entry:loners",
+        "Mercenaries": "entry:mercenaries"
+      }
     },
     {
       "id": "loners",
@@ -162,7 +188,12 @@
         "Loners",
         "Free Stalkers",
         "Neutral"
-      ]
+      ],
+      "references": {
+        "Military": "entry:military",
+        "Bandits": "entry:bandits",
+        "Mercenaries": "entry:mercenaries"
+      }
     },
     {
       "id": "mercenaries",
@@ -210,7 +241,11 @@
         "Monolith",
         "Wish Granter",
         "C-Consciousness"
-      ]
+      ],
+      "references": {
+        "Second Emission": "entry:emission",
+        "Freedom": "entry:freedom"
+      }
     },
     {
       "id": "sakharov",
@@ -226,7 +261,10 @@
         "Yantar",
         "Ecologists",
         "Scientist"
-      ]
+      ],
+      "references": {
+        "radiation": "entry:radiation"
+      }
     },
     {
       "id": "blind-dog",
@@ -296,7 +334,10 @@
       ],
       "tags": [
         "Mutant"
-      ]
+      ],
+      "references": {
+        "radiation": "entry:radiation"
+      }
     },
     {
       "id": "flesh",
@@ -366,7 +407,10 @@
       ],
       "tags": [
         "Mutant"
-      ]
+      ],
+      "references": {
+        "radiation": "entry:radiation"
+      }
     },
     {
       "id": "bloodsucker",
@@ -450,7 +494,10 @@
       ],
       "tags": [
         "Mutant"
-      ]
+      ],
+      "references": {
+        "radiation": "entry:radiation"
+      }
     },
     {
       "id": "izlom",
@@ -464,7 +511,10 @@
       ],
       "tags": [
         "Mutant"
-      ]
+      ],
+      "references": {
+        "zombies": "entry:zombies"
+      }
     },
     {
       "id": "electrogeist",
@@ -479,7 +529,10 @@
       ],
       "tags": [
         "Mutant"
-      ]
+      ],
+      "references": {
+        "Tesla": "entry:tesla"
+      }
     },
     {
       "id": "pyrogeist",
@@ -494,7 +547,11 @@
       ],
       "tags": [
         "Mutant"
-      ]
+      ],
+      "references": {
+        "Burner": "entry:burner",
+        "Poltergeists": "entry:poltergeist"
+      }
     },
     {
       "id": "gasgeist",
@@ -509,6 +566,329 @@
       ],
       "tags": [
         "Mutant"
+      ],
+      "references": {
+        "Gas Cloud": "entry:gas-cloud",
+        "Poltergeist": "entry:poltergeist"
+      }
+    },
+    {
+      "id": "burnt-fuzz",
+      "category": "Anomalies",
+      "title": "Burnt Fuzz",
+      "image": "assets/encyclopedia/images/anomaly/Burny_fuzz.webp",
+      "body": [
+        "“This anomaly is usually found outdoors. It resembles moss or vines, hanging down like curtains from its growing spot. Reacts to rapidly approaching living beings by discharging a cloud of projectiles severely injuring uncovered or lightly protected skin upon contact. Does not react to slowly moving targets.",
+        "The Burnt Fuzz anomaly is generally considered the least dangerous anomaly in the Zone since it can be easily spotted and avoided. Even so, players rarely seem to take damage when coming into contact with the anomaly where touching the Burnt Fuzz curtain seems to elicit a reaction from it, though only stalkers with little or no armor have reported being hurt by it.",
+        "It is the only anomaly that does not react to metal bolts. It is the first example in the Zone of anomalous or mutated plant life, its organic origins may be the key to understanding why it isn't affected by things like other anomalies, or doesn't normally respond to situations like other anomalies do.”"
+      ],
+      "references": {
+        "bolts": "item:itm_bolts"
+      }
+    },
+    {
+      "id": "comet",
+      "category": "Anomalies",
+      "title": "Comet",
+      "image": "assets/encyclopedia/images/anomaly/CoP_comet.webp",
+      "body": [
+        "“The Comet anomaly functions much like a Burner anomaly in that it deals fire damage on close contact, but with a key difference in that the Comet is mobile, hovering around within a certain area at a rapid pace.",
+        "The Comet anomaly, unlike the Burner, is extremely powerful: it can kill even a well-armoured stalker if he gets hit directly.",
+        "This anomaly does not spawn any kind of artifact.”"
+      ],
+      "references": {
+        "Burner": "entry:burner"
+      }
+    },
+    {
+      "id": "electro",
+      "category": "Anomalies",
+      "title": "Electro",
+      "image": "assets/encyclopedia/images/anomaly/Cop_an_electro.webp",
+      "body": [
+        "“An anomalous formation, roughly 10 meters in diameter, accumulating large quantities of static electricity. When triggered, the anomaly bursts out in dozens of miniature lightnings, causing electric shock nearly always lethal to all living beings. Recognizable by the bluish fog hovering above it in daylight. At nighttime, the Electro can be revealed using any type of detector or by throwing metal objects into the anomaly. Forms three types of artifacts: Sparkler, Flash and Moonlight.”"
+      ]
+    },
+    {
+      "id": "fruit-punch",
+      "category": "Anomalies",
+      "title": "Fruit Punch",
+      "image": "assets/encyclopedia/images/anomaly/SoC_fruitpunch.webp",
+      "body": [
+        "“An anomaly of unknown nature. On contact inflicts injuries similar to the effects of a strong acid. Forms three types of artifacts: Slime, Slug, and Mica.”"
+      ]
+    },
+    {
+      "id": "radiation",
+      "category": "Anomalies",
+      "title": "Radiation",
+      "image": "",
+      "body": [
+        "“One of the most common threats in the Zone is radiation. Serious exposure will harm your health and can be terminal if not treated adequately.”"
+      ]
+    },
+    {
+      "id": "springboard",
+      "category": "Anomalies",
+      "title": "Springboard",
+      "image": "assets/encyclopedia/images/anomaly/Cop_an_springboard.webp",
+      "body": [
+        "“One of the first anomalies ever recorded - an unstable gravitational field inflicting shock damage to anyone within its radius. Remains active for a week on average. The amount of damage inflicted changes during its lifetime, ranging from minor bruises, through serious wounds, to instant death. Easy to spot in daylight. Accompanied by air fluctuation above the anomaly, dancing leaves and distinctive crimson-colored stains on the ground. Picked up by all types of detectors, the Springboard can also be revealed by throwing objects into it. Forms three types of artifacts: Jellyfish, Stone Flower and Night Star.”"
+      ]
+    },
+    {
+      "id": "vortex",
+      "category": "Anomalies",
+      "title": "Vortex",
+      "image": "assets/encyclopedia/images/anomaly/Vortex_anomaly.webp",
+      "body": [
+        "“An anomaly of presumably gravitational nature. When triggered, the tremendous power of the Vortex drags everything within the radius of 10-15 meters towards center. Victims drawn into the core have no chance of survival: their bodies are quickly constricted into a tight lump, only to be blown up in a powerful discharge of energy a moment later. The anomaly remains stationary throughout its lifetime (a week on average). Easily recognizable in daylight by the air fluctuation above, dancing leaves, fragments of dismembered corpses lying around and a distinctive dark stain in the center. Highly dangerous at night since it can be revealed only by means of a detector or by throwing metal objects into it. Forms three types of artifacts: Wrenched, Gravi and Goldfish.”"
+      ]
+    },
+    {
+      "id": "whirligig",
+      "category": "Anomalies",
+      "title": "Whirligig",
+      "image": "assets/encyclopedia/images/anomaly/Whirligig_anomaly.webp",
+      "body": [
+        "“The anomaly snatches its victims up in the air and spins them at a breakneck speed. The exact nature of the Whirligig remains unknown. The anomaly can be recognized by a light whirlwind of dust above and by body fragments scattered in the vicinity. Victims caught on its outer rim - far enough from the maximum effect zone at the center - can escape the Whirligig with relatively minor injuries. Forms three types of artifacts: Stone Blood, Meat chunk and Soul.”"
+      ]
+    },
+    {
+      "id": "emission",
+      "category": "Anomalies",
+      "title": "Emission",
+      "image": "assets/encyclopedia/images/anomaly/S2Emission.webp",
+      "body": [
+        "“A normal emission is the release of energy accumulated in the Zone, a discharge if you like. But what's happening now is completely different! In my opinion, the increasing regularity of these emissions is the Zone's response to some sort of serious threat, akin to the response provided by a human immune system. It is difficult to rationally explain coexistence between humans and the Zone. The Zone tolerates us in some areas and forbids us from going to others. Whatever is beyond the Scorcher and further towards the center of the Zone is taboo - a place where stalkers are not supposed to set foot. I think that recent events in the Zone are related to the fact that someone broke that taboo and made it past the Brain Scorcher.”"
+      ]
+    },
+    {
+      "id": "fault",
+      "category": "Anomalies",
+      "title": "Fault",
+      "image": "assets/encyclopedia/images/anomaly/Cs_fault.webp",
+      "body": [
+        "“The first type of Fault appears to be a Burner anomaly field, but features large cracks on the surface of the Earth. Cracks within the Fault releases intense heat, which in turn results in lethally high ambient temperatures within the vicinity of the Fault. The second type has a similar appearance, but features gravity-based anomalies.",
+        "The Fault is considered an anomaly because the Chernobyl area is not an active area from a tectonic or volcanic point of view. The extensive underground tunnel network featured in all three games suggests that the Fault is a crack in these underground networks, above what further investigation suggests is a massive or highly concentrated cluster of Burners and various heat based anomalies, that has grown intense enough to burst the soil and create a natural vent.”"
+      ],
+      "references": {
+        "Burner": "entry:burner",
+        "Burners": "entry:burner"
+      }
+    },
+    {
+      "id": "gas",
+      "category": "Anomalies",
+      "title": "Gas",
+      "image": "assets/encyclopedia/images/anomaly/Cop_gas.webp",
+      "body": [
+        "“Not always easy to spot, this anomaly is recognizable by the green gas clouds floating and wandering over the ground. If one approaches, the screen will turn green and a hissing noise can be heard. When triggered by metal parts or organic tissue, it emits acidic compounds, splashing them around in its vicinity.",
+        "It should not be confused with the Fruit Punch, due to the fact that it behaves more like a cloud or fog bank rather than a puddle of liquid as the Fruit Punch does.",
+        "It seems to be an evolved or greater version of Fruit Punch, because Fruit Punch does not have the toxic choking effect Gas does, and is more corrosive and more damaging.”"
+      ],
+      "references": {
+        "Fruit Punch": "entry:fruit-punch"
+      }
+    },
+    {
+      "id": "space-anomaly",
+      "category": "Anomalies",
+      "title": "Space Anomaly",
+      "image": "assets/encyclopedia/images/anomaly/Spaceanomaly_nightvision.webp",
+      "body": [
+        "“The Space Anomaly is truly the ultimate result of the Zone's instability as it now alters the very fabric of reality while distorting time and space, seemingly creating miniature wormholes, which act as a portal that teleports anything that touches it to another location or creating a loop in reality that traps anyone unlucky enough to be inside it.”"
+      ]
+    },
+    {
+      "id": "symbiont",
+      "category": "Anomalies",
+      "title": "Symbiont",
+      "image": "assets/encyclopedia/images/anomaly/Cs_an_symbiont.webp",
+      "body": [
+        "“The Symbiont anomaly is easily recognisable from a distance by the jagged rock claws surrounding it, and the warped trees nearby. The ground within the anomaly is cracked and collapsed downwards slightly, forming several distinct rings. Burner anomalies can be found within these cracks. In the center, the ground has completely collapsed, and gravitational anomalies can be found here. Making it especially dangerous is its inherent psi properties - it projects illusions of mutants into the player's head.”"
+      ],
+      "references": {
+        "Burner": "entry:burner"
+      }
+    },
+    {
+      "id": "tesla",
+      "category": "Anomalies",
+      "title": "Tesla",
+      "image": "assets/encyclopedia/images/anomaly/TunnelTesla.webp",
+      "body": [
+        "“The Tesla anomaly functions much like an Electro anomaly and deals electric damage, with the difference being that the Tesla is mobile. In that sense, it's the Electro's equivalent of the Comet. It takes the appearance of a fast-moving ball of pure electricity. It can be said that the Tesla is the evolved or greater form of an Electro.",
+        "Unless one is equipped with a few electricity-absorbing artifacts and/or wearing a suit with high electrical protection, simply being scraped by this anomaly reduces the player's health to 10% and outright kills them if they get struck directly by it.",
+        "This anomaly does not spawn any kind of artifact."
+      ],
+      "references": {
+        "Electro": "entry:electro",
+        "Comet": "entry:comet"
+      }
+    },
+    {
+      "id": "gas-cloud",
+      "category": "Anomalies",
+      "title": "Gas Cloud",
+      "image": "assets/encyclopedia/images/anomaly/Gas_Anomaly.webp",
+      "body": [
+        "“The Gas Cloud anomaly resembles a Gas anomaly and causes chemical burns. The Gas Cloud however moves and deals far more damage. As such, it is the chemical counterpart of the Comet and Tesla anomalies.",
+        "Even while wearing one top-tier protective suit and some chemical-protection artifacts, only a touch of this anomaly would reduce health dramatically and a direct hit may result in instant death. Running through it is the best thing to do, as it will prevent the player from taking high damage. The antidote can severely reduce damage dealt by the Gas Cloud.",
+        "This anomaly does not spawn any kind of artifact.”"
+      ],
+      "references": {
+        "Gas anomaly": "entry:gas",
+        "Comet": "entry:comet",
+        "Tesla": "entry:tesla"
+      }
+    },
+    {
+      "id": "flycatcher",
+      "category": "Anomalies",
+      "title": "Flycatcher",
+      "image": "assets/encyclopedia/images/anomaly/Flycatcher_visual.gif",
+      "body": [
+        "“The Flycatcher is a psi anomaly that slows down any object or projectile that enters its area. It isn't detectable by the Veles, but it can be visually identified by the faint blurry and \"glitching\" visuals around it, as well as audibly by the whispering and deep rudder sounds when near it. It has a similar distortion effect to the Psy-emissions from the original trilogy, albeit in a smaller area of effect. It is nearly impossible to visually detect Flycatchers in low light levels.",
+        "While not harming living entities outright like most anomalies, Flycatchers halve the velocity from any projectile, severely reduce both health and stamina regeneration of any entity standing inside it, as well as slowing down all physical movement. At most, it's best utilized as a brief cover during firefights due to its ability to temporarily slow projectiles.”"
+      ]
+    },
+    {
+      "id": "lightning-ball",
+      "category": "Anomalies",
+      "title": "Lightning Ball",
+      "image": "assets/encyclopedia/images/anomaly/Lightning_ball_anomaly.webp",
+      "body": [
+        "“The Lightning Ball closely resembles the Tesla anomaly appearing as a large glowing orb of electricity. Within its vicinity, it moves along a fixed, open, and looping path at its location.",
+        "Upon contact, this anomaly deals high damage in an electric explosion, where it will disappear for several seconds before reforming at its starting position, repeating the cycle again.",
+        "However, while some Lightning Balls are functionally the same as the earlier Teslas, others react when the player equips any artifacts, and these Lightning Balls will actively chase the player within its set range. Unequipping artifacts will cause it to return to and resume its fixed path. Dropping an artifact will also attract the anomaly, causing it to temporarily stall for several seconds as it \"absorbs\" the artifact. Seemingly the only way to tell the difference between a Lightning Ball that will pursue the player and one that will not is to enter its vicinity with artifacts equipped and see if it breaks away from its path to give chase.”"
+      ],
+      "references": {
+        "Tesla": "entry:tesla",
+        "Teslas": "entry:tesla"
+      }
+    },
+    {
+      "id": "fireball",
+      "category": "Anomalies",
+      "title": "Fireball",
+      "image": "assets/encyclopedia/images/anomaly/FireballAnomaly.webp",
+      "body": [
+        "“The Fireball looks exactly like its name, a flying, semi-transparent ball of orange fire with a center of concentrated blue flames. When moving, it leaves temporary flames on any surface around it and in the air behind it. On contact, it explodes a glowing yellow liquid before combusting into flames and disappearing, before regenerating a few moments later.",
+        "It acts near-identical to the Lightning Ball anomaly; absorbing dropped artifacts, chasing the player if they have an artifact equipped, and being non-hostile to anything without an artifact. Any contact with this anomaly without thermal protection artifacts or thermal protection upgraded armor (exoskeletons and scientific suits notwithstanding), will kill the player instantly.”"
+      ],
+      "references": {
+        "Lightning Ball": "entry:lightning-ball"
+      }
+    },
+    {
+      "id": "lava-lamp",
+      "category": "Anomalies",
+      "title": "Lava Lamp",
+      "image": "assets/encyclopedia/images/anomaly/LavaLamp_anomaly.webp",
+      "body": [
+        "“A Lava Lamp is easy to spot by the loud, bubbling pocket of lava lodged in whatever surface it's on. If a Veles detector is equipped, it will be displayed as a larger thermal anomaly icon. They are typically paired with Burner anomalies, but can spawn independently of them. Once close enough to the anomaly, it activates and spits a lava arc in a fixed radius in random directions, until the player gets within the anomaly radius. The arc will then snap to and follow the player until they leave said radius."
+      ],
+      "references": {
+        "Burner": "entry:burner"
+      }
+    },
+    {
+      "id": "pillow",
+      "category": "Anomalies",
+      "title": "Pillow",
+      "image": "assets/encyclopedia/images/anomaly/PillowAnomaly.webp",
+      "body": [
+        "“Visibly, it's a blue fog and floating garbage. It gives the player a small lift if walked into, or break falls from any height. The player also will continuously bounce until they move off of it. This anomaly is completely harmless to the player, and it does not spawn artifacts.”"
+      ]
+    },
+    {
+      "id": "psi",
+      "category": "Anomalies",
+      "title": "Psi",
+      "image": "",
+      "body": [
+        "“A Psi-anomaly is invisible and will only reveal itself when any detector is held. When revealed, it spawns a field of fake artifacts and one real artifact. It can choose from any of the regular artifacts in-game for the anomaly.",
+        "Standing in a Psi-anomaly even if a detector isn't out will slowly deal psi-damage, and picking up fake artifacts will swiftly deal heavy psi-damage. Idling long enough in the anomaly and/or repeatedly picking up fake artifacts will spawn psi-illusions, then apparitions, and then draining the player’s health all at once. The anomaly deactivates once the real artifact is obtained, however any psi-damage taken does not, and will have to be managed with psi-block or waited out.",
+        "Even equipped with psi-block and decent psi-protection armor, artifact hunting in this anomaly is time sensitive and requires the player to quickly ascertain between a fake artifact from a real one. A trick to finding the real artifact is that fake artifacts emit an unstable, sometimes colorful aura, while a real artifact emits a uniform circular aura.”"
+      ],
+      "references": {
+        "psi-block": "item:drug_psy_blockade"
+      }
+    },
+    {
+      "id": "razor",
+      "category": "Anomalies",
+      "title": "Razor",
+      "image": "assets/encyclopedia/images/anomaly/GlassShardsHoC.webp",
+      "body": [
+        "“This anomaly appears to be a stationary cloud of glass shards and debris levitating above the ground at eye level. When passed through, it will inflict bleeding and damage the player, unless they crouch under or slowly walk through it. If they run, the damage dealt will increase. Walking through it can also damage equipment even if the player is not injured.",
+        "The anomaly proximity alarm does not react to the razor anomaly, making it very easy to run into a razor if the player is not paying attention. It reacts to bolts by causing them to slow down and bounce up or down slightly from the point of impact depending on if the bolt was thrown hard or lightly and causes them to spark for several seconds, but does not create any artifacts.",
+        "The razor anomaly stops bullets and grenades and deals heavy damage to enemies and especially to mutants. It can provide effective cover from enemy fire, although this is a double-edged sword as the player won't be able to return fire easily. It's possible to hide from mutants in a razor anomaly as well, often they won't pursue a player taking cover in a cloud of glass, but even if they do get close it's a death sentence. It's also useful to try putting a razor anomaly between the player and a mutant or group of mutants the player wants to engage, potentially drawing them into the anomaly on their way to attack the player.”"
+      ],
+      "references": {
+        "bolt": "item:itm_bolts",
+        "bolts": "item:itm_bolts"
+      }
+    },
+    {
+      "id": "soap-bubble",
+      "category": "Anomalies",
+      "title": "Soap Bubble",
+      "image": "assets/encyclopedia/images/anomaly/SoapBubble.webp",
+      "body": [
+        "“The Soap Bubble anomaly looks exactly what it's based on, a generic soap bubble. It's a hollow sphere with an iridescent surface that floats, but is around the size of a person.",
+        "Soap Bubbles don't pose a threat to the player unless touched. When contacted, either from the player or an object, it will explode into a small stationary field of bubbles. After 30 seconds, the small bubbles will pop and reform into a regular bubble.”"
+      ]
+    },
+    {
+      "id": "steam",
+      "category": "Anomalies",
+      "title": "Steam",
+      "image": "assets/encyclopedia/images/anomaly/Steam_Anomaly_Active.webp",
+      "body": [
+        "“While idle, a Steam anomaly appears as a steam cloud with a heat shimmer similar to a Burner in its center. If a Veles detector is equipped, it will be displayed as a small thermal icon. When activated via bolt or contact, it spews a column of heated water vertically for three seconds, then cools down for five seconds before reactivating."
+      ],
+      "references": {
+        "Burner": "entry:burner",
+        "bolt": "item:itm_bolts"
+      }
+    },
+    {
+      "id": "time-machine",
+      "category": "Anomalies",
+      "title": "Time Machine",
+      "image": "",
+      "body": [
+        "“A true miracle of an anomaly: an area several meters in diameter where the time flow is significantly slower than usual. Appears to have no negative effect on human health. However, the Time Machine can be very difficult to get out of. Interestingly, removing Mama's Beads - an artifact usually found in the center of the anomaly - causes the Time Machine to disappear.”"
+      ]
+    },
+    {
+      "id": "mosquito",
+      "category": "Anomalies",
+      "title": "Mosquito",
+      "image": "",
+      "body": [
+        "“An invisible gravitational field with very powerful multidirectional acceleration. Tears apart any living being caught inside it."
+      ]
+    },
+    {
+      "id": "lift",
+      "category": "Anomalies",
+      "title": "Lift",
+      "image": "assets/encyclopedia/images/anomaly/Lift_location_SoC.webp",
+      "body": [
+        "“A harmless anomaly, temporarily negating normal gravity. Manifests itself as an area - usually several meters in diameter - where Earth's gravitational pull is greatly reduced. Forms the Pellicle artifact.”"
+      ]
+    },
+    {
+      "id": "water-electric-tornado",
+      "category": "Anomalies",
+      "title": "Water Electric Tornado",
+      "image": "assets/encyclopedia/images/anomaly/ElectricTornado.webp",
+      "body": [
+        "“The Water Electric Tornado is a variant of the Water Tornado visual anomaly that's seen around large bodies of water, that occasionally glows and shoots small bolts of lightning.",
+        "The water surrounding an Electric Tornado will be electrified, causing non-lethal shock damage to the player if stepped in. Running into a tornado itself will deal higher shock damage, but won't instantly kill the player. Currently, the only known location for this anomaly is at the Lonely Grave in the Swamps."
       ]
     }
   ]

@@ -31,6 +31,7 @@ function itemValue(value) {
 function itemCard(item, category, icon, open) {
   const card = itemElement('button', 'item-card');
   card.type = 'button';
+  card.dataset.itemId = item.id;
   card.addEventListener('click', () => open(item, category, icon));
   const visual = itemElement('div', 'item-visual');
   const placeholder = itemElement('span', 'item-placeholder', categoryLabel(category));
@@ -66,7 +67,7 @@ export function initItemViewer(items, icons, feedback) {
   function close() { if (dialog.open) dialog.close(); }
   closeButton.addEventListener('click', close);
   dialog.addEventListener('click', event => { if (event.target === dialog) close(); });
-  dialog.addEventListener('close', () => { feedback('click'); opener?.focus(); });
+  dialog.addEventListener('close', () => { feedback('click'); opener?.focus({preventScroll:true}); });
   function open(item, category, icon) {
     opener = document.activeElement;
     document.getElementById('item-dialog-title').textContent = item.name;
@@ -98,6 +99,8 @@ export function initItemViewer(items, icons, feedback) {
     feedback('click');
   }
   const groups = Object.entries(items);
+  const itemIndex = new Map(groups.flatMap(([key, entries]) => entries.map(item => [item.id, {item, key}])));
+  const iconFor = id => Object.hasOwn(icons, id) ? icons[id] : null;
   const category = document.getElementById('item-category');
   const search = document.getElementById('item-search');
   const list = document.getElementById('item-list');
@@ -116,7 +119,7 @@ export function initItemViewer(items, icons, feedback) {
       const group = itemElement('section', 'item-group');
       const grid = itemElement('div', 'item-grid');
       for (const item of matches) {
-        grid.append(itemCard(item, key, Object.hasOwn(icons, item.id) ? icons[item.id] : null, open));
+        grid.append(itemCard(item, key, iconFor(item.id), open));
       }
       group.append(itemElement('h2', '', categoryLabel(key)), grid);
       fragment.append(group);
@@ -131,4 +134,19 @@ export function initItemViewer(items, icons, feedback) {
   category.addEventListener('change', render);
   search.addEventListener('input', render);
   render();
+
+  return {
+    getItem: id => itemIndex.get(id)?.item,
+    openById(id) {
+      const target = itemIndex.get(id);
+      if (!target) return;
+      category.value = target.key;
+      search.value = '';
+      render();
+      const card = list.querySelector(`[data-item-id="${CSS.escape(id)}"]`);
+      list.scrollTop += card.getBoundingClientRect().top - list.getBoundingClientRect().top;
+      card.focus({preventScroll:true});
+      open(target.item, target.key, iconFor(id));
+    }
+  };
 }

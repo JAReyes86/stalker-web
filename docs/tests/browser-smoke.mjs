@@ -46,7 +46,7 @@ const server=createServer(async(req,res)=>{
     const path=resolve(root,'.'+(name==='/'?'/index.html':name));
     if(relative(root,path).startsWith('..'))throw new Error('Outside web root');
     const body=await readFile(path);
-    res.setHeader('Content-Type',({'.js':'text/javascript','.json':'application/json','.html':'text/html','.css':'text/css','.png':'image/png','.webp':'image/webp','.svg':'image/svg+xml'})[extname(path)]||'application/octet-stream');res.end(body);
+    res.setHeader('Content-Type',({'.js':'text/javascript','.json':'application/json','.html':'text/html','.css':'text/css','.png':'image/png','.webp':'image/webp','.svg':'image/svg+xml','.gif':'image/gif'})[extname(path)]||'application/octet-stream');res.end(body);
   }catch{res.statusCode=404;res.end();}
 });
 await new Promise(r=>server.listen(0,'127.0.0.1',r));
@@ -118,6 +118,96 @@ try{
     })()`);
     assert.equal(mutantImages.names.length,20); assert.deepEqual(mutantImages.failures,[]); assert.equal(mutantImages.outer,false);
 
+    const anomalyImages = await evaluate(`(async () => {
+      const category = document.getElementById('encyclopedia-category');
+      category.value = 'Anomalies';
+      category.dispatchEvent(new Event('change'));
+      const entries = document.getElementById('encyclopedia-list');
+      const detail = document.getElementById('encyclopedia-detail');
+      const names = [...entries.querySelectorAll('strong')].map(title => title.textContent);
+      const images = [], fallbacks = [];
+      for (const name of names) {
+        [...entries.querySelectorAll('button')].find(button => button.querySelector('strong').textContent === name).click();
+        const image = detail.querySelector('img');
+        if (image && !image.complete) await new Promise(resolve => { image.onload = resolve; image.onerror = resolve; });
+        if (image?.naturalWidth) images.push(name);
+        if (!detail.querySelector('.encyclopedia-photo-fallback').hidden) fallbacks.push(name);
+      }
+      return {names, images, fallbacks};
+    })()`);
+    assert.equal(anomalyImages.names.length, 29);
+    assert.equal(anomalyImages.images.length, 25);
+    assert.ok(anomalyImages.images.includes('Flycatcher'));
+    assert.deepEqual(anomalyImages.fallbacks, ['Radiation', 'Psi', 'Time Machine', 'Mosquito']);
+
+    await call('Emulation.setFocusEmulationEnabled', {enabled:true});
+    for (const [width, height] of [[1240, 820], [360, 640]]) {
+      await call('Emulation.setDeviceMetricsOverride', {width, height, deviceScaleFactor:1, mobile:false});
+      const references = await evaluate(`(() => {
+        const detail = document.getElementById('encyclopedia-detail');
+        const category = document.getElementById('encyclopedia-category');
+        const search = document.getElementById('encyclopedia-search');
+        const device = document.querySelector('.device');
+        const shell = () => ['.device', '.screen', '.workspace', '.statusbar'].map(selector => {
+          const {x, y, width, height} = document.querySelector(selector).getBoundingClientRect();
+          return [x, y, width, height];
+        });
+        const original = shell();
+        document.getElementById('tab-items').click();
+        document.getElementById('item-category').value = 'medical';
+        document.getElementById('item-search').value = 'bandages';
+        document.getElementById('item-search').dispatchEvent(new Event('input'));
+        document.getElementById('tab-encyclopedia').click();
+        category.value = 'Mutants';
+        search.value = 'electric arcs';
+        search.dispatchEvent(new Event('input'));
+        const link = label => [...detail.querySelectorAll('.encyclopedia-reference')].find(link => link.textContent === label);
+        const highlight = getComputedStyle(link('Tesla')).color;
+        device.classList.remove('pda-activity');
+        link('Tesla').click();
+        const archive = {
+          selected: document.querySelector('.encyclopedia-entry[aria-pressed=true] strong').textContent,
+          title: detail.querySelector('.encyclopedia-title').textContent,
+          category: category.value,
+          search: search.value,
+          focused: document.activeElement === detail,
+          feedback: device.classList.contains('pda-activity'),
+          geometry: shell()
+        };
+        link('Comet').click();
+        link('Burner').click();
+        device.classList.remove('pda-activity');
+        link('bolt').click();
+        const item = {
+          active: document.querySelector('[role=tab][aria-selected=true]').id,
+          title: document.getElementById('item-dialog-title').textContent,
+          modal: document.getElementById('item-dialog').open,
+          focused: document.getElementById('item-dialog').contains(document.activeElement),
+          feedback: device.classList.contains('pda-activity'),
+          geometry: shell()
+        };
+        document.getElementById('item-dialog-close').click();
+        return {highlight, archive, item, original,
+          outer:document.documentElement.scrollHeight > innerHeight || document.documentElement.scrollWidth > innerWidth ||
+            scrollY !== 0 || scrollX !== 0};
+      })()`);
+      assert.ok(['rgb(255, 223, 114)', 'rgb(255, 242, 167)'].includes(references.highlight));
+      assert.deepEqual(references.archive, {
+        selected:'Tesla', title:'Tesla', category:'Anomalies', search:'', focused:true, feedback:true, geometry:references.original
+      });
+      assert.deepEqual(references.item, {
+        active:'tab-items', title:'Pack of bolts', modal:true, focused:true, feedback:true, geometry:references.original
+      });
+      assert.equal(references.outer, false);
+    }
+    await call('Emulation.setFocusEmulationEnabled', {enabled:false});
+    await evaluate(`(() => {
+      const category = document.getElementById('item-category');
+      category.value = '';
+      category.dispatchEvent(new Event('change'));
+      document.getElementById('tab-encyclopedia').click();
+    })()`);
+
     await call('Emulation.setDeviceMetricsOverride',{width:1240,height:820,deviceScaleFactor:1,mobile:false});
     const factionDossiers=await evaluate(`(async()=>{
       const category=document.getElementById('encyclopedia-category');
@@ -159,8 +249,8 @@ try{
         JSON.stringify(before)===JSON.stringify(patch.getBoundingClientRect().toJSON())};
     })()`);
     assert.deepEqual(factionDossiers.buttons,factions.map(entry=>entry.title));
-    assert.deepEqual(factionDossiers.dossiers,factions.map(({id,category,...entry})=>({
-      ...entry,loaded:true,stable:true,positioned:true
+    assert.deepEqual(factionDossiers.dossiers,factions.map(({title,subtitle,image,summary,body,tags})=>({
+      title,subtitle,image,summary,body,tags,loaded:true,stable:true,positioned:true
     })));
     assert.equal(factionDossiers.fallback,true);
 
