@@ -23,9 +23,11 @@ test('successful add and stock edits stay synced', async () => {
   const requests = [];
   let failRender = false;
   let waitForGet;
+  let responseOverride;
   globalThis.fetch = async (url, options) => {
     requests.push({url, ...options});
     if (options.method === 'GET' && waitForGet) await waitForGet;
+    if (responseOverride) return responseOverride;
     if (options.method === 'POST') {
       const body = JSON.parse(options.body);
       for (const [id, patch] of Object.entries(body.traders)) {
@@ -112,6 +114,30 @@ test('successful add and stock edits stay synced', async () => {
     assert.equal(requests[11].method, 'POST');
     assert.equal(JSON.parse(requests[11].body).traders.barkeep.stock['pending-item'], 2);
     assert.ok(requests.every(request => request.cache === 'no-store'));
+    const beforeInvalid = storage.get('stalkerweb.traders.v1');
+    for (const badState of [
+      {traders:{}, revision:0},
+      {traders:{barkeep:{defaults:{beans:12},stock:{}}}, revision:1},
+      {traders:{barkeep:{defaults:{beans:12},stock:{beans:'bad'}}}, revision:1}
+    ]) {
+      responseOverride = {ok:true, status:200, json:async () => badState};
+      elements.get('barkeep-app').click();
+      await new Promise(resolve => setTimeout(resolve, 10));
+      assert.equal(elements.get('trader-sync-status').textContent, 'SYNC ERROR');
+      assert.equal(storage.get('stalkerweb.traders.v1'), beforeInvalid);
+    }
+    responseOverride = {ok:false, status:500};
+    elements.get('barkeep-app').click();
+    await new Promise(resolve => setTimeout(resolve, 10));
+    assert.equal(elements.get('trader-sync-status').textContent, 'SYNC ERROR');
+    responseOverride = null;
+    // A selection change while the dialog is open must not redirect its draft.
+    elements.get('trader-manage').click();
+    elements.get('trader-list').children[1].click();
+    elements.get('trader-stock-save').click();
+    await new Promise(resolve => setTimeout(resolve, 10));
+    assert.ok(state.traders.barkeep.defaults.beans);
+    assert.deepEqual(state.traders.beard.defaults, {});
   } finally { globalThis.setInterval = originalInterval; }
 });
 

@@ -1874,7 +1874,8 @@ function initBarkeep(viewer, encyclopedia, showEncyclopedia, toast) {
     return element;
   };
   let saved, legacy;
-  try { saved = JSON.parse(localStorage.getItem(storageKey)); legacy = JSON.parse(localStorage.getItem(oldStorageKey)); } catch {}
+  try { saved = JSON.parse(localStorage.getItem(storageKey)); } catch {}
+  try { legacy = JSON.parse(localStorage.getItem(oldStorageKey)); } catch {}
   const registry = {};
   if (validMap(saved)) for (const [id, record] of Object.entries(saved)) {
     if (validMap(record) && validMap(record.defaults)) {
@@ -1888,7 +1889,8 @@ function initBarkeep(viewer, encyclopedia, showEncyclopedia, toast) {
   }
   const configKey = 'stalkerweb.trader-sync.v1', queueKey = 'stalkerweb.trader-sync-queue.v1';
   let config = {}, queue = [], busy = false, generation = 0;
-  try { config = JSON.parse(localStorage.getItem(configKey)) || {}; queue = JSON.parse(localStorage.getItem(queueKey)) || []; } catch {}
+  try { config = JSON.parse(localStorage.getItem(configKey)) || {}; } catch {}
+  try { queue = JSON.parse(localStorage.getItem(queueKey)) || []; } catch {}
   config = {url:normalizeTraderApiUrl(config.url), key:typeof config.key === 'string' ? config.key : ''};
   queue = Array.isArray(queue) ? queue.filter(op => normalizeTraderApiUrl(op?.url)) : [];
   for (const op of queue) op.url = normalizeTraderApiUrl(op.url);
@@ -1921,13 +1923,16 @@ function initBarkeep(viewer, encyclopedia, showEncyclopedia, toast) {
         try { response = await fetch(url, options); }
         catch { throw new Error('offline'); }
         if (response.status === 401 || response.status === 403) throw new Error('auth');
-        if (response.status >= 500) throw new Error('offline');
         return response;
       };
       const readState = async response => {
         if (!response.ok) throw new Error('sync');
         const remote = await response.json();
-        if (!validMap(remote?.traders) || !Number.isSafeInteger(remote.revision)) throw new Error('sync');
+        if (!validMap(remote?.traders) || !Number.isSafeInteger(remote.revision) || remote.revision < 0 ||
+            Object.values(remote.traders).some(record => !validMap(record) || !validMap(record.defaults) || !validMap(record.stock) ||
+              Object.values(record.defaults).some(count => !validCount(count)) ||
+              Object.values(record.stock).some(count => !validCount(count)) ||
+              Object.keys(record.defaults).some(id => !Object.hasOwn(record.stock, id)))) throw new Error('sync');
         return remote;
       };
       let remote = await readState(await request('GET'));
@@ -1936,7 +1941,7 @@ function initBarkeep(viewer, encyclopedia, showEncyclopedia, toast) {
         const op = queue.find(op => op.url === url);
         const state = structuredClone(remote.traders); apply(state, op);
         const record = state[op.id];
-        if (!record) throw new Error('sync');
+        if (!record || (op.type === 'count' && !Object.hasOwn(record.stock, op.item))) throw new Error('sync');
         const patch = op.type === 'count' ? {stock:{[op.item]:record.stock[op.item]}} : op.type === 'reset' ? {stock:record.stock} : {defaults:record.defaults, stock:record.stock};
         const response = await request('POST', {traders:{[op.id]:patch}, revision:remote.revision});
         if (response.status === 409) {
@@ -1950,6 +1955,7 @@ function initBarkeep(viewer, encyclopedia, showEncyclopedia, toast) {
         cache();
       }
       if (current !== generation) return;
+      if (!Object.keys(remote.traders).length) throw new Error('sync');
       const changed = JSON.stringify(registry) !== JSON.stringify(remote.traders);
       if (changed) {
         for (const id of Object.keys(registry)) delete registry[id];
@@ -1977,7 +1983,7 @@ function initBarkeep(viewer, encyclopedia, showEncyclopedia, toast) {
   });
   setInterval(() => { if (!workspace.hidden && !document.getElementById('dice').hidden && config.url) sync(); }, 15000);
   const items = new Map(Object.entries(viewer.items).flatMap(([category, group]) => group.map(item => [item.id, {item, category}])));
-  let archive, selected = 'barkeep', draft = {};
+  let archive, selected = 'barkeep', draft = {}, draftTrader;
   const portrait = (entry, className) => {
     if (!entry.image) return node('span', className + ' trader-placeholder', '◈');
     const img = node('img', className); img.src = entry.image; img.alt = ''; return img;
@@ -2064,7 +2070,7 @@ function initBarkeep(viewer, encyclopedia, showEncyclopedia, toast) {
     if (!id || Object.hasOwn(registry, id) || archive.getEntry(id)?.category !== 'Characters') return;
     registry[id] = {defaults:{}, stock:{}}; selected = id; save({type:'add', id}); get('trader-add-dialog').close(); render(); get('trader-manage').click();
   });
-  get('trader-manage').addEventListener('click', () => { draft = {...registry[selected].defaults}; get('trader-item').value = ''; renderSetup(); get('trader-stock-dialog').showModal(); });
+  get('trader-manage').addEventListener('click', () => { draftTrader = selected; draft = {...registry[selected].defaults}; get('trader-item').value = ''; renderSetup(); get('trader-stock-dialog').showModal(); });
   const addSelectedItem = () => {
     const id = get('trader-item').value, input = get('trader-default');
     if (!items.has(id)) { toast('Choose an item to add.'); return false; }
@@ -2076,9 +2082,11 @@ function initBarkeep(viewer, encyclopedia, showEncyclopedia, toast) {
   get('trader-stock-save').addEventListener('click', () => {
     if (get('trader-item').value && !addSelectedItem()) return;
     if (Object.values(draft).some(value => !validCount(value))) { toast('Enter whole default quantities from 0 to 999999.'); return; }
-    const record = registry[selected], previous = record.stock;
+    const record = registry[draftTrader];
+    if (!record) { toast('This trader is no longer available.'); return; }
+    const previous = record.stock;
     record.defaults = {...draft}; record.stock = Object.fromEntries(Object.entries(draft).map(([id, count]) => [id, Object.hasOwn(previous, id) ? previous[id] : count]));
-    save({type:'setup', id:selected, defaults:{...draft}}); get('trader-stock-dialog').close(); renderInventory();
+    save({type:'setup', id:draftTrader, defaults:{...draft}}); get('trader-stock-dialog').close(); renderInventory();
   });
   for (const button of document.querySelectorAll('[data-close-trader-dialog]')) button.addEventListener('click', () => get(button.dataset.closeTraderDialog).close());
   get('trader-stock-cancel').addEventListener('click', () => get('trader-stock-dialog').close());
