@@ -102,6 +102,91 @@ try{
     assert.ok(startup.visible && startup.quote && startup.inside && !startup.scroll, JSON.stringify(startup));
     await waitFor("document.getElementById('pda-boot').hidden");
     const layoutBefore=await evaluate("document.querySelector('.device').getBoundingClientRect().toJSON()");
+    for (const [width, height] of [[1240, 820], [360, 640], [320, 568], [640, 360]]) {
+      await call('Emulation.setDeviceMetricsOverride', {width, height, deviceScaleFactor:1, mobile:false});
+      const launcher = await evaluate(`(async () => {
+        const get = id => document.getElementById(id);
+        const apps = get('roll-apps'), workspace = get('roll-workspace'), back = get('roll-apps-back');
+        const tiles = [...apps.querySelectorAll('[data-roll-app]')];
+        const audio = [];
+        const Audio = location.protocol === 'file:' ? null : (await import('/pda-audio.js')).PdaAudio;
+        const play = Audio?.prototype.play;
+        if (Audio) Audio.prototype.play = function (kind) {
+          audio.push(kind);
+          return play.call(this, kind);
+        };
+        const measure = selectors => JSON.stringify(selectors.map(selector =>
+          document.querySelector(selector).getBoundingClientRect().toJSON()));
+        const shell = () => measure(['.device', '.screen', 'nav', '.workspace', '.statusbar']);
+        const outerLocked = () => document.documentElement.scrollWidth === innerWidth &&
+          document.documentElement.scrollHeight === innerHeight && scrollX === 0 && scrollY === 0;
+        const layout = shell();
+        get('tab-dice').click();
+        const startsOnGrid = !apps.hidden && workspace.hidden && getComputedStyle(apps).display === 'grid';
+        const labels = tiles.map(tile => tile.querySelector('strong').textContent);
+        const modules = tiles.map(tile => get(tile.dataset.rollApp));
+        const results = [];
+        const submitters = [
+          ['#dice-form [data-dice="2d6"]', '#dice-form .primary', '#skill-form button'],
+          ['#system-armor button'],
+          ['#system-artifact button'],
+          ['#system-encounter button']
+        ];
+        try {
+          for (const [index, tile] of tiles.entries()) {
+            const start = audio.length;
+            const count = get('roll-log').querySelectorAll('.history-row').length;
+            tile.click();
+            const formScroll = get('roll-forms');
+            const title = get('roll-app-title');
+            const opened = apps.hidden && !workspace.hidden && title.textContent === labels[index] &&
+              document.activeElement === title && modules.every((module, i) => module.hidden === (i !== index));
+            const moduleLayout = measure(['.roller-panel', '.roll-app-bar', '#roll-forms', '.history-panel']);
+            const stable = shell() === layout && outerLocked();
+            const scrollReset = formScroll.scrollTop === 0;
+            const labelsRolled = [];
+            for (const selector of submitters[index]) {
+              formScroll.querySelector(selector).click();
+              labelsRolled.push(get('roll-latest').firstElementChild?.textContent);
+            }
+            const history = get('roll-log').querySelectorAll('.history-row').length - count;
+            formScroll.scrollTop = formScroll.scrollHeight;
+            const internalScroll = formScroll.scrollTop > 0;
+            const backBounds = back.getBoundingClientRect();
+            const backVisible = backBounds.top >= workspace.getBoundingClientRect().top &&
+              backBounds.bottom <= workspace.getBoundingClientRect().bottom;
+            back.click();
+            const returned = !apps.hidden && workspace.hidden && document.activeElement === tile &&
+              modules.every(module => module.hidden) && shell() === layout && outerLocked();
+            results.push({opened, stable, scrollReset, internalScroll, backVisible, returned, history, labelsRolled,
+              moduleLayout, sounds: audio.slice(start)});
+          }
+        } finally {
+          if (Audio) Audio.prototype.play = play;
+        }
+        get('tab-loot').click();
+        return {startsOnGrid, labels, results};
+      })()`, true);
+      assert.ok(launcher.startsOnGrid);
+      assert.deepEqual(launcher.labels, [
+        'Standard Dice & Skill Check', 'Armor & Penetration System',
+        'Artefact Hunting System', 'Randomized Encounter System'
+      ]);
+      assert.deepEqual(launcher.results.map(app => app.labelsRolled), [
+        ['2d6', '2d6', 'Skill check vs. DC 15'], ['Partial penetration / spalling'], ['Artifact sweep'], ['Zone encounter']
+      ]);
+      for (const app of launcher.results) {
+        assert.ok(app.opened && app.stable && app.returned && app.scrollReset && app.backVisible,
+          `Launcher geometry and navigation at ${width}×${height}: ${JSON.stringify(app)}`);
+        assert.equal(app.moduleLayout, launcher.results[0].moduleLayout);
+        assert.equal(app.history, app.labelsRolled.length);
+        if (!url.startsWith('file:')) {
+          assert.deepEqual(app.sounds, ['click', ...app.labelsRolled.map(() => 'generate'), 'click']);
+        }
+      }
+      if (height <= 640) assert.ok(launcher.results[0].internalScroll);
+    }
+    await call('Emulation.clearDeviceMetricsOverride');
     const roster=await evaluate(`(async()=>{
       const get=id=>document.getElementById(id);
       const read=field=>get('dossier-'+field).textContent;
@@ -574,7 +659,7 @@ try{
       for(const text of ['Test description','0','Condition: Used','Portable','Damaged'])assert.ok(item.details.some(value=>value.includes(text)));
     }
     assert.deepEqual(errors,[]);
-    console.log(`${url}: loot categories and species, Item viewer, Encyclopedia (${factions.length} faction patches), desktop and mobile shell, zero console errors`);
+    console.log(`${url}: Dice & Checks launcher, loot categories and species, Item viewer, Encyclopedia (${factions.length} faction patches), desktop and mobile shell, zero console errors`);
   }
   invalidLoot=true;
   await call('Page.navigate',{url:`http://127.0.0.1:${server.address().port}/`});

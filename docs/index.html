@@ -39,26 +39,37 @@
           <div class="two-column"><div class="panel"><div class="panel-bar"><h2>Recovery report</h2><button id="copy-loot" class="text-button">Copy Drop List ↗</button></div><div id="loot-result" class="panel-body results" aria-live="polite"><div class="empty-state"><span>◇</span><h3>No recovery logged</h3><p>Select a source and search for supplies.</p></div></div></div><form class="panel" id="loot-form"><div class="panel-bar"><h2>Search parameters</h2></div><div class="panel-body"><label for="loot-type">SOURCE CATEGORY</label><select id="loot-type"></select><label for="loot-source">SOURCE</label><select id="loot-source"></select><div id="corpse-fields"><label for="loot-faction">FACTION</label><select id="loot-faction" class="faction-select" data-all="Any Faction"></select><label for="loot-rank">RANK</label><select id="loot-rank"><option value="novice">Novice</option><option value="experienced">Experienced</option><option value="veteran">Veteran</option><option value="master">Master</option></select><label for="loot-tier">LOOT TIER</label><select id="loot-tier"><option value="1">Tier 1 (Scavenger)</option><option value="2">Tier 2 (Stalker)</option><option value="3">Tier 3 (Elite / Gear)</option></select></div><div id="stash-fields" hidden><label for="stash-tier">STASH TIER</label><select id="stash-tier"><option value="1">Tier 1 (Basic Cache)</option><option value="2">Tier 2 (Standard Stash)</option><option value="3">Tier 3 (High-Value / Secure)</option></select></div><label for="loot-region">REGION (OPTIONAL)</label><input id="loot-region" placeholder="e.g. yantar" maxlength="50"><div class="field-row"><div><label for="loot-count">SEARCHES</label><input id="loot-count" type="number" min="1" max="20" value="1" required></div><div><label for="loot-skill">SKINNING MOD.</label><input id="loot-skill" type="number" min="-20" max="20" value="0" required></div></div><p id="loot-rules" class="hint">Matching base, faction, rank, region and tier pools stack. Skinning: d20 + modifier ≥ harvest DC.</p><button class="primary full">⌕ &nbsp; Generate Drops</button><small id="loot-source-status"></small></div></form></div>
         </section>
         <section id="dice" role="tabpanel" aria-labelledby="tab-dice" hidden>
-          <div class="page-heading"><div><p class="eyebrow">TACTICAL UTILITIES / PROBABILITY</p><h1>Dice &amp; checks</h1><p>Fortune favors the prepared. Sometimes.</p></div><span class="tag">LOCAL SESSION LOG</span></div>
-          <div class="two-column">
-            <div class="panel history-panel">
-              <div class="panel-bar"><h2>Roll history</h2><button class="text-button" id="clear-rolls">Clear Log</button></div>
-              <div id="roll-latest" class="latest-roll" aria-live="polite">AWAITING INPUT</div>
-              <div id="roll-log" class="roll-log" role="log" aria-label="Roll history" tabindex="0"></div>
-            </div>
+          <div class="page-heading"><h1>Dice &amp; Checks</h1></div>
+          <div class="panel-body roll-apps" id="roll-apps" role="group" aria-label="Roll apps">
+            <button class="roll-app" type="button" data-roll-app="system-standard" aria-controls="roll-workspace" aria-labelledby="roll-title-standard" aria-describedby="roll-summary-standard">
+              <span class="roll-app-icon" aria-hidden="true">D20</span>
+              <strong id="roll-title-standard">Standard Dice &amp; Skill Check</strong>
+              <small id="roll-summary-standard">Dice rolls and d20 checks</small>
+            </button>
+            <button class="roll-app" type="button" data-roll-app="system-armor" aria-controls="roll-workspace" aria-labelledby="roll-title-armor" aria-describedby="roll-summary-armor">
+              <span class="roll-app-icon" aria-hidden="true">APS</span>
+              <strong id="roll-title-armor">Armor &amp; Penetration System</strong>
+              <small id="roll-summary-armor">Compare PEN and BR</small>
+            </button>
+            <button class="roll-app" type="button" data-roll-app="system-artifact" aria-controls="roll-workspace" aria-labelledby="roll-title-artifact" aria-describedby="roll-summary-artifact">
+              <span class="roll-app-icon" aria-hidden="true">ART</span>
+              <strong id="roll-title-artifact">Artefact Hunting System</strong>
+              <small id="roll-summary-artifact">Detect and extract artefacts</small>
+            </button>
+            <button class="roll-app" type="button" data-roll-app="system-encounter" aria-controls="roll-workspace" aria-labelledby="roll-title-encounter" aria-describedby="roll-summary-encounter">
+              <span class="roll-app-icon" aria-hidden="true">ENC</span>
+              <strong id="roll-title-encounter">Randomized Encounter System</strong>
+              <small id="roll-summary-encounter">Check for Zone contacts</small>
+            </button>
+          </div>
+          <div class="two-column" id="roll-workspace" hidden>
             <div class="panel roller-panel">
-              <div class="panel-bar"><h2>Roll system</h2></div>
-              <div class="system-picker">
-                <label for="roll-system">SYSTEM</label>
-                <select id="roll-system" aria-controls="system-standard system-armor system-artifact system-encounter">
-                  <option value="standard">Standard Dice &amp; Skill Check</option>
-                  <option value="armor">Armor &amp; Penetration System</option>
-                  <option value="artifact">Artifact Hunting System</option>
-                  <option value="encounter">Randomized Encounter System</option>
-                </select>
+              <div class="panel-bar roll-app-bar">
+                <h2 id="roll-app-title" tabindex="-1"></h2>
+                <button class="secondary" id="roll-apps-back" type="button" aria-controls="roll-apps">← Back to Apps</button>
               </div>
-              <div class="system-forms panel-body">
-                <div id="system-standard">
+              <div class="panel-body" id="roll-forms">
+                <div id="system-standard" hidden>
                   <form id="dice-form" aria-label="Standard dice">
                     <div class="quick-dice"><button type="button" data-dice="d20">d20</button><button type="button" data-dice="2d6">2d6</button><button type="button" data-dice="d100">d100</button></div>
                     <label for="dice-expression">DICE EXPRESSION</label><input id="dice-expression" value="d20" placeholder="2d6+3" required maxlength="40">
@@ -76,12 +87,12 @@
                   <p class="hint">PEN − BR outcome check. Enter values after hit, range and durability modifiers. Damage includes the existing spalling classification.</p>
                   <button class="primary full">Resolve Penetration</button>
                 </form>
-                <form id="system-artifact" aria-label="Artifact hunting" hidden>
+                <form id="system-artifact" aria-label="Artefact hunting" hidden>
                   <label for="artifact-tier">ANOMALY TIER / TARGET DC</label>
                   <select id="artifact-tier"><option value="10">Tier 1 / DC 10</option><option value="15" selected>Tier 2 / DC 15</option><option value="20">Tier 3 / DC 20</option><option value="custom">Custom DC</option></select>
                   <div class="field-row"><div><label for="artifact-mod">DETECTOR MOD.</label><input id="artifact-mod" type="number" value="0" min="-1000" max="1000" required></div><div><label for="artifact-dc">TARGET DC</label><input id="artifact-dc" type="number" value="15" min="0" max="1000" required readonly></div></div>
-                  <p class="hint">Field rule: d20 + modifier. Meet DC to detect an artifact; beat DC by 5 to extract it safely. Otherwise extraction remains unsafe; a failed sweep finds no signal.</p>
-                  <button class="primary full">Sweep for Artifacts</button>
+                  <p class="hint">Field rule: d20 + modifier. Meet DC to detect an artefact; beat DC by 5 to extract it safely. Otherwise extraction remains unsafe; a failed sweep finds no signal.</p>
+                  <button class="primary full">Sweep for Artefacts</button>
                 </form>
                 <form id="system-encounter" aria-label="Randomized encounter" hidden>
                   <label for="encounter-location">LOCATION / THREAT DC</label>
@@ -91,6 +102,11 @@
                   <button class="primary full">Check Zone Encounter</button>
                 </form>
               </div>
+            </div>
+            <div class="panel history-panel">
+              <div class="panel-bar"><h2>Roll history</h2><button class="text-button" id="clear-rolls">Clear Log</button></div>
+              <div id="roll-latest" class="latest-roll" aria-live="polite">AWAITING INPUT</div>
+              <div id="roll-log" class="roll-log" role="log" aria-label="Roll history" tabindex="0"></div>
             </div>
           </div>
         </section>

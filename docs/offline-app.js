@@ -1960,10 +1960,25 @@ $('dice-form').addEventListener('submit',e=>{e.preventDefault();doRoll($('dice-e
 document.querySelectorAll('[data-dice]').forEach(button=>button.addEventListener('click',()=>{$('dice-expression').value=button.dataset.dice;doRoll(button.dataset.dice,Number($('dice-modifier').value));}));
 $('skill-form').addEventListener('submit',e=>{e.preventDefault();const dc=Number($('skill-dc').value),r=rollDice('d20',Number($('skill-mod').value));logRoll(`Skill check vs. DC ${dc}`,r.total,`${r.detail} · ${r.total>=dc?'SUCCESS':'FAILURE'}`);});
 $('system-armor').addEventListener('submit',e=>{e.preventDefault();const pen=Number($('armor-pen').value),br=Number($('armor-br').value),r=penetration(pen,br);logRoll(r.label,`Δ ${r.delta}`,`PEN ${pen} − BR ${br} · ${r.damage}% damage before plate effects`);});
-const systemIds=['standard','armor','artifact','encounter'];
-$('roll-system').addEventListener('change',()=>{
-  for(const id of systemIds)$(`system-${id}`).hidden=id!==$('roll-system').value;
-  document.querySelector('.system-forms').scrollTop=0;
+const rollApps = $('roll-apps');
+let activeRollApp;
+for (const tile of rollApps.querySelectorAll('[data-roll-app]')) {
+  tile.addEventListener('click', () => {
+    activeRollApp = tile;
+    $(tile.dataset.rollApp).hidden = false;
+    $('roll-app-title').textContent = $(tile.getAttribute('aria-labelledby')).textContent;
+    rollApps.hidden = true;
+    $('roll-workspace').hidden = false;
+    $('roll-forms').scrollTop = 0;
+    $('roll-app-title').focus({preventScroll: true});
+  });
+}
+$('roll-apps-back').addEventListener('click', () => {
+  $(activeRollApp.dataset.rollApp).hidden = true;
+  $('roll-workspace').hidden = true;
+  rollApps.hidden = false;
+  activeRollApp.focus();
+  activeRollApp = null;
 });
 $('artifact-tier').addEventListener('change',()=>{
   const custom=$('artifact-tier').value==='custom';
