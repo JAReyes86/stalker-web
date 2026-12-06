@@ -723,7 +723,9 @@ nav button:active { transform: none; }
 
 /* The archive keeps its own scroll regions inside the fixed PDA shell. */
 nav button { white-space: nowrap; }
-.encyclopedia-layout { display:grid; grid-template-columns:minmax(200px, 300px) minmax(0, 1fr); gap:18px; flex:1; min-height:0; }
+.encyclopedia-layout { display:grid; grid-template-columns:minmax(120px, 180px) minmax(160px, 240px) minmax(0, 1fr); gap:12px; flex:1; min-height:0; min-width:0; }
+.encyclopedia-category-list { padding:10px; flex:1; }
+.encyclopedia-category-list button[aria-pressed=true] { color:#e0c28a; background:#30392b; border-left-color:var(--amber); }
 .encyclopedia-filters { padding:14px 16px 0; }
 .encyclopedia-filters input,.encyclopedia-filters select { margin:6px 0 12px; }
 .encyclopedia-list { min-height:0; overflow-y:auto; overscroll-behavior:contain; scrollbar-gutter:stable; padding:0 10px 10px; }
@@ -764,4 +766,14 @@ nav button { white-space: nowrap; }
 .encyclopedia-reference:hover, .encyclopedia-reference:focus-visible { color:#fff2a7; background:#5b4a22; }
 .encyclopedia-reference:focus-visible { outline:2px solid #ffdf72; outline-offset:2px; }
 .encyclopedia-tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:20px; }
-@media(max-width:600px) { .encyclopedia-layout { grid-template-columns:minmax(120px, 40%) minmax(0, 1fr); gap:8px; } .encyclopedia-filters,.encyclopedia-detail { padding:10px; } .encyclopedia-photo { height:120px; } }
+@media(max-width:700px) {
+  .encyclopedia-layout { grid-template-columns:minmax(0, 1fr); grid-template-rows:auto auto minmax(0, 1fr); gap:6px; }
+  .encyclopedia-categories .panel-bar, .encyclopedia-index .panel-bar { display:none; }
+  .encyclopedia-category-list, .encyclopedia-list { display:flex; flex-direction:row; overflow-x:auto; overflow-y:hidden; padding:4px; gap:4px; scrollbar-width:thin; }
+  .encyclopedia-category-list button, .encyclopedia-entry { width:auto; flex:none; white-space:nowrap; margin:0; padding:8px 10px; }
+  .encyclopedia-filters { padding:4px 8px 0; }
+  .encyclopedia-filters label { display:none; }
+  .encyclopedia-filters input { margin:0; padding:7px; }
+  .encyclopedia-detail { padding:10px; }
+  .encyclopedia-photo { height:120px; }
+}

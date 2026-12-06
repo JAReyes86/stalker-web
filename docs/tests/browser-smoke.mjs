@@ -512,6 +512,33 @@ try{
     assert.ok(archive.loaded && archive.fallback && archive.before===archive.after && archive.textOnly && archive.empty && archive.filtered && !archive.outer, JSON.stringify(archive));
     assert.deepEqual(archive.order,['tab-loot','tab-dice','tab-roster','tab-items','tab-encyclopedia','tab-radio','tab-settings']);
 
+    for (const [width, height] of [[1240, 820], [360, 640]]) {
+      await call('Emulation.setDeviceMetricsOverride', {width, height, deviceScaleFactor:1, mobile:false});
+      const panes = await evaluate(`(() => {
+        const search = document.getElementById('encyclopedia-search');
+        search.value = ''; search.dispatchEvent(new Event('input'));
+        const categories = [...document.querySelectorAll('.encyclopedia-category')];
+        const failures = [];
+        for (const category of categories) {
+          category.click();
+          const entries = [...document.querySelectorAll('.encyclopedia-entry')];
+          if (category.getAttribute('aria-pressed') !== 'true' || !entries.length || entries.some(entry => entry.querySelector('small'))) failures.push(category.textContent);
+          const entry = entries.at(-1);
+          entry?.click();
+          if (entry && (document.querySelector('.encyclopedia-entry[aria-pressed=true] strong')?.textContent !== entry.textContent || document.querySelector('.encyclopedia-title')?.textContent !== entry.textContent)) failures.push(category.textContent + ' selection');
+        }
+        const regions = ['.encyclopedia-categories', '.encyclopedia-index', '.encyclopedia-dossier'].map(selector => document.querySelector(selector).getBoundingClientRect());
+        return {categories:categories.map(button => button.textContent), failures, regions:regions.map(rect => ({width:rect.width, height:rect.height, top:rect.top, left:rect.left})), outer:document.documentElement.scrollHeight > innerHeight || document.documentElement.scrollWidth > innerWidth};
+      })()`);
+      assert.deepEqual(panes.categories, ['All', ...encyclopedia.categories]);
+      assert.deepEqual(panes.failures, []);
+      assert.ok(panes.regions.every(rect => rect.width > 0 && rect.height > 0));
+      assert.equal(panes.outer, false);
+      if (width === 360) assert.ok(panes.regions[0].top < panes.regions[1].top && panes.regions[1].top < panes.regions[2].top);
+      else assert.ok(panes.regions[0].left < panes.regions[1].left && panes.regions[1].left < panes.regions[2].left);
+    }
+    await call('Emulation.setDeviceMetricsOverride', {width:1240, height:820, deviceScaleFactor:1, mobile:false});
+
     const mutantImages=await evaluate(`(async()=>{
       const category=document.getElementById('encyclopedia-category'),search=document.getElementById('encyclopedia-search');
       search.value=''; category.value='Mutants'; category.dispatchEvent(new Event('change'));
@@ -569,7 +596,7 @@ try{
         return {named, noLabels, otherLabel:document.querySelector('.encyclopedia-entry small')?.textContent,
           outer:document.documentElement.scrollHeight > innerHeight || document.documentElement.scrollWidth > innerWidth};
       })()`);
-      assert.ok(labels.named && labels.noLabels); assert.equal(labels.otherLabel, 'Regions'); assert.equal(labels.outer, false);
+      assert.ok(labels.named && labels.noLabels); assert.equal(labels.otherLabel, undefined); assert.equal(labels.outer, false);
     }
 
     const anomalyImages = await evaluate(`(async () => {

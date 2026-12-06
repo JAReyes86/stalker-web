@@ -12,12 +12,19 @@ export async function initEncyclopedia(feedback, itemViewer, openItem) {
     } catch { /* Keep the bundled archive available offline. */ }
   }
   const category = document.getElementById('encyclopedia-category');
+  const categoryList = document.getElementById('encyclopedia-category-list');
   const search = document.getElementById('encyclopedia-search');
   const list = document.getElementById('encyclopedia-list');
   const detail = document.getElementById('encyclopedia-detail');
   const node = (tag, cls, text) => { const el = document.createElement(tag); if (cls) el.className = cls; if (text != null) el.textContent = text; return el; };
   const archive = new Map(data.entries.filter(Boolean).map(entry => [entry.id, entry]));
   for (const name of ['All', ...data.categories]) category.add(new Option(name, name === 'All' ? '' : name));
+  for (const option of category.options) {
+    const button = node('button', 'encyclopedia-category', option.textContent);
+    button.type = 'button';
+    button.addEventListener('click', () => { category.value = option.value; render(); });
+    categoryList.append(button);
+  }
   let selected = null;
   let displayed;
 
@@ -123,6 +130,9 @@ export async function initEncyclopedia(feedback, itemViewer, openItem) {
     }
   }
   function render() {
+    for (const [index, button] of [...categoryList.children].entries()) {
+      button.setAttribute('aria-pressed', String(category.options[index].value === category.value));
+    }
     const query = searchQuery();
     const entries = data.entries.filter(entry => entry && (!category.value || entry.category === category.value) && matchSearch(entry, query));
     if (!entries.includes(selected)) selected = entries[0] || null;
@@ -134,7 +144,6 @@ export async function initEncyclopedia(feedback, itemViewer, openItem) {
       button.setAttribute('aria-pressed', String(entry === selected));
       if (entry === selected) selectedButton = button;
       button.append(node('strong','',entry.title));
-      if (entry.category !== 'Mutants') button.append(node('small','',entry.category));
       button.addEventListener('click', () => { selected = entry; render(); });
       list.append(button);
     }
