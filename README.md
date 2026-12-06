@@ -1,5 +1,7 @@
 # StalkerWeb
 
+StalkerWeb is a standalone, client-side S.T.A.L.K.E.R. Anomaly PDA interface built to run cleanly on GitHub Pages without a backend server. It locks into a single-screen layout with zero outer scrolling or tab-switch jumps, pairs JSON-driven data with local assets and icons, and uses the Web Audio API for procedural boot sequences, chimes, and radio squelch. Across its tabs, players can check loot tables, roll dice, browse rosters and items, read categorized Zone encyclopedia entries with intel images, tune into direct audio streams or YouTube signals with a Zone interference filter and transport controls, and export a bot_config.json file to pair manually with StalkerBot.
+
 The GitHub Pages address is [StalkerWeb](https://jareyes86.github.io/stalker-web/).
 
 Vanilla HTML, CSS and ES modules; no runtime dependencies, account, backend, or framework. See `CHANGELOG.md` at the repository root for project history.
