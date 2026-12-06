@@ -10,8 +10,8 @@ docs/** linguist-documentation=false
 # Historical data, standalone utilities, build tooling, and non-code assets.
 /archive/** linguist-vendored
 /scripts/** linguist-vendored
-/docs/build.py linguist-vendored
-/docs/build_offline.py linguist-vendored
+/docs/build.py linguist-vendored=true
+/docs/build_offline.py linguist-vendored=true
 /docs/data/** linguist-vendored
 /docs/data-manifest.json linguist-vendored
 /docs/assets/** linguist-vendored
