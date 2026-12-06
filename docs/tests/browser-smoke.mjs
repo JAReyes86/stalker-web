@@ -70,7 +70,7 @@ const chrome=spawn(process.env.CHROME_PATH||'C:/Program Files/Google/Chrome/Appl
   '--remote-debugging-port=0',`--user-data-dir=${profile}`,'about:blank'
 ],{windowsHide:true,stdio:['ignore','ignore','pipe']});
 let ws;
-const deadline=setTimeout(()=>{chrome.kill();server.close();console.error('Browser check timed out');process.exit(1);},90000);
+const deadline=setTimeout(()=>{chrome.kill();server.close();console.error('Browser check timed out');process.exit(1);},120000);
 try{
   const endpoint=await new Promise((resolve,reject)=>{
     let log='';chrome.stderr.on('data',chunk=>{log+=chunk;const m=log.match(/DevTools listening on (ws:\/\/[^\s]+)/);if(m)resolve(m[1]);});chrome.on('error',reject);
@@ -494,6 +494,17 @@ try{
     await call('Input.dispatchMouseEvent',{type:'mouseReleased',x:1,y:1,button:'left',clickCount:1});
     await waitFor(`!(${aboutOpen})`);
 
+    // A previous single-trader installation must keep its live Barkeep stock.
+    await evaluate(`(() => { localStorage.removeItem('stalkerweb.traders.v1'); localStorage.setItem('stalkerweb.barkeep-stock.v1', JSON.stringify({medkit:2})); })()`);
+    const migrationOrigin = await evaluate('performance.timeOrigin');
+    const migrationReload = new Promise(resolve => {
+      function onMessage(event) { if (JSON.parse(event.data).method === 'Page.loadEventFired') { ws.removeEventListener('message', onMessage); resolve(); } }
+      ws.addEventListener('message', onMessage);
+    });
+    await call('Page.reload'); await migrationReload;
+    await waitFor(`performance.timeOrigin !== ${migrationOrigin} && document.querySelector('#barkeep-inventory [data-item-id="medkit"]')`);
+    assert.equal(await evaluate(`document.querySelector('#barkeep-inventory [data-item-id="medkit"] output').textContent`), '2 in stock');
+    await waitFor("document.getElementById('pda-boot').hidden");
     for (const [width, height] of [[1240, 820], [360, 640]]) {
       await call('Emulation.setDeviceMetricsOverride', {width, height, deviceScaleFactor:1, mobile:false});
       const trader = await evaluate(`(async () => {
@@ -512,17 +523,19 @@ try{
         const zero = count.textContent, out = card.classList.contains('out-of-stock');
         buttons[0].click(); const clamped = count.textContent === zero;
         buttons[1].click(); const restocked = count.textContent;
-        get('barkeep-reset').click(); const reset = count.textContent;
+        get('barkeep-reset').click(); const reset = inventory.querySelector('[data-item-id=medkit] output').textContent;
         const portrait = get('barkeep-portrait');
         if (!portrait.complete) await new Promise(resolve => { portrait.onload = resolve; portrait.onerror = resolve; });
         const images = [...inventory.querySelectorAll('.item-visual img')];
         for (const img of images) img.loading = 'eager';
         await Promise.all(images.map(img => img.complete ? Promise.resolve() : new Promise(resolve => { img.onload = resolve; img.onerror = resolve; })));
-        card.querySelector('.barkeep-item-name').click();
+        inventory.querySelector('[data-item-id=medkit] .barkeep-item-name').click();
         const details = get('item-dialog').open && get('item-dialog-title').textContent === 'First-aid kit';
         get('item-dialog-close').click();
         const result = {initial, increased, zero, out, clamped, restocked, reset, portrait:portrait.naturalWidth > 0,
           images:images.every(img => img.naturalWidth > 0), details, sounds:audio.filter(kind => kind === 'click').length,
+          name:get('barkeep-title').textContent, tile:get('barkeep-app').querySelector('strong').textContent,
+          rail:get('trader-list').getBoundingClientRect().toJSON(), content:document.querySelector('.trader-content').getBoundingClientRect().toJSON(),
           cards:inventory.querySelectorAll('.barkeep-card').length, stable:shell() === before,
           locked:document.documentElement.scrollWidth === innerWidth && document.documentElement.scrollHeight === innerHeight && !scrollX && !scrollY,
           overflow:inventory.scrollWidth > inventory.clientWidth};
@@ -530,10 +543,58 @@ try{
         return result;
       })()`);
       assert.deepEqual([trader.initial, trader.increased, trader.zero, trader.restocked, trader.reset], ['6 in stock', '7 in stock', '0 · Out of stock', '1 in stock', '6 in stock']);
+      assert.equal(trader.name, 'Trader Stock Tracker'); assert.equal(trader.tile, trader.name);
+      assert.ok(trader.rail.right <= trader.content.left && trader.rail.height > 0 && trader.content.height > 0);
       assert.ok(trader.out && trader.clamped && trader.portrait && trader.images && trader.details && (url.startsWith('file:') || trader.sounds >= 5) && trader.cards >= 30 && trader.stable && trader.locked && !trader.overflow && trader.back, JSON.stringify(trader));
     }
     await call('Emulation.setDeviceMetricsOverride', {width:1240, height:820, deviceScaleFactor:1, mobile:false});
-    await evaluate(`(() => { document.getElementById('barkeep-app').click(); document.querySelector('[data-item-id="medkit"] .barkeep-stock button:last-child').click(); })()`);
+    const linked = await evaluate(`(() => {
+      const get = id => document.getElementById(id);
+      get('barkeep-app').click(); get('trader-add').click();
+      const select = get('trader-character');
+      const available = [...select.options].map(option => option.textContent);
+      select.value = 'character-sidorovich'; get('trader-add-form').requestSubmit();
+      const selected = get('trader-name').textContent;
+      const selectedRail = document.querySelector('[data-trader-id="character-sidorovich"]').getAttribute('aria-pressed');
+      const picker = get('trader-item'); picker.value = 'bread'; get('trader-default').value = '3'; get('trader-item-add').click();
+      get('trader-stock-save').click();
+      const bread = () => document.querySelector('#barkeep-inventory [data-item-id="bread"]');
+      const initial = bread().querySelector('output').textContent;
+      bread().querySelector('.barkeep-stock button:last-child').click();
+      const changed = bread().querySelector('output').textContent;
+      document.querySelector('[data-trader-id="barkeep"]').click();
+      const barkeep = document.querySelector('#barkeep-inventory [data-item-id="bread"] output').textContent;
+      document.querySelector('[data-trader-id="character-sidorovich"]').click();
+      const retained = bread().querySelector('output').textContent;
+      get('barkeep-reset').click(); const restored = bread().querySelector('output').textContent;
+      get('trader-manage').click();
+      const quantity = document.querySelector('#trader-stock-setup input'); quantity.value='5'; quantity.dispatchEvent(new Event('input'));
+      get('trader-stock-save').click(); const unchanged = bread().querySelector('output').textContent;
+      get('barkeep-reset').click(); const configured = bread().querySelector('output').textContent;
+      document.querySelector('[data-trader-id="barkeep"]').click();
+      document.querySelector('#barkeep-inventory [data-item-id="medkit"] .barkeep-stock button:last-child').click();
+      return {available, selected, selectedRail, initial, changed, barkeep, retained, restored, unchanged, configured};
+    })()`);
+    assert.ok(linked.available.includes('Sidorovich') && !linked.available.includes('Barkeep'));
+    assert.deepEqual([linked.selected, linked.selectedRail, linked.initial, linked.changed, linked.barkeep, linked.retained, linked.restored, linked.unchanged, linked.configured],
+      ['Sidorovich', 'true', '3 in stock', '4 in stock', '12 in stock', '4 in stock', '3 in stock', '3 in stock', '5 in stock']);
+
+    await call('Emulation.setDeviceMetricsOverride', {width:360, height:640, deviceScaleFactor:1, mobile:false});
+    const mobileTrader = await evaluate(`(() => {
+      const get = id => document.getElementById(id);
+      document.querySelector('[data-trader-id="character-sidorovich"]').click();
+      const rail = get('trader-list').getBoundingClientRect(), content = document.querySelector('.trader-content').getBoundingClientRect();
+      const inventory = get('barkeep-inventory'); get('trader-manage').click();
+      const dialog = get('trader-stock-dialog'), rect = dialog.getBoundingClientRect();
+      const valid = rect.left >= 0 && rect.right <= innerWidth && rect.top >= 0 && rect.bottom <= innerHeight && dialog.scrollWidth <= dialog.clientWidth;
+      get('trader-stock-cancel').click();
+      document.querySelector('[data-trader-id="barkeep"]').click();
+      return {panes:rail.right <= content.left && content.width > 0 && content.height > 0,
+        dialog:valid, internal:inventory.scrollWidth <= inventory.clientWidth,
+        locked:document.documentElement.scrollWidth === innerWidth && document.documentElement.scrollHeight === innerHeight && !scrollX && !scrollY};
+    })()`);
+    assert.ok(mobileTrader.panes && mobileTrader.dialog && mobileTrader.internal && mobileTrader.locked, JSON.stringify(mobileTrader));
+    await call('Emulation.setDeviceMetricsOverride', {width:1240, height:820, deviceScaleFactor:1, mobile:false});
     const priorPage = await evaluate('performance.timeOrigin');
     const traderReload = new Promise(resolve => {
       function onMessage(event) { if (JSON.parse(event.data).method === 'Page.loadEventFired') { ws.removeEventListener('message', onMessage); resolve(); } }
@@ -545,11 +606,14 @@ try{
     const persisted = await evaluate(`(() => {
       document.getElementById('tab-dice').click(); document.getElementById('barkeep-app').click();
       const count = document.querySelector('#barkeep-inventory [data-item-id="medkit"] output').textContent;
+      document.querySelector('[data-trader-id="character-sidorovich"]').click();
+      const linkedStock = document.querySelector('#barkeep-inventory [data-item-id="bread"] output').textContent;
+      document.querySelector('[data-trader-id="barkeep"]').click();
       document.getElementById('barkeep-reset').click();
       document.getElementById('barkeep-lore').click();
-      return {count, tab:document.getElementById('tab-encyclopedia').getAttribute('aria-selected'), title:document.querySelector('.encyclopedia-title')?.textContent};
+      return {count, linkedStock, tab:document.getElementById('tab-encyclopedia').getAttribute('aria-selected'), title:document.querySelector('.encyclopedia-title')?.textContent};
     })()`);
-    assert.deepEqual(persisted, {count:'7 in stock', tab:'true', title:'Barkeep'});
+    assert.deepEqual(persisted, {count:'7 in stock', linkedStock:'5 in stock', tab:'true', title:'Barkeep'});
     // Return the archive to its first entry for the image fallback check below.
     await evaluate(`(() => { const category = document.getElementById('encyclopedia-category'); category.value = ''; category.dispatchEvent(new Event('change')); })()`);
 

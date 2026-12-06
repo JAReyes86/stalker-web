@@ -1829,13 +1829,14 @@ async function initEncyclopedia(feedback, itemViewer, openItem) {
   render();
   return {
     getEntry: id => archive.get(id),
+    getEntries: category => [...archive.values()].filter(entry => entry.category === category),
     openById: id => { const entry = archive.get(id); if (entry) openEntry(entry); }
   };
 }
 
 
 
-// Only the stock policy lives here; names, icons and item metadata come from the viewer.
+// Default policy only: item and character data always come from their catalogs.
 const barkeepDefaults = {
   beans:12, beer:12, bread:12, breadold:5, chili:6, chocolate:8, chocolate_p:6,
   conserva:10, corn:8, drink_crow:8, energy_drink:10, kolbasa:8, mineral_water:12,
@@ -1844,80 +1845,147 @@ const barkeepDefaults = {
   salmon:6, sausage:8, tea:8, tomato:6, tushonka:10, vodka:10, vodka_quality:4,
   vodka2:6, water_drink:12, medkit:6, bandage:12, tourniquet:6
 };
-const storageKey = 'stalkerweb.barkeep-stock.v1';
+const storageKey = 'stalkerweb.traders.v1';
+const oldStorageKey = 'stalkerweb.barkeep-stock.v1';
+const validCount = value => Number.isSafeInteger(value) && value >= 0 && value <= 999999;
+const validMap = value => value && typeof value === 'object' && !Array.isArray(value);
+const cleanCounts = value => Object.fromEntries(Object.entries(validMap(value) ? value : {}).filter(([, count]) => validCount(count)));
 
 function initBarkeep(viewer, encyclopedia, showEncyclopedia, toast) {
   const get = id => document.getElementById(id);
   const tile = get('barkeep-app'), launcher = get('roll-apps'), workspace = get('barkeep-workspace');
-  const inventory = get('barkeep-inventory');
-  let stored = {};
-  try { stored = JSON.parse(localStorage.getItem(storageKey)) || {}; } catch {}
-  const stock = Object.fromEntries(Object.entries(barkeepDefaults).map(([id, initial]) =>
-    [id, Number.isSafeInteger(stored[id]) && stored[id] >= 0 ? stored[id] : initial]));
-  const save = () => { try { localStorage.setItem(storageKey, JSON.stringify(stock)); } catch { toast('Browser storage unavailable. Changes last until refresh.'); } };
+  const inventory = get('barkeep-inventory'), rail = get('trader-list');
   const node = (tag, cls, text) => {
     const element = document.createElement(tag);
     if (cls) element.className = cls;
     if (text !== undefined) element.textContent = text;
     return element;
   };
-  for (const [category, items] of Object.entries(viewer.items)) {
-    const available = items.filter(item => Object.hasOwn(barkeepDefaults, item.id));
-    if (!available.length) continue;
-    const group = node('section', 'item-group');
-    const grid = node('div', 'item-grid');
-    group.append(node('h2', '', categoryLabel(category)), grid);
-    for (const item of available) {
-      const card = node('article', 'item-card barkeep-card');
-      card.dataset.itemId = item.id;
-      const info = node('div', 'item-info');
-      const title = node('button', 'barkeep-item-name', item.name);
-      title.type = 'button';
-      title.addEventListener('click', () => viewer.openDetails(item.id));
-      const badges = node('div', 'item-badges');
-      badges.append(node('span', 'category-badge', categoryLabel(category)));
-      if (item.rarity) badges.append(node('span', 'rarity-badge', rarityLabel(item.rarity)));
-      info.append(title, badges);
-      if (item.cost != null) info.append(node('div', 'barkeep-price', `Cost: ${item.cost}`));
-      if (Number.isFinite(item.weight_kg)) info.append(node('small', '', kg(item.weight_kg)));
-      const controls = node('div', 'barkeep-stock');
-      const minus = node('button', '', '−'), plus = node('button', '', '+');
-      const count = node('output', 'barkeep-count');
-      minus.type = plus.type = 'button';
-      minus.setAttribute('aria-label', `Decrease stock of ${item.name}`);
-      plus.setAttribute('aria-label', `Increase stock of ${item.name}`);
-      count.setAttribute('aria-label', `Stock of ${item.name}`);
-      count.setAttribute('aria-live', 'polite');
-      const update = () => {
-        count.textContent = stock[item.id] === 0 ? '0 · Out of stock' : `${stock[item.id]} in stock`;
-        card.classList.toggle('out-of-stock', stock[item.id] === 0);
-      };
-      minus.addEventListener('click', () => { stock[item.id] = Math.max(0, stock[item.id] - 1); update(); save(); });
-      plus.addEventListener('click', () => { stock[item.id] = Math.min(Number.MAX_SAFE_INTEGER, stock[item.id] + 1); update(); save(); });
-      get('barkeep-reset').addEventListener('click', () => { stock[item.id] = barkeepDefaults[item.id]; update(); });
-      controls.append(minus, count, plus);
-      info.append(controls);
-      card.append(itemVisual(category, viewer.getIcon(item.id)), info);
-      grid.append(card);
-      update();
+  let saved, legacy;
+  try { saved = JSON.parse(localStorage.getItem(storageKey)); legacy = JSON.parse(localStorage.getItem(oldStorageKey)); } catch {}
+  const registry = {};
+  if (validMap(saved)) for (const [id, record] of Object.entries(saved)) {
+    if (validMap(record) && validMap(record.defaults)) {
+      const defaults = cleanCounts(record.defaults), current = cleanCounts(record.stock);
+      registry[id] = {defaults, stock:Object.fromEntries(Object.entries(defaults).map(([item, count]) => [item, Object.hasOwn(current, item) ? current[item] : count]))};
     }
-    inventory.append(group);
   }
-  get('barkeep-reset').addEventListener('click', save);
-  tile.addEventListener('click', () => {
-    launcher.hidden = true; workspace.hidden = false;
-    inventory.scrollTop = 0; get('barkeep-title').focus({preventScroll:true});
+  if (!Object.hasOwn(registry, 'barkeep')) {
+    const old = cleanCounts(legacy);
+    registry.barkeep = {defaults:{...barkeepDefaults}, stock:Object.fromEntries(Object.entries(barkeepDefaults).map(([id, count]) => [id, Object.hasOwn(old, id) ? old[id] : count]))};
+  }
+  const save = () => { try { localStorage.setItem(storageKey, JSON.stringify(registry)); } catch { toast('Browser storage unavailable. Changes last until refresh.'); } };
+  const items = new Map(Object.entries(viewer.items).flatMap(([category, group]) => group.map(item => [item.id, {item, category}])));
+  let archive, selected = 'barkeep', draft = {};
+  const portrait = (entry, className) => {
+    if (!entry.image) return node('span', className + ' trader-placeholder', '◈');
+    const img = node('img', className); img.src = entry.image; img.alt = ''; return img;
+  };
+  function renderRail() {
+    rail.replaceChildren();
+    for (const id of Object.keys(registry)) {
+      const entry = archive.getEntry(id);
+      if (!entry || entry.category !== 'Characters') continue;
+      const button = node('button', 'trader-rail-entry'); button.type = 'button'; button.dataset.traderId = id;
+      button.setAttribute('aria-pressed', String(id === selected));
+      button.append(portrait(entry, 'trader-rail-portrait'), node('span', '', entry.title));
+      button.addEventListener('click', () => { selected = id; render(); });
+      rail.append(button);
+    }
+  }
+  function renderInventory() {
+    const record = registry[selected]; inventory.replaceChildren();
+    for (const [category, group] of Object.entries(viewer.items)) {
+      const available = group.filter(item => Object.hasOwn(record.defaults, item.id));
+      if (!available.length) continue;
+      const section = node('section', 'item-group'), grid = node('div', 'item-grid');
+      section.append(node('h2', '', categoryLabel(category)), grid);
+      for (const item of available) {
+        const card = node('article', 'item-card barkeep-card'); card.dataset.itemId = item.id;
+        const info = node('div', 'item-info'), title = node('button', 'barkeep-item-name', item.name);
+        title.type = 'button'; title.addEventListener('click', () => viewer.openDetails(item.id));
+        const badges = node('div', 'item-badges'); badges.append(node('span', 'category-badge', categoryLabel(category)));
+        if (item.rarity) badges.append(node('span', 'rarity-badge', rarityLabel(item.rarity)));
+        info.append(title, badges);
+        if (item.cost != null) info.append(node('div', 'barkeep-price', `Cost: ${item.cost}`));
+        if (Number.isFinite(item.weight_kg)) info.append(node('small', '', kg(item.weight_kg)));
+        const controls = node('div', 'barkeep-stock'), minus = node('button', '', '−'), plus = node('button', '', '+'), count = node('output', 'barkeep-count');
+        minus.type = plus.type = 'button';
+        minus.setAttribute('aria-label', `Decrease stock of ${item.name}`); plus.setAttribute('aria-label', `Increase stock of ${item.name}`);
+        count.setAttribute('aria-label', `Stock of ${item.name}`); count.setAttribute('aria-live', 'polite');
+        const update = () => { const amount = record.stock[item.id]; count.textContent = amount === 0 ? '0 · Out of stock' : `${amount} in stock`; card.classList.toggle('out-of-stock', amount === 0); };
+        minus.addEventListener('click', () => { record.stock[item.id] = Math.max(0, record.stock[item.id] - 1); update(); save(); });
+        plus.addEventListener('click', () => { record.stock[item.id] = Math.min(999999, record.stock[item.id] + 1); update(); save(); });
+        controls.append(minus, count, plus); info.append(controls);
+        card.append(itemVisual(category, viewer.getIcon(item.id)), info); grid.append(card); update();
+      }
+      inventory.append(section);
+    }
+    if (!inventory.children.length) inventory.append(node('p', 'hint', 'No stock configured. Use Manage Stock to add items.'));
+    inventory.scrollTop = 0;
+  }
+  function render() {
+    const entry = archive.getEntry(selected);
+    renderRail(); get('trader-name').textContent = entry.title;
+    const image = get('barkeep-portrait'); image.hidden = !entry.image;
+    if (entry.image) { image.src = entry.image; image.alt = entry.title; } else { image.removeAttribute('src'); image.alt = ''; }
+    get('barkeep-lore').hidden = false;
+    renderInventory();
+  }
+  function renderSetup() {
+    const container = get('trader-stock-setup'); container.replaceChildren();
+    for (const [id, count] of Object.entries(draft)) {
+      const found = items.get(id); if (!found) continue;
+      const row = node('div', 'trader-setup-row');
+      const label = node('label', '', found.item.name); const input = node('input');
+      input.type = 'number'; input.min = '0'; input.max = '999999'; input.required = true; input.value = count;
+      input.setAttribute('aria-label', `Default stock of ${found.item.name}`);
+      input.addEventListener('input', () => { draft[id] = input.value === '' ? null : input.valueAsNumber; });
+      const remove = node('button', '', 'Remove'); remove.type = 'button'; remove.setAttribute('aria-label', `Remove ${found.item.name}`);
+      remove.addEventListener('click', () => { delete draft[id]; renderSetup(); });
+      row.append(label, input, remove); container.append(row);
+    }
+    if (!container.children.length) container.append(node('p', 'hint', 'No items configured yet.'));
+  }
+  tile.addEventListener('click', () => { launcher.hidden = true; workspace.hidden = false; inventory.scrollTop = 0; get('barkeep-title').focus({preventScroll:true}); });
+  get('barkeep-back').addEventListener('click', () => { workspace.hidden = true; launcher.hidden = false; tile.focus({preventScroll:true}); });
+  get('barkeep-lore').addEventListener('click', () => { showEncyclopedia(); archive.openById(selected); });
+  get('barkeep-reset').addEventListener('click', () => { registry[selected].stock = {...registry[selected].defaults}; save(); renderInventory(); });
+  get('trader-add').addEventListener('click', () => {
+    const select = get('trader-character'); select.replaceChildren();
+    for (const entry of archive.getEntries('Characters').filter(entry => !Object.hasOwn(registry, entry.id))) select.add(new Option(entry.title, entry.id));
+    get('trader-add-submit').disabled = !select.options.length;
+    get('trader-add-hint').textContent = select.options.length ? 'Choose a character, then set up their stock.' : 'All Encyclopedia characters are already linked.';
+    get('trader-add-dialog').showModal();
   });
-  get('barkeep-back').addEventListener('click', () => {
-    workspace.hidden = true; launcher.hidden = false; tile.focus({preventScroll:true});
+  get('trader-add-form').addEventListener('submit', event => {
+    event.preventDefault(); const id = get('trader-character').value;
+    if (!id || Object.hasOwn(registry, id) || archive.getEntry(id)?.category !== 'Characters') return;
+    registry[id] = {defaults:{}, stock:{}}; selected = id; save(); get('trader-add-dialog').close(); render(); get('trader-manage').click();
   });
-  encyclopedia.then(archive => {
-    const entry = archive.getEntry('barkeep');
-    if (!entry) return;
-    if (entry.image) { const portrait = get('barkeep-portrait'); portrait.src = entry.image; portrait.alt = entry.title; portrait.hidden = false; }
-    const link = get('barkeep-lore');
-    link.hidden = false;
-    link.addEventListener('click', () => { showEncyclopedia(); archive.openById(entry.id); });
+  get('trader-manage').addEventListener('click', () => { draft = {...registry[selected].defaults}; renderSetup(); get('trader-stock-dialog').showModal(); });
+  get('trader-item-add').addEventListener('click', () => {
+    const id = get('trader-item').value, input = get('trader-default');
+    if (!items.has(id) || input.value === '' || !validCount(input.valueAsNumber)) { input.reportValidity(); return; }
+    draft[id] = input.valueAsNumber; renderSetup();
+  });
+  get('trader-stock-save').addEventListener('click', () => {
+    if (Object.values(draft).some(value => !validCount(value))) { toast('Enter whole default quantities from 0 to 999999.'); return; }
+    const record = registry[selected], previous = record.stock;
+    record.defaults = {...draft}; record.stock = Object.fromEntries(Object.entries(draft).map(([id, count]) => [id, Object.hasOwn(previous, id) ? previous[id] : count]));
+    save(); get('trader-stock-dialog').close(); renderInventory();
+  });
+  for (const button of document.querySelectorAll('[data-close-trader-dialog]')) button.addEventListener('click', () => get(button.dataset.closeTraderDialog).close());
+  get('trader-stock-cancel').addEventListener('click', () => get('trader-stock-dialog').close());
+  encyclopedia.then(result => {
+    archive = result;
+    const select = get('trader-item');
+    for (const [category, group] of Object.entries(viewer.items)) {
+      const optgroup = node('optgroup'); optgroup.label = categoryLabel(category);
+      for (const item of group) optgroup.append(new Option(item.name, item.id));
+      select.append(optgroup);
+    }
+    render(); tile.disabled = false;
   });
 }
 

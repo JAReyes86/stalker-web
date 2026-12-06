@@ -156,6 +156,7 @@ export async function initEncyclopedia(feedback, itemViewer, openItem) {
   render();
   return {
     getEntry: id => archive.get(id),
+    getEntries: category => [...archive.values()].filter(entry => entry.category === category),
     openById: id => { const entry = archive.get(id); if (entry) openEntry(entry); }
   };
 }
