@@ -1,4 +1,5 @@
-// All sound is synthesized locally. A failed or blocked audio device stays silent.
+const echoRecording = 'assets/sounds/detectors/echo_holster.ogg';
+
 export class PdaAudio {
   constructor(host = globalThis) {
     this.host = host;
@@ -77,6 +78,7 @@ export class PdaAudio {
 
   stopEcho() {
     this.pendingEcho = null;
+    this.echoPlayback = null;
     for (const source of this.echoSources || []) { try { source.stop(); } catch {} }
     this.echoSources?.clear();
   }
@@ -89,16 +91,63 @@ export class PdaAudio {
       if (this.resuming) this.pendingEcho = signal;
       return;
     }
+    const clip = this.loadEchoClip();
+    if (!clip) {
+      this.scheduleEcho(signal);
+      return;
+    }
+    const playback = {};
+    this.echoPlayback = playback;
+    clip.then(buffer => {
+      if (this.echoPlayback === playback && this.context.state === 'running') this.scheduleEcho(signal, buffer);
+    });
+  }
+
+  loadEchoClip() {
+    // Local file previews cannot reliably fetch neighboring assets.
+    if (this.host.location?.protocol === 'file:' || !this.host.fetch || !this.context.decodeAudioData) return;
+    this.echoClip ??= (async () => {
+      const response = await this.host.fetch(echoRecording);
+      if (!response.ok) return null;
+      return this.context.decodeAudioData(await response.arrayBuffer());
+    })().catch(() => null);
+    return this.echoClip;
+  }
+
+  scheduleEcho(signal, clip) {
     const strong = signal === 'strong';
     const count = strong ? 5 : 2;
     const spacing = strong ? 0.15 : 0.46;
+    const volume = strong ? 0.17 : 0.065;
     const now = this.context.currentTime;
     this.echoSources ??= new Set();
     try {
       for (let i = 0; i < count; i++) {
-        this.echoSources.add(this.voice(now + i * spacing, 0.045, strong ? 0.17 : 0.065, strong ? 1050 : 560));
+        const time = now + i * spacing;
+        const source = clip ? this.echoSample(time, volume, clip) : this.voice(time, 0.045, volume, strong ? 1050 : 560);
+        this.echoSources.add(source);
       }
-    } catch { this.stopEcho(); }
+    } catch {
+      this.stopEcho();
+      if (clip) this.scheduleEcho(signal);
+    }
+  }
+
+  echoSample(time, volume, clip) {
+    // Isolate the short mechanical click from the full holster recording.
+    const offset = 0.59;
+    const duration = 0.095;
+    const source = this.context.createBufferSource();
+    const envelope = this.context.createGain();
+    source.buffer = clip;
+    source.connect(envelope);
+    envelope.connect(this.master);
+    envelope.gain.setValueAtTime(0, time);
+    envelope.gain.linearRampToValueAtTime(volume, time + 0.005);
+    envelope.gain.linearRampToValueAtTime(0, time + duration);
+    source.start(time, offset, duration);
+    this.trackVoice(source, envelope);
+    return source;
   }
 
   voice(time, duration, volume, frequency, noise = false, boot = false) {
@@ -123,6 +172,13 @@ export class PdaAudio {
     envelope.gain.linearRampToValueAtTime(volume, time + (boot ? 0.14 : 0.002));
     envelope.gain.exponentialRampToValueAtTime(0.0001, time + duration);
     envelope.connect(boot ? this.bootGain : this.master);
+    source.start(time);
+    source.stop(time + duration);
+    this.trackVoice(source, envelope, filter);
+    return source;
+  }
+
+  trackVoice(source, envelope, filter) {
     this.sources ??= new Set();
     this.sources.add(source);
     source.onended = () => {
@@ -130,9 +186,6 @@ export class PdaAudio {
       this.echoSources?.delete(source);
       source.disconnect(); filter?.disconnect(); envelope.disconnect();
     };
-    source.start(time);
-    source.stop(time + duration);
-    return source;
   }
 
   play(kind = 'click') {

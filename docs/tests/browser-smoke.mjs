@@ -59,7 +59,7 @@ const server=createServer(async(req,res)=>{
     const path=resolve(root,'.'+(name==='/'?'/index.html':name));
     if(relative(root,path).startsWith('..'))throw new Error('Outside web root');
     const body=await readFile(path);
-    res.setHeader('Content-Type',({'.js':'text/javascript','.json':'application/json','.html':'text/html','.css':'text/css','.png':'image/png','.webp':'image/webp','.svg':'image/svg+xml','.gif':'image/gif'})[extname(path)]||'application/octet-stream');res.end(body);
+    res.setHeader('Content-Type',({'.js':'text/javascript','.json':'application/json','.html':'text/html','.css':'text/css','.png':'image/png','.webp':'image/webp','.svg':'image/svg+xml','.gif':'image/gif','.ogg':'audio/ogg'})[extname(path)]||'application/octet-stream');res.end(body);
   }catch{res.statusCode=404;res.end();}
 });
 await new Promise(r=>server.listen(0,'127.0.0.1',r));
@@ -214,6 +214,52 @@ try{
       if (height <= 640) assert.ok(launcher.results[0].internalScroll);
     }
     await call('Emulation.clearDeviceMetricsOverride');
+    if (url.startsWith('http:')) {
+      await evaluate(`(() => {
+        const nodes = new WeakSet();
+        const prototype = AudioBufferSourceNode.prototype;
+        const {start, stop} = prototype;
+        const get = id => document.getElementById(id);
+        window.echoProbe = {ticks: [], stopped: 0, restore() {
+          Object.assign(prototype, {start, stop});
+          get('echo-sound').checked = false;
+          get('artifact-mod').value = 0;
+          delete window.echoProbe;
+        }};
+        prototype.start = function (time, offset, duration) {
+          if (this.buffer?.duration > 1) {
+            nodes.add(this);
+            echoProbe.ticks.push({time, offset, duration});
+          }
+          return start.apply(this, arguments);
+        };
+        prototype.stop = function () {
+          if (nodes.has(this)) echoProbe.stopped++;
+          return stop.apply(this, arguments);
+        };
+        get('tab-dice').click();
+        document.querySelector('[data-roll-app="system-artifact"]').click();
+        get('echo-sound').checked = true;
+        get('artifact-mod').value = 30;
+        get('system-artifact').querySelector('button[type=submit]').click();
+      })()`, true);
+      try {
+        await waitFor('echoProbe.ticks.length === 5');
+        const result = await evaluate(`(() => {
+          const {ticks} = echoProbe;
+          document.getElementById('roll-apps-back').click();
+          const path = new URL('assets/sounds/detectors/echo_holster.ogg', location.href).href;
+          return {
+            ticks, stopped: echoProbe.stopped,
+            status: performance.getEntriesByName(path, 'resource')[0]?.responseStatus
+          };
+        })()`);
+        assert.equal(result.status, 200);
+        assert.ok(result.stopped > 0);
+        assert.ok(result.ticks.every(({offset, duration}, index, ticks) =>
+          offset > 0 && duration < 0.15 && (!index || Math.abs(ticks[index - 1].time + 0.15 - ticks[index].time) < 0.001)));
+      } finally { await evaluate('echoProbe.restore()'); }
+    }
     const roster=await evaluate(`(async()=>{
       const get=id=>document.getElementById(id);
       const read=field=>get('dossier-'+field).textContent;
@@ -742,7 +788,7 @@ try{
     });
   });
   await call('Fetch.enable',{patterns:[...streams.map(station=>station.url),customUrl,brokenStream,'https://w.soundcloud.com/player/*'].map(urlPattern=>({urlPattern}))});
-  const stationCount=`document.querySelector('#radio-station').length`;
+  const stationCount=`document.querySelector('#radio-station')?.length`;
   const radioStatus=`document.querySelector('#radio-status').textContent`;
   const meterActive=`document.querySelector('#radio').hasAttribute('data-radio-meter')`;
   const measureReception=`document.querySelector('.radio-reception').getBoundingClientRect().toJSON()`;
@@ -1063,14 +1109,17 @@ try{
   await waitFor(`${radioStatus}==='SIGNAL LOST'`);
   assert.ok(requested.includes(customUrl));
   const savedId=await evaluate("document.querySelector('#radio-station').value");
-  await call('Page.reload');
-  await waitFor(`${stationCount}===${presets.length+1}`);
+  const reloadWithStationCount = async count => {
+    const previousPage = await evaluate('performance.timeOrigin');
+    await call('Page.reload');
+    await waitFor(`performance.timeOrigin !== ${previousPage} && ${stationCount}===${count}`);
+  };
+  await reloadWithStationCount(presets.length+1);
   await evaluate("document.querySelector('#tab-radio').click()");
   await selectStation(savedId);
   assert.match(await evaluate("document.querySelector('#radio-name').textContent"),/Test Signal/);
   await evaluate("document.querySelector('#radio-remove').click()");
-  await call('Page.reload');
-  await waitFor(`${stationCount}===${presets.length}`);
+  await reloadWithStationCount(presets.length);
   assert.deepEqual(errors,[]);
   console.log('PDA bezel and radio: constant PWR glow, system info and changelog, bounded skips and toast, stable desktop/mobile layout, zero console errors');
 }finally{

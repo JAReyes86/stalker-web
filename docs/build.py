@@ -13,6 +13,9 @@ for name in ("index.html", "styles.css", "bootstrap.js", "offline-app.js", "loot
              "item-viewer.js", "encyclopedia.js", "app.js", "pda-audio.js", "pda-feedback.js", "pda-radio.js",
              "pda-about.js", "engine.js", "sample-data.js", "roster.js"):
     shutil.copyfile(WEB / name, OUT / name)
+echo_sound = Path("assets/sounds/detectors/echo_holster.ogg")
+(OUT / echo_sound).parent.mkdir(parents=True, exist_ok=True)
+shutil.copyfile(WEB / echo_sound, OUT / echo_sound)
 (OUT / "data").mkdir(exist_ok=True)
 files = []
 # Remove obsolete feed data from an earlier package.

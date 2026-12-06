@@ -114,6 +114,27 @@ test('Echo ticks are bounded and a reroll or cancellation stops the previous cad
   assert.equal(sources.length, 7);
 });
 
+test('Echo falls back on a bad recording and discards a canceled load', async () => {
+  const {host,sources} = environment();
+  let finishDecode;
+  host.AudioContext.prototype.decodeAudioData = () => new Promise((_, reject) => {
+    finishDecode = reject;
+  });
+  host.fetch = async () => ({ok:true,arrayBuffer:async () => new ArrayBuffer(0)});
+  const audio = new PdaAudio(host);
+  audio.playEcho('strong');
+  audio.stopEcho();
+  await new Promise(resolve => setImmediate(resolve));
+  finishDecode(new Error('Unsupported recording'));
+  await audio.echoClip;
+  assert.equal(sources.length, 0);
+
+  audio.playEcho('unstable');
+  await audio.echoClip;
+  assert.equal(sources.length, 2);
+  assert.ok(sources.every(source => source.type === 'sine'));
+});
+
 test('the first keyboard action waits for resume, and blur discards pending audio', async () => {
   const {host,sources} = environment();
   let finishResume;
