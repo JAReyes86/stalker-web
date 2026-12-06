@@ -222,6 +222,25 @@ const artifactPool = itemViewer.artifacts.length ? itemViewer.artifacts : [
 const artifactDetector = $('artifact-detector');
 const artifactReadout = $('artifact-readout');
 const artifactSound = $('artifact-sound');
+const artifactIcon = $('artifact-icon');
+const artifactIconFallback = $('artifact-icon-fallback');
+function updateArtifactIcon(itemId) {
+  artifactIcon.replaceChildren(artifactIconFallback);
+  artifactIconFallback.hidden = false;
+  const icons = data.icons.data;
+  if (!Object.hasOwn(icons, itemId)) return;
+  const image = make('img');
+  image.alt = '';
+  image.hidden = true;
+  image.addEventListener('load', () => {
+    if (!artifactIcon.contains(image)) return;
+    artifactIconFallback.hidden = true;
+    image.hidden = false;
+  }, {once: true});
+  image.addEventListener('error', () => image.remove(), {once: true});
+  artifactIcon.append(image);
+  image.src = icons[itemId];
+}
 function renderArtifactSignal(signal, label, detail, margin = '') {
   artifactReadout.dataset.signal = signal;
   $('artifact-signal').textContent = label;
@@ -236,6 +255,7 @@ function updateArtifactDetector() {
   artifactReadout.dataset.detector = selected.value;
   $('artifact-detector-title').textContent = `${selected.label} Detector`;
   $('artifact-bonus').textContent = `+${selected.dataset.bonus}`;
+  updateArtifactIcon(selected.dataset.itemId);
   renderArtifactSignal('idle', 'Standby', 'Ready to sweep');
 }
 artifactDetector.addEventListener('change', updateArtifactDetector);
@@ -253,12 +273,12 @@ $('system-artifact').addEventListener('submit', event => {
   const [label, detail] = {
     none: ['No signal', 'Nothing detected'],
     unstable: ['Unstable signal', 'Extraction unsafe'],
-    strong: ['Strong signal', `Recovered ${recovered}`]
+    strong: ['Strong signal', 'Artefact recovered']
   }[signal];
   const margin = {
-    none: `${dc - result.total} short of detection`,
-    unstable: `${dc + 5 - result.total} short of safe extraction`,
-    strong: `Roll ${result.total} · Extraction DC ${dc + 5}`
+    none: `+${dc - result.total} to detect`,
+    unstable: `+${dc + 5 - result.total} to extract`,
+    strong: `Roll ${result.total} / DC ${dc + 5}`
   }[signal];
   renderArtifactSignal(signal, label, detail, bonus ? margin : '');
   const recovery = recovered ? ` · Recovered ${recovered}` : '';

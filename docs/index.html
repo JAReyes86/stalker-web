@@ -92,11 +92,11 @@
                     <div>
                       <label for="artifact-detector">DETECTOR</label>
                       <select id="artifact-detector" aria-describedby="artifact-rules">
-                        <option value="echo" data-bonus="0">Echo</option>
-                        <option value="bear" data-bonus="1">Bear</option>
-                        <option value="grizzly" data-bonus="2">Grizzly</option>
-                        <option value="veles" data-bonus="3">Veles</option>
-                        <option value="svarog" data-bonus="4">Svarog</option>
+                        <option value="echo" data-bonus="0" data-item-id="detector_simple">Echo</option>
+                        <option value="bear" data-bonus="1" data-item-id="detector_advanced">Bear</option>
+                        <option value="grizzly" data-bonus="2" data-item-id="detector_grizzly">Grizzly</option>
+                        <option value="veles" data-bonus="3" data-item-id="detector_elite">Veles</option>
+                        <option value="svarog" data-bonus="4" data-item-id="detector_scientific">Svarog</option>
                       </select>
                     </div>
                     <div>
@@ -111,15 +111,22 @@
                       <h3 id="artifact-detector-title">Echo Detector</h3>
                       <label class="artifact-sound"><input type="checkbox" id="artifact-sound"> Detector sound</label>
                     </div>
-                    <div class="artifact-display">
-                      <div class="artifact-meter" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
-                      <div class="artifact-result" role="status" aria-atomic="true">
-                        <strong id="artifact-signal">Standby</strong>
-                        <small id="artifact-result">Ready to sweep</small>
-                        <small id="artifact-margin"></small>
+                    <div class="artifact-readout-body">
+                      <div class="artifact-icon" id="artifact-icon" aria-hidden="true">
+                        <span class="artifact-icon-fallback" id="artifact-icon-fallback"></span>
+                      </div>
+                      <div class="artifact-controls">
+                        <div class="artifact-display">
+                          <div class="artifact-meter" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+                          <div class="artifact-result" role="status" aria-atomic="true">
+                            <strong id="artifact-signal">Standby</strong>
+                            <small id="artifact-result">Ready to sweep</small>
+                            <small id="artifact-margin"></small>
+                          </div>
+                        </div>
+                        <button class="primary full" type="submit">Sweep for Artefacts</button>
                       </div>
                     </div>
-                    <button class="primary full" type="submit">Sweep for Artefacts</button>
                   </section>
                 </form>
                 <form id="system-encounter" aria-label="Randomized encounter" hidden>
