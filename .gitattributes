@@ -2,7 +2,10 @@
 * text=auto eol=lf
 
 # The published PDA lives in docs; include its application code in language stats.
-/docs/** linguist-documentation=false
+docs/** linguist-documentation=false
+*.html linguist-detectable=true
+*.css linguist-detectable=true
+*.js linguist-detectable=true
 
 # Historical data, standalone utilities, build tooling, and non-code assets.
 /archive/** linguist-vendored
