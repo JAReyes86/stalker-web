@@ -220,16 +220,17 @@ try{
         const prototype = AudioBufferSourceNode.prototype;
         const {start, stop} = prototype;
         const get = id => document.getElementById(id);
-        window.echoProbe = {ticks: [], stopped: 0, restore() {
+        const sweep = () => get('system-artifact').querySelector('button[type=submit]').click();
+        window.echoProbe = {ticks: [], stopped: 0, sweep, restore() {
           Object.assign(prototype, {start, stop});
           get('echo-sound').checked = false;
           get('artifact-mod').value = 0;
           delete window.echoProbe;
         }};
         prototype.start = function (time, offset, duration) {
-          if (this.buffer?.duration > 1) {
+          if (this.buffer?.duration > 0.075 && this.buffer.duration < 0.09) {
             nodes.add(this);
-            echoProbe.ticks.push({time, offset, duration});
+            echoProbe.ticks.push({time, offset, duration, sampleDuration: this.buffer.duration});
           }
           return start.apply(this, arguments);
         };
@@ -241,23 +242,36 @@ try{
         document.querySelector('[data-roll-app="system-artifact"]').click();
         get('echo-sound').checked = true;
         get('artifact-mod').value = 30;
-        get('system-artifact').querySelector('button[type=submit]').click();
+        sweep();
       })()`, true);
       try {
         await waitFor('echoProbe.ticks.length === 5');
+        await evaluate('echoProbe.sweep()', true);
+        await waitFor('echoProbe.ticks.length === 10');
+        const stoppedOnReroll = await evaluate('echoProbe.stopped');
+        const muted = await evaluate(`(() => {
+          document.getElementById('echo-sound').click();
+          echoProbe.sweep();
+          return echoProbe.stopped;
+        })()`, true);
+        assert.ok(stoppedOnReroll > 0 && muted > stoppedOnReroll);
+        assert.equal(await evaluate('echoProbe.ticks.length'), 10);
+        await evaluate(`document.getElementById('echo-sound').click(); echoProbe.sweep();`, true);
+        await waitFor('echoProbe.ticks.length === 15');
         const result = await evaluate(`(() => {
           const {ticks} = echoProbe;
           document.getElementById('roll-apps-back').click();
-          const path = new URL('assets/sounds/detectors/echo_holster.ogg', location.href).href;
+          const path = new URL('assets/sounds/detectors/echo.ogg', location.href).href;
           return {
             ticks, stopped: echoProbe.stopped,
             status: performance.getEntriesByName(path, 'resource')[0]?.responseStatus
           };
         })()`);
         assert.equal(result.status, 200);
-        assert.ok(result.stopped > 0);
-        assert.ok(result.ticks.every(({offset, duration}, index, ticks) =>
-          offset > 0 && duration < 0.15 && (!index || Math.abs(ticks[index - 1].time + 0.15 - ticks[index].time) < 0.001)));
+        assert.ok(result.stopped > muted);
+        assert.ok(result.ticks.every(({offset, duration, sampleDuration, time}, index, ticks) =>
+          offset === undefined && duration === undefined && sampleDuration < 0.15 &&
+          (index % 5 === 0 || Math.abs(ticks[index - 1].time + 0.15 - time) < 0.001)));
       } finally { await evaluate('echoProbe.restore()'); }
     }
     const roster=await evaluate(`(async()=>{

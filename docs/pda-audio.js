@@ -1,4 +1,4 @@
-const echoRecording = 'assets/sounds/detectors/echo_holster.ogg';
+const echoRecording = 'assets/sounds/detectors/echo.ogg';
 
 export class PdaAudio {
   constructor(host = globalThis) {
@@ -134,18 +134,13 @@ export class PdaAudio {
   }
 
   echoSample(time, volume, clip) {
-    // Isolate the short mechanical click from the full holster recording.
-    const offset = 0.59;
-    const duration = 0.095;
     const source = this.context.createBufferSource();
     const envelope = this.context.createGain();
     source.buffer = clip;
+    envelope.gain.value = volume;
     source.connect(envelope);
     envelope.connect(this.master);
-    envelope.gain.setValueAtTime(0, time);
-    envelope.gain.linearRampToValueAtTime(volume, time + 0.005);
-    envelope.gain.linearRampToValueAtTime(0, time + duration);
-    source.start(time, offset, duration);
+    source.start(time);
     this.trackVoice(source, envelope);
     return source;
   }
