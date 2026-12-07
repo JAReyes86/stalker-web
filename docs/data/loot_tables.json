@@ -9303,6 +9303,47 @@
         ]
       },
       {
+        "id": "bandit_novice_outfit_alt",
+        "name": "Bandit Novice Alt Suit",
+        "icon": "assets/icons/stalker2/bandit_novice_outfit_alt.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 1,
+        "corpse_factions": [
+          "bandit"
+        ]
+      },
+      {
+        "id": "banditmerc_outfit",
+        "name": "Banditmerc Suit",
+        "icon": "assets/icons/stalker2/banditmerc_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 1
+      },
+      {
+        "id": "cs_light_novice_outfit",
+        "name": "Cs Light Novice Suit",
+        "icon": "assets/icons/armor/cs_light_novice_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 1,
+        "corpse_factions": [
+          "clear_sky"
+        ]
+      },
+      {
+        "id": "cs_light_outfit",
+        "name": "Cs Light Suit",
+        "icon": "assets/icons/stalker2/cs_light_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 1,
+        "corpse_factions": [
+          "clear_sky"
+        ]
+      },
+      {
         "id": "cs_novice_outfit",
         "name": "[CS] Leather Jacket",
         "icon": "assets/icons/stalker2/cs_novice_outfit.png",
@@ -9359,6 +9400,17 @@
         ]
       },
       {
+        "id": "merc_fighter_outfit",
+        "name": "Merc Fighter Suit",
+        "icon": "assets/icons/stalker2/merc_fighter_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 1,
+        "corpse_factions": [
+          "merc"
+        ]
+      },
+      {
         "id": "merc_scout_outfit",
         "name": "[MRC] Leather Jacket",
         "icon": "assets/icons/stalker2/merc_scout_outfit.png",
@@ -9385,6 +9437,14 @@
         "corpse_factions": [
           "merc"
         ]
+      },
+      {
+        "id": "novice_outfit",
+        "name": "Novice Suit",
+        "icon": "assets/icons/stalker2/novice_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 1
       },
       {
         "id": "novice_outfit_camo",
@@ -9435,6 +9495,14 @@
         "cost": "3,500₽",
         "sheet_armor": true,
         "weight_kg": 2.4
+      },
+      {
+        "id": "redline_novice_outfit",
+        "name": "Redline Novice Suit",
+        "icon": "assets/icons/stalker2/redline_novice_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 1
       },
       {
         "id": "stalker_predator_outfit",
@@ -9546,6 +9614,63 @@
         ]
       },
       {
+        "id": "bandit_ps5_outfit",
+        "name": "Bandit Ps5 Suit",
+        "icon": "assets/icons/stalker2/bandit_ps5_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2,
+        "corpse_factions": [
+          "bandit"
+        ]
+      },
+      {
+        "id": "bandit_scientific_dark_outfit",
+        "name": "Bandit Scientific Dark Suit",
+        "icon": "assets/icons/stalker2/bandit_scientific_dark_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2,
+        "corpse_factions": [
+          "bandit"
+        ],
+        "tag": "Scientific Equipment"
+      },
+      {
+        "id": "bandit_scientific_outfit",
+        "name": "Bandit Scientific Suit",
+        "icon": "assets/icons/stalker2/bandit_scientific_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2,
+        "corpse_factions": [
+          "bandit"
+        ],
+        "tag": "Scientific Equipment"
+      },
+      {
+        "id": "bandit_sun_outfit",
+        "name": "Bandit Sun Suit",
+        "icon": "assets/icons/stalker2/bandit_sun_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2,
+        "corpse_factions": [
+          "bandit"
+        ]
+      },
+      {
+        "id": "cs_medium_outfit",
+        "name": "Cs Medium Suit",
+        "icon": "assets/icons/stalker2/cs_medium_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2,
+        "corpse_factions": [
+          "clear_sky"
+        ]
+      },
+      {
         "id": "cs_nbc_outfit",
         "name": "CS-NBC Body Armor",
         "icon": "assets/icons/stalker2/cs_nbc_outfit.png",
@@ -9574,6 +9699,205 @@
         ]
       },
       {
+        "id": "cs_scientific_outfit",
+        "name": "Cs Scientific Suit",
+        "icon": "assets/icons/stalker2/cs_scientific_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2,
+        "corpse_factions": [
+          "clear_sky"
+        ],
+        "tag": "Scientific Equipment"
+      },
+      {
+        "id": "cs_scientific_outfit_good",
+        "name": "Cs Scientific Good Suit",
+        "icon": "assets/icons/stalker2/cs_scientific_outfit_good.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2,
+        "corpse_factions": [
+          "clear_sky"
+        ],
+        "tag": "Scientific Equipment"
+      },
+      {
+        "id": "cs_stalker_outfit",
+        "name": "Cs Stalker Suit",
+        "icon": "assets/icons/stalker2/cs_stalker_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2,
+        "corpse_factions": [
+          "clear_sky"
+        ]
+      },
+      {
+        "id": "dolg_outfit",
+        "name": "Dolg Suit",
+        "icon": "assets/icons/stalker2/dolg_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2,
+        "corpse_factions": [
+          "duty"
+        ]
+      },
+      {
+        "id": "dolg_red_outfit",
+        "name": "Dolg Red Suit",
+        "icon": "assets/icons/stalker2/dolg_red_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2,
+        "corpse_factions": [
+          "duty"
+        ]
+      },
+      {
+        "id": "dolg_scientific_outfit",
+        "name": "Dolg Scientific Suit",
+        "icon": "assets/icons/stalker2/dolg_scientific_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2,
+        "corpse_factions": [
+          "duty"
+        ],
+        "tag": "Scientific Equipment"
+      },
+      {
+        "id": "dolg_scientific_red_outfit",
+        "name": "Dolg Scientific Red Suit",
+        "icon": "assets/icons/stalker2/dolg_scientific_red_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2,
+        "corpse_factions": [
+          "duty"
+        ],
+        "tag": "Scientific Equipment"
+      },
+      {
+        "id": "dolg_scientific_wood_outfit",
+        "name": "Dolg Scientific Wood Suit",
+        "icon": "assets/icons/stalker2/dolg_scientific_wood_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2,
+        "corpse_factions": [
+          "duty"
+        ],
+        "tag": "Scientific Equipment"
+      },
+      {
+        "id": "dolg_scout_outfit",
+        "name": "Dolg Scout Suit",
+        "icon": "assets/icons/stalker2/dolg_scout_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2,
+        "corpse_factions": [
+          "duty"
+        ]
+      },
+      {
+        "id": "dolg_voin_outfit",
+        "name": "Dolg Voin Suit",
+        "icon": "assets/icons/stalker2/dolg_voin_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2,
+        "corpse_factions": [
+          "duty"
+        ]
+      },
+      {
+        "id": "ecolog_guard_outfit",
+        "name": "Ecolog Guard Suit",
+        "icon": "assets/icons/stalker2/ecolog_guard_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2,
+        "corpse_factions": [
+          "ecologists"
+        ],
+        "tag": "Scientific Equipment"
+      },
+      {
+        "id": "ecolog_outfit_blue",
+        "name": "Ecolog Blue Suit",
+        "icon": "assets/icons/stalker2/ecolog_outfit_blue.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2,
+        "corpse_factions": [
+          "ecologists"
+        ],
+        "tag": "Scientific Equipment"
+      },
+      {
+        "id": "ecolog_outfit_green",
+        "name": "Ecolog Green Suit",
+        "icon": "assets/icons/stalker2/ecolog_outfit_green.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2,
+        "corpse_factions": [
+          "ecologists"
+        ],
+        "tag": "Scientific Equipment"
+      },
+      {
+        "id": "ecolog_outfit_orange",
+        "name": "Ecolog Orange Suit",
+        "icon": "assets/icons/stalker2/ecolog_outfit_orange.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2,
+        "corpse_factions": [
+          "ecologists"
+        ],
+        "tag": "Scientific Equipment"
+      },
+      {
+        "id": "ecolog_outfit_red",
+        "name": "Ecolog Red Suit",
+        "icon": "assets/icons/stalker2/ecolog_outfit_red.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2,
+        "corpse_factions": [
+          "ecologists"
+        ],
+        "tag": "Scientific Equipment"
+      },
+      {
+        "id": "ecolog_outfit_white",
+        "name": "Ecolog White Suit",
+        "icon": "assets/icons/stalker2/ecolog_outfit_white.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2,
+        "corpse_factions": [
+          "ecologists"
+        ],
+        "tag": "Scientific Equipment"
+      },
+      {
+        "id": "ecolog_outfit_yello",
+        "name": "Ecolog Yello Suit",
+        "icon": "assets/icons/stalker2/ecolog_outfit_yello.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2,
+        "corpse_factions": [
+          "ecologists"
+        ],
+        "tag": "Scientific Equipment"
+      },
+      {
         "id": "ghillie_outfit",
         "name": "Ghillie Suit",
         "icon": "assets/icons/armor/ghillie_outfit.png",
@@ -9597,6 +9921,14 @@
         "cost": "Unknown",
         "sheet_armor": true,
         "weight_kg": 6.44
+      },
+      {
+        "id": "hybrid_outfit",
+        "name": "Hybrid Suit",
+        "icon": "assets/icons/stalker2/hybrid_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2
       },
       {
         "id": "merc_ace_outfit",
@@ -9625,6 +9957,63 @@
         "corpse_factions": [
           "merc"
         ]
+      },
+      {
+        "id": "merc_combat_scientific_outfit",
+        "name": "Merc Combat Scientific Suit",
+        "icon": "assets/icons/stalker2/merc_combat_scientific_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2,
+        "corpse_factions": [
+          "merc"
+        ],
+        "tag": "Scientific Equipment"
+      },
+      {
+        "id": "merc_coyote_outfit",
+        "name": "Merc Coyote Suit",
+        "icon": "assets/icons/stalker2/merc_coyote_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2,
+        "corpse_factions": [
+          "merc"
+        ]
+      },
+      {
+        "id": "merc_jackal_outfit",
+        "name": "Merc Jackal Suit",
+        "icon": "assets/icons/stalker2/merc_jackal_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2,
+        "corpse_factions": [
+          "merc"
+        ]
+      },
+      {
+        "id": "merc_outfit",
+        "name": "Merc Suit",
+        "icon": "assets/icons/stalker2/merc_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2,
+        "corpse_factions": [
+          "merc"
+        ]
+      },
+      {
+        "id": "merc_scientific_armored_outfit",
+        "name": "Merc Scientific Armored Suit",
+        "icon": "assets/icons/stalker2/merc_scientific_armored_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2,
+        "corpse_factions": [
+          "merc"
+        ],
+        "tag": "Scientific Equipment"
       },
       {
         "id": "merc_scientific_outfit",
@@ -9656,6 +10045,73 @@
         ]
       },
       {
+        "id": "merc_sun_outfit",
+        "name": "Merc Sun Suit",
+        "icon": "assets/icons/stalker2/merc_sun_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2,
+        "corpse_factions": [
+          "merc"
+        ]
+      },
+      {
+        "id": "merc_sunset_outfit",
+        "name": "Merc Sunset Suit",
+        "icon": "assets/icons/stalker2/merc_sunset_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2,
+        "corpse_factions": [
+          "merc"
+        ]
+      },
+      {
+        "id": "merc_wolven_outfit",
+        "name": "Merc Wolven Suit",
+        "icon": "assets/icons/stalker2/merc_wolven_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2,
+        "corpse_factions": [
+          "merc"
+        ]
+      },
+      {
+        "id": "monolith_nbc_outfit",
+        "name": "Monolith Nbc Suit",
+        "icon": "assets/icons/stalker2/monolith_nbc_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2,
+        "corpse_factions": [
+          "monolith"
+        ]
+      },
+      {
+        "id": "monolith_outfit",
+        "name": "Monolith Suit",
+        "icon": "assets/icons/stalker2/monolith_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2,
+        "corpse_factions": [
+          "monolith"
+        ]
+      },
+      {
+        "id": "monolith_scientific_light_outfit",
+        "name": "Monolith Scientific Light Suit",
+        "icon": "assets/icons/stalker2/monolith_scientific_light_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2,
+        "corpse_factions": [
+          "monolith"
+        ],
+        "tag": "Scientific Equipment"
+      },
+      {
         "id": "monolith_scientific_outfit",
         "name": "Monolith Scientific Suit",
         "icon": "assets/icons/stalker2/monolith_scientific_outfit.png",
@@ -9683,6 +10139,33 @@
         "corpse_factions": [
           "monolith"
         ]
+      },
+      {
+        "id": "monolith_trenchcoat_outfit",
+        "name": "Monolith Trenchcoat Suit",
+        "icon": "assets/icons/stalker2/monolith_trenchcoat_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2,
+        "corpse_factions": [
+          "monolith"
+        ]
+      },
+      {
+        "id": "nbc_dolg_outfit",
+        "name": "Nbc Dolg Suit",
+        "icon": "assets/icons/stalker2/nbc_dolg_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2
+      },
+      {
+        "id": "nbc_freedom_outfit",
+        "name": "Nbc Freedom Suit",
+        "icon": "assets/icons/stalker2/nbc_freedom_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2
       },
       {
         "id": "nbc_merc_outfit",
@@ -9763,6 +10246,67 @@
         "corpse_factions": [
           "loner"
         ]
+      },
+      {
+        "id": "renegade_scientific_outfit",
+        "name": "Renegade Scientific Suit",
+        "icon": "assets/icons/stalker2/renegade_scientific_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2,
+        "corpse_factions": [
+          "renegade"
+        ],
+        "tag": "Scientific Equipment"
+      },
+      {
+        "id": "renegademerc_outfit",
+        "name": "Renegademerc Suit",
+        "icon": "assets/icons/stalker2/renegademerc_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2
+      },
+      {
+        "id": "scientific_outfit",
+        "name": "Scientific Suit",
+        "icon": "assets/icons/stalker2/scientific_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2,
+        "tag": "Scientific Equipment"
+      },
+      {
+        "id": "specops_bandit_outfit",
+        "name": "Specops Bandit Suit",
+        "icon": "assets/icons/stalker2/specops_bandit_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2
+      },
+      {
+        "id": "specops_dolg_outfit",
+        "name": "Specops Dolg Suit",
+        "icon": "assets/icons/stalker2/specops_dolg_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2
+      },
+      {
+        "id": "specops_merc_outfit",
+        "name": "Specops Merc Suit",
+        "icon": "assets/icons/stalker2/specops_merc_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2
+      },
+      {
+        "id": "specops_outfit",
+        "name": "Specops Suit",
+        "icon": "assets/icons/stalker2/specops_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2
       },
       {
         "id": "stalker_autumn_outfit",
@@ -9877,6 +10421,14 @@
         ]
       },
       {
+        "id": "stalker_outfit",
+        "name": "Stalker Suit",
+        "icon": "assets/icons/stalker2/stalker_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2
+      },
+      {
         "id": "stalker_salamander_outfit",
         "name": "\"Salamander\" Stalker Suit",
         "icon": "assets/icons/stalker2/stalker_salamander_outfit.png",
@@ -9933,6 +10485,59 @@
         ]
       },
       {
+        "id": "svoboda_heavy_outfit",
+        "name": "Svoboda Heavy Suit",
+        "icon": "assets/icons/stalker2/svoboda_heavy_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2,
+        "corpse_factions": [
+          "freedom"
+        ]
+      },
+      {
+        "id": "svoboda_heavy_outfit_2",
+        "name": "Svoboda Heavy 2 Suit",
+        "icon": "assets/icons/stalker2/svoboda_heavy_outfit_2.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2,
+        "corpse_factions": [
+          "freedom"
+        ]
+      },
+      {
+        "id": "svoboda_light_outfit",
+        "name": "Svoboda Light Suit",
+        "icon": "assets/icons/stalker2/svoboda_light_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2,
+        "corpse_factions": [
+          "freedom"
+        ]
+      },
+      {
+        "id": "svoboda_scientific_outfit",
+        "name": "Svoboda Scientific Suit",
+        "icon": "assets/icons/stalker2/svoboda_scientific_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2,
+        "corpse_factions": [
+          "freedom"
+        ],
+        "tag": "Scientific Equipment"
+      },
+      {
+        "id": "travel_outfit",
+        "name": "Travel Suit",
+        "icon": "assets/icons/stalker2/travel_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2
+      },
+      {
         "id": "trenchcoat_brown_outfit",
         "name": "Heavy Overcoat",
         "icon": "assets/icons/stalker2/trenchcoat_brown_outfit.png",
@@ -9956,6 +10561,30 @@
         "cost": "Unknown",
         "sheet_armor": true,
         "weight_kg": 2.36
+      },
+      {
+        "id": "trenchcoat_dolg_brown_outfit",
+        "name": "Trenchcoat Dolg Brown Suit",
+        "icon": "assets/icons/stalker2/trenchcoat_dolg_brown_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2
+      },
+      {
+        "id": "trenchcoat_freedom_brown_outfit",
+        "name": "Trenchcoat Freedom Brown Suit",
+        "icon": "assets/icons/stalker2/trenchcoat_freedom_brown_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2
+      },
+      {
+        "id": "trenchcoat_green_outfit",
+        "name": "Trenchcoat Green Suit",
+        "icon": "assets/icons/stalker2/trenchcoat_green_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 2
       },
       {
         "id": "wastelander_outfit",
@@ -10042,6 +10671,17 @@
         ]
       },
       {
+        "id": "bandit_exolight_outfit",
+        "name": "Bandit Exolight Suit",
+        "icon": "assets/icons/stalker2/bandit_exolight_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 3,
+        "corpse_factions": [
+          "bandit"
+        ]
+      },
+      {
         "id": "cs_exo_outfit",
         "name": "CS-4UZ Exoskeleton",
         "icon": "assets/icons/stalker2/cs_exo_outfit.png",
@@ -10070,6 +10710,94 @@
         ]
       },
       {
+        "id": "cs_exolight_outfit",
+        "name": "Cs Exolight Suit",
+        "icon": "assets/icons/stalker2/cs_exolight_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 3,
+        "corpse_factions": [
+          "clear_sky"
+        ]
+      },
+      {
+        "id": "cs_heavy_outfit",
+        "name": "Cs Heavy Suit",
+        "icon": "assets/icons/armor/cs_heavy_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 3,
+        "corpse_factions": [
+          "clear_sky"
+        ]
+      },
+      {
+        "id": "cs_stalker_proto_exo_outfit",
+        "name": "Cs Stalker Proto Exo Suit",
+        "icon": "assets/icons/stalker2/cs_stalker_proto_exo_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 3,
+        "corpse_factions": [
+          "clear_sky"
+        ]
+      },
+      {
+        "id": "dolg_exo_outfit",
+        "name": "Dolg Exo Suit",
+        "icon": "assets/icons/stalker2/dolg_exo_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 3,
+        "corpse_factions": [
+          "duty"
+        ]
+      },
+      {
+        "id": "dolg_exolight_outfit",
+        "name": "Dolg Exolight Suit",
+        "icon": "assets/icons/stalker2/dolg_exolight_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 3,
+        "corpse_factions": [
+          "duty"
+        ]
+      },
+      {
+        "id": "dolg_heavy_outfit",
+        "name": "Dolg Heavy Suit",
+        "icon": "assets/icons/stalker2/dolg_heavy_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 3,
+        "corpse_factions": [
+          "duty"
+        ]
+      },
+      {
+        "id": "dolg_heavy_proto_exo_outfit",
+        "name": "Dolg Heavy Proto Exo Suit",
+        "icon": "assets/icons/stalker2/dolg_heavy_proto_exo_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 3,
+        "corpse_factions": [
+          "duty"
+        ]
+      },
+      {
+        "id": "dolg_heavy_redline_outfit",
+        "name": "Dolg Heavy Redline Suit",
+        "icon": "assets/icons/stalker2/dolg_heavy_redline_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 3,
+        "corpse_factions": [
+          "duty"
+        ]
+      },
+      {
         "id": "dolg_nosorog_outfit",
         "name": "PNG-4UZ Nosorog",
         "icon": "assets/icons/stalker2/dolg_nosorog_outfit.png",
@@ -10093,6 +10821,39 @@
         "cost": "Unknown",
         "sheet_armor": true,
         "weight_kg": 24.04,
+        "corpse_factions": [
+          "duty"
+        ]
+      },
+      {
+        "id": "dolg_pantsir_outfit",
+        "name": "Dolg Pantsir Suit",
+        "icon": "assets/icons/stalker2/dolg_pantsir_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 3,
+        "corpse_factions": [
+          "duty"
+        ]
+      },
+      {
+        "id": "dolg_proto_exo_outfit",
+        "name": "Dolg Proto Exo Suit",
+        "icon": "assets/icons/stalker2/dolg_proto_exo_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 3,
+        "corpse_factions": [
+          "duty"
+        ]
+      },
+      {
+        "id": "dolg_specops_red_outfit",
+        "name": "Dolg Specops Red Suit",
+        "icon": "assets/icons/stalker2/dolg_specops_red_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 3,
         "corpse_factions": [
           "duty"
         ]
@@ -10127,6 +10888,50 @@
         ]
       },
       {
+        "id": "ecolog_proto_exo_outfit",
+        "name": "Ecolog Proto Exo Suit",
+        "icon": "assets/icons/stalker2/ecolog_proto_exo_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 3,
+        "corpse_factions": [
+          "ecologists"
+        ],
+        "tag": "Scientific Equipment"
+      },
+      {
+        "id": "exo_dolg_outfit",
+        "name": "Exo Dolg Suit",
+        "icon": "assets/icons/stalker2/exo_dolg_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 3
+      },
+      {
+        "id": "exo_dolg_red_outfit",
+        "name": "Exo Dolg Red Suit",
+        "icon": "assets/icons/stalker2/exo_dolg_red_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 3
+      },
+      {
+        "id": "exo_dolg_urban_outfit",
+        "name": "Exo Dolg Urban Suit",
+        "icon": "assets/icons/stalker2/exo_dolg_urban_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 3
+      },
+      {
+        "id": "exo_dolg_wood_outfit",
+        "name": "Exo Dolg Wood Suit",
+        "icon": "assets/icons/stalker2/exo_dolg_wood_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 3
+      },
+      {
         "id": "exo_merc_grass_outfit",
         "name": "Mercenary Grassland Exosuit",
         "icon": "assets/icons/stalker2/exo_merc_grass_outfit.png",
@@ -10155,6 +10960,14 @@
         ]
       },
       {
+        "id": "exo_merc_urban_outfit",
+        "name": "Exo Merc Urban Suit",
+        "icon": "assets/icons/stalker2/exo_merc_urban_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 3
+      },
+      {
         "id": "exo_merc_wood_outfit",
         "name": "Mercenary Woodland Exosuit",
         "icon": "assets/icons/stalker2/exo_merc_wood_outfit.png",
@@ -10181,6 +10994,14 @@
         "corpse_factions": [
           "merc"
         ]
+      },
+      {
+        "id": "exo_outfit",
+        "name": "Exo Suit",
+        "icon": "assets/icons/stalker2/exo_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 5
       },
       {
         "id": "exo_wood_outfit",
@@ -10233,6 +11054,76 @@
         "weight_kg": 8.16
       },
       {
+        "id": "freedom_exo_vineleaf_outfit",
+        "name": "Freedom Exo Vineleaf Suit",
+        "icon": "assets/icons/stalker2/freedom_exo_vineleaf_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 3,
+        "corpse_factions": [
+          "freedom"
+        ]
+      },
+      {
+        "id": "freedom_nosorog_outfit",
+        "name": "Freedom Nosorog Suit",
+        "icon": "assets/icons/stalker2/freedom_nosorog_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 3,
+        "corpse_factions": [
+          "freedom"
+        ]
+      },
+      {
+        "id": "light_dolg_outfit",
+        "name": "Light Dolg Suit",
+        "icon": "assets/icons/stalker2/light_dolg_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 3
+      },
+      {
+        "id": "light_freedom_outfit",
+        "name": "Light Freedom Suit",
+        "icon": "assets/icons/stalker2/light_freedom_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 3
+      },
+      {
+        "id": "light_loner_outfit",
+        "name": "Light Loner Suit",
+        "icon": "assets/icons/stalker2/light_loner_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 3
+      },
+      {
+        "id": "light_merc_outfit",
+        "name": "Light Merc Suit",
+        "icon": "assets/icons/stalker2/light_merc_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 3
+      },
+      {
+        "id": "light_monolit_outfit",
+        "name": "Light Monolit Suit",
+        "icon": "assets/icons/stalker2/light_monolit_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 3
+      },
+      {
+        "id": "light_voen_outfit",
+        "name": "Light Voen Suit",
+        "icon": "assets/icons/stalker2/light_voen_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 3
+      },
+      {
         "id": "merc_exo_outfit",
         "name": "Mercenary Exoskeleton",
         "icon": "assets/icons/stalker2/merc_exo_outfit.png",
@@ -10256,6 +11147,28 @@
         "cost": "Unknown",
         "sheet_armor": true,
         "weight_kg": 18.1,
+        "corpse_factions": [
+          "merc"
+        ]
+      },
+      {
+        "id": "merc_exolight_outfit",
+        "name": "Merc Exolight Suit",
+        "icon": "assets/icons/stalker2/merc_exolight_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 3,
+        "corpse_factions": [
+          "merc"
+        ]
+      },
+      {
+        "id": "merc_nighthunter_outfit",
+        "name": "Merc Nighthunter Suit",
+        "icon": "assets/icons/stalker2/merc_nighthunter_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 3,
         "corpse_factions": [
           "merc"
         ]
@@ -10289,6 +11202,17 @@
         ]
       },
       {
+        "id": "military_bandit_outfit",
+        "name": "Military Bandit Suit",
+        "icon": "assets/icons/stalker2/military_bandit_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 3,
+        "corpse_factions": [
+          "military"
+        ]
+      },
+      {
         "id": "military_exo_outfit",
         "name": "Military Stalker Exoskeleton",
         "icon": "assets/icons/stalker2/military_exo_outfit.png",
@@ -10314,6 +11238,179 @@
         "weight_kg": 19.9,
         "corpse_factions": [
           "military"
+        ]
+      },
+      {
+        "id": "military_exolight_outfit",
+        "name": "Military Exolight Suit",
+        "icon": "assets/icons/stalker2/military_exolight_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 3,
+        "corpse_factions": [
+          "military"
+        ]
+      },
+      {
+        "id": "military_freedom_outfit",
+        "name": "Military Freedom Suit",
+        "icon": "assets/icons/stalker2/military_freedom_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 3,
+        "corpse_factions": [
+          "military"
+        ]
+      },
+      {
+        "id": "military_merc_outfit",
+        "name": "Military Merc Suit",
+        "icon": "assets/icons/stalker2/military_merc_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 3,
+        "corpse_factions": [
+          "military"
+        ]
+      },
+      {
+        "id": "military_monolit_outfit",
+        "name": "Military Monolit Suit",
+        "icon": "assets/icons/stalker2/military_monolit_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 3,
+        "corpse_factions": [
+          "military"
+        ]
+      },
+      {
+        "id": "military_outfit",
+        "name": "Military Suit",
+        "icon": "assets/icons/stalker2/military_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 3,
+        "corpse_factions": [
+          "military"
+        ]
+      },
+      {
+        "id": "military_proto_exo_outfit",
+        "name": "Military Proto Exo Suit",
+        "icon": "assets/icons/stalker2/military_proto_exo_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 3,
+        "corpse_factions": [
+          "military"
+        ]
+      },
+      {
+        "id": "military_sky_outfit",
+        "name": "Military Sky Suit",
+        "icon": "assets/icons/stalker2/military_sky_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 3,
+        "corpse_factions": [
+          "military"
+        ]
+      },
+      {
+        "id": "monolith_exo_outfit",
+        "name": "Monolith Exo Suit",
+        "icon": "assets/icons/stalker2/monolith_exo_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 3,
+        "corpse_factions": [
+          "monolith"
+        ]
+      },
+      {
+        "id": "monolith_exolight_outfit",
+        "name": "Monolith Exolight Suit",
+        "icon": "assets/icons/stalker2/monolith_exolight_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 3,
+        "corpse_factions": [
+          "monolith"
+        ]
+      },
+      {
+        "id": "monolith_nosorog_outfit",
+        "name": "Monolith Nosorog Suit",
+        "icon": "assets/icons/stalker2/monolith_nosorog_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 3,
+        "corpse_factions": [
+          "monolith"
+        ]
+      },
+      {
+        "id": "monolith_proto_exo_outfit",
+        "name": "Monolith Proto Exo Suit",
+        "icon": "assets/icons/stalker2/monolith_proto_exo_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 3,
+        "corpse_factions": [
+          "monolith"
+        ]
+      },
+      {
+        "id": "renegade_exo_outfit",
+        "name": "Renegade Exo Suit",
+        "icon": "assets/icons/stalker2/renegade_exo_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 3,
+        "corpse_factions": [
+          "renegade"
+        ]
+      },
+      {
+        "id": "stalker_proto_exo_outfit",
+        "name": "Stalker Proto Exo Suit",
+        "icon": "assets/icons/stalker2/stalker_proto_exo_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 3
+      },
+      {
+        "id": "svoboda_exo_outfit",
+        "name": "Svoboda Exo Suit",
+        "icon": "assets/icons/stalker2/svoboda_exo_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 3,
+        "corpse_factions": [
+          "freedom"
+        ]
+      },
+      {
+        "id": "svoboda_exolight_outfit",
+        "name": "Svoboda Exolight Suit",
+        "icon": "assets/icons/stalker2/svoboda_exolight_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 3,
+        "corpse_factions": [
+          "freedom"
+        ]
+      },
+      {
+        "id": "svoboda_light_proto_exo_outfit",
+        "name": "Svoboda Light Proto Exo Suit",
+        "icon": "assets/icons/stalker2/svoboda_light_proto_exo_outfit.png",
+        "rarity": "rare",
+        "weight": 1,
+        "armor_tier": 3,
+        "corpse_factions": [
+          "freedom"
         ]
       },
       {

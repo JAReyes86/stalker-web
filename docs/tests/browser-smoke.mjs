@@ -275,9 +275,20 @@ try{
       armor.value = 'army_outfit'; armor.dispatchEvent(new Event('change'));
       const br = document.getElementById('armor-br').value;
       weapon.value = 'wpn_ak74'; weapon.dispatchEvent(new Event('change'));
-      return {br, pen:document.getElementById('armor-pen').value, status:document.getElementById('aps-source-status').textContent};
+      return {br, pen:document.getElementById('armor-pen').value, status:document.getElementById('aps-source-status').textContent, noStatExcluded:![...armor.options].some(option => option.value === 'novice_outfit')};
     })()`);
-    assert.notEqual(aps.br, ''); assert.equal(aps.pen, ''); assert.match(aps.status, /no catalog penetration/);
+    assert.notEqual(aps.br, ''); assert.equal(aps.pen, ''); assert.match(aps.status, /no catalog penetration/); assert.equal(aps.noStatExcluded,true);
+    const restoredArmor = await evaluate(`(async () => {
+      document.getElementById('tab-items').click();
+      const category=document.getElementById('item-category'), search=document.getElementById('item-search');
+      category.value='armor'; category.dispatchEvent(new Event('change')); search.value='novice_outfit'; search.dispatchEvent(new Event('input'));
+      const card=document.querySelector('[data-item-id="novice_outfit"]'), image=card?.querySelector('img');
+      if (image && !image.complete) await new Promise(resolve => { image.onload=resolve; image.onerror=resolve; });
+      const result={present:Boolean(card), icon:Boolean(image?.naturalWidth)};
+      search.value=''; search.dispatchEvent(new Event('input')); category.value=''; category.dispatchEvent(new Event('change'));
+      document.getElementById('tab-loot').click(); return result;
+    })()`);
+    assert.deepEqual(restoredArmor,{present:true,icon:true});
     const fieldOptions = [
       ['gas', 'Gas', 'rgb(48, 75, 49)'], ['thermal', 'Thermal', 'rgb(81, 64, 35)'],
       ['psi', 'Psi', 'rgb(81, 45, 38)'], ['gravitational', 'Gravitational', 'rgb(60, 66, 71)']

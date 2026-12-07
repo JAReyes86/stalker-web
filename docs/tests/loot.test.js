@@ -280,9 +280,18 @@ test('sheet armor retains stat columns, unknown values and source factions', () 
 
 
 
-test('viewer armor has stats and retired factions are absent from active pools', () => {
+test('restored armor is available with icons and retired factions remain absent', () => {
   const all = Object.values(tables.viewer_items).flat().concat(Object.values(tables.items).flat());
-  assert.ok(tables.viewer_items.armor.every(item => item.stats && Object.keys(item.stats).length));
+  const restored = readFileSync(new URL('../../removed-armor-items.txt', import.meta.url), 'utf8').split(/\r?\n/).filter(line => line && !line.startsWith('#'));
+  const icons = JSON.parse(readFileSync(new URL('../data/item_icons.json', import.meta.url), 'utf8'));
+  assert.equal(new Set(restored).size, 106);
+  for (const id of restored) {
+    const matches = tables.viewer_items.armor.filter(item => item.id === id);
+    assert.equal(matches.length, 1, id);
+    assert.ok(matches[0].icon || icons[id], `Missing icon: ${id}`);
+  }
+  const purged = readFileSync(new URL('../../purged-items.txt', import.meta.url), 'utf8').split(/\r?\n/).filter(Boolean).map(line => line.split(': ')[1]);
+  for (const id of purged) { assert.ok(!all.some(item => item.id === id), id); assert.equal(icons[id], undefined, id); }
   assert.ok(all.every(item => !/unisg|greh|(?:^|_)isg(?:_|$)/i.test(`${item.id} ${item.name}`)));
   assert.equal(tables.modifiers.factions.sin, undefined);
   assert.equal(tables.modifiers.factions.unisg, undefined);

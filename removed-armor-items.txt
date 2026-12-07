@@ -1,3 +1,4 @@
+# Restored to the Item Viewer; no items in this list remain removed.
 bandit_novice_outfit_alt
 banditmerc_outfit
 cs_light_novice_outfit
