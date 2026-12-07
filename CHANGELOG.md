@@ -18,8 +18,9 @@ Unreleased, then move them into a dated release or milestone when delivered.
   status while keeping the GitHub write token on the server.
 - Refreshed the Item Viewer with compact sorting, faction and weapon-bloc tags,
   and higher-contrast Unique and Legendary rarity styles. The 106 previously
-  removed no-stat armor entries and their original icons were restored; their
-  IDs remain recorded in `removed-armor-items.txt` for audit.
+  removed no-stat armor entries and their original icons were restored; three
+  Renegade armors were subsequently purged. The 103 remaining restored IDs
+  are recorded in `removed-armor-items.txt` for audit.
 - Reorganized the Applications launcher and Encyclopedia: the archive opens
   on specific categories and shares artifact descriptions with the Item Viewer.
   Application documentation now covers the available PDA utilities.
@@ -44,6 +45,7 @@ Unreleased, then move them into a dated release or milestone when delivered.
 - **Artefact Melting System** for same-family melting and recharge calculations
   using GM-entered tiers, and an iTheon-inspired **PDA Taskboard** with nearby
   generated GM prompts, assignable rows and same-category task cycling.
+  Monolith operatives are excluded as issuers.
 - A configurable snapshot Worker with separate GM upload authentication and
   server-side GitHub credentials. Deployment, secrets, and live GitHub verification
   are still required; see `worker/README.md`.
@@ -52,7 +54,7 @@ Unreleased, then move them into a dated release or milestone when delivered.
 
 ### Removed
 
-- Sin and UNISG from active faction and item pools, and 20 named or unique
+- Sin, UNISG and Renegades from active faction and item pools, and 20 named or unique
   single-instance weapons from the Item Viewer and its loot/index data; the
   affected IDs are recorded in `purged-items.txt`. Removed the Grizzly detector,
   Very Worn ammo entries, Lead Box Closed, and Weather Radar from the specified
