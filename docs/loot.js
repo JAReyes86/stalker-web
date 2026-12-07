@@ -150,23 +150,8 @@ export function lootWeights(data, context) {
   };
   return {bonus,categories,itemWeight,hideWeight:configured(hideWeightKey),magazineChance:configured(magazineChanceKey) / 100};
 }
-// Only explicit weapon families are matched; an unknown weapon never receives an unrelated magazine.
-export function compatibleMagazineIds(weaponId) {
-  const families = [
-    [/^wpn_ak(?:74|s74|12|105)/, 'mag_ak_5.45x39_default'],
-    [/^wpn_ak(?:m|47|103|104)/, 'mag_ak_7.62x39_default'],
-    [/^wpn_ak(?:101|102)/, 'mag_ak_5.56x45_default'],
-    [/^wpn_(?:m4|m16|lr300|l85)/, 'mag_nato_5.56x45_default'],
-    [/^wpn_(?:val|asval)/, 'mag_val_9x39_default'], [/^wpn_(?:vss|vintorez)/, 'mag_vss_9x39_default'],
-    [/^wpn_pkm/, 'mag_pkp_pkm_default'], [/^wpn_svd/, 'mag_svd_7.62x54_default'],
-    [/^wpn_pm(?:_|$)/, 'mag_pm_9x18_default'], [/^wpn_tt(?:33|_|$)/, 'mag_tt33_7.62x25_default'],
-    [/^wpn_beretta/, 'mag_beretta_9x19_default'], [/^wpn_glock/, 'mag_glock_9x19_default'],
-    [/^wpn_mp5/, 'mag_mp5_9x19_default'], [/^wpn_ump/, 'mag_ump45_11.43x23_default'],
-    [/^wpn_m249/, 'mag_m249_5.56x45_default'], [/^wpn_g36/, 'mag_g36_5.56x45_default'],
-    [/^wpn_aug/, 'mag_aug_5.56x45_default'], [/^wpn_p90/, 'mag_p90_5.7x28_default']
-  ];
-  return families.filter(([pattern]) => pattern.test(weaponId)).map(([, id]) => id);
-}
+// Magazine IDs are imported from the Magazines Redux weapon definitions.
+export const compatibleMagazineIds = weapon => Array.isArray(weapon.magazine_ids) ? weapon.magazine_ids : [];
 export function generateCategoryLoot(data, context, searches, random = Math.random) {
   const source = data.sources[context.source_type];
   if (!source || !Number.isInteger(searches) || searches < 1 || searches > 20) throw new Error('Choose a valid source and 1–20 searches.');
@@ -253,7 +238,7 @@ export function generateCategoryLoot(data, context, searches, random = Math.rand
     for (let search = 0; search < searches; search++) {
       let eligible = ammoBonuses;
       if (context.source_type === 'corpse' && (context.loot_parameters?.corpseWeapons ?? defaultLootParameters.corpseWeapons)) {
-        const ids = new Set(weaponsBySearch[search].flatMap(weapon => compatibleMagazineIds(weapon.id)));
+        const ids = new Set(weaponsBySearch[search].flatMap(weapon => compatibleMagazineIds(weapon)));
         eligible = ammoBonuses.filter(([magazine]) => ids.has(magazine.id));
       }
       if (eligible.length && random() < weights.magazineChance) addDrop(weighted(eligible, random), 'ammo', 1);

@@ -298,14 +298,14 @@ test('each body yields its faction patch even with all loot categories disabled'
 });
 
 test('corpse bonus magazines match the dropped weapon and random fallback requires disabled weapons', () => {
-  const weapon = {id:'wpn_ak74m', name:'AK-74M', weight:1, weight_kg:1, rarity:'common'};
-  const ak = tables.viewer_items.ammo.find(item => item.id === 'mag_ak_5.45x39_default');
+  const weapon = {...tables.viewer_items.weapons.find(item => item.id === 'wpn_ak74m'), weight:1, weight_kg:1, rarity:'common'};
+  const ak = tables.viewer_items.ammo.find(item => item.id === 'mag_ak_5.45x39_modern');
   const nato = tables.viewer_items.ammo.find(item => item.id === 'mag_nato_5.56x45_default');
   const source = {label:'Body',roll_count:{min:1,max:1},category_weights:{weapons:1},ammo_bonus_chance:1};
   const data = {sources:{corpse:source},items:{weapons:[weapon],ammo:[ak,nato]}};
   const result = generateCategoryLoot(data,{source_type:'corpse'},1,()=>0);
   assert.deepEqual(result.items.map(item=>item.id), [weapon.id,ak.id]);
-  const empty = generateCategoryLoot({...data, items:{weapons:[{...weapon,id:'wpn_unknown'}],ammo:[ak,nato]}},{source_type:'corpse'},1,()=>0);
+  const empty = generateCategoryLoot({...data, items:{weapons:[{...weapon,id:'wpn_unknown',magazine_ids:undefined}],ammo:[ak,nato]}},{source_type:'corpse'},1,()=>0);
   assert.deepEqual(empty.items.map(item=>item.id), ['wpn_unknown']);
   const fallback = generateCategoryLoot(data,{source_type:'corpse',loot_parameters:{corpseWeapons:false}},1,()=>0);
   assert.equal(fallback.items[0].id,ak.id);
