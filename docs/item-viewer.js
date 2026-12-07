@@ -119,6 +119,26 @@ function itemCard(item, category, icon, open) {
   return card;
 }
 
+const rarityOrder = ['common','uncommon','rare','very_rare','unique','legendary'];
+export function sortViewerItems(items, key, descending = false) {
+  if (key === 'default') return [...items];
+  const value = item => {
+    if (key === 'name') return item.name || '';
+    if (key === 'rarity') { const n = rarityOrder.indexOf(item.rarity); return n < 0 ? null : n; }
+    const raw = key === 'weight' ? item.weight_kg : item.cost;
+    if (raw == null || raw === '') return null;
+    const text = String(raw).trim();
+    const numeric = key === 'price' ? /^(\d[\d,]*(?:\.\d+)?)\s*(?:₽|RU|RUB)?$/i.exec(text) : /^(\d[\d,]*(?:\.\d+)?)$/.exec(text);
+    return numeric ? Number(numeric[1].replace(/,/g, '')) : null;
+  };
+  return [...items].sort((a,b) => {
+    const left = value(a), right = value(b);
+    if (left == null || right == null) return left == null ? (right == null ? 0 : 1) : -1;
+    const comparison = typeof left === 'string' ? left.localeCompare(right, undefined, {sensitivity:'base',numeric:true}) : left - right;
+    return (descending ? -1 : 1) * comparison;
+  });
+}
+
 export function initItemViewer(items, icons, feedback, artifacts = [], additions = {}) {
   const dialog = document.getElementById('item-dialog');
   const content = document.getElementById('item-dialog-content');
@@ -166,6 +186,12 @@ export function initItemViewer(items, icons, feedback, artifacts = [], additions
   const iconFor = item => item.icon || (Object.hasOwn(icons, item.id) ? icons[item.id] : null);
   const category = document.getElementById('item-category');
   const search = document.getElementById('item-search');
+  const sortKey = document.getElementById('item-sort-key'), sortDirection = document.getElementById('item-sort-direction');
+  let descending = false;
+  try { const saved = JSON.parse(localStorage.getItem('stalkerweb.item-sort.v1')); if (['default','name','weight','price','rarity'].includes(saved?.key)) sortKey.value = saved.key; if (typeof saved?.descending === 'boolean') descending = saved.descending; } catch {}
+  const saveSort = () => { try { localStorage.setItem('stalkerweb.item-sort.v1', JSON.stringify({key:sortKey.value, descending})); } catch {} };
+  const showDirection = () => { sortDirection.textContent = descending ? 'Descending ↓' : 'Ascending ↑'; sortDirection.setAttribute('aria-label', `Sort direction: ${descending ? 'descending' : 'ascending'}`); };
+  showDirection();
   const list = document.getElementById('item-list');
   const status = document.getElementById('item-count');
   const total = [...groups.values()].reduce((count, entries) => count + entries.length, 0);
@@ -183,7 +209,7 @@ export function initItemViewer(items, icons, feedback, artifacts = [], additions
       if (!matches.length) continue;
       const group = itemElement('section', 'item-group');
       const grid = itemElement('div', 'item-grid');
-      for (const item of matches) {
+      for (const item of sortViewerItems(matches, sortKey.value, descending)) {
         grid.append(itemCard(item, key, iconFor(item), open));
       }
       group.append(itemElement('h2', '', categoryLabel(key)), grid);
@@ -196,6 +222,8 @@ export function initItemViewer(items, icons, feedback, artifacts = [], additions
     status.textContent = `${count} of ${total} items`;
   }
 
+  sortKey.addEventListener('change', () => { saveSort(); render(); });
+  sortDirection.addEventListener('click', () => { descending = !descending; showDirection(); saveSort(); render(); });
   category.addEventListener('change', render);
   search.addEventListener('input', render);
   render();

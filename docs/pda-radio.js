@@ -185,12 +185,15 @@ export function initPdaRadio(feedback, toast) {
   let loopMode = 'off', shuffle = false;
   const loopButton = get('loop'), shuffleButton = get('shuffle');
   const renderModes = () => {
-    loopButton.textContent = ({off:'Loop off', playlist:'Loop playlist', track:'Loop current track'})[loopMode];
-    shuffleButton.textContent = `Shuffle ${shuffle ? 'on' : 'off'}`;
+    const loopLabel = ({off:'Loop off', playlist:'Loop playlist', track:'Loop current track'})[loopMode];
+    const shuffleLabel = `Shuffle ${shuffle ? 'on' : 'off'}`;
+    loopButton.dataset.mode = loopMode; shuffleButton.dataset.mode = shuffle ? 'on' : 'off';
+    loopButton.setAttribute('aria-label', loopLabel); shuffleButton.setAttribute('aria-label', shuffleLabel);
     shuffleButton.setAttribute('aria-pressed', String(shuffle));
     const unsupported = Boolean(radioSpotifySource(station.url));
     loopButton.disabled = shuffleButton.disabled = unsupported;
-    loopButton.title = shuffleButton.title = unsupported ? 'Spotify controls playback modes in its own player.' : '';
+    loopButton.title = loopLabel + (unsupported ? ' — controlled in Spotify' : '');
+    shuffleButton.title = shuffleLabel + (unsupported ? ' — controlled in Spotify' : '');
     attempt?.setModes?.(loopMode, shuffle);
   };
   loopButton.addEventListener('click', () => { loopMode = ({off:'playlist',playlist:'track',track:'off'})[loopMode]; renderModes(); });

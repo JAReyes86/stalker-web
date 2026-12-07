@@ -5,6 +5,8 @@ export class PdaAudio {
     this.host = host;
     this.enabled = true;
     this.volume = 1;
+    this.categories = {click:true, tab:true, boot:true};
+    try { const stored = JSON.parse(host.localStorage?.getItem('stalkerweb.sfx-categories.v1')); for (const key of Object.keys(this.categories)) if (typeof stored?.[key] === 'boolean') this.categories[key] = stored[key]; } catch {}
     try { const stored = host.localStorage?.getItem('stalkerweb.sfx-volume.v1'); if (stored !== null && stored !== undefined && Number.isFinite(Number(stored))) this.volume = Math.min(1, Math.max(0, Number(stored))); } catch {}
     try { this.enabled = host.localStorage?.getItem('stalkerweb.sfx.v1') !== 'off'; } catch {}
   }
@@ -57,9 +59,17 @@ export class PdaAudio {
   }
 
   requestBoot() {
-    if (!this.enabled) return;
+    if (!this.enabled || !this.categories.boot) return;
     this.bootPending = true;
     this.unlock();
+  }
+
+  setCategory(key, enabled) {
+    if (!Object.hasOwn(this.categories, key)) return;
+    this.categories[key] = Boolean(enabled);
+    if (key === 'boot' && !enabled) this.bootPending = false;
+    if (this.pending === key && !enabled) this.pending = null;
+    try { this.host.localStorage?.setItem('stalkerweb.sfx-categories.v1', JSON.stringify(this.categories)); } catch {}
   }
 
   setVolume(value) {
@@ -194,7 +204,7 @@ export class PdaAudio {
   }
 
   play(kind = 'click') {
-    if (!this.enabled) return;
+    if (!this.enabled || this.categories[kind] === false) return;
     if (this.context?.state !== 'running') {
       // The first keyboard action may arrive before resume() resolves.
       if (this.resuming) this.pending = kind;

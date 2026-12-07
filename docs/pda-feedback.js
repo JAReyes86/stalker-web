@@ -56,7 +56,17 @@ export function initPdaFeedback(doc = document, win = window) {
   sync();
   renderToggle();
   const volume = doc.getElementById('sfx-volume');
-  if (volume) { volume.value = String(Math.round(audio.volume * 100)); volume.addEventListener('input', () => audio.setVolume(Number(volume.value) / 100)); }
+  if (volume) {
+    volume.value = String(Math.round(audio.volume * 100));
+    const segments = doc.getElementById('sfx-volume-segments'), output = doc.getElementById('sfx-volume-value');
+    const syncVolume = () => { output.textContent = `${volume.value}%`; [...segments.children].forEach((button, index) => button.classList.toggle('active', Number(volume.value) >= (index + 1) * 10)); audio.setVolume(Number(volume.value) / 100); };
+    const setVolume = value => { volume.value = String(Math.max(0, Math.min(100, value))); syncVolume(); };
+    for (let i = 1; i <= 10; i++) { const button = doc.createElement('button'); button.type = 'button'; button.className = 'radio-volume-segment'; button.setAttribute('aria-label', `Set sound effects volume to ${i * 10}%`); button.addEventListener('click', () => setVolume(i * 10)); segments.append(button); }
+    doc.getElementById('sfx-volume-down').addEventListener('click', () => setVolume(Number(volume.value) - 10));
+    doc.getElementById('sfx-volume-up').addEventListener('click', () => setVolume(Number(volume.value) + 10));
+    volume.addEventListener('input', syncVolume); syncVolume();
+  }
+  for (const input of doc.querySelectorAll('[data-sfx-category]')) { const key = input.dataset.sfxCategory; input.checked = audio.categories[key]; input.addEventListener('change', () => audio.setCategory(key, input.checked)); }
   feedback.boot = () => audio.requestBoot();
   feedback.echo = signal => { if (active()) audio.playEcho(signal); };
   feedback.stopEcho = () => audio.stopEcho();

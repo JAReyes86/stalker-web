@@ -7,6 +7,8 @@ class PdaAudio {
     this.host = host;
     this.enabled = true;
     this.volume = 1;
+    this.categories = {click:true, tab:true, boot:true};
+    try { const stored = JSON.parse(host.localStorage?.getItem('stalkerweb.sfx-categories.v1')); for (const key of Object.keys(this.categories)) if (typeof stored?.[key] === 'boolean') this.categories[key] = stored[key]; } catch {}
     try { const stored = host.localStorage?.getItem('stalkerweb.sfx-volume.v1'); if (stored !== null && stored !== undefined && Number.isFinite(Number(stored))) this.volume = Math.min(1, Math.max(0, Number(stored))); } catch {}
     try { this.enabled = host.localStorage?.getItem('stalkerweb.sfx.v1') !== 'off'; } catch {}
   }
@@ -59,9 +61,17 @@ class PdaAudio {
   }
 
   requestBoot() {
-    if (!this.enabled) return;
+    if (!this.enabled || !this.categories.boot) return;
     this.bootPending = true;
     this.unlock();
+  }
+
+  setCategory(key, enabled) {
+    if (!Object.hasOwn(this.categories, key)) return;
+    this.categories[key] = Boolean(enabled);
+    if (key === 'boot' && !enabled) this.bootPending = false;
+    if (this.pending === key && !enabled) this.pending = null;
+    try { this.host.localStorage?.setItem('stalkerweb.sfx-categories.v1', JSON.stringify(this.categories)); } catch {}
   }
 
   setVolume(value) {
@@ -196,7 +206,7 @@ class PdaAudio {
   }
 
   play(kind = 'click') {
-    if (!this.enabled) return;
+    if (!this.enabled || this.categories[kind] === false) return;
     if (this.context?.state !== 'running') {
       // The first keyboard action may arrive before resume() resolves.
       if (this.resuming) this.pending = kind;
@@ -292,7 +302,17 @@ function initPdaFeedback(doc = document, win = window) {
   sync();
   renderToggle();
   const volume = doc.getElementById('sfx-volume');
-  if (volume) { volume.value = String(Math.round(audio.volume * 100)); volume.addEventListener('input', () => audio.setVolume(Number(volume.value) / 100)); }
+  if (volume) {
+    volume.value = String(Math.round(audio.volume * 100));
+    const segments = doc.getElementById('sfx-volume-segments'), output = doc.getElementById('sfx-volume-value');
+    const syncVolume = () => { output.textContent = `${volume.value}%`; [...segments.children].forEach((button, index) => button.classList.toggle('active', Number(volume.value) >= (index + 1) * 10)); audio.setVolume(Number(volume.value) / 100); };
+    const setVolume = value => { volume.value = String(Math.max(0, Math.min(100, value))); syncVolume(); };
+    for (let i = 1; i <= 10; i++) { const button = doc.createElement('button'); button.type = 'button'; button.className = 'radio-volume-segment'; button.setAttribute('aria-label', `Set sound effects volume to ${i * 10}%`); button.addEventListener('click', () => setVolume(i * 10)); segments.append(button); }
+    doc.getElementById('sfx-volume-down').addEventListener('click', () => setVolume(Number(volume.value) - 10));
+    doc.getElementById('sfx-volume-up').addEventListener('click', () => setVolume(Number(volume.value) + 10));
+    volume.addEventListener('input', syncVolume); syncVolume();
+  }
+  for (const input of doc.querySelectorAll('[data-sfx-category]')) { const key = input.dataset.sfxCategory; input.checked = audio.categories[key]; input.addEventListener('change', () => audio.setCategory(key, input.checked)); }
   feedback.boot = () => audio.requestBoot();
   feedback.echo = signal => { if (active()) audio.playEcho(signal); };
   feedback.stopEcho = () => audio.stopEcho();
@@ -819,6 +839,26 @@ function itemCard(item, category, icon, open) {
   return card;
 }
 
+const rarityOrder = ['common','uncommon','rare','very_rare','unique','legendary'];
+function sortViewerItems(items, key, descending = false) {
+  if (key === 'default') return [...items];
+  const value = item => {
+    if (key === 'name') return item.name || '';
+    if (key === 'rarity') { const n = rarityOrder.indexOf(item.rarity); return n < 0 ? null : n; }
+    const raw = key === 'weight' ? item.weight_kg : item.cost;
+    if (raw == null || raw === '') return null;
+    const text = String(raw).trim();
+    const numeric = key === 'price' ? /^(\d[\d,]*(?:\.\d+)?)\s*(?:₽|RU|RUB)?$/i.exec(text) : /^(\d[\d,]*(?:\.\d+)?)$/.exec(text);
+    return numeric ? Number(numeric[1].replace(/,/g, '')) : null;
+  };
+  return [...items].sort((a,b) => {
+    const left = value(a), right = value(b);
+    if (left == null || right == null) return left == null ? (right == null ? 0 : 1) : -1;
+    const comparison = typeof left === 'string' ? left.localeCompare(right, undefined, {sensitivity:'base',numeric:true}) : left - right;
+    return (descending ? -1 : 1) * comparison;
+  });
+}
+
 function initItemViewer(items, icons, feedback, artifacts = [], additions = {}) {
   const dialog = document.getElementById('item-dialog');
   const content = document.getElementById('item-dialog-content');
@@ -866,6 +906,12 @@ function initItemViewer(items, icons, feedback, artifacts = [], additions = {}) 
   const iconFor = item => item.icon || (Object.hasOwn(icons, item.id) ? icons[item.id] : null);
   const category = document.getElementById('item-category');
   const search = document.getElementById('item-search');
+  const sortKey = document.getElementById('item-sort-key'), sortDirection = document.getElementById('item-sort-direction');
+  let descending = false;
+  try { const saved = JSON.parse(localStorage.getItem('stalkerweb.item-sort.v1')); if (['default','name','weight','price','rarity'].includes(saved?.key)) sortKey.value = saved.key; if (typeof saved?.descending === 'boolean') descending = saved.descending; } catch {}
+  const saveSort = () => { try { localStorage.setItem('stalkerweb.item-sort.v1', JSON.stringify({key:sortKey.value, descending})); } catch {} };
+  const showDirection = () => { sortDirection.textContent = descending ? 'Descending ↓' : 'Ascending ↑'; sortDirection.setAttribute('aria-label', `Sort direction: ${descending ? 'descending' : 'ascending'}`); };
+  showDirection();
   const list = document.getElementById('item-list');
   const status = document.getElementById('item-count');
   const total = [...groups.values()].reduce((count, entries) => count + entries.length, 0);
@@ -883,7 +929,7 @@ function initItemViewer(items, icons, feedback, artifacts = [], additions = {}) 
       if (!matches.length) continue;
       const group = itemElement('section', 'item-group');
       const grid = itemElement('div', 'item-grid');
-      for (const item of matches) {
+      for (const item of sortViewerItems(matches, sortKey.value, descending)) {
         grid.append(itemCard(item, key, iconFor(item), open));
       }
       group.append(itemElement('h2', '', categoryLabel(key)), grid);
@@ -896,6 +942,8 @@ function initItemViewer(items, icons, feedback, artifacts = [], additions = {}) 
     status.textContent = `${count} of ${total} items`;
   }
 
+  sortKey.addEventListener('change', () => { saveSort(); render(); });
+  sortDirection.addEventListener('click', () => { descending = !descending; showDirection(); saveSort(); render(); });
   category.addEventListener('change', render);
   search.addEventListener('input', render);
   render();
@@ -1110,12 +1158,15 @@ function initPdaRadio(feedback, toast) {
   let loopMode = 'off', shuffle = false;
   const loopButton = get('loop'), shuffleButton = get('shuffle');
   const renderModes = () => {
-    loopButton.textContent = ({off:'Loop off', playlist:'Loop playlist', track:'Loop current track'})[loopMode];
-    shuffleButton.textContent = `Shuffle ${shuffle ? 'on' : 'off'}`;
+    const loopLabel = ({off:'Loop off', playlist:'Loop playlist', track:'Loop current track'})[loopMode];
+    const shuffleLabel = `Shuffle ${shuffle ? 'on' : 'off'}`;
+    loopButton.dataset.mode = loopMode; shuffleButton.dataset.mode = shuffle ? 'on' : 'off';
+    loopButton.setAttribute('aria-label', loopLabel); shuffleButton.setAttribute('aria-label', shuffleLabel);
     shuffleButton.setAttribute('aria-pressed', String(shuffle));
     const unsupported = Boolean(radioSpotifySource(station.url));
     loopButton.disabled = shuffleButton.disabled = unsupported;
-    loopButton.title = shuffleButton.title = unsupported ? 'Spotify controls playback modes in its own player.' : '';
+    loopButton.title = loopLabel + (unsupported ? ' — controlled in Spotify' : '');
+    shuffleButton.title = shuffleLabel + (unsupported ? ' — controlled in Spotify' : '');
     attempt?.setModes?.(loopMode, shuffle);
   };
   loopButton.addEventListener('click', () => { loopMode = ({off:'playlist',playlist:'track',track:'off'})[loopMode]; renderModes(); });

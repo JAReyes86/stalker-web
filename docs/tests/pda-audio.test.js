@@ -190,3 +190,16 @@ test('volume persists and controls both interface and startup gains', () => {
   assert.equal(restored.master.gain.value, 0);
   assert.equal(restored.bootGain.gain.value, 0);
 });
+
+test('sound categories persist independently without changing the master mute', () => {
+  const {host,values,sources} = environment(), audio = new PdaAudio(host);
+  audio.setCategory('click', false); audio.setCategory('boot', false);
+  assert.deepEqual(JSON.parse(values.get('stalkerweb.sfx-categories.v1')), {click:false,tab:true,boot:false});
+  const restored = new PdaAudio(host); restored.requestBoot();
+  assert.equal(restored.bootPending, undefined);
+  restored.unlock(); restored.play('click'); assert.equal(sources.length, 0);
+  restored.play('tab'); assert.ok(sources.length > 0);
+  assert.equal(restored.enabled, true);
+  restored.setEnabled(false); assert.equal(values.get('stalkerweb.sfx.v1'),'off');
+  assert.equal(restored.categories.tab,true);
+});

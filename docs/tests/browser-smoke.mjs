@@ -108,6 +108,27 @@ try{
     const startup=await evaluate(`(()=>{const b=document.getElementById('pda-boot'),s=document.querySelector('.screen'),r=b.getBoundingClientRect(),sr=s.getBoundingClientRect();return {visible:!b.hidden,quote:document.getElementById('boot-quote').textContent,inside:r.left>=sr.left&&r.right<=sr.right&&r.top>=sr.top&&r.bottom<=sr.bottom,scroll:document.documentElement.scrollHeight>innerHeight};})()`);
     assert.ok(startup.visible && startup.quote && startup.inside && !startup.scroll, JSON.stringify(startup));
     await waitFor("document.getElementById('pda-boot').hidden");
+    const preferences = await evaluate(`(() => {
+      const get=id=>document.getElementById(id);
+      get('tab-settings').click();
+      get('sfx-volume-segments').children[4].click();
+      const volume=localStorage.getItem('stalkerweb.sfx-volume.v1');
+      const click=document.querySelector('[data-sfx-category=click]'); click.click();
+      const categories=JSON.parse(localStorage.getItem('stalkerweb.sfx-categories.v1'));
+      click.click(); get('sfx-volume-segments').children[9].click();
+      get('tab-items').click();
+      const sort=get('item-sort-key'); sort.value='name'; sort.dispatchEvent(new Event('change'));
+      const names=[...document.querySelectorAll('#item-list .item-group:first-child .item-card h3')].map(node=>node.textContent);
+      const sorted=names.every((name,i)=>i===0 || names[i-1].localeCompare(name,undefined,{sensitivity:'base',numeric:true})<=0);
+      sort.value='weight'; sort.dispatchEvent(new Event('change'));
+      get('item-sort-direction').click();
+      const saved=JSON.parse(localStorage.getItem('stalkerweb.item-sort.v1'));
+      sort.value='default'; sort.dispatchEvent(new Event('change')); get('item-sort-direction').click();
+      get('tab-loot').click();
+      return {volume,categories,saved,sorted};
+    })()`);
+    assert.equal(preferences.volume,'0.5'); assert.equal(preferences.categories.click,false); assert.equal(preferences.categories.tab,true);
+    assert.deepEqual(preferences.saved,{key:'weight',descending:true}); assert.equal(preferences.sorted,true);
     const layoutBefore=await evaluate("document.querySelector('.device').getBoundingClientRect().toJSON()");
     for (const [width, height] of [[1240, 820], [360, 640], [320, 568], [640, 360]]) {
       await call('Emulation.setDeviceMetricsOverride', {width, height, deviceScaleFactor:1, mobile:false});
@@ -1580,7 +1601,7 @@ try{
     testRadioMedia.pause();
   })()`);
   assert.equal(await evaluate('testRadioMedia.volume'),0.2);
-  await evaluate("document.querySelectorAll('.radio-volume-segment')[6].click()");
+  await evaluate("document.querySelectorAll('#radio-volume-segments .radio-volume-segment')[6].click()");
   assert.equal(await evaluate('testRadioMedia.volume'),0.7);
   await evaluate("document.getElementById('radio-volume-down').click()");
   assert.equal(await evaluate('testRadioMedia.volume'),0.6);
@@ -1598,7 +1619,7 @@ try{
   await waitFor(`${radioStatus}==='ON AIR' && ${skipToast}`);
   assert.equal(await evaluate('testRadioMedia.src'),streams[0].url);
   await evaluate("document.getElementById('radio-loop').click(); document.getElementById('radio-loop').click(); window.previousRadioMedia = testRadioMedia; testRadioMedia.dispatchEvent(new Event('ended'))");
-  assert.equal(await evaluate("document.getElementById('radio-loop').textContent"),'Loop current track');
+  assert.equal(await evaluate("document.getElementById('radio-loop').getAttribute('aria-label')"),'Loop current track');
   assert.equal(await evaluate('testRadioMedia !== previousRadioMedia'),true);
   assert.equal(await evaluate('testRadioMedia.src'),streams[0].url);
   await evaluate("document.getElementById('radio-loop').click(); document.getElementById('radio-shuffle').click()");
@@ -1698,4 +1719,5 @@ try{
   assert.ok(resolve(profile).startsWith(resolve(tmpdir())+'\\')||resolve(profile).startsWith(resolve(tmpdir())+'/'));
   await rm(profile,{recursive:true,force:true,maxRetries:5,retryDelay:300}).catch(()=>{});
 }
+
 

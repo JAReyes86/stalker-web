@@ -837,3 +837,21 @@ nav button { white-space: nowrap; }
 .trader-rail { overflow-y:auto; }
 .trader-rail .settings-rail { flex:1 0 48px; }
 #trader-latest, #trader-check { padding:8px 5px; font-size:11px; }
+
+.item-category-row { display:flex; align-items:stretch; gap:0; min-width:0; }
+.item-category-row > select { flex:1; width:0; min-width:0; }
+.item-sort { position:relative; flex:0 0 38px; }
+.item-sort summary { display:grid; place-items:center; height:100%; min-height:36px; cursor:pointer; list-style:none; border:1px solid #59654d; background:#222d21; color:#d1e6b1; font-size:19px; }
+.item-sort summary::-webkit-details-marker { display:none; }
+.item-sort-menu { position:absolute; z-index:30; right:0; top:100%; width:170px; padding:8px; background:#1b201b; border:1px solid #7e8759; box-shadow:0 5px 15px #000a; }
+.item-sort-menu select,.item-sort-menu button { width:100%; margin:4px 0 0; }
+
+.radio-transport button svg { display:block; width:20px; height:20px; margin:auto; fill:currentColor; }
+.radio-transport .mode-slash { fill:none; stroke:currentColor; stroke-width:2.4; }
+.radio-transport .mode-one { display:none; font-weight:700; fill:currentColor; }
+#radio-loop[data-mode=track] .mode-one { display:block; }
+#radio-loop:not([data-mode=off]) .mode-slash, #radio-shuffle[data-mode=on] .mode-slash { display:none; }
+#radio-loop:not([data-mode=off]), #radio-shuffle[data-mode=on] { color:#e1f6be; background:#425439; border-color:#abc98d; }
+.radio-transport button:disabled { opacity:.45; }
+.radio-volume-controls, .radio-volume-segments { min-width:0; }
+.radio-volume-controls > button { flex:0 0 28px; min-width:0; padding-inline:0; }
