@@ -147,20 +147,57 @@ export function initBarkeep(viewer, encyclopedia, showEncyclopedia, toast) {
     }
     if (!container.children.length) container.append(node('p', 'hint', 'No items configured yet.'));
   }
-  tile.addEventListener('click', () => { launcher.hidden = true; workspace.hidden = false; inventory.scrollTop = 0; get('barkeep-title').focus({preventScroll:true}); });
+  tile.addEventListener('click', () => { launcher.hidden = true; workspace.hidden = false; inventory.scrollTop = 0; get('barkeep-title').focus({preventScroll:true}); checkLatest(); });
   get('barkeep-back').addEventListener('click', () => { workspace.hidden = true; launcher.hidden = false; tile.focus({preventScroll:true}); });
   get('barkeep-lore').addEventListener('click', () => { showEncyclopedia(); archive.openById(selected); });
   get('barkeep-reset').addEventListener('click', () => { registry[selected].stock = {...registry[selected].stock, ...registry[selected].defaults}; save(); renderInventory(); });
-  get('trader-export').addEventListener('click', () => {
+  const snapshotStatus = get('trader-sync-status');
+  const markerKey = 'stalkerweb.snapshot-seen.v1';
+  let latestSnapshot = null;
+  const endpoint = () => { try { const url = new URL(localStorage.getItem('stalkerweb.snapshot-endpoint.v1')); return url.protocol === 'https:' ? url.href : null; } catch { return null; } };
+  const seen = () => { try { return localStorage.getItem(markerKey) || ''; } catch { return ''; } };
+  const markSeen = value => { try { localStorage.setItem(markerKey, value); } catch {} };
+  function downloadSnapshot(filename, payload) {
+    const file = new Blob([JSON.stringify(payload, null, 2) + '\n'], {type:'application/json'});
+    const link = node('a'); link.href = URL.createObjectURL(file); link.download = filename; link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+  }
+  async function checkLatest() {
+    const url = endpoint(); latestSnapshot = null;
+    if (!url) { snapshotStatus.textContent = 'Snapshot service not configured.'; return; }
+    snapshotStatus.textContent = 'Checking for snapshots…';
+    try {
+      const response = await fetch(url, {cache:'no-store'});
+      if (response.status === 404) { snapshotStatus.textContent = 'No snapshot exists yet.'; return; }
+      if (!response.ok) throw Error('Snapshot service unavailable.');
+      const result = await response.json();
+      if (!/^trader_stock_[a-z0-9_]+_\d{2}-\d{2}-\d{2}_\d{4}\.json$/.test(result.filename) || !Number.isFinite(Date.parse(result.snapshot?.signature?.exported_at))) throw Error('Invalid snapshot response.');
+      importTraders(JSON.stringify(result.snapshot));
+      latestSnapshot = result;
+      const newer = Date.parse(result.snapshot.signature.exported_at) > (Date.parse(seen()) || 0);
+      snapshotStatus.textContent = newer ? 'Newer snapshot available.' : 'Latest snapshot is up to date.';
+    } catch { snapshotStatus.textContent = 'Offline or snapshot service unavailable.'; }
+  }
+  get('trader-check').addEventListener('click', checkLatest);
+  get('trader-latest').addEventListener('click', async () => {
+    await checkLatest(); if (!latestSnapshot) return;
+    downloadSnapshot(latestSnapshot.filename, latestSnapshot.snapshot);
+    markSeen(latestSnapshot.snapshot.signature.exported_at); snapshotStatus.textContent = 'Latest snapshot downloaded.';
+  });
+  get('trader-export').addEventListener('click', async () => {
     const now = new Date();
     let username = ''; try { username = localStorage.getItem('stalkerweb.gm-username.v1') || ''; } catch {}
     const signature = {exported_by:normalizeGmUsername(username), exported_at:now.toISOString(), format:'stalkerweb.trader-stock.v1'};
-    const file = new Blob([JSON.stringify({signature, traders:registry}, null, 2) + '\n'], {type:'application/json'});
-    const link = node('a');
-    link.href = URL.createObjectURL(file);
-    link.download = snapshotFilename(username, now);
-    link.click();
-    setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+    const snapshot = {signature, traders:registry}, filename = snapshotFilename(username, now);
+    downloadSnapshot(filename, snapshot); markSeen(signature.exported_at);
+    const url = endpoint(); let key = ''; try { key = sessionStorage.getItem('stalkerweb.snapshot-key.v1') || ''; } catch {}
+    if (!url || !key) { snapshotStatus.textContent = 'Downloaded locally. Configure the service and GM key to upload.'; return; }
+    snapshotStatus.textContent = 'Uploading snapshot…';
+    try {
+      const response = await fetch(url,{method:'POST',headers:{'Content-Type':'application/json','X-GM-Key':key},body:JSON.stringify({filename,snapshot})});
+      const result = await response.json(); if (!response.ok) throw Error(result.error || 'Upload failed');
+      snapshotStatus.textContent = 'Snapshot uploaded.';
+    } catch (error) { snapshotStatus.textContent = `Downloaded locally; upload failed: ${error.message}`; }
   });
   const importButton = get('trader-import'), importFile = get('trader-import-file');
   importButton.addEventListener('click', () => importFile.click());
@@ -169,11 +206,13 @@ export function initBarkeep(viewer, encyclopedia, showEncyclopedia, toast) {
     if (!file) return;
     importButton.disabled = true;
     try {
-      const imported = importTraders(await file.text());
+      const raw = await file.text();
+      const imported = importTraders(raw);
       if (!window.confirm('Replace this browser’s trader stock with the selected file?')) return;
       get('trader-add-dialog').close();
       get('trader-stock-dialog').close();
       registry = imported;
+      try { const exportedAt = JSON.parse(raw)?.signature?.exported_at; if (Number.isFinite(Date.parse(exportedAt))) markSeen(exportedAt); } catch {}
       if (!Object.hasOwn(registry, selected)) selected = 'barkeep';
       if (save()) toast('Trader stock imported.');
       render();
