@@ -1,32 +1,37 @@
 # Agent handoff
 
-Branch: `feat/tsm-and-pda-overhaul`. Do not merge or push. Existing untracked image directories under `assets/encyclopedia/images/` were preserved.
+Branch: `feat/tsm-and-pda-overhaul`. Not pushed. The requested overhaul remains incomplete; do not push until it is finished and its tests pass. Existing untracked encyclopedia image directories were preserved.
 
 ## Local commits
 
-- `745cfc8` — Update PDA tools and item pools: initial partial implementation in `docs/app.js`, `barkeep.js`, `index.html`, `loot.js`, `encyclopedia.js`, `styles.css`, `data/loot_tables.json`, generated `loot-fallback.js` and `offline-app.js`, README and tests.
+- `745cfc8` — Update PDA tools and item pools
+- `26187ab` — Add handoff notes (superseded by this file)
+- `1903319` — Update loot and PDA controls
 
-## Completed in this pass
+The latest commit changes `docs/data/{loot_tables,artifacts,npc_names,stalker_portraits}.json`, `docs/{app,barkeep,encyclopedia,item-viewer,loot,pda-audio,pda-feedback,pda-radio,roster,sample-data}.js`, HTML/CSS, generated offline bundles, README and tests. See `git show --stat 1903319` for the authoritative list.
 
-- Local TSM export has a signature and timestamped filename. Settings stores a normalized GM username in `stalkerweb.gm-username.v1`. Trader storage and import remain compatible.
-- `singleCorpseWeapon` is persisted in `stalkerweb.loot-parameters.v1` and limits regular weapon draws per body.
-- AHS reports an independently rolled 20–70 durability on a recovery. Grizzly was removed from the AHS selector.
-- Encyclopedia no longer has an All category. Unique and Legendary badge colors were adjusted.
-- Viewer data removes Very Worn ammunition, Lead Box Closed and Weather Radar; the specified meat and bolts were moved. No armor was deleted and no UNISG/Sin items were purged yet, so the requested removed-armor and faction-item ID lists are currently empty.
-- Offline JS bundles regenerated with `python docs/build_offline.py`.
+## Implemented
+
+- Local TSM export signature and timestamped filename; normalized GM username stored in `stalkerweb.gm-username.v1`. Existing trader storage/import keys retained.
+- The single-weapon option is stored in `stalkerweb.loot-parameters.v1`. A faction patch is guaranteed for each corpse. Corpse bonus magazines use explicit weapon-family mappings; unmatched weapons receive no bonus. The mapping remains incomplete and requires a catalog-wide audit.
+- AHS reports an independently rolled 20–70 durability on recovery; Grizzly was removed from AHS. The specified Very Worn ammo and devices were removed; specified meats and bolts moved.
+- Removed 106 no-stat armors; their full IDs are in `removed-armor-items.txt`. Nine recognizable matching armor icons were reused. Removed 23 identified faction-related items; IDs are in `purged-items.txt`. The removal needs a further full audit of all source files and saved-data compatibility.
+- Armor faction labels display expanded names; selected weapon families have bloc tags. Oasis and Death Lamp are Legendary; Nimble weapons are Unique. Remaining weapon tags require audit.
+- Encyclopedia artifact entries draw descriptions from the Item Viewer dataset; the All category was removed.
+- Added persisted sound effects volume under `stalkerweb.sfx-volume.v1`, a custom radio music grid, and segmented radio volume buttons.
+- `python docs/build.py` regenerated offline bundles and packaged assets.
 
 ## Remaining work
 
-The requested overhaul is incomplete. Implement secure GitHub snapshot upload, latest download and version indicator; complete UNISG/Sin purge and compatibility audit; detector cleanup and armor icon/stat consolidation with full deleted ID lists; faction/bloc metadata and rarity assignments; compatible weapon magazines and guaranteed faction patches; artifact description integration and application documentation; APS integration, melting app and Taskboard; radio and SFX volume features. Rebuild manifests and all bundles after data work. Recheck the existing smoke test and update it for every intended UI change.
+Implement secure GitHub snapshot upload, latest download and version indicator; finish the full faction purge audit, armor icon review and faction/bloc classification; complete the compatible-magazine mapping; expand application documentation; implement APS integration, melting app and Taskboard; implement radio loop and shuffle. Rebuild bundles and manifests, run all tests, then push the requested branch. The current web tests do not establish that the complete requested overhaul is done.
 
-The local iTheon addon README describes querying dynamic game tasks. Its scripts/UI and translations should be examined for extractable categories, but no task definitions, objectives or reward records have yet been extracted or counted. Do not represent an invented pool as extracted data; preserve its MIT attribution if copying substantial portions.
+The iTheon addon README describes querying dynamic game tasks; no task definitions, objectives or reward records have been extracted or counted yet (count: 0). Inspect its sources and available local game data before designing the pool. Do not represent invented tasks as extracted; preserve MIT attribution when copying substantial material.
 
-Mutant spawn weighting/DCs and Encyclopedia region/location work remain deferred until the two user files are ready. The untracked image assets have not been integrated.
+Deferred by the user: mutant spawn weighting, North/South threat DCs and rare mutant spawn rules; Encyclopedia region/location layout and custom locations; WPO part ID renames and weapon-to-part compatibility. Untracked image assets remain untouched.
 
 ## Verification
 
-- `npm test` in `docs`: 40 passed.
-- `python -m unittest discover -s tests -q` in `stalker-bot`: 90 passed.
-- `node docs/tests/browser-smoke.mjs`: passed HTTP, file, fallback and radio phases.
-- Full data verification, generated manifest refresh, and snapshot deployment/configuration are outstanding.
+- `npm test` in `docs`: 44 passed.
+- `python docs/build.py`: passed.
+- Bot unittest suite: 90 passed. Browser smoke test: passed HTTP, file, fallback and radio phases.
 
