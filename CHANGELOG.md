@@ -12,6 +12,25 @@ Unreleased, then move them into a dated release or milestone when delivered.
 
 ### Changed
 
+- Renamed Trader Stock Tracker to **Trader Stock Manager (TSM)**. GMs can save a
+  filename-safe username and export signed, timestamped JSON snapshots; a
+  configurable snapshot service supports upload, latest download and update
+  status while keeping the GitHub write token on the server.
+- Refreshed the Item Viewer with compact sorting, faction and weapon-bloc tags,
+  and higher-contrast Unique and Legendary rarity styles. The 106 previously
+  removed no-stat armor entries and their original icons were restored; their
+  IDs remain recorded in `removed-armor-items.txt` for audit.
+- Reorganized the Applications launcher and Encyclopedia: the archive opens
+  on specific categories and shares artifact descriptions with the Item Viewer.
+  Application documentation now covers the available PDA utilities.
+- APS can load numeric armor ratings from the Item Viewer; weapon PEN remains
+  manual when the catalog has no value. AHS recovery results include a 20–70
+  durability roll without adding durability state to Item Viewer artifacts.
+- PDA Radio now includes a user-music grid, segmented volume controls, symbolic
+  transport buttons, and loop/shuffle modes where the player integration supports
+  them. Spotify playback modes remain controlled in its embedded player.
+- Settings has segmented interface-sound volume controls and independently
+  saved click, tab and startup-chime preferences alongside the master SFX mute.
 - StalkerWeb builds and runs from its own repository with its web data, tests and icon tools.
 - The PDA Radio Signal Feed now has an animated CRT interference filter with a
   rolling sync bar, scanlines, brief tearing, and tinted edges. The Zone
@@ -22,14 +41,35 @@ Unreleased, then move them into a dated release or milestone when delivered.
 
 ### Added
 
+- **Artefact Melting System** for same-family melting and recharge calculations
+  using GM-entered tiers, and an iTheon-inspired **PDA Taskboard** with nearby
+  generated GM prompts, assignable rows and same-category task cycling.
+- A configurable snapshot Worker with separate GM upload authentication and
+  server-side GitHub credentials. Deployment, secrets, and live GitHub verification
+  are still required; see `worker/README.md`.
 - This repository-wide changelog and a link from the root README.
 - An INFO button on the PDA bezel opens system information and this changelog.
 
+### Removed
+
+- Sin and UNISG from active faction and item pools, and 20 named or unique
+  single-instance weapons from the Item Viewer and its loot/index data; the
+  affected IDs are recorded in `purged-items.txt`. Removed the Grizzly detector,
+  Very Worn ammo entries, Lead Box Closed, and Weather Radar from the specified
+  pools, and moved the specified mutant meats and bolts to Food and Tools.
+
 ### Fixed
 
+- Dead-stalker searches with a selected faction include its patch and can be
+  limited to one weapon per body. Bonus magazines use verified weapon defaults from the local Magazines
+  Redux data; unmapped weapons do not receive an unrelated random magazine.
 - The bezel's green PWR bloom stays lit in standby.
 - PDA Radio skips unavailable YouTube, SoundCloud, and direct-audio playlist
   tracks, shows an on-screen notice, and stops when a full pass fails.
+
+Mutant spawn weighting, North/South threat DCs and rare spawns; expanded
+Encyclopedia locations; and Weapon Parts Overhaul ID/compatibility work remain
+deferred. See `AGENT_HANDOFF.md` for current verification and setup details.
 
 ## 2026-12-05 — Loot modifiers and category badges
 
