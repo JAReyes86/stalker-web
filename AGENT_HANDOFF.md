@@ -10,6 +10,7 @@ Branch: `feat/tsm-and-pda-overhaul`. No push or merge was performed. The pre-exi
 - `ee27cb6` — Add snapshot service
 - `5ceb17b` — Map Vz 61 variant
 - `1b01f20` — Add PDA tools and radio modes
+- `049dcd5` — Update PDA controls
 
 Use `git show --stat <hash>` for the authoritative modified-file lists.
 
@@ -28,9 +29,15 @@ Use `git show --stat <hash>` for the authoritative modified-file lists.
 
 Deferred by user: mutant weighting, North/South threat DCs and rare spawns; Encyclopedia region/location layout and custom sublocations; WPO part ID renames and weapon-to-part compatibility.
 
+## Latest UI update
+
+- Settings uses segmented SFX volume controls; the existing `stalkerweb.sfx.v1` master mute and `stalkerweb.sfx-volume.v1` gain remain in use. Individual click, tab and startup toggles are stored in `stalkerweb.sfx-categories.v1`.
+- Radio transport buttons use monochrome SVG symbols with accessible names. Loop and shuffle retain their existing provider restrictions and show their state through highlighting and symbols.
+- Item Viewer sorts within each category group by default order, name, weight, price or rarity; direction and key are stored in `stalkerweb.item-sort.v1`. Missing numeric values sort last.
+
 ## Verification
 
-- `npm test` in `docs`: 48 passed.
+- `npm test` in `docs`: 50 passed.
 - `python docs/build.py`: passed; offline bundle and packaged manifest regenerated.
 - `python -m unittest discover -s tests -q` in `stalker-bot`: 90 passed.
 - `node docs/tests/browser-smoke.mjs`: passed served, file, fallback, PDA and radio checks.
