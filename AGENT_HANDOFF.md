@@ -1,37 +1,37 @@
 # Agent handoff
 
-Branch: `feat/tsm-and-pda-overhaul`. Not pushed. The requested overhaul remains incomplete; do not push until it is finished and its tests pass. Existing untracked encyclopedia image directories were preserved.
+Branch: `feat/tsm-and-pda-overhaul`. No push or merge was performed. The pre-existing untracked image directories under `assets/encyclopedia/images/` remain untouched.
 
-## Local commits
+## Recent commits
 
-- `745cfc8` — Update PDA tools and item pools
-- `26187ab` — Add handoff notes (superseded by this file)
 - `1903319` — Update loot and PDA controls
+- `2cb87be` — Update handoff notes
+- `4504a8b` — Audit magazines and items
+- `ee27cb6` — Add snapshot service
+- `5ceb17b` — Map Vz 61 variant
+- `1b01f20` — Add PDA tools and radio modes
 
-The latest commit changes `docs/data/{loot_tables,artifacts,npc_names,stalker_portraits}.json`, `docs/{app,barkeep,encyclopedia,item-viewer,loot,pda-audio,pda-feedback,pda-radio,roster,sample-data}.js`, HTML/CSS, generated offline bundles, README and tests. See `git show --stat 1903319` for the authoritative list.
+Use `git show --stat <hash>` for the authoritative modified-file lists.
 
-## Implemented
+## Snapshot service
 
-- Local TSM export signature and timestamped filename; normalized GM username stored in `stalkerweb.gm-username.v1`. Existing trader storage/import keys retained.
-- The single-weapon option is stored in `stalkerweb.loot-parameters.v1`. A faction patch is guaranteed for each corpse. Corpse bonus magazines use explicit weapon-family mappings; unmatched weapons receive no bonus. The mapping remains incomplete and requires a catalog-wide audit.
-- AHS reports an independently rolled 20–70 durability on recovery; Grizzly was removed from AHS. The specified Very Worn ammo and devices were removed; specified meats and bolts moved.
-- Removed 106 no-stat armors; their full IDs are in `removed-armor-items.txt`. Nine recognizable matching armor icons were reused. Removed 23 identified faction-related items; IDs are in `purged-items.txt`. The removal needs a further full audit of all source files and saved-data compatibility.
-- Armor faction labels display expanded names; selected weapon families have bloc tags. Oasis and Death Lamp are Legendary; Nimble weapons are Unique. Remaining weapon tags require audit.
-- Encyclopedia artifact entries draw descriptions from the Item Viewer dataset; the All category was removed.
-- Added persisted sound effects volume under `stalkerweb.sfx-volume.v1`, a custom radio music grid, and segmented radio volume buttons.
-- `python docs/build.py` regenerated offline bundles and packaged assets.
+`worker/snapshot-worker.mjs` implements authenticated upload and a latest pointer using server-side GitHub credentials. Configure and deploy it using `worker/README.md`; it has not been deployed and has not been exercised against a live GitHub repository. `GITHUB_TOKEN` and `GM_UPLOAD_KEY` are Worker secrets; `GITHUB_REPO`, `GITHUB_BRANCH` and `ALLOWED_ORIGIN` are Worker variables. The PDA stores the HTTPS Worker endpoint in `stalkerweb.snapshot-endpoint.v1`, the GM upload key in session-only `stalkerweb.snapshot-key.v1`, and the last loaded/downloaded export timestamp in `stalkerweb.snapshot-seen.v1`. Export downloads first and attempts upload if configured. Filename collisions within one minute are rejected; a failed latest-pointer update after the snapshot file is written requires manual repository repair or a later export.
 
-## Remaining work
+## Audit and apps
 
-Implement secure GitHub snapshot upload, latest download and version indicator; finish the full faction purge audit, armor icon review and faction/bloc classification; complete the compatible-magazine mapping; expand application documentation; implement APS integration, melting app and Taskboard; implement radio loop and shuffle. Rebuild bundles and manifests, run all tests, then push the requested branch. The current web tests do not establish that the complete requested overhaul is done.
+- The local Magazines Redux definitions and their inherited sections supply defaults for 212 of 258 weapons, including an explicit Vz. 61 alternate alias. `scripts/import_magazine_defaults.py` reproduces the import. The remaining 46 have no verified compatible bonus-magazine record (many are melee, tube-fed, break-action, internal-magazine or otherwise unsupported); no unrelated random magazine is spawned for them while weapon drops are enabled.
+- Removed stale icon-map entries for purged faction items and deleted armor. Full removed lists are `purged-items.txt` (23 faction-associated item IDs) and `removed-armor-items.txt` (106 no-stat armor IDs). A JSON-value and source-text search found no remaining active Sin/UNISG content; old saved records are retained, and unreferenced legacy image files were not deleted.
+- APS loads numeric armor ratings and catalog weapon PEN when available. The current weapon dataset has no PEN values, so selections require manual PEN input. Do not infer weapon stats or a unit conversion without an authoritative source.
+- AHS durability stays within the result. Melting uses same-series families and GM-entered tiers; recharge and output are calculated locally and are not persisted to an inventory. The source artifact dataset does not consistently supply tiers.
+- Taskboard uses eight categories inspired by the local iTheon addon and locally authored GM-prompt objectives/rewards. Extracted game quest definitions, objective records, and reward records: **0**. The addon queries the running game rather than containing those definitions. The UI identifies the output as suggested prompts.
+- Radio loop/shuffle work with direct audio and supported YouTube/SoundCloud APIs. Spotify controls are disabled because its embedded player does not expose equivalent controls through the integration. Provider behavior should be verified against real services, not only the browser fakes.
 
-The iTheon addon README describes querying dynamic game tasks; no task definitions, objectives or reward records have been extracted or counted yet (count: 0). Inspect its sources and available local game data before designing the pool. Do not represent invented tasks as extracted; preserve MIT attribution when copying substantial material.
-
-Deferred by the user: mutant spawn weighting, North/South threat DCs and rare mutant spawn rules; Encyclopedia region/location layout and custom locations; WPO part ID renames and weapon-to-part compatibility. Untracked image assets remain untouched.
+Deferred by user: mutant weighting, North/South threat DCs and rare spawns; Encyclopedia region/location layout and custom sublocations; WPO part ID renames and weapon-to-part compatibility.
 
 ## Verification
 
-- `npm test` in `docs`: 44 passed.
-- `python docs/build.py`: passed.
-- Bot unittest suite: 90 passed. Browser smoke test: passed HTTP, file, fallback and radio phases.
-
+- `npm test` in `docs`: 48 passed.
+- `python docs/build.py`: passed; offline bundle and packaged manifest regenerated.
+- `python -m unittest discover -s tests -q` in `stalker-bot`: 90 passed.
+- `node docs/tests/browser-smoke.mjs`: passed served, file, fallback, PDA and radio checks.
+- Live Worker deployment, GitHub permissions and real streaming-provider loop/shuffle remain unverified.
