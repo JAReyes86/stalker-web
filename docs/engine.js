@@ -88,10 +88,11 @@ export const taskboardTemplates = Object.freeze([
   {category:'Recover Mutant Data', objective:'Retrieve a missing mutant-observation recorder.', reward:'2,500–5,000 RU'}
 ]);
 export function generateTaskboard(radius, factions, random = Math.random, category = null, previousObjective = null) {
-  if (!Number.isInteger(radius) || radius < 1 || radius > 300 || !factions.length) throw Error('Choose a radius from 1 to 300 metres.');
+  const issuers = factions.filter(faction => typeof faction === 'string' && !/^(?:monolith|renegades?|sin|unisg)$/i.test(faction));
+  if (!Number.isInteger(radius) || radius < 1 || radius > 300 || !issuers.length) throw Error('Choose a radius from 1 to 300 metres and an eligible issuer.');
   const eligible = taskboardTemplates.filter(task => (!category || task.category === category) && task.objective !== previousObjective);
   if (!eligible.length) throw Error('No different task is available for this category.');
-  const template = pickWithRandom(eligible, random), faction = pickWithRandom(factions, random);
+  const template = pickWithRandom(eligible, random), faction = pickWithRandom(issuers, random);
   return {...template, faction, distance:integer(1, radius, random)};
 }
 function pickWithRandom(items, random) { return items[integer(0, items.length - 1, random)]; }

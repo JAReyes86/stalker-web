@@ -492,9 +492,10 @@ $('system-melting').addEventListener('submit', event => {
     logRoll('Artefact melting', result.durability, $('melt-output').textContent);
   } catch (error) { $('melt-output').textContent = error.message; }
 });
+const taskboardFactions = Object.keys(factions).filter(faction => faction !== 'monolith');
 let taskboardOffers = [];
 function makeTaskOffer(radius, category = null, previousObjective = null) {
-  const task = generateTaskboard(radius, Object.keys(factions), Math.random, category, previousObjective);
+  const task = generateTaskboard(radius, taskboardFactions, Math.random, category, previousObjective);
   const portraits = data.portraits.data[task.faction] || [];
   return {...task, issuer:nameFor(task.faction), portrait:portraits.length ? pick(portraits).image : null, assigned:false};
 }

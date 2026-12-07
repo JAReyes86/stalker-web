@@ -4,7 +4,7 @@ import {factions} from './sample-data.js';
 const preferredJobs = {
   loner: [1, 3], bandit: [3, 4], duty: [0, 2], freedom: [0, 1],
   military: [0, 2], merc: [0, 4], clear_sky: [1, 5], ecologists: [2, 5],
-  monolith: [0, 5], renegade: [3, 4]
+  monolith: [0, 5]
 };
 const startingHooks = [
   [

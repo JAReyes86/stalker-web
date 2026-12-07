@@ -91,7 +91,7 @@ export function itemDetails(fields) {
   return details;
 }
 
-const armorFactionNames = {LNR:'Free Stalkers', BND:'Bandits', DLG:'Duty', FRE:'Freedom', MIL:'Military', MRC:'Mercenary', CLS:'Clear Sky', ECO:'Ecologists', MLT:'Monolith', REN:'Renegades', 'N/A':'Unaffiliated'};
+const armorFactionNames = {LNR:'Free Stalkers', BND:'Bandits', DLG:'Duty', FRE:'Freedom', MIL:'Military', MRC:'Mercenary', CLS:'Clear Sky', ECO:'Ecologists', MLT:'Monolith', 'N/A':'Unaffiliated'};
 const armorFaction = item => armorFactionNames[item.faction] || item.faction;
 
 function itemCard(item, category, icon, open) {

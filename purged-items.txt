@@ -41,3 +41,7 @@ weapons: wpn_toz34_bull
 weapons: wpn_usp_nimble
 weapons: wpn_vintorez_nimble
 weapons: wpn_wincheaster1300_trapper
+junk: patch_renegade
+armor: renegade_scientific_outfit
+armor: renegademerc_outfit
+armor: renegade_exo_outfit

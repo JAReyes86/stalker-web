@@ -1,4 +1,4 @@
-# Restored to the Item Viewer; no items in this list remain removed.
+# Restored to the Item Viewer; Renegade entries were later moved to purged-items.txt.
 bandit_novice_outfit_alt
 banditmerc_outfit
 cs_light_novice_outfit
@@ -43,8 +43,6 @@ monolith_scientific_light_outfit
 monolith_trenchcoat_outfit
 nbc_dolg_outfit
 nbc_freedom_outfit
-renegade_scientific_outfit
-renegademerc_outfit
 scientific_outfit
 specops_bandit_outfit
 specops_dolg_outfit
@@ -100,7 +98,6 @@ monolith_exo_outfit
 monolith_exolight_outfit
 monolith_nosorog_outfit
 monolith_proto_exo_outfit
-renegade_exo_outfit
 stalker_proto_exo_outfit
 svoboda_exo_outfit
 svoboda_exolight_outfit

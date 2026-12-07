@@ -20,7 +20,7 @@ const isToolkit = item => /\btool ?kits?\b/i.test(item.name) || /gunsmith|drug[_
 const patchFactions = {
   patch_stalker: 'loner', patch_bandit: 'bandit', patch_dolg: 'duty', patch_freedom: 'freedom',
   patch_army: 'military', patch_killer: 'merc', patch_csky: 'clear_sky', patch_ecolog: 'ecologists',
-  patch_monolith: 'monolith', patch_renegade: 'renegade'
+  patch_monolith: 'monolith'
 };
 const scientificEquipment = new Set([
   'itm_scientific_calculator', 'itm_scientist_pda', 'detector_anomaly', 'detector_scientific',

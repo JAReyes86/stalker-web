@@ -275,16 +275,24 @@ try{
         const root=get('taskboard-result'), rows=[...root.querySelectorAll('.taskboard-row')];
         const first=rows[0], issuer=first.querySelector('.taskboard-issuer'), details=first.querySelector('.taskboard-details'), briefing=first.querySelector('.taskboard-briefing'), actions=first.querySelector('.taskboard-actions');
         const labels=[...actions.querySelectorAll('button')], category=first.querySelector('.taskboard-category').textContent, oldBriefing=briefing.querySelector('p').textContent;
-        const layout={count:rows.length, issuer:Boolean(issuer.textContent.trim()), portrait:Boolean(issuer.querySelector('.taskboard-portrait')), objective:details.textContent.includes('OBJECTIVE'), location:details.textContent.includes('LOCATION'), requirement:details.textContent.includes('REQUIREMENTS'), briefing:briefing.textContent.includes('BRIEFING'), distance:getComputedStyle(first.querySelector('.taskboard-distance')).whiteSpace, buttons:labels.map(button=>({whiteSpace:getComputedStyle(button).whiteSpace, fits:button.scrollWidth<=button.clientWidth})), overflow:rows.some(row=>row.scrollWidth>row.clientWidth)};
+        const layout={count:rows.length, issuerLabels:rows.map(row=>row.querySelector('.taskboard-issuer small').textContent), issuer:Boolean(issuer.textContent.trim()), portrait:Boolean(issuer.querySelector('.taskboard-portrait')), objective:details.textContent.includes('OBJECTIVE'), location:details.textContent.includes('LOCATION'), requirement:details.textContent.includes('REQUIREMENTS'), briefing:briefing.textContent.includes('BRIEFING'), distance:getComputedStyle(first.querySelector('.taskboard-distance')).whiteSpace, buttons:labels.map(button=>({whiteSpace:getComputedStyle(button).whiteSpace, fits:button.scrollWidth<=button.clientWidth})), overflow:rows.some(row=>row.scrollWidth>row.clientWidth)};
         labels[0].click(); const assigned=root.querySelector('.taskboard-accept'), stored=JSON.parse(localStorage.getItem('stalkerweb.rolls.v1'));
         layout.assigned=assigned.disabled && assigned.textContent.includes('ASSIGNED') && stored[0].label==='Task assigned';
         root.querySelector('.taskboard-next').click(); const next=root.querySelector('.taskboard-row');
         layout.cycled=next!==first && !next.querySelector('.taskboard-accept').disabled && next.querySelector('.taskboard-category').textContent===category && next.querySelector('.taskboard-briefing p').textContent!==oldBriefing;
         get('roll-apps-back').click(); return layout;
       })()`);
-      assert.equal(board.count,4); assert.ok(board.issuer && board.portrait && board.objective && board.location && board.requirement && board.briefing && board.assigned && board.cycled, JSON.stringify(board));
+      assert.equal(board.count,4); assert.ok(board.issuerLabels.every(label=>!['Monolith','Renegade','Renegades','Sin','UNISG'].includes(label))); assert.ok(board.issuer && board.portrait && board.objective && board.location && board.requirement && board.briefing && board.assigned && board.cycled, JSON.stringify(board));
       assert.equal(board.distance,'nowrap'); assert.ok(board.buttons.every(button=>button.whiteSpace==='nowrap' && button.fits)); assert.equal(board.overflow,false);
       if (height <= 640) assert.ok(launcher.results[0].internalScroll);
+    }
+    const factionSelectors = await evaluate(`(() => {
+      const loot=[...document.getElementById('loot-faction').options].map(option=>option.value);
+      const roster=[...document.getElementById('npc-faction').options].map(option=>option.value);
+      return {loot,roster};
+    })()`);
+    for (const options of [factionSelectors.loot,factionSelectors.roster]) {
+      assert.ok(options.includes('monolith')); assert.ok(!options.includes('renegade'));
     }
     const aps = await evaluate(`(() => {
       const armor = document.getElementById('aps-armor'), weapon = document.getElementById('aps-weapon');
@@ -1763,6 +1771,20 @@ try{
   assert.match(await evaluate("document.querySelector('#radio-name').textContent"),/Test Signal/);
   await evaluate("document.querySelector('#radio-remove').click()");
   await reloadWithStationCount(presets.length);
+  await evaluate(`(() => {
+    localStorage.setItem('stalkerweb.npcs.v1', JSON.stringify([{id:'legacy-renegade',name:'Legacy contact',faction:'renegade',note:'Old note',rank:'Veteran'}]));
+    const saved=JSON.parse(localStorage.getItem('stalkerweb.traders.v1')); saved.barkeep.defaults.renegade_scientific_outfit=2; saved.barkeep.stock.renegade_scientific_outfit=1;
+    localStorage.setItem('stalkerweb.traders.v1',JSON.stringify(saved));
+  })()`);
+  await reloadWithStationCount(presets.length);
+  await waitFor("document.getElementById('pinned-npcs')?.textContent.includes('Legacy contact')");
+  const legacy=await evaluate(`(() => {
+    document.getElementById('tab-roster').click();
+    const pins=JSON.parse(localStorage.getItem('stalkerweb.npcs.v1'));
+    const traders=JSON.parse(localStorage.getItem('stalkerweb.traders.v1'));
+    return {pin:pins[0],display:document.getElementById('pinned-npcs').textContent, stock:traders.barkeep.stock.renegade_scientific_outfit};
+  })()`);
+  assert.equal(legacy.pin.faction,'renegade'); assert.match(legacy.display,/Legacy contact/); assert.equal(legacy.stock,1);
   assert.deepEqual(errors,[]);
   console.log('PDA bezel and radio: constant PWR glow, system info and changelog, bounded skips and toast, stable desktop/mobile layout, zero console errors');
 }finally{

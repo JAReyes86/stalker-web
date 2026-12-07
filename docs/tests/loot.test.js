@@ -284,7 +284,7 @@ test('restored armor is available with icons and retired factions remain absent'
   const all = Object.values(tables.viewer_items).flat().concat(Object.values(tables.items).flat());
   const restored = readFileSync(new URL('../../removed-armor-items.txt', import.meta.url), 'utf8').split(/\r?\n/).filter(line => line && !line.startsWith('#'));
   const icons = JSON.parse(readFileSync(new URL('../data/item_icons.json', import.meta.url), 'utf8'));
-  assert.equal(new Set(restored).size, 106);
+  assert.equal(new Set(restored).size, 103);
   for (const id of restored) {
     const matches = tables.viewer_items.armor.filter(item => item.id === id);
     assert.equal(matches.length, 1, id);
@@ -295,10 +295,13 @@ test('restored armor is available with icons and retired factions remain absent'
   assert.ok(all.every(item => !/unisg|greh|(?:^|_)isg(?:_|$)/i.test(`${item.id} ${item.name}`)));
   assert.equal(tables.modifiers.factions.sin, undefined);
   assert.equal(tables.modifiers.factions.unisg, undefined);
+  assert.equal(tables.modifiers.factions.renegade, undefined);
+  assert.ok(all.every(item => !/renegad/i.test(`${item.id} ${item.name}`)));
+  assert.ok(all.some(item => item.id === 'patch_monolith'));
 });
 
 test('each body yields its faction patch even with all loot categories disabled', () => {
-  for (const faction of ['loner','bandit','duty','freedom','military','merc','clear_sky','ecologists','monolith','renegade']) {
+  for (const faction of ['loner','bandit','duty','freedom','military','merc','clear_sky','ecologists','monolith']) {
     const report = generateCategoryLoot(tables, {source_type:'corpse', faction, rank:'novice', spawn_weights:{corpse:Object.fromEntries(Object.keys(lootSpawnDefaults(tables,'corpse')).map(key=>[key,0]))}}, 3, () => 0);
     assert.equal(report.items.length, 1);
     assert.equal(report.items[0].quantity, 3);

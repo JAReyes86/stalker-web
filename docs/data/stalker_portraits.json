@@ -306,27 +306,5 @@
       "label": "Nosorog",
       "image": "assets/portraits/3d/monolith-stalker-monolith4nosorog.png"
     }
-  ],
-  "renegade": [
-    {
-      "id": "stalker_renegade_stalker_renegade_1_2",
-      "label": "Leather jacket",
-      "image": "assets/portraits/3d/renegade-stalker-renegade-1-2.png"
-    },
-    {
-      "id": "stalker_renegade_stalker_renegade_1b_face_1",
-      "label": "Leather jacket / alternate",
-      "image": "assets/portraits/3d/renegade-stalker-renegade-1b-face-1.png"
-    },
-    {
-      "id": "stalker_renegade_stalker_renegade_3",
-      "label": "Mercenary armor",
-      "image": "assets/portraits/3d/renegade-stalker-renegade-3.png"
-    },
-    {
-      "id": "stalker_renegade_stalker_renegade_4a",
-      "label": "Exoskeleton",
-      "image": "assets/portraits/3d/renegade-stalker-renegade-4a.png"
-    }
   ]
 }

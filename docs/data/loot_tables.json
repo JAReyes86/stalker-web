@@ -833,17 +833,6 @@
         ]
       },
       {
-        "id": "patch_renegade",
-        "name": "Renegade faction patch",
-        "weight_kg": 0.01,
-        "rarity": "common",
-        "weight": 8,
-        "sources": [
-          "corpse",
-          "stash"
-        ]
-      },
-      {
         "id": "patch_monolith",
         "name": "Monolith faction patch",
         "weight_kg": 0.01,
@@ -3207,11 +3196,6 @@
       "ecologists": {
         "item_multipliers": {
           "patch_ecolog": 8
-        }
-      },
-      "renegade": {
-        "item_multipliers": {
-          "patch_renegade": 8
         }
       },
       "monolith": {
@@ -10071,26 +10055,6 @@
         ]
       },
       {
-        "id": "renegade_scientific_outfit",
-        "name": "Renegade Scientific Suit",
-        "icon": "assets/icons/stalker2/renegade_scientific_outfit.png",
-        "rarity": "rare",
-        "weight": 1,
-        "armor_tier": 2,
-        "corpse_factions": [
-          "renegade"
-        ],
-        "tag": "Scientific Equipment"
-      },
-      {
-        "id": "renegademerc_outfit",
-        "name": "Renegademerc Suit",
-        "icon": "assets/icons/stalker2/renegademerc_outfit.png",
-        "rarity": "rare",
-        "weight": 1,
-        "armor_tier": 2
-      },
-      {
         "id": "scientific_outfit",
         "name": "Scientific Suit",
         "icon": "assets/icons/stalker2/scientific_outfit.png",
@@ -11182,17 +11146,6 @@
         "armor_tier": 3,
         "corpse_factions": [
           "monolith"
-        ]
-      },
-      {
-        "id": "renegade_exo_outfit",
-        "name": "Renegade Exo Suit",
-        "icon": "assets/icons/stalker2/renegade_exo_outfit.png",
-        "rarity": "rare",
-        "weight": 1,
-        "armor_tier": 3,
-        "corpse_factions": [
-          "renegade"
         ]
       },
       {
