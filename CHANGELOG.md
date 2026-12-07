@@ -32,6 +32,9 @@ Unreleased, then move them into a dated release or milestone when delivered.
   intact and recording removed IDs in `purged-items.txt`.
 - Deduplicated multi-part Letter documents (`1 of 2`, `1 of 3`, etc.) to a
   single entry per letter with part suffixes stripped from titles and IDs.
+- Restored tiered armor rarities (`common`, `uncommon`, `rare`, `very_rare`,
+  `legendary`) in `loot_tables.json` based on `armor_tier` instead of defaulting
+  all armors to `rare`.
 - PDA Radio now includes a user-music grid, segmented volume controls, symbolic
   transport buttons, and loop/shuffle modes where the player integration supports
   them. Spotify playback modes remain controlled in its embedded player.

@@ -249,7 +249,7 @@ test('progression profiles and rank quality respond to settings', () => {
 
 test('armor defaults, rank, faction and scientific settings govern armor drops', () => {
   const armor = tables.viewer_items.armor;
-  assert.ok(armor.length > 100 && armor.every(item => item.rarity === 'rare' && (!item.icon || /^assets\/icons\/(armor|stalker2)\//.test(item.icon))));
+  assert.ok(armor.length > 100 && armor.every(item => ['common', 'uncommon', 'rare', 'very_rare', 'legendary'].includes(item.rarity) && (!item.icon || /^assets\/icons\/(armor|stalker2)\//.test(item.icon))));
   const data = {sources:{corpse:{label:'Body',roll_count:{min:1,max:1},category_weights:{armor:1}}, stash:{label:'Stash',roll_count:{min:1,max:1},category_weights:{armor:1}}}, items:{armor}};
   assert.equal(lootSpawnDefaults(data,'stash-1').armor,0);
   assert.ok(lootSpawnDefaults(data,'stash-2').armor < lootSpawnDefaults(data,'stash-3').armor);
@@ -349,4 +349,8 @@ test('only base weapon variants and deduplicated letter documents remain', () =>
   for (const id of ['letter_ecologist_report', 'letter_freedom_manual', 'letter_memoirs', 'letter_monolith_prayer', 'letter_stalker_letter']) {
     assert.ok(docs.some(d => d.id === id), `Missing deduplicated letter: ${id}`);
   }
+  const armors = tables.viewer_items.armor || [];
+  const rarities = new Set(armors.map(a => a.rarity));
+  assert.ok(rarities.has('common') && rarities.has('uncommon') && rarities.has('rare') && rarities.has('very_rare') && rarities.has('legendary'));
+  assert.ok(armors.filter(a => a.armor_tier === 1).every(a => a.rarity === 'common'));
 });
