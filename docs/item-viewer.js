@@ -108,7 +108,12 @@ function itemCard(item, category, icon, open) {
     badges.append(rarity);
   }
   if (category === 'armor' && armorFaction(item)) badges.append(itemElement('span', 'category-badge', armorFaction(item)));
-  if (category === 'weapons' && item.bloc) badges.append(itemElement('span', 'category-badge', item.bloc));
+  if (category === 'weapons' && item.bloc) {
+    const badge = itemElement('span', 'category-badge', item.bloc);
+    if (item.bloc === 'Warsaw Pact') badge.dataset.bloc = 'warsaw';
+    else if (item.bloc === 'NATO') badge.dataset.bloc = 'nato';
+    badges.append(badge);
+  }
   if (item.anomaly_type) badges.append(itemElement('span', 'category-badge', item.anomaly_type));
   info.append(itemElement('h3', '', item.name), itemElement('small', 'item-id', item.id), badges);
 

@@ -117,6 +117,10 @@ try{
       const categories=JSON.parse(localStorage.getItem('stalkerweb.sfx-categories.v1'));
       click.click(); get('sfx-volume-segments').children[9].click();
       get('tab-items').click();
+      const category=get('item-category'); category.value='weapons'; category.dispatchEvent(new Event('change'));
+      const badge=id=>document.querySelector('[data-item-id="'+id+'"] [data-bloc]');
+      const colors=['wpn_ak74','wpn_beretta'].map(id=>{const node=badge(id), css=getComputedStyle(node); return [node.dataset.bloc,css.color,css.backgroundColor,css.borderColor];});
+      category.value=''; category.dispatchEvent(new Event('change'));
       const sort=get('item-sort-key'); sort.value='name'; sort.dispatchEvent(new Event('change'));
       const names=[...document.querySelectorAll('#item-list .item-group:first-child .item-card h3')].map(node=>node.textContent);
       const sorted=names.every((name,i)=>i===0 || names[i-1].localeCompare(name,undefined,{sensitivity:'base',numeric:true})<=0);
@@ -125,10 +129,12 @@ try{
       const saved=JSON.parse(localStorage.getItem('stalkerweb.item-sort.v1'));
       sort.value='default'; sort.dispatchEvent(new Event('change')); get('item-sort-direction').click();
       get('tab-loot').click();
-      return {volume,categories,saved,sorted};
+      return {volume,categories,saved,sorted,colors};
     })()`);
     assert.equal(preferences.volume,'0.5'); assert.equal(preferences.categories.click,false); assert.equal(preferences.categories.tab,true);
     assert.deepEqual(preferences.saved,{key:'weight',descending:true}); assert.equal(preferences.sorted,true);
+    assert.deepEqual(preferences.colors.map(value=>value[0]),['warsaw','nato']);
+    assert.notEqual(preferences.colors[0][1],preferences.colors[1][1]); assert.notEqual(preferences.colors[0][2],preferences.colors[1][2]); assert.notEqual(preferences.colors[0][3],preferences.colors[1][3]);
     const layoutBefore=await evaluate("document.querySelector('.device').getBoundingClientRect().toJSON()");
     for (const [width, height] of [[1240, 820], [360, 640], [320, 568], [640, 360]]) {
       await call('Emulation.setDeviceMetricsOverride', {width, height, deviceScaleFactor:1, mobile:false});
@@ -149,7 +155,13 @@ try{
         const outerLocked = () => document.documentElement.scrollWidth === innerWidth &&
           document.documentElement.scrollHeight === innerHeight && scrollX === 0 && scrollY === 0;
         const layout = shell();
+        get('tab-items').click();
+        const categoryRect=get('item-category').getBoundingClientRect(), sortRect=document.querySelector('.item-sort summary').getBoundingClientRect();
+        const alignment={top:Math.abs(categoryRect.top-sortRect.top),height:Math.abs(categoryRect.height-sortRect.height),gap:sortRect.left-categoryRect.right};
         get('tab-dice').click();
+        const appTiles=[...apps.querySelectorAll('.roll-app')].map(tile=>tile.getBoundingClientRect());
+        const firstRow=appTiles.filter(rect=>Math.abs(rect.top-appTiles[0].top)<1).length;
+        const fifthWrapped=appTiles[4].top>appTiles[0].top;
         const startsOnGrid = !apps.hidden && workspace.hidden && getComputedStyle(apps).display === 'grid';
         const labels = tiles.map(tile => tile.querySelector('strong').textContent);
         const modules = tiles.map(tile => get(tile.dataset.rollApp));
@@ -199,6 +211,8 @@ try{
               }
             }
             const history = get('roll-log').querySelectorAll('.history-row').length - count;
+            const distance = modules[index].id === 'system-taskboard' ? get('roll-log').querySelector('.history-row > strong') : null;
+            const distanceStyle = distance ? {whiteSpace:getComputedStyle(distance).whiteSpace, text:distance.textContent, height:distance.getBoundingClientRect().height, lineHeight:parseFloat(getComputedStyle(distance).lineHeight)} : null;
             formScroll.scrollTop = formScroll.scrollHeight;
             const internalScroll = formScroll.scrollTop > 0;
             const backBounds = back.getBoundingClientRect();
@@ -208,15 +222,18 @@ try{
             const returned = !apps.hidden && workspace.hidden && document.activeElement === tile &&
               modules.every(module => module.hidden) && shell() === layout && outerLocked();
             results.push({opened, stable, scrollReset, internalScroll, backVisible, returned, history, labelsRolled,
-              moduleLayout, sounds: audio.slice(start), echo});
+              moduleLayout, sounds: audio.slice(start), echo, distanceStyle});
           }
         } finally {
           if (Audio) Audio.prototype.play = play;
         }
         get('tab-loot').click();
-        return {startsOnGrid, labels, results};
+        return {startsOnGrid, labels, results, alignment, firstRow, fifthWrapped};
       })()`, true);
       assert.ok(launcher.startsOnGrid);
+      assert.ok(launcher.alignment.top < 1 && launcher.alignment.height < 1 && launcher.alignment.gap >= 4, JSON.stringify(launcher.alignment));
+      assert.ok(launcher.firstRow <= 4);
+      if (width === 1240) { assert.equal(launcher.firstRow,4); assert.ok(launcher.fifthWrapped); }
       assert.deepEqual(launcher.labels, [
         'Standard Dice & Skill Check', 'Armor & Penetration System',
         'Artefact Hunting System', 'Randomized Encounter System', 'Artefact Melting System', 'PDA Taskboard'
@@ -233,10 +250,18 @@ try{
       assert.equal(echo[1].summary, 'Extraction unsafe');
       assert.equal(echo[2].summary, `Recovered ${artifacts.at(-1).name}`);
       assert.deepEqual(echo.map(sample => sample.found), [false, false, true]);
-      for (const app of launcher.results) {
+      const taskDistance=launcher.results[5].distanceStyle;
+      assert.equal(taskDistance.whiteSpace,'nowrap'); assert.match(taskDistance.text,/^\d+ m$/);
+      assert.ok(taskDistance.height <= taskDistance.lineHeight + 1);
+      if (width > 780) {
+        const baseline=JSON.parse(launcher.results[0].moduleLayout), task=JSON.parse(launcher.results[5].moduleLayout);
+        assert.ok(task[0].width / baseline[0].width > .79 && task[0].width / baseline[0].width < .85);
+        assert.ok(task[3].width > baseline[3].width);
+      }
+      for (const [index, app] of launcher.results.entries()) {
         assert.ok(app.opened && app.stable && app.returned && app.scrollReset && app.backVisible,
           `Launcher geometry and navigation at ${width}×${height}: ${JSON.stringify(app)}`);
-        assert.equal(app.moduleLayout, launcher.results[0].moduleLayout);
+        if (index !== 5 || width <= 780) assert.equal(app.moduleLayout, launcher.results[0].moduleLayout);
         assert.equal(app.history, app.labelsRolled.length);
         if (!url.startsWith('file:')) {
           const rollSounds = app.echo.length ? ['click'] : app.labelsRolled.map(() => 'generate');

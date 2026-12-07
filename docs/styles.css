@@ -59,7 +59,7 @@
 }
 .panel-body.roll-apps {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 128px), 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   align-content: start;
   gap: 12px;
   padding: 4px;
@@ -838,10 +838,10 @@ nav button { white-space: nowrap; }
 .trader-rail .settings-rail { flex:1 0 48px; }
 #trader-latest, #trader-check { padding:8px 5px; font-size:11px; }
 
-.item-category-row { display:flex; align-items:stretch; gap:0; min-width:0; }
-.item-category-row > select { flex:1; width:0; min-width:0; }
+.item-category-row { display:flex; align-items:stretch; gap:6px; min-width:0; margin-top:7px; }
+.item-category-row > select { flex:1; width:0; min-width:0; margin:0; }
 .item-sort { position:relative; flex:0 0 38px; }
-.item-sort summary { display:grid; place-items:center; height:100%; min-height:36px; cursor:pointer; list-style:none; border:1px solid #59654d; background:#222d21; color:#d1e6b1; font-size:19px; }
+.item-sort summary { display:grid; place-items:center; height:100%; cursor:pointer; list-style:none; border:1px solid #59654d; background:#222d21; color:#d1e6b1; font-size:19px; }
 .item-sort summary::-webkit-details-marker { display:none; }
 .item-sort-menu { position:absolute; z-index:30; right:0; top:100%; width:170px; padding:8px; background:#1b201b; border:1px solid #7e8759; box-shadow:0 5px 15px #000a; }
 .item-sort-menu select,.item-sort-menu button { width:100%; margin:4px 0 0; }
@@ -855,3 +855,17 @@ nav button { white-space: nowrap; }
 .radio-transport button:disabled { opacity:.45; }
 .radio-volume-controls, .radio-volume-segments { min-width:0; }
 .radio-volume-controls > button { flex:0 0 28px; min-width:0; padding-inline:0; }
+
+@media (max-width: 780px) { .panel-body.roll-apps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 360px) { .panel-body.roll-apps { grid-template-columns: 1fr; } }
+@media (min-width: 781px) {
+  #roll-workspace:has(#system-taskboard:not([hidden])) { grid-template-columns: minmax(0, calc(82% - 264px)) minmax(0, 1fr); }
+}
+@media (min-width: 781px) and (max-width: 1100px) {
+  #roll-workspace:has(#system-taskboard:not([hidden])) { grid-template-columns: minmax(0, calc(82% - 230px)) minmax(0, 1fr); }
+}
+.history-row > div { min-width:0; }
+.history-row > strong { flex:none; white-space:nowrap; line-height:1.4; }
+#roll-workspace:has(#system-taskboard:not([hidden])) .latest-roll strong { white-space:nowrap; }
+.category-badge[data-bloc="warsaw"] { color:#ffd5d2; border-color:#e69b97; background:#492426; }
+.category-badge[data-bloc="nato"] { color:#d5ecff; border-color:#8abce5; background:#20384b; }
