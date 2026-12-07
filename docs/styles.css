@@ -869,3 +869,31 @@ nav button { white-space: nowrap; }
 #roll-workspace:has(#system-taskboard:not([hidden])) .latest-roll strong { white-space:nowrap; }
 .category-badge[data-bloc="warsaw"] { color:#ffd5d2; border-color:#e69b97; background:#492426; }
 .category-badge[data-bloc="nato"] { color:#d5ecff; border-color:#8abce5; background:#20384b; }
+/* iTheon-inspired board: issuer, details, briefing and actions. */
+#system-taskboard { container-type:inline-size; }
+.taskboard-toolbar { display:flex; align-items:end; justify-content:space-between; gap:12px; padding:10px; border:1px solid #46513d; background:#252e23; }
+.taskboard-toolbar > div { min-width:0; max-width:160px; }
+.taskboard-toolbar input { margin:4px 0 0; padding:7px; }
+.taskboard-toolbar button { margin:0; padding:8px 12px; white-space:nowrap; }
+.taskboard-note { margin:8px 0 10px; color:#a8b39d; font-size:11px; }
+.taskboard-list { display:grid; gap:8px; }
+.taskboard-row { display:grid; grid-template-columns:minmax(70px,.75fr) minmax(85px,.85fr) minmax(110px,2fr) max-content; gap:8px 12px; min-width:0; padding:10px; border:1px solid #46513d; background:#1d251c; }
+.taskboard-category { grid-column:1 / -1; margin:0; padding:3px; border-bottom:1px solid #46513d; text-align:center; color:#c8d2b8; font-size:12px; }
+.taskboard-issuer,.taskboard-details,.taskboard-briefing { min-width:0; overflow-wrap:anywhere; }
+.taskboard-issuer { display:flex; flex-direction:column; gap:2px; font-size:11px; }
+.taskboard-issuer strong { color:#e3e9d5; }
+.taskboard-portrait { position:relative; width:56px; height:56px; display:grid; place-items:center; overflow:hidden; border:1px solid #647455; background:#111811; color:#a0ad91; }
+.taskboard-portrait img { position:absolute; width:100%; height:100%; object-fit:cover; }
+.taskboard-details { display:grid; align-content:start; gap:3px; font-size:11px; color:#c9d1bd; }
+.taskboard-details strong,.taskboard-briefing > strong { color:#a1ae8e; font-size:9px; letter-spacing:.5px; }
+.taskboard-distance { white-space:nowrap; }
+.taskboard-briefing p { margin:5px 0; color:#d8dfd0; font-size:12px; }
+.taskboard-actions { display:flex; flex-direction:column; align-items:stretch; gap:6px; }
+.taskboard-actions button { padding:7px 8px; font-size:11px; white-space:nowrap; }
+@container (max-width: 480px) {
+  .taskboard-row { grid-template-columns:minmax(0,1fr) minmax(0,1.25fr); }
+  .taskboard-briefing, .taskboard-actions { grid-column:1 / -1; }
+  .taskboard-actions { flex-direction:row; flex-wrap:wrap; }
+}
+@container (max-width: 300px) { .taskboard-actions { flex-direction:column; align-items:start; } }
+

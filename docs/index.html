@@ -118,9 +118,9 @@
                   <button class="primary full">Resolve</button><div id="melt-output" role="status"></div>
                 </form>
                 <form id="system-taskboard" aria-label="PDA Taskboard" hidden>
-                  <label for="taskboard-radius">Scan radius (metres)</label><input id="taskboard-radius" type="number" min="1" max="300" value="100" required>
-                  <p class="hint">Generates a GM prompt inspired by iTheon task categories; distance and rewards are suggestions.</p>
-                  <button class="primary full">Scan for jobs</button><div id="taskboard-result" role="status"></div>
+                  <div class="taskboard-toolbar"><div><label for="taskboard-radius">SCAN RADIUS / METRES</label><input id="taskboard-radius" type="number" min="1" max="300" value="100" required></div><button type="submit" class="primary">↻ Refresh tasks</button></div>
+                  <p class="taskboard-note">Nearby job prompts · Objectives and rewards are GM suggestions.</p>
+                  <div id="taskboard-result" class="taskboard-list" aria-live="polite"><p class="hint">Refresh to scan for nearby tasks.</p></div>
                 </form>
                 <form id="system-armor" aria-label="Armor and penetration" hidden>
                   <label for="aps-weapon">Item Viewer weapon</label><select id="aps-weapon"><option value="">Manual weapon</option></select><label for="aps-armor">Item Viewer armor</label><select id="aps-armor"><option value="">Manual armor</option></select><p id="aps-source-status" class="hint" role="status">Select catalog equipment to populate available values.</p>

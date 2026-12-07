@@ -268,6 +268,22 @@ try{
           assert.deepEqual(app.sounds, ['click', ...rollSounds, 'click']);
         }
       }
+      const board = await evaluate(`(() => {
+        const get=id=>document.getElementById(id); get('tab-dice').click();
+        document.querySelector('[data-roll-app="system-taskboard"]').click();
+        get('taskboard-radius').value='90'; get('system-taskboard').requestSubmit();
+        const root=get('taskboard-result'), rows=[...root.querySelectorAll('.taskboard-row')];
+        const first=rows[0], issuer=first.querySelector('.taskboard-issuer'), details=first.querySelector('.taskboard-details'), briefing=first.querySelector('.taskboard-briefing'), actions=first.querySelector('.taskboard-actions');
+        const labels=[...actions.querySelectorAll('button')], category=first.querySelector('.taskboard-category').textContent, oldBriefing=briefing.querySelector('p').textContent;
+        const layout={count:rows.length, issuer:Boolean(issuer.textContent.trim()), portrait:Boolean(issuer.querySelector('.taskboard-portrait')), objective:details.textContent.includes('OBJECTIVE'), location:details.textContent.includes('LOCATION'), requirement:details.textContent.includes('REQUIREMENTS'), briefing:briefing.textContent.includes('BRIEFING'), distance:getComputedStyle(first.querySelector('.taskboard-distance')).whiteSpace, buttons:labels.map(button=>({whiteSpace:getComputedStyle(button).whiteSpace, fits:button.scrollWidth<=button.clientWidth})), overflow:rows.some(row=>row.scrollWidth>row.clientWidth)};
+        labels[0].click(); const assigned=root.querySelector('.taskboard-accept'), stored=JSON.parse(localStorage.getItem('stalkerweb.rolls.v1'));
+        layout.assigned=assigned.disabled && assigned.textContent.includes('ASSIGNED') && stored[0].label==='Task assigned';
+        root.querySelector('.taskboard-next').click(); const next=root.querySelector('.taskboard-row');
+        layout.cycled=next!==first && !next.querySelector('.taskboard-accept').disabled && next.querySelector('.taskboard-category').textContent===category && next.querySelector('.taskboard-briefing p').textContent!==oldBriefing;
+        get('roll-apps-back').click(); return layout;
+      })()`);
+      assert.equal(board.count,4); assert.ok(board.issuer && board.portrait && board.objective && board.location && board.requirement && board.briefing && board.assigned && board.cycled, JSON.stringify(board));
+      assert.equal(board.distance,'nowrap'); assert.ok(board.buttons.every(button=>button.whiteSpace==='nowrap' && button.fits)); assert.equal(board.overflow,false);
       if (height <= 640) assert.ok(launcher.results[0].internalScroll);
     }
     const aps = await evaluate(`(() => {

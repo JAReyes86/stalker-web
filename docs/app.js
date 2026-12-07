@@ -492,12 +492,52 @@ $('system-melting').addEventListener('submit', event => {
     logRoll('Artefact melting', result.durability, $('melt-output').textContent);
   } catch (error) { $('melt-output').textContent = error.message; }
 });
+let taskboardOffers = [];
+function makeTaskOffer(radius, category = null, previousObjective = null) {
+  const task = generateTaskboard(radius, Object.keys(factions), Math.random, category, previousObjective);
+  const portraits = data.portraits.data[task.faction] || [];
+  return {...task, issuer:nameFor(task.faction), portrait:portraits.length ? pick(portraits).image : null, assigned:false};
+}
+function renderTaskboard() {
+  const root = $('taskboard-result'); root.replaceChildren();
+  taskboardOffers.forEach((task, index) => {
+    const row = make('article', 'taskboard-row');
+    const heading = make('h3', 'taskboard-category', task.category);
+    const issuer = make('div', 'taskboard-issuer');
+    const portrait = make('div', 'taskboard-portrait');
+    portrait.append(make('span', 'taskboard-portrait-fallback', '◈'));
+    if (task.portrait) {
+      const image = make('img'); image.src = task.portrait; image.alt = '';
+      image.addEventListener('error', () => image.remove(), {once:true}); portrait.prepend(image);
+    }
+    issuer.append(portrait, make('strong', '', task.issuer), make('small', '', factions[task.faction]));
+    const details = make('div', 'taskboard-details');
+    details.append(make('strong', '', 'OBJECTIVE'), make('span', '', task.category), make('strong', '', 'LOCATION'), make('span', 'taskboard-distance', `${task.distance} m away`), make('strong', '', 'REQUIREMENTS'), make('span', '', 'GM discretion'), make('strong', '', 'REWARD'), make('span', '', task.reward));
+    const briefing = make('div', 'taskboard-briefing');
+    briefing.append(make('strong', '', 'BRIEFING'), make('p', '', task.objective), make('small', '', 'Confirm destination and terms with the issuer.'));
+    const actions = make('div', 'taskboard-actions');
+    const accept = make('button', 'taskboard-accept', task.assigned ? '✓ ASSIGNED' : '✓ Accept task'); accept.type = 'button'; accept.disabled = task.assigned;
+    accept.addEventListener('click', () => {
+      task.assigned = true;
+      logRoll('Task assigned', `${task.distance} m`, `${task.issuer} (${factions[task.faction]}) · ${task.category}: ${task.objective} · ${task.reward}`);
+      renderTaskboard(); toast('Assigned task recorded in roll history.');
+    });
+    const next = make('button', 'taskboard-next', '› Next task'); next.type = 'button';
+    next.addEventListener('click', () => {
+      const input = $('taskboard-radius'); if (!input.reportValidity()) return;
+      taskboardOffers[index] = makeTaskOffer(Number(input.value), task.category, task.objective); renderTaskboard();
+      root.querySelectorAll('.taskboard-next')[index]?.focus({preventScroll:true});
+    });
+    actions.append(accept, next); row.append(heading, issuer, details, briefing, actions); root.append(row);
+  });
+}
 $('system-taskboard').addEventListener('submit', event => {
   event.preventDefault();
-  const task = generateTaskboard(Number($('taskboard-radius').value), Object.keys(factions));
-  const issuer = nameFor(task.faction), faction = factions[task.faction];
-  const result = $('taskboard-result'); result.replaceChildren(make('h3','',`${task.category} · ${faction}`), make('p','',task.objective), make('p','',`${issuer}, ${task.distance} m away · Suggested reward ${task.reward}`));
-  logRoll('Taskboard scan', `${task.distance} m`, `${issuer} (${faction}) · ${task.category}: ${task.objective} · ${task.reward}`);
+  const radius = Number($('taskboard-radius').value);
+  taskboardOffers = Array.from({length:4}, () => makeTaskOffer(radius));
+  renderTaskboard();
+  const task = taskboardOffers[0];
+  logRoll('Taskboard scan', `${task.distance} m`, `${task.issuer} (${factions[task.faction]}) · ${task.category}: ${task.objective} · ${task.reward}`);
 });
 $('system-encounter').addEventListener('submit',e=>{
   e.preventDefault();
