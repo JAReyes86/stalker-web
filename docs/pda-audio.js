@@ -4,6 +4,8 @@ export class PdaAudio {
   constructor(host = globalThis) {
     this.host = host;
     this.enabled = true;
+    this.volume = 1;
+    try { const stored = host.localStorage?.getItem('stalkerweb.sfx-volume.v1'); if (stored !== null && stored !== undefined && Number.isFinite(Number(stored))) this.volume = Math.min(1, Math.max(0, Number(stored))); } catch {}
     try { this.enabled = host.localStorage?.getItem('stalkerweb.sfx.v1') !== 'off'; } catch {}
   }
 
@@ -15,12 +17,12 @@ export class PdaAudio {
       if (!this.context || this.context.state === 'closed') {
         this.context = new Context();
         this.master = this.context.createGain();
-        this.master.gain.value = 0.32;
+        this.master.gain.value = 0.32 * this.volume;
         this.master.connect(this.context.destination);
         // A separate, limited bus gives the startup chord presence without
         // changing the level of the PDA's everyday mechanical sounds.
         this.bootGain = this.context.createGain();
-        this.bootGain.gain.value = 0.85;
+        this.bootGain.gain.value = 0.85 * this.volume;
         if (this.context.createDynamicsCompressor) {
           this.bootLimiter = this.context.createDynamicsCompressor();
           this.bootLimiter.threshold.value = -10;
@@ -58,6 +60,14 @@ export class PdaAudio {
     if (!this.enabled) return;
     this.bootPending = true;
     this.unlock();
+  }
+
+  setVolume(value) {
+    if (!Number.isFinite(value)) return;
+    this.volume = Math.min(1, Math.max(0, value));
+    if (this.master) this.master.gain.value = 0.32 * this.volume;
+    if (this.bootGain) this.bootGain.gain.value = 0.85 * this.volume;
+    try { this.host.localStorage?.setItem('stalkerweb.sfx-volume.v1', String(this.volume)); } catch {}
   }
 
   setEnabled(enabled) {

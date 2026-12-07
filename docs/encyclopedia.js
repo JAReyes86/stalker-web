@@ -11,6 +11,19 @@ export async function initEncyclopedia(feedback, itemViewer, openItem) {
       }
     } catch { /* Keep the bundled archive available offline. */ }
   }
+  // Artifact dossiers use the same records as the Item Viewer, including offline mode.
+  const artifacts = itemViewer.artifacts || [];
+  const existingArtifacts = new Map(data.entries.filter(entry => entry.category === 'Artifacts').map(entry => [entry.title.toLocaleLowerCase(), entry]));
+  const otherEntries = data.entries.filter(entry => entry.category !== 'Artifacts');
+  const artifactEntries = artifacts.map(item => {
+    const existing = existingArtifacts.get(item.name.toLocaleLowerCase());
+    return {id:existing?.id || `artifact-entry:${item.id}`, category:'Artifacts', title:item.name,
+      subtitle:[item.anomaly_type, item.tier].filter(Boolean).join(' // '),
+      summary:item.description || item.summary || '', body:[item.applications, item.notes].filter(value => typeof value === 'string' && value.trim()),
+      tags:[item.anomaly_type, item.rarity].filter(Boolean), image:item.icon,
+      references:{[item.name]:`item:${item.id}`}};
+  });
+  data = {...data, entries:[...otherEntries, ...artifactEntries]};
   const category = document.getElementById('encyclopedia-category');
   const categoryList = document.getElementById('encyclopedia-category-list');
   const search = document.getElementById('encyclopedia-search');

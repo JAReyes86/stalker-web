@@ -853,17 +853,6 @@
           "corpse",
           "stash"
         ]
-      },
-      {
-        "id": "patch_greh",
-        "name": "Sin faction patch",
-        "weight_kg": 0.01,
-        "rarity": "very_rare",
-        "weight": 2,
-        "sources": [
-          "corpse",
-          "stash"
-        ]
       }
     ],
     "device": [
@@ -3228,11 +3217,6 @@
       "monolith": {
         "item_multipliers": {
           "patch_monolith": 8
-        }
-      },
-      "sin": {
-        "item_multipliers": {
-          "patch_greh": 8
         }
       }
     }
@@ -6025,41 +6009,6 @@
         "weight_kg": 0.35,
         "cost": 1250,
         "tier": 3
-      },
-      {
-        "id": "nj_isgdocuments2",
-        "name": "UNISG cooperation agreements",
-        "icon": "assets/icons/junk/nj_isgdocuments2.png",
-        "description": "This is a folder filled with agreement forms between the Mercenaries and the UNISG, proving their cooperation within The Zone. This document would directly prove breach of international laws by a branch of the UN. This folder would be of great use to a big number of factions.\n \n\n\t\t\t%c[ui_gray_1]PROPERTIES:\n\n\t\t\t%c[d_blue] • %c[ui_gray_2] faction intelligence\n\n\t\t\t%c[d_cyan] • %c[ui_gray_2] very valuable\n\n\t\t\t%c[d_orange] • %c[ui_gray_2] may be handed in to certain information brokers, faction leaders and traders for a reward.",
-        "weight_kg": 0.25,
-        "cost": 5,
-        "tier": 5
-      },
-      {
-        "id": "nj_isgdocuments3",
-        "name": "UNISG order of operations",
-        "icon": "assets/icons/junk/nj_isgdocuments3.png",
-        "description": "This is a folder with some issued orders to a squad of the UNISG, featuring a paragraph that instructs UNISG troops to open fire on scientists of the Ukrainian government. This document would directly prove breach of international laws by a branch of the UN. This folder would be of great use to a big number of factions.\n \n\n\t\t\t%c[ui_gray_1]PROPERTIES:\n\n\t\t\t%c[d_blue] • %c[ui_gray_2] faction intelligence\n\n\t\t\t%c[d_cyan] • %c[ui_gray_2] very valuable\n\n\t\t\t%c[d_orange] • %c[ui_gray_2] may be handed in to certain information brokers, faction leaders and traders for a reward.",
-        "weight_kg": 0.25,
-        "cost": 5,
-        "tier": 5
-      },
-      {
-        "id": "isg_patch",
-        "name": "UNISG Patch",
-        "icon": "assets/icons/stalker2/isg_patch.png",
-        "corpse_factions": [
-          "unisg"
-        ]
-      },
-      {
-        "id": "nj_isgdocuments1",
-        "name": "UNISG research study documentation",
-        "icon": "assets/icons/junk/nj_isgdocuments1.png",
-        "description": "This is a folder filled with various documented research conducted by an ISG group operating within The Zone. This document would directly prove breach of international laws by a branch of the UN. This folder would be of great use to a big number of factions.\n \n\n\t\t\t%c[ui_gray_1]PROPERTIES:\n\n\t\t\t%c[d_blue] • %c[ui_gray_2] faction intelligence\n\n\t\t\t%c[d_cyan] • %c[ui_gray_2] very valuable\n\n\t\t\t%c[d_orange] • %c[ui_gray_2] may be handed in to certain information brokers, faction leaders and traders for a reward.",
-        "weight_kg": 0.25,
-        "cost": 5,
-        "tier": 5
       }
     ],
     "medical": [
@@ -6380,11 +6329,6 @@
     ],
     "quest_items": [
       {
-        "id": "army_isg_spy_pendrive",
-        "name": "Army Isg Spy Pendrive",
-        "icon": "assets/items/generated/maid-army_isg_spy_pendrive.png"
-      },
-      {
         "id": "attackers_pda",
         "name": "Attackers PDA",
         "icon": "assets/items/generated/maid-attackers_pda.png"
@@ -6498,11 +6442,6 @@
         "id": "good_psy_helmet",
         "name": "Good Psy Helmet",
         "icon": "assets/items/generated/maid-good_psy_helmet.png"
-      },
-      {
-        "id": "hb_isg_dushman_intel",
-        "name": "Hb Isg Dushman Intel",
-        "icon": "assets/items/generated/maid-hb_isg_dushman_intel.png"
       },
       {
         "id": "item_pda_map_mlr",
@@ -7133,208 +7072,249 @@
       {
         "id": "wpn_9a91",
         "name": "9A-91",
-        "icon": "assets/icons/stalker2/wpn_9a91.png"
+        "icon": "assets/icons/stalker2/wpn_9a91.png",
+        "bloc": "Warsaw Pact"
       },
       {
         "id": "wpn_aek",
         "name": "AEK",
-        "icon": "assets/icons/stalker2/wpn_aek.png"
+        "icon": "assets/icons/stalker2/wpn_aek.png",
+        "bloc": "Warsaw Pact"
       },
       {
         "id": "wpn_aek_camo",
         "name": "AEK (Camouflage)",
-        "icon": "assets/icons/weapons/wpn_aek_camo.png"
+        "icon": "assets/icons/weapons/wpn_aek_camo.png",
+        "bloc": "Warsaw Pact"
       },
       {
         "id": "wpn_aek_duty",
         "name": "AEK (Duty)",
-        "icon": "assets/icons/weapons/wpn_aek_duty.png"
+        "icon": "assets/icons/weapons/wpn_aek_duty.png",
+        "bloc": "Warsaw Pact"
       },
       {
         "id": "wpn_ak",
         "name": "AK",
-        "icon": "assets/icons/weapons/wpn_ak.png"
+        "icon": "assets/icons/weapons/wpn_ak.png",
+        "bloc": "Warsaw Pact"
       },
       {
         "id": "wpn_ak101",
         "name": "AK-101",
-        "icon": "assets/icons/stalker2/wpn_ak101.png"
+        "icon": "assets/icons/stalker2/wpn_ak101.png",
+        "bloc": "Warsaw Pact"
       },
       {
         "id": "wpn_ak101_camo",
         "name": "AK-101 (Camouflage)",
-        "icon": "assets/icons/weapons/wpn_ak101_camo.png"
+        "icon": "assets/icons/weapons/wpn_ak101_camo.png",
+        "bloc": "Warsaw Pact"
       },
       {
         "id": "wpn_ak102",
         "name": "AK-102",
-        "icon": "assets/icons/weapons/wpn_ak102.png"
+        "icon": "assets/icons/weapons/wpn_ak102.png",
+        "bloc": "Warsaw Pact"
       },
       {
         "id": "wpn_ak103",
         "name": "AK-103",
-        "icon": "assets/icons/stalker2/wpn_ak103.png"
+        "icon": "assets/icons/stalker2/wpn_ak103.png",
+        "bloc": "Warsaw Pact"
       },
       {
         "id": "wpn_ak103_camo",
         "name": "AK-103 (Camouflage)",
-        "icon": "assets/icons/weapons/wpn_ak103_camo.png"
+        "icon": "assets/icons/weapons/wpn_ak103_camo.png",
+        "bloc": "Warsaw Pact"
       },
       {
         "id": "wpn_ak104",
         "name": "AK-104",
-        "icon": "assets/icons/weapons/wpn_ak104.png"
+        "icon": "assets/icons/weapons/wpn_ak104.png",
+        "bloc": "Warsaw Pact"
       },
       {
         "id": "wpn_ak105",
         "name": "AK-105",
-        "icon": "assets/icons/stalker2/wpn_ak105.png"
+        "icon": "assets/icons/stalker2/wpn_ak105.png",
+        "bloc": "Warsaw Pact"
       },
       {
         "id": "wpn_ak12",
         "name": "AK-12",
-        "icon": "assets/icons/weapons/wpn_ak12.png"
+        "icon": "assets/icons/weapons/wpn_ak12.png",
+        "bloc": "Warsaw Pact"
       },
       {
         "id": "wpn_ak74",
         "name": "AK-74",
-        "icon": "assets/icons/stalker2/wpn_ak74.png"
+        "icon": "assets/icons/stalker2/wpn_ak74.png",
+        "bloc": "Warsaw Pact"
       },
       {
         "id": "wpn_ak74_alt",
         "name": "AK-74 (Alternate)",
-        "icon": "assets/icons/weapons/wpn_ak74_alt.png"
+        "icon": "assets/icons/weapons/wpn_ak74_alt.png",
+        "bloc": "Warsaw Pact"
       },
       {
         "id": "wpn_ak74_custom",
         "name": "AK-74 (Custom)",
-        "icon": "assets/icons/weapons/wpn_ak74_custom.png"
+        "icon": "assets/icons/weapons/wpn_ak74_custom.png",
+        "bloc": "Warsaw Pact"
       },
       {
         "id": "wpn_ak74_modern",
         "name": "AK-74 (Modern)",
-        "icon": "assets/icons/weapons/wpn_ak74_modern.png"
+        "icon": "assets/icons/weapons/wpn_ak74_modern.png",
+        "bloc": "Warsaw Pact"
       },
       {
         "id": "wpn_ak74_old",
         "name": "AK-74 (Old)",
-        "icon": "assets/icons/weapons/wpn_ak74_old.png"
+        "icon": "assets/icons/weapons/wpn_ak74_old.png",
+        "bloc": "Warsaw Pact"
       },
       {
         "id": "wpn_ak74_rpk",
         "name": "AK-74 (RPK)",
-        "icon": "assets/icons/weapons/wpn_ak74_rpk.png"
+        "icon": "assets/icons/weapons/wpn_ak74_rpk.png",
+        "bloc": "Warsaw Pact"
       },
       {
         "id": "wpn_ak74m",
         "name": "AK-74M",
-        "icon": "assets/icons/stalker2/wpn_ak74m.png"
+        "icon": "assets/icons/stalker2/wpn_ak74m.png",
+        "bloc": "Warsaw Pact"
       },
       {
         "id": "wpn_ak74m_alt",
         "name": "AK-74M (Alternate)",
-        "icon": "assets/icons/weapons/wpn_ak74m_alt.png"
+        "icon": "assets/icons/weapons/wpn_ak74m_alt.png",
+        "bloc": "Warsaw Pact"
       },
       {
         "id": "wpn_ak74m_camo",
         "name": "AK-74M (Camouflage)",
-        "icon": "assets/icons/weapons/wpn_ak74m_camo.png"
+        "icon": "assets/icons/weapons/wpn_ak74m_camo.png",
+        "bloc": "Warsaw Pact"
       },
       {
         "id": "wpn_ak74m_custom",
         "name": "AK-74M (Custom)",
-        "icon": "assets/icons/weapons/wpn_ak74m_custom.png"
+        "icon": "assets/icons/weapons/wpn_ak74m_custom.png",
+        "bloc": "Warsaw Pact"
       },
       {
         "id": "wpn_ak74m_duty",
         "name": "AK-74M (Duty)",
-        "icon": "assets/icons/weapons/wpn_ak74m_duty.png"
+        "icon": "assets/icons/weapons/wpn_ak74m_duty.png",
+        "bloc": "Warsaw Pact"
       },
       {
         "id": "wpn_ak74m_pka",
         "name": "AK-74M (PK-A)",
-        "icon": "assets/icons/weapons/wpn_ak74m_pka.png"
+        "icon": "assets/icons/weapons/wpn_ak74m_pka.png",
+        "bloc": "Warsaw Pact"
       },
       {
         "id": "wpn_akm",
         "name": "AKM",
-        "icon": "assets/icons/weapons/wpn_akm.png"
+        "icon": "assets/icons/weapons/wpn_akm.png",
+        "bloc": "Warsaw Pact"
       },
       {
         "id": "wpn_akms",
         "name": "AKMS",
-        "icon": "assets/icons/weapons/wpn_akms.png"
+        "icon": "assets/icons/weapons/wpn_akms.png",
+        "bloc": "Warsaw Pact"
       },
       {
         "id": "wpn_akms_alt",
         "name": "AKMS (Alternate)",
-        "icon": "assets/icons/stalker2/wpn_akms_alt.png"
+        "icon": "assets/icons/stalker2/wpn_akms_alt.png",
+        "bloc": "Warsaw Pact"
       },
       {
         "id": "wpn_aks",
         "name": "AKS",
-        "icon": "assets/icons/weapons/wpn_aks.png"
+        "icon": "assets/icons/weapons/wpn_aks.png",
+        "bloc": "Warsaw Pact"
       },
       {
         "id": "wpn_aks74",
         "name": "AKS-74",
-        "icon": "assets/icons/weapons/wpn_aks74.png"
+        "icon": "assets/icons/weapons/wpn_aks74.png",
+        "bloc": "Warsaw Pact"
       },
       {
         "id": "wpn_aks74_new",
         "name": "AKS-74 (New)",
-        "icon": "assets/icons/weapons/wpn_aks74_new.png"
+        "icon": "assets/icons/weapons/wpn_aks74_new.png",
+        "bloc": "Warsaw Pact"
       },
       {
         "id": "wpn_ak74u",
         "name": "AKS-74U",
-        "icon": "assets/icons/weapons/wpn_ak74u.png"
+        "icon": "assets/icons/weapons/wpn_ak74u.png",
+        "bloc": "Warsaw Pact"
       },
       {
         "id": "wpn_ak74u_camo",
         "name": "AKS-74U (Camouflage)",
-        "icon": "assets/icons/weapons/wpn_ak74u_camo.png"
+        "icon": "assets/icons/weapons/wpn_ak74u_camo.png",
+        "bloc": "Warsaw Pact"
       },
       {
         "id": "wpn_ak74u_custom",
         "name": "AKS-74U (Custom)",
-        "icon": "assets/icons/weapons/wpn_ak74u_custom.png"
+        "icon": "assets/icons/weapons/wpn_ak74u_custom.png",
+        "bloc": "Warsaw Pact"
       },
       {
         "id": "wpn_ak74u_old",
         "name": "AKS-74U (Old)",
-        "icon": "assets/icons/weapons/wpn_ak74u_old.png"
+        "icon": "assets/icons/weapons/wpn_ak74u_old.png",
+        "bloc": "Warsaw Pact"
       },
       {
         "id": "wpn_ak74u_snag",
         "name": "AKS-74U (Snag)",
-        "icon": "assets/icons/weapons/wpn_ak74u_snag.png"
+        "icon": "assets/icons/weapons/wpn_ak74u_snag.png",
+        "bloc": "Warsaw Pact"
       },
       {
         "id": "wpn_abakan",
         "name": "AN-94 Abakan",
-        "icon": "assets/icons/weapons/wpn_abakan.png"
+        "icon": "assets/icons/weapons/wpn_abakan.png",
+        "bloc": "Warsaw Pact"
       },
       {
         "id": "wpn_abakan_camo",
         "name": "AN-94 Abakan (Camouflage)",
-        "icon": "assets/icons/weapons/wpn_abakan_camo.png"
+        "icon": "assets/icons/weapons/wpn_abakan_camo.png",
+        "bloc": "Warsaw Pact"
       },
       {
         "id": "wpn_aps",
         "name": "APS",
         "icon": "assets/icons/stalker2/wpn_aps.png",
-        "summary": "Pistol"
+        "summary": "Pistol",
+        "bloc": "Warsaw Pact"
       },
       {
         "id": "wpn_val",
         "name": "AS Val",
-        "icon": "assets/icons/stalker2/wpn_val.png"
+        "icon": "assets/icons/stalker2/wpn_val.png",
+        "bloc": "Warsaw Pact"
       },
       {
         "id": "wpn_val_modern",
         "name": "AS Val (Modern)",
-        "icon": "assets/icons/weapons/wpn_val_modern.png"
+        "icon": "assets/icons/weapons/wpn_val_modern.png",
+        "bloc": "Warsaw Pact"
       },
       {
         "id": "wpn_ash12",
@@ -7363,25 +7343,29 @@
         "id": "wpn_beretta",
         "name": "Beretta",
         "icon": "assets/icons/stalker2/wpn_beretta.png",
-        "summary": "Pistol"
+        "summary": "Pistol",
+        "bloc": "NATO"
       },
       {
         "id": "wpn_beretta_alt",
         "name": "Beretta (Alternate)",
         "icon": "assets/icons/weapons/wpn_beretta_alt.png",
-        "summary": "Pistol"
+        "summary": "Pistol",
+        "bloc": "NATO"
       },
       {
         "id": "wpn_beretta_camo",
         "name": "Beretta (Camouflage)",
         "icon": "assets/icons/stalker2/wpn_beretta_camo.png",
-        "summary": "Pistol"
+        "summary": "Pistol",
+        "bloc": "NATO"
       },
       {
         "id": "wpn_beretta_modern",
         "name": "Beretta (Modern)",
         "icon": "assets/icons/weapons/wpn_beretta_modern.png",
-        "summary": "Pistol"
+        "summary": "Pistol",
+        "bloc": "NATO"
       },
       {
         "id": "wpn_bm16",
@@ -7429,49 +7413,57 @@
         "id": "wpn_colt1911",
         "name": "Colt M1911",
         "icon": "assets/icons/stalker2/wpn_colt1911.png",
-        "summary": "Pistol"
+        "summary": "Pistol",
+        "bloc": "NATO"
       },
       {
         "id": "wpn_colt1911_alt",
         "name": "Colt M1911 (Alternate)",
         "icon": "assets/icons/stalker2/wpn_colt1911_alt.png",
-        "summary": "Pistol"
+        "summary": "Pistol",
+        "bloc": "NATO"
       },
       {
         "id": "wpn_colt1911_camo",
         "name": "Colt M1911 (Camouflage)",
         "icon": "assets/icons/stalker2/wpn_colt1911_camo.png",
-        "summary": "Pistol"
+        "summary": "Pistol",
+        "bloc": "NATO"
       },
       {
         "id": "wpn_colt1911_custom",
         "name": "Colt M1911 (Custom)",
         "icon": "assets/icons/stalker2/wpn_colt1911_custom.png",
-        "summary": "Pistol"
+        "summary": "Pistol",
+        "bloc": "NATO"
       },
       {
         "id": "wpn_colt1911_duty",
         "name": "Colt M1911 (Duty)",
         "icon": "assets/icons/stalker2/wpn_colt1911_duty.png",
-        "summary": "Pistol"
+        "summary": "Pistol",
+        "bloc": "NATO"
       },
       {
         "id": "wpn_colt1911_merc",
         "name": "Colt M1911 (Mercenary)",
         "icon": "assets/icons/stalker2/wpn_colt1911_merc.png",
-        "summary": "Pistol"
+        "summary": "Pistol",
+        "bloc": "NATO"
       },
       {
         "id": "wpn_colt1911_modern",
         "name": "Colt M1911 (Modern)",
         "icon": "assets/icons/stalker2/wpn_colt1911_modern.png",
-        "summary": "Pistol"
+        "summary": "Pistol",
+        "bloc": "NATO"
       },
       {
         "id": "wpn_colt1911_new",
         "name": "Colt M1911 (New)",
         "icon": "assets/icons/stalker2/wpn_colt1911_new.png",
-        "summary": "Pistol"
+        "summary": "Pistol",
+        "bloc": "NATO"
       },
       {
         "id": "wpn_cz52",
@@ -7507,7 +7499,8 @@
         "id": "wpn_desert_eagle_nimble",
         "name": "Desert (Eagle Nimble)",
         "icon": "assets/icons/stalker2/wpn_desert_eagle_nimble.png",
-        "summary": "Pistol"
+        "summary": "Pistol",
+        "rarity": "unique"
       },
       {
         "id": "wpn_desert_eagle",
@@ -7518,32 +7511,39 @@
       {
         "id": "wpn_fal",
         "name": "FAL",
-        "icon": "assets/icons/weapons/wpn_fal.png"
+        "icon": "assets/icons/weapons/wpn_fal.png",
+        "bloc": "NATO"
       },
       {
         "id": "wpn_famas3",
         "name": "FAMAS F3",
-        "icon": "assets/icons/weapons/wpn_famas3.png"
+        "icon": "assets/icons/weapons/wpn_famas3.png",
+        "bloc": "NATO"
       },
       {
         "id": "wpn_fn2000",
         "name": "FN F2000",
-        "icon": "assets/icons/weapons/wpn_fn2000.png"
+        "icon": "assets/icons/weapons/wpn_fn2000.png",
+        "bloc": "NATO"
       },
       {
         "id": "wpn_fn2000_camo",
         "name": "FN F2000 (Camouflage)",
-        "icon": "assets/icons/weapons/wpn_fn2000_camo.png"
+        "icon": "assets/icons/weapons/wpn_fn2000_camo.png",
+        "bloc": "NATO"
       },
       {
         "id": "wpn_fn2000_custom",
         "name": "FN F2000 (Custom)",
-        "icon": "assets/icons/weapons/wpn_fn2000_custom.png"
+        "icon": "assets/icons/weapons/wpn_fn2000_custom.png",
+        "bloc": "NATO"
       },
       {
         "id": "wpn_fn2000_nimble",
         "name": "FN F2000 (Nimble)",
-        "icon": "assets/icons/stalker2/wpn_fn2000_nimble.png"
+        "icon": "assets/icons/stalker2/wpn_fn2000_nimble.png",
+        "bloc": "NATO",
+        "rarity": "unique"
       },
       {
         "id": "wpn_fn57",
@@ -7584,22 +7584,26 @@
       {
         "id": "wpn_scar",
         "name": "FN SCAR",
-        "icon": "assets/icons/weapons/wpn_scar.png"
+        "icon": "assets/icons/weapons/wpn_scar.png",
+        "bloc": "NATO"
       },
       {
         "id": "wpn_scar_custom",
         "name": "FN SCAR (Custom)",
-        "icon": "assets/icons/weapons/wpn_scar_custom.png"
+        "icon": "assets/icons/weapons/wpn_scar_custom.png",
+        "bloc": "NATO"
       },
       {
         "id": "wpn_scar_new",
         "name": "FN SCAR (New)",
-        "icon": "assets/icons/weapons/wpn_scar_new.png"
+        "icon": "assets/icons/weapons/wpn_scar_new.png",
+        "bloc": "NATO"
       },
       {
         "id": "wpn_fnc",
         "name": "FNC",
-        "icon": "assets/icons/weapons/wpn_fnc.png"
+        "icon": "assets/icons/weapons/wpn_fnc.png",
+        "bloc": "NATO"
       },
       {
         "id": "wpn_fort",
@@ -7627,22 +7631,27 @@
       {
         "id": "wpn_g36",
         "name": "G36",
-        "icon": "assets/icons/weapons/wpn_g36.png"
+        "icon": "assets/icons/weapons/wpn_g36.png",
+        "bloc": "NATO"
       },
       {
         "id": "wpn_g36_camo",
         "name": "G36 (Camouflage)",
-        "icon": "assets/icons/weapons/wpn_g36_camo.png"
+        "icon": "assets/icons/weapons/wpn_g36_camo.png",
+        "bloc": "NATO"
       },
       {
         "id": "wpn_g36_nimble",
         "name": "G36 (Nimble)",
-        "icon": "assets/icons/weapons/wpn_g36_nimble.png"
+        "icon": "assets/icons/weapons/wpn_g36_nimble.png",
+        "bloc": "NATO",
+        "rarity": "unique"
       },
       {
         "id": "wpn_g36k",
         "name": "G36K",
-        "icon": "assets/icons/weapons/wpn_g36k.png"
+        "icon": "assets/icons/weapons/wpn_g36k.png",
+        "bloc": "NATO"
       },
       {
         "id": "wpn_g3sg1",
@@ -7688,29 +7697,35 @@
         "id": "wpn_glock",
         "name": "Glock",
         "icon": "assets/icons/stalker2/wpn_glock.png",
-        "summary": "Pistol"
+        "summary": "Pistol",
+        "bloc": "NATO"
       },
       {
         "id": "wpn_glock_custom",
         "name": "Glock (Custom)",
         "icon": "assets/icons/stalker2/wpn_glock_custom.png",
-        "summary": "Pistol"
+        "summary": "Pistol",
+        "bloc": "NATO"
       },
       {
         "id": "wpn_glock_modern",
         "name": "Glock (Modern)",
         "icon": "assets/icons/stalker2/wpn_glock_modern.png",
-        "summary": "Pistol"
+        "summary": "Pistol",
+        "bloc": "NATO"
       },
       {
         "id": "wpn_groza",
         "name": "Groza",
-        "icon": "assets/icons/stalker2/wpn_groza.png"
+        "icon": "assets/icons/stalker2/wpn_groza.png",
+        "bloc": "Warsaw Pact"
       },
       {
         "id": "wpn_groza_nimble",
         "name": "Groza (Nimble)",
-        "icon": "assets/icons/stalker2/wpn_groza_nimble.png"
+        "icon": "assets/icons/stalker2/wpn_groza_nimble.png",
+        "bloc": "Warsaw Pact",
+        "rarity": "unique"
       },
       {
         "id": "wpn_gsh18",
@@ -7746,7 +7761,8 @@
         "id": "wpn_usp_nimble",
         "name": "HK USP (Nimble)",
         "icon": "assets/icons/stalker2/wpn_usp_nimble.png",
-        "summary": "Pistol"
+        "summary": "Pistol",
+        "rarity": "unique"
       },
       {
         "id": "wpn_hk416",
@@ -7802,42 +7818,50 @@
       {
         "id": "wpn_l85",
         "name": "L85",
-        "icon": "assets/icons/weapons/wpn_l85.png"
+        "icon": "assets/icons/weapons/wpn_l85.png",
+        "bloc": "NATO"
       },
       {
         "id": "wpn_l85_alt",
         "name": "L85 (Alternate)",
-        "icon": "assets/icons/weapons/wpn_l85_alt.png"
+        "icon": "assets/icons/weapons/wpn_l85_alt.png",
+        "bloc": "NATO"
       },
       {
         "id": "wpn_l85_custom",
         "name": "L85 (Custom)",
-        "icon": "assets/icons/weapons/wpn_l85_custom.png"
+        "icon": "assets/icons/weapons/wpn_l85_custom.png",
+        "bloc": "NATO"
       },
       {
         "id": "wpn_l85_modern",
         "name": "L85 (Modern)",
-        "icon": "assets/icons/weapons/wpn_l85_modern.png"
+        "icon": "assets/icons/weapons/wpn_l85_modern.png",
+        "bloc": "NATO"
       },
       {
         "id": "wpn_l85a2",
         "name": "L85A2",
-        "icon": "assets/icons/weapons/wpn_l85a2.png"
+        "icon": "assets/icons/weapons/wpn_l85a2.png",
+        "bloc": "NATO"
       },
       {
         "id": "wpn_l85a2_alt",
         "name": "L85A2 (Alternate)",
-        "icon": "assets/icons/weapons/wpn_l85a2_alt.png"
+        "icon": "assets/icons/weapons/wpn_l85a2_alt.png",
+        "bloc": "NATO"
       },
       {
         "id": "wpn_l85a2_custom",
         "name": "L85A2 (Custom)",
-        "icon": "assets/icons/weapons/wpn_l85a2_custom.png"
+        "icon": "assets/icons/weapons/wpn_l85a2_custom.png",
+        "bloc": "NATO"
       },
       {
         "id": "wpn_l85a2_modern",
         "name": "L85A2 (Modern)",
-        "icon": "assets/icons/weapons/wpn_l85a2_modern.png"
+        "icon": "assets/icons/weapons/wpn_l85a2_modern.png",
+        "bloc": "NATO"
       },
       {
         "id": "wpn_l96a1",
@@ -7852,27 +7876,32 @@
       {
         "id": "wpn_lr300",
         "name": "LR300",
-        "icon": "assets/icons/weapons/wpn_lr300.png"
+        "icon": "assets/icons/weapons/wpn_lr300.png",
+        "bloc": "NATO"
       },
       {
         "id": "wpn_lr300_camo",
         "name": "LR300 (Camouflage)",
-        "icon": "assets/icons/weapons/wpn_lr300_camo.png"
+        "icon": "assets/icons/weapons/wpn_lr300_camo.png",
+        "bloc": "NATO"
       },
       {
         "id": "wpn_lr300_custom",
         "name": "LR300 (Custom)",
-        "icon": "assets/icons/weapons/wpn_lr300_custom.png"
+        "icon": "assets/icons/weapons/wpn_lr300_custom.png",
+        "bloc": "NATO"
       },
       {
         "id": "wpn_m16",
         "name": "M16",
-        "icon": "assets/icons/weapons/wpn_m16.png"
+        "icon": "assets/icons/weapons/wpn_m16.png",
+        "bloc": "NATO"
       },
       {
         "id": "wpn_m16a2",
         "name": "M16A2",
-        "icon": "assets/icons/weapons/wpn_m16a2.png"
+        "icon": "assets/icons/weapons/wpn_m16a2.png",
+        "bloc": "NATO"
       },
       {
         "id": "wpn_m24",
@@ -7882,32 +7911,38 @@
       {
         "id": "wpn_m249",
         "name": "M249",
-        "icon": "assets/icons/stalker2/wpn_m249.png"
+        "icon": "assets/icons/stalker2/wpn_m249.png",
+        "bloc": "NATO"
       },
       {
         "id": "wpn_m4",
         "name": "M4",
-        "icon": "assets/icons/weapons/wpn_m4.png"
+        "icon": "assets/icons/weapons/wpn_m4.png",
+        "bloc": "NATO"
       },
       {
         "id": "wpn_m4a1",
         "name": "M4A1",
-        "icon": "assets/icons/weapons/wpn_m4a1.png"
+        "icon": "assets/icons/weapons/wpn_m4a1.png",
+        "bloc": "NATO"
       },
       {
         "id": "wpn_m4a1_camo",
         "name": "M4A1 (Camouflage)",
-        "icon": "assets/icons/weapons/wpn_m4a1_camo.png"
+        "icon": "assets/icons/weapons/wpn_m4a1_camo.png",
+        "bloc": "NATO"
       },
       {
         "id": "wpn_m4a1_custom",
         "name": "M4A1 (Custom)",
-        "icon": "assets/icons/weapons/wpn_m4a1_custom.png"
+        "icon": "assets/icons/weapons/wpn_m4a1_custom.png",
+        "bloc": "NATO"
       },
       {
         "id": "wpn_m4a1_freedom",
         "name": "M4A1 (Freedom)",
-        "icon": "assets/icons/weapons/wpn_m4a1_freedom.png"
+        "icon": "assets/icons/weapons/wpn_m4a1_freedom.png",
+        "bloc": "NATO"
       },
       {
         "id": "wpn_m60",
@@ -7934,19 +7969,22 @@
         "id": "wpn_pm",
         "name": "Makarov PM",
         "icon": "assets/icons/stalker2/wpn_pm.png",
-        "summary": "Pistol"
+        "summary": "Pistol",
+        "bloc": "Warsaw Pact"
       },
       {
         "id": "wpn_pm_custom",
         "name": "Makarov PM (Custom)",
         "icon": "assets/icons/stalker2/wpn_pm_custom.png",
-        "summary": "Pistol"
+        "summary": "Pistol",
+        "bloc": "Warsaw Pact"
       },
       {
         "id": "wpn_pm_actor",
         "name": "Makarov PM (Player)",
         "icon": "assets/icons/stalker2/wpn_pm_actor.png",
-        "summary": "Pistol"
+        "summary": "Pistol",
+        "bloc": "Warsaw Pact"
       },
       {
         "id": "wpn_mk14",
@@ -7956,7 +7994,8 @@
       {
         "id": "wpn_mosin",
         "name": "Mosin-Nagant",
-        "icon": "assets/icons/stalker2/wpn_mosin.png"
+        "icon": "assets/icons/stalker2/wpn_mosin.png",
+        "bloc": "Warsaw Pact"
       },
       {
         "id": "wpn_mossberg590",
@@ -7992,43 +8031,51 @@
         "id": "wpn_mp5",
         "name": "MP5",
         "icon": "assets/icons/stalker2/wpn_mp5.png",
-        "summary": "Submachine gun"
+        "summary": "Submachine gun",
+        "bloc": "NATO"
       },
       {
         "id": "wpn_mp5_alt",
         "name": "MP5 (Alternate)",
         "icon": "assets/icons/stalker2/wpn_mp5_alt.png",
-        "summary": "Submachine gun"
+        "summary": "Submachine gun",
+        "bloc": "NATO"
       },
       {
         "id": "wpn_mp5_custom",
         "name": "MP5 (Custom)",
         "icon": "assets/icons/stalker2/wpn_mp5_custom.png",
-        "summary": "Submachine gun"
+        "summary": "Submachine gun",
+        "bloc": "NATO"
       },
       {
         "id": "wpn_mp5_nimble",
         "name": "MP5 (Nimble)",
         "icon": "assets/icons/stalker2/wpn_mp5_nimble.png",
-        "summary": "Submachine gun"
+        "summary": "Submachine gun",
+        "bloc": "NATO",
+        "rarity": "unique"
       },
       {
         "id": "wpn_mp5sd",
         "name": "MP5SD",
         "icon": "assets/icons/stalker2/wpn_mp5sd.png",
-        "summary": "Submachine gun"
+        "summary": "Submachine gun",
+        "bloc": "NATO"
       },
       {
         "id": "wpn_mp5sd_custom",
         "name": "MP5SD (Custom)",
         "icon": "assets/icons/stalker2/wpn_mp5sd_custom.png",
-        "summary": "Submachine gun"
+        "summary": "Submachine gun",
+        "bloc": "NATO"
       },
       {
         "id": "wpn_mp5sd_new",
         "name": "MP5SD (New)",
         "icon": "assets/icons/stalker2/wpn_mp5sd_new.png",
-        "summary": "Submachine gun"
+        "summary": "Submachine gun",
+        "bloc": "NATO"
       },
       {
         "id": "wpn_mp7",
@@ -8063,12 +8110,14 @@
       {
         "id": "wpn_pkm",
         "name": "PKM",
-        "icon": "assets/icons/weapons/wpn_pkm.png"
+        "icon": "assets/icons/weapons/wpn_pkm.png",
+        "bloc": "Warsaw Pact"
       },
       {
         "id": "wpn_pkm_zulus",
         "name": "PKM (Zulus)",
-        "icon": "assets/icons/weapons/wpn_pkm_zulus.png"
+        "icon": "assets/icons/weapons/wpn_pkm_zulus.png",
+        "bloc": "Warsaw Pact"
       },
       {
         "id": "wpn_pkp",
@@ -8136,7 +8185,8 @@
         "id": "wpn_protecta_nimble",
         "name": "Protecta (Nimble)",
         "icon": "assets/icons/stalker2/wpn_protecta_nimble.png",
-        "summary": "Shotgun"
+        "summary": "Shotgun",
+        "rarity": "unique"
       },
       {
         "id": "wpn_remington700",
@@ -8198,7 +8248,8 @@
         "id": "wpn_sig220_nimble",
         "name": "SIG P220 (Nimble)",
         "icon": "assets/icons/stalker2/wpn_sig220_nimble.png",
-        "summary": "Pistol"
+        "summary": "Pistol",
+        "rarity": "unique"
       },
       {
         "id": "wpn_sig550",
@@ -8233,12 +8284,14 @@
       {
         "id": "wpn_sks",
         "name": "SKS",
-        "icon": "assets/icons/stalker2/wpn_sks.png"
+        "icon": "assets/icons/stalker2/wpn_sks.png",
+        "bloc": "Warsaw Pact"
       },
       {
         "id": "wpn_sks_modern",
         "name": "SKS (Modern)",
-        "icon": "assets/icons/stalker2/wpn_sks_modern.png"
+        "icon": "assets/icons/stalker2/wpn_sks_modern.png",
+        "bloc": "Warsaw Pact"
       },
       {
         "id": "wpn_spas12",
@@ -8256,7 +8309,8 @@
         "id": "wpn_spas12_nimble",
         "name": "SPAS-12 (Nimble)",
         "icon": "assets/icons/stalker2/wpn_spas12_nimble.png",
-        "summary": "Shotgun"
+        "summary": "Shotgun",
+        "rarity": "unique"
       },
       {
         "id": "wpn_sr25",
@@ -8311,17 +8365,21 @@
       {
         "id": "wpn_svd",
         "name": "SVD",
-        "icon": "assets/icons/stalker2/wpn_svd.png"
+        "icon": "assets/icons/stalker2/wpn_svd.png",
+        "bloc": "Warsaw Pact"
       },
       {
         "id": "wpn_svd_custom",
         "name": "SVD (Custom)",
-        "icon": "assets/icons/stalker2/wpn_svd_custom.png"
+        "icon": "assets/icons/stalker2/wpn_svd_custom.png",
+        "bloc": "Warsaw Pact"
       },
       {
         "id": "wpn_svd_nimble",
         "name": "SVD (Nimble)",
-        "icon": "assets/icons/stalker2/wpn_svd_nimble.png"
+        "icon": "assets/icons/stalker2/wpn_svd_nimble.png",
+        "bloc": "Warsaw Pact",
+        "rarity": "unique"
       },
       {
         "id": "wpn_svt40",
@@ -8336,17 +8394,21 @@
       {
         "id": "wpn_svu",
         "name": "SVU",
-        "icon": "assets/icons/stalker2/wpn_svu.png"
+        "icon": "assets/icons/stalker2/wpn_svu.png",
+        "bloc": "Warsaw Pact"
       },
       {
         "id": "wpn_svu_alt",
         "name": "SVU (Alternate)",
-        "icon": "assets/icons/stalker2/wpn_svu_alt.png"
+        "icon": "assets/icons/stalker2/wpn_svu_alt.png",
+        "bloc": "Warsaw Pact"
       },
       {
         "id": "wpn_svu_nimble",
         "name": "SVU (Nimble)",
-        "icon": "assets/icons/stalker2/wpn_svu_nimble.png"
+        "icon": "assets/icons/stalker2/wpn_svu_nimble.png",
+        "bloc": "Warsaw Pact",
+        "rarity": "unique"
       },
       {
         "id": "wpn_toz34",
@@ -8405,13 +8467,15 @@
         "id": "wpn_tt33",
         "name": "TT-33",
         "icon": "assets/icons/stalker2/wpn_tt33.png",
-        "summary": "Pistol"
+        "summary": "Pistol",
+        "bloc": "Warsaw Pact"
       },
       {
         "id": "wpn_tt33_modern",
         "name": "TT-33 (Modern)",
         "icon": "assets/icons/stalker2/wpn_tt33_modern.png",
-        "summary": "Pistol"
+        "summary": "Pistol",
+        "bloc": "Warsaw Pact"
       },
       {
         "id": "wpn_type63",
@@ -8422,13 +8486,15 @@
         "id": "wpn_ump45",
         "name": "UMP45",
         "icon": "assets/icons/stalker2/wpn_ump45.png",
-        "summary": "Submachine gun"
+        "summary": "Submachine gun",
+        "bloc": "NATO"
       },
       {
         "id": "wpn_ump45_custom",
         "name": "UMP45 (Custom)",
         "icon": "assets/icons/stalker2/wpn_ump45_custom.png",
-        "summary": "Submachine gun"
+        "summary": "Submachine gun",
+        "bloc": "NATO"
       },
       {
         "id": "wpn_usas12",
@@ -8456,27 +8522,33 @@
       {
         "id": "wpn_vintorez",
         "name": "VSS Vintorez",
-        "icon": "assets/icons/weapons/wpn_vintorez.png"
+        "icon": "assets/icons/weapons/wpn_vintorez.png",
+        "bloc": "Warsaw Pact"
       },
       {
         "id": "wpn_vintorez_1pn93",
         "name": "VSS Vintorez (1PN93)",
-        "icon": "assets/icons/weapons/wpn_vintorez_1pn93.png"
+        "icon": "assets/icons/weapons/wpn_vintorez_1pn93.png",
+        "bloc": "Warsaw Pact"
       },
       {
         "id": "wpn_vintorez_alt",
         "name": "VSS Vintorez (Alternate)",
-        "icon": "assets/icons/weapons/wpn_vintorez_alt.png"
+        "icon": "assets/icons/weapons/wpn_vintorez_alt.png",
+        "bloc": "Warsaw Pact"
       },
       {
         "id": "wpn_vintorez_nimble",
         "name": "VSS Vintorez (Nimble)",
-        "icon": "assets/icons/weapons/wpn_vintorez_nimble.png"
+        "icon": "assets/icons/weapons/wpn_vintorez_nimble.png",
+        "bloc": "Warsaw Pact",
+        "rarity": "unique"
       },
       {
         "id": "wpn_vssk",
         "name": "VSSK Vykhlop",
-        "icon": "assets/icons/stalker2/wpn_vssk.png"
+        "icon": "assets/icons/stalker2/wpn_vssk.png",
+        "bloc": "Warsaw Pact"
       },
       {
         "id": "wpn_vz61",
@@ -8595,47 +8667,6 @@
         ]
       },
       {
-        "id": "bandit_novice_outfit_alt",
-        "name": "Bandit Novice Alt Suit",
-        "icon": "assets/icons/stalker2/bandit_novice_outfit_alt.png",
-        "rarity": "rare",
-        "weight": 1,
-        "armor_tier": 1,
-        "corpse_factions": [
-          "bandit"
-        ]
-      },
-      {
-        "id": "banditmerc_outfit",
-        "name": "Banditmerc Suit",
-        "icon": "assets/icons/stalker2/banditmerc_outfit.png",
-        "rarity": "rare",
-        "weight": 1,
-        "armor_tier": 1
-      },
-      {
-        "id": "cs_light_novice_outfit",
-        "name": "Cs Light Novice Suit",
-        "icon": "assets/icons/armor/cs_light_novice_outfit.png",
-        "rarity": "rare",
-        "weight": 1,
-        "armor_tier": 1,
-        "corpse_factions": [
-          "clear_sky"
-        ]
-      },
-      {
-        "id": "cs_light_outfit",
-        "name": "Cs Light Suit",
-        "icon": "assets/icons/stalker2/cs_light_outfit.png",
-        "rarity": "rare",
-        "weight": 1,
-        "armor_tier": 1,
-        "corpse_factions": [
-          "clear_sky"
-        ]
-      },
-      {
         "id": "cs_novice_outfit",
         "name": "[CS] Leather Jacket",
         "icon": "assets/icons/stalker2/cs_novice_outfit.png",
@@ -8692,17 +8723,6 @@
         ]
       },
       {
-        "id": "merc_fighter_outfit",
-        "name": "Merc Fighter Suit",
-        "icon": "assets/icons/stalker2/merc_fighter_outfit.png",
-        "rarity": "rare",
-        "weight": 1,
-        "armor_tier": 1,
-        "corpse_factions": [
-          "merc"
-        ]
-      },
-      {
         "id": "merc_scout_outfit",
         "name": "[MRC] Leather Jacket",
         "icon": "assets/icons/stalker2/merc_scout_outfit.png",
@@ -8729,14 +8749,6 @@
         "corpse_factions": [
           "merc"
         ]
-      },
-      {
-        "id": "novice_outfit",
-        "name": "Novice Suit",
-        "icon": "assets/icons/stalker2/novice_outfit.png",
-        "rarity": "rare",
-        "weight": 1,
-        "armor_tier": 1
       },
       {
         "id": "novice_outfit_camo",
@@ -8787,14 +8799,6 @@
         "cost": "3,500₽",
         "sheet_armor": true,
         "weight_kg": 2.4
-      },
-      {
-        "id": "redline_novice_outfit",
-        "name": "Redline Novice Suit",
-        "icon": "assets/icons/stalker2/redline_novice_outfit.png",
-        "rarity": "rare",
-        "weight": 1,
-        "armor_tier": 1
       },
       {
         "id": "stalker_predator_outfit",
@@ -8906,63 +8910,6 @@
         ]
       },
       {
-        "id": "bandit_ps5_outfit",
-        "name": "Bandit Ps5 Suit",
-        "icon": "assets/icons/stalker2/bandit_ps5_outfit.png",
-        "rarity": "rare",
-        "weight": 1,
-        "armor_tier": 2,
-        "corpse_factions": [
-          "bandit"
-        ]
-      },
-      {
-        "id": "bandit_scientific_dark_outfit",
-        "name": "Bandit Scientific Dark Suit",
-        "icon": "assets/icons/stalker2/bandit_scientific_dark_outfit.png",
-        "rarity": "rare",
-        "weight": 1,
-        "armor_tier": 2,
-        "corpse_factions": [
-          "bandit"
-        ],
-        "tag": "Scientific Equipment"
-      },
-      {
-        "id": "bandit_scientific_outfit",
-        "name": "Bandit Scientific Suit",
-        "icon": "assets/icons/stalker2/bandit_scientific_outfit.png",
-        "rarity": "rare",
-        "weight": 1,
-        "armor_tier": 2,
-        "corpse_factions": [
-          "bandit"
-        ],
-        "tag": "Scientific Equipment"
-      },
-      {
-        "id": "bandit_sun_outfit",
-        "name": "Bandit Sun Suit",
-        "icon": "assets/icons/stalker2/bandit_sun_outfit.png",
-        "rarity": "rare",
-        "weight": 1,
-        "armor_tier": 2,
-        "corpse_factions": [
-          "bandit"
-        ]
-      },
-      {
-        "id": "cs_medium_outfit",
-        "name": "Cs Medium Suit",
-        "icon": "assets/icons/stalker2/cs_medium_outfit.png",
-        "rarity": "rare",
-        "weight": 1,
-        "armor_tier": 2,
-        "corpse_factions": [
-          "clear_sky"
-        ]
-      },
-      {
         "id": "cs_nbc_outfit",
         "name": "CS-NBC Body Armor",
         "icon": "assets/icons/stalker2/cs_nbc_outfit.png",
@@ -8991,205 +8938,6 @@
         ]
       },
       {
-        "id": "cs_scientific_outfit",
-        "name": "Cs Scientific Suit",
-        "icon": "assets/icons/stalker2/cs_scientific_outfit.png",
-        "rarity": "rare",
-        "weight": 1,
-        "armor_tier": 2,
-        "corpse_factions": [
-          "clear_sky"
-        ],
-        "tag": "Scientific Equipment"
-      },
-      {
-        "id": "cs_scientific_outfit_good",
-        "name": "Cs Scientific Good Suit",
-        "icon": "assets/icons/stalker2/cs_scientific_outfit_good.png",
-        "rarity": "rare",
-        "weight": 1,
-        "armor_tier": 2,
-        "corpse_factions": [
-          "clear_sky"
-        ],
-        "tag": "Scientific Equipment"
-      },
-      {
-        "id": "cs_stalker_outfit",
-        "name": "Cs Stalker Suit",
-        "icon": "assets/icons/stalker2/cs_stalker_outfit.png",
-        "rarity": "rare",
-        "weight": 1,
-        "armor_tier": 2,
-        "corpse_factions": [
-          "clear_sky"
-        ]
-      },
-      {
-        "id": "dolg_outfit",
-        "name": "Dolg Suit",
-        "icon": "assets/icons/stalker2/dolg_outfit.png",
-        "rarity": "rare",
-        "weight": 1,
-        "armor_tier": 2,
-        "corpse_factions": [
-          "duty"
-        ]
-      },
-      {
-        "id": "dolg_red_outfit",
-        "name": "Dolg Red Suit",
-        "icon": "assets/icons/stalker2/dolg_red_outfit.png",
-        "rarity": "rare",
-        "weight": 1,
-        "armor_tier": 2,
-        "corpse_factions": [
-          "duty"
-        ]
-      },
-      {
-        "id": "dolg_scientific_outfit",
-        "name": "Dolg Scientific Suit",
-        "icon": "assets/icons/stalker2/dolg_scientific_outfit.png",
-        "rarity": "rare",
-        "weight": 1,
-        "armor_tier": 2,
-        "corpse_factions": [
-          "duty"
-        ],
-        "tag": "Scientific Equipment"
-      },
-      {
-        "id": "dolg_scientific_red_outfit",
-        "name": "Dolg Scientific Red Suit",
-        "icon": "assets/icons/stalker2/dolg_scientific_red_outfit.png",
-        "rarity": "rare",
-        "weight": 1,
-        "armor_tier": 2,
-        "corpse_factions": [
-          "duty"
-        ],
-        "tag": "Scientific Equipment"
-      },
-      {
-        "id": "dolg_scientific_wood_outfit",
-        "name": "Dolg Scientific Wood Suit",
-        "icon": "assets/icons/stalker2/dolg_scientific_wood_outfit.png",
-        "rarity": "rare",
-        "weight": 1,
-        "armor_tier": 2,
-        "corpse_factions": [
-          "duty"
-        ],
-        "tag": "Scientific Equipment"
-      },
-      {
-        "id": "dolg_scout_outfit",
-        "name": "Dolg Scout Suit",
-        "icon": "assets/icons/stalker2/dolg_scout_outfit.png",
-        "rarity": "rare",
-        "weight": 1,
-        "armor_tier": 2,
-        "corpse_factions": [
-          "duty"
-        ]
-      },
-      {
-        "id": "dolg_voin_outfit",
-        "name": "Dolg Voin Suit",
-        "icon": "assets/icons/stalker2/dolg_voin_outfit.png",
-        "rarity": "rare",
-        "weight": 1,
-        "armor_tier": 2,
-        "corpse_factions": [
-          "duty"
-        ]
-      },
-      {
-        "id": "ecolog_guard_outfit",
-        "name": "Ecolog Guard Suit",
-        "icon": "assets/icons/stalker2/ecolog_guard_outfit.png",
-        "rarity": "rare",
-        "weight": 1,
-        "armor_tier": 2,
-        "corpse_factions": [
-          "ecologists"
-        ],
-        "tag": "Scientific Equipment"
-      },
-      {
-        "id": "ecolog_outfit_blue",
-        "name": "Ecolog Blue Suit",
-        "icon": "assets/icons/stalker2/ecolog_outfit_blue.png",
-        "rarity": "rare",
-        "weight": 1,
-        "armor_tier": 2,
-        "corpse_factions": [
-          "ecologists"
-        ],
-        "tag": "Scientific Equipment"
-      },
-      {
-        "id": "ecolog_outfit_green",
-        "name": "Ecolog Green Suit",
-        "icon": "assets/icons/stalker2/ecolog_outfit_green.png",
-        "rarity": "rare",
-        "weight": 1,
-        "armor_tier": 2,
-        "corpse_factions": [
-          "ecologists"
-        ],
-        "tag": "Scientific Equipment"
-      },
-      {
-        "id": "ecolog_outfit_orange",
-        "name": "Ecolog Orange Suit",
-        "icon": "assets/icons/stalker2/ecolog_outfit_orange.png",
-        "rarity": "rare",
-        "weight": 1,
-        "armor_tier": 2,
-        "corpse_factions": [
-          "ecologists"
-        ],
-        "tag": "Scientific Equipment"
-      },
-      {
-        "id": "ecolog_outfit_red",
-        "name": "Ecolog Red Suit",
-        "icon": "assets/icons/stalker2/ecolog_outfit_red.png",
-        "rarity": "rare",
-        "weight": 1,
-        "armor_tier": 2,
-        "corpse_factions": [
-          "ecologists"
-        ],
-        "tag": "Scientific Equipment"
-      },
-      {
-        "id": "ecolog_outfit_white",
-        "name": "Ecolog White Suit",
-        "icon": "assets/icons/stalker2/ecolog_outfit_white.png",
-        "rarity": "rare",
-        "weight": 1,
-        "armor_tier": 2,
-        "corpse_factions": [
-          "ecologists"
-        ],
-        "tag": "Scientific Equipment"
-      },
-      {
-        "id": "ecolog_outfit_yello",
-        "name": "Ecolog Yello Suit",
-        "icon": "assets/icons/stalker2/ecolog_outfit_yello.png",
-        "rarity": "rare",
-        "weight": 1,
-        "armor_tier": 2,
-        "corpse_factions": [
-          "ecologists"
-        ],
-        "tag": "Scientific Equipment"
-      },
-      {
         "id": "ghillie_outfit",
         "name": "Ghillie Suit",
         "icon": "assets/icons/armor/ghillie_outfit.png",
@@ -9213,107 +8961,6 @@
         "cost": "Unknown",
         "sheet_armor": true,
         "weight_kg": 6.44
-      },
-      {
-        "id": "greh_armored_camo_outfit",
-        "name": "Greh Armored Camo Suit",
-        "icon": "assets/icons/stalker2/greh_armored_camo_outfit.png",
-        "rarity": "rare",
-        "weight": 1,
-        "armor_tier": 2,
-        "corpse_factions": [
-          "sin"
-        ]
-      },
-      {
-        "id": "greh_armored_outfit",
-        "name": "Greh Armored Suit",
-        "icon": "assets/icons/stalker2/greh_armored_outfit.png",
-        "rarity": "rare",
-        "weight": 1,
-        "armor_tier": 2,
-        "corpse_factions": [
-          "sin"
-        ]
-      },
-      {
-        "id": "greh_ps5_outfit",
-        "name": "Greh Ps5 Suit",
-        "icon": "assets/icons/stalker2/greh_ps5_outfit.png",
-        "rarity": "rare",
-        "weight": 1,
-        "armor_tier": 2,
-        "corpse_factions": [
-          "sin"
-        ]
-      },
-      {
-        "id": "greh_trenchcoat_outfit",
-        "name": "Greh Trenchcoat Suit",
-        "icon": "assets/icons/stalker2/greh_trenchcoat_outfit.png",
-        "rarity": "rare",
-        "weight": 1,
-        "armor_tier": 2,
-        "corpse_factions": [
-          "sin"
-        ]
-      },
-      {
-        "id": "hybrid_outfit",
-        "name": "Hybrid Suit",
-        "icon": "assets/icons/stalker2/hybrid_outfit.png",
-        "rarity": "rare",
-        "weight": 1,
-        "armor_tier": 2
-      },
-      {
-        "id": "isg_camo_outfit",
-        "name": "Isg Camo Suit",
-        "icon": "assets/icons/stalker2/isg_camo_outfit.png",
-        "rarity": "rare",
-        "weight": 1,
-        "armor_tier": 2
-      },
-      {
-        "id": "isg_lcs_camo_outfit",
-        "name": "Isg Lcs Camo Suit",
-        "icon": "assets/icons/stalker2/isg_lcs_camo_outfit.png",
-        "rarity": "rare",
-        "weight": 1,
-        "armor_tier": 2
-      },
-      {
-        "id": "isg_lcs_outfit",
-        "name": "Isg Lcs Suit",
-        "icon": "assets/icons/stalker2/isg_lcs_outfit.png",
-        "rarity": "rare",
-        "weight": 1,
-        "armor_tier": 2
-      },
-      {
-        "id": "isg_lcs_urban_outfit",
-        "name": "Isg Lcs Urban Suit",
-        "icon": "assets/icons/stalker2/isg_lcs_urban_outfit.png",
-        "rarity": "rare",
-        "weight": 1,
-        "armor_tier": 2
-      },
-      {
-        "id": "isg_outfit",
-        "name": "Isg Suit",
-        "icon": "assets/icons/stalker2/isg_outfit.png",
-        "rarity": "rare",
-        "weight": 1,
-        "armor_tier": 2
-      },
-      {
-        "id": "isg_scientific_outfit",
-        "name": "Isg Scientific Suit",
-        "icon": "assets/icons/stalker2/isg_scientific_outfit.png",
-        "rarity": "rare",
-        "weight": 1,
-        "armor_tier": 2,
-        "tag": "Scientific Equipment"
       },
       {
         "id": "merc_ace_outfit",
@@ -9342,63 +8989,6 @@
         "corpse_factions": [
           "merc"
         ]
-      },
-      {
-        "id": "merc_combat_scientific_outfit",
-        "name": "Merc Combat Scientific Suit",
-        "icon": "assets/icons/stalker2/merc_combat_scientific_outfit.png",
-        "rarity": "rare",
-        "weight": 1,
-        "armor_tier": 2,
-        "corpse_factions": [
-          "merc"
-        ],
-        "tag": "Scientific Equipment"
-      },
-      {
-        "id": "merc_coyote_outfit",
-        "name": "Merc Coyote Suit",
-        "icon": "assets/icons/stalker2/merc_coyote_outfit.png",
-        "rarity": "rare",
-        "weight": 1,
-        "armor_tier": 2,
-        "corpse_factions": [
-          "merc"
-        ]
-      },
-      {
-        "id": "merc_jackal_outfit",
-        "name": "Merc Jackal Suit",
-        "icon": "assets/icons/stalker2/merc_jackal_outfit.png",
-        "rarity": "rare",
-        "weight": 1,
-        "armor_tier": 2,
-        "corpse_factions": [
-          "merc"
-        ]
-      },
-      {
-        "id": "merc_outfit",
-        "name": "Merc Suit",
-        "icon": "assets/icons/stalker2/merc_outfit.png",
-        "rarity": "rare",
-        "weight": 1,
-        "armor_tier": 2,
-        "corpse_factions": [
-          "merc"
-        ]
-      },
-      {
-        "id": "merc_scientific_armored_outfit",
-        "name": "Merc Scientific Armored Suit",
-        "icon": "assets/icons/stalker2/merc_scientific_armored_outfit.png",
-        "rarity": "rare",
-        "weight": 1,
-        "armor_tier": 2,
-        "corpse_factions": [
-          "merc"
-        ],
-        "tag": "Scientific Equipment"
       },
       {
         "id": "merc_scientific_outfit",
@@ -9430,73 +9020,6 @@
         ]
       },
       {
-        "id": "merc_sun_outfit",
-        "name": "Merc Sun Suit",
-        "icon": "assets/icons/stalker2/merc_sun_outfit.png",
-        "rarity": "rare",
-        "weight": 1,
-        "armor_tier": 2,
-        "corpse_factions": [
-          "merc"
-        ]
-      },
-      {
-        "id": "merc_sunset_outfit",
-        "name": "Merc Sunset Suit",
-        "icon": "assets/icons/stalker2/merc_sunset_outfit.png",
-        "rarity": "rare",
-        "weight": 1,
-        "armor_tier": 2,
-        "corpse_factions": [
-          "merc"
-        ]
-      },
-      {
-        "id": "merc_wolven_outfit",
-        "name": "Merc Wolven Suit",
-        "icon": "assets/icons/stalker2/merc_wolven_outfit.png",
-        "rarity": "rare",
-        "weight": 1,
-        "armor_tier": 2,
-        "corpse_factions": [
-          "merc"
-        ]
-      },
-      {
-        "id": "monolith_nbc_outfit",
-        "name": "Monolith Nbc Suit",
-        "icon": "assets/icons/stalker2/monolith_nbc_outfit.png",
-        "rarity": "rare",
-        "weight": 1,
-        "armor_tier": 2,
-        "corpse_factions": [
-          "monolith"
-        ]
-      },
-      {
-        "id": "monolith_outfit",
-        "name": "Monolith Suit",
-        "icon": "assets/icons/stalker2/monolith_outfit.png",
-        "rarity": "rare",
-        "weight": 1,
-        "armor_tier": 2,
-        "corpse_factions": [
-          "monolith"
-        ]
-      },
-      {
-        "id": "monolith_scientific_light_outfit",
-        "name": "Monolith Scientific Light Suit",
-        "icon": "assets/icons/stalker2/monolith_scientific_light_outfit.png",
-        "rarity": "rare",
-        "weight": 1,
-        "armor_tier": 2,
-        "corpse_factions": [
-          "monolith"
-        ],
-        "tag": "Scientific Equipment"
-      },
-      {
         "id": "monolith_scientific_outfit",
         "name": "Monolith Scientific Suit",
         "icon": "assets/icons/stalker2/monolith_scientific_outfit.png",
@@ -9524,33 +9047,6 @@
         "corpse_factions": [
           "monolith"
         ]
-      },
-      {
-        "id": "monolith_trenchcoat_outfit",
-        "name": "Monolith Trenchcoat Suit",
-        "icon": "assets/icons/stalker2/monolith_trenchcoat_outfit.png",
-        "rarity": "rare",
-        "weight": 1,
-        "armor_tier": 2,
-        "corpse_factions": [
-          "monolith"
-        ]
-      },
-      {
-        "id": "nbc_dolg_outfit",
-        "name": "Nbc Dolg Suit",
-        "icon": "assets/icons/stalker2/nbc_dolg_outfit.png",
-        "rarity": "rare",
-        "weight": 1,
-        "armor_tier": 2
-      },
-      {
-        "id": "nbc_freedom_outfit",
-        "name": "Nbc Freedom Suit",
-        "icon": "assets/icons/stalker2/nbc_freedom_outfit.png",
-        "rarity": "rare",
-        "weight": 1,
-        "armor_tier": 2
       },
       {
         "id": "nbc_merc_outfit",
@@ -9631,67 +9127,6 @@
         "corpse_factions": [
           "loner"
         ]
-      },
-      {
-        "id": "renegade_scientific_outfit",
-        "name": "Renegade Scientific Suit",
-        "icon": "assets/icons/stalker2/renegade_scientific_outfit.png",
-        "rarity": "rare",
-        "weight": 1,
-        "armor_tier": 2,
-        "corpse_factions": [
-          "renegade"
-        ],
-        "tag": "Scientific Equipment"
-      },
-      {
-        "id": "renegademerc_outfit",
-        "name": "Renegademerc Suit",
-        "icon": "assets/icons/stalker2/renegademerc_outfit.png",
-        "rarity": "rare",
-        "weight": 1,
-        "armor_tier": 2
-      },
-      {
-        "id": "scientific_outfit",
-        "name": "Scientific Suit",
-        "icon": "assets/icons/stalker2/scientific_outfit.png",
-        "rarity": "rare",
-        "weight": 1,
-        "armor_tier": 2,
-        "tag": "Scientific Equipment"
-      },
-      {
-        "id": "specops_bandit_outfit",
-        "name": "Specops Bandit Suit",
-        "icon": "assets/icons/stalker2/specops_bandit_outfit.png",
-        "rarity": "rare",
-        "weight": 1,
-        "armor_tier": 2
-      },
-      {
-        "id": "specops_dolg_outfit",
-        "name": "Specops Dolg Suit",
-        "icon": "assets/icons/stalker2/specops_dolg_outfit.png",
-        "rarity": "rare",
-        "weight": 1,
-        "armor_tier": 2
-      },
-      {
-        "id": "specops_merc_outfit",
-        "name": "Specops Merc Suit",
-        "icon": "assets/icons/stalker2/specops_merc_outfit.png",
-        "rarity": "rare",
-        "weight": 1,
-        "armor_tier": 2
-      },
-      {
-        "id": "specops_outfit",
-        "name": "Specops Suit",
-        "icon": "assets/icons/stalker2/specops_outfit.png",
-        "rarity": "rare",
-        "weight": 1,
-        "armor_tier": 2
       },
       {
         "id": "stalker_autumn_outfit",
@@ -9806,14 +9241,6 @@
         ]
       },
       {
-        "id": "stalker_outfit",
-        "name": "Stalker Suit",
-        "icon": "assets/icons/stalker2/stalker_outfit.png",
-        "rarity": "rare",
-        "weight": 1,
-        "armor_tier": 2
-      },
-      {
         "id": "stalker_salamander_outfit",
         "name": "\"Salamander\" Stalker Suit",
         "icon": "assets/icons/stalker2/stalker_salamander_outfit.png",
@@ -9870,59 +9297,6 @@
         ]
       },
       {
-        "id": "svoboda_heavy_outfit",
-        "name": "Svoboda Heavy Suit",
-        "icon": "assets/icons/stalker2/svoboda_heavy_outfit.png",
-        "rarity": "rare",
-        "weight": 1,
-        "armor_tier": 2,
-        "corpse_factions": [
-          "freedom"
-        ]
-      },
-      {
-        "id": "svoboda_heavy_outfit_2",
-        "name": "Svoboda Heavy 2 Suit",
-        "icon": "assets/icons/stalker2/svoboda_heavy_outfit_2.png",
-        "rarity": "rare",
-        "weight": 1,
-        "armor_tier": 2,
-        "corpse_factions": [
-          "freedom"
-        ]
-      },
-      {
-        "id": "svoboda_light_outfit",
-        "name": "Svoboda Light Suit",
-        "icon": "assets/icons/stalker2/svoboda_light_outfit.png",
-        "rarity": "rare",
-        "weight": 1,
-        "armor_tier": 2,
-        "corpse_factions": [
-          "freedom"
-        ]
-      },
-      {
-        "id": "svoboda_scientific_outfit",
-        "name": "Svoboda Scientific Suit",
-        "icon": "assets/icons/stalker2/svoboda_scientific_outfit.png",
-        "rarity": "rare",
-        "weight": 1,
-        "armor_tier": 2,
-        "corpse_factions": [
-          "freedom"
-        ],
-        "tag": "Scientific Equipment"
-      },
-      {
-        "id": "travel_outfit",
-        "name": "Travel Suit",
-        "icon": "assets/icons/stalker2/travel_outfit.png",
-        "rarity": "rare",
-        "weight": 1,
-        "armor_tier": 2
-      },
-      {
         "id": "trenchcoat_brown_outfit",
         "name": "Heavy Overcoat",
         "icon": "assets/icons/stalker2/trenchcoat_brown_outfit.png",
@@ -9946,30 +9320,6 @@
         "cost": "Unknown",
         "sheet_armor": true,
         "weight_kg": 2.36
-      },
-      {
-        "id": "trenchcoat_dolg_brown_outfit",
-        "name": "Trenchcoat Dolg Brown Suit",
-        "icon": "assets/icons/stalker2/trenchcoat_dolg_brown_outfit.png",
-        "rarity": "rare",
-        "weight": 1,
-        "armor_tier": 2
-      },
-      {
-        "id": "trenchcoat_freedom_brown_outfit",
-        "name": "Trenchcoat Freedom Brown Suit",
-        "icon": "assets/icons/stalker2/trenchcoat_freedom_brown_outfit.png",
-        "rarity": "rare",
-        "weight": 1,
-        "armor_tier": 2
-      },
-      {
-        "id": "trenchcoat_green_outfit",
-        "name": "Trenchcoat Green Suit",
-        "icon": "assets/icons/stalker2/trenchcoat_green_outfit.png",
-        "rarity": "rare",
-        "weight": 1,
-        "armor_tier": 2
       },
       {
         "id": "wastelander_outfit",
@@ -10056,17 +9406,6 @@
         ]
       },
       {
-        "id": "bandit_exolight_outfit",
-        "name": "Bandit Exolight Suit",
-        "icon": "assets/icons/stalker2/bandit_exolight_outfit.png",
-        "rarity": "rare",
-        "weight": 1,
-        "armor_tier": 3,
-        "corpse_factions": [
-          "bandit"
-        ]
-      },
-      {
         "id": "cs_exo_outfit",
         "name": "CS-4UZ Exoskeleton",
         "icon": "assets/icons/stalker2/cs_exo_outfit.png",
@@ -10095,94 +9434,6 @@
         ]
       },
       {
-        "id": "cs_exolight_outfit",
-        "name": "Cs Exolight Suit",
-        "icon": "assets/icons/stalker2/cs_exolight_outfit.png",
-        "rarity": "rare",
-        "weight": 1,
-        "armor_tier": 3,
-        "corpse_factions": [
-          "clear_sky"
-        ]
-      },
-      {
-        "id": "cs_heavy_outfit",
-        "name": "Cs Heavy Suit",
-        "icon": "assets/icons/armor/cs_heavy_outfit.png",
-        "rarity": "rare",
-        "weight": 1,
-        "armor_tier": 3,
-        "corpse_factions": [
-          "clear_sky"
-        ]
-      },
-      {
-        "id": "cs_stalker_proto_exo_outfit",
-        "name": "Cs Stalker Proto Exo Suit",
-        "icon": "assets/icons/stalker2/cs_stalker_proto_exo_outfit.png",
-        "rarity": "rare",
-        "weight": 1,
-        "armor_tier": 3,
-        "corpse_factions": [
-          "clear_sky"
-        ]
-      },
-      {
-        "id": "dolg_exo_outfit",
-        "name": "Dolg Exo Suit",
-        "icon": "assets/icons/stalker2/dolg_exo_outfit.png",
-        "rarity": "rare",
-        "weight": 1,
-        "armor_tier": 3,
-        "corpse_factions": [
-          "duty"
-        ]
-      },
-      {
-        "id": "dolg_exolight_outfit",
-        "name": "Dolg Exolight Suit",
-        "icon": "assets/icons/stalker2/dolg_exolight_outfit.png",
-        "rarity": "rare",
-        "weight": 1,
-        "armor_tier": 3,
-        "corpse_factions": [
-          "duty"
-        ]
-      },
-      {
-        "id": "dolg_heavy_outfit",
-        "name": "Dolg Heavy Suit",
-        "icon": "assets/icons/stalker2/dolg_heavy_outfit.png",
-        "rarity": "rare",
-        "weight": 1,
-        "armor_tier": 3,
-        "corpse_factions": [
-          "duty"
-        ]
-      },
-      {
-        "id": "dolg_heavy_proto_exo_outfit",
-        "name": "Dolg Heavy Proto Exo Suit",
-        "icon": "assets/icons/stalker2/dolg_heavy_proto_exo_outfit.png",
-        "rarity": "rare",
-        "weight": 1,
-        "armor_tier": 3,
-        "corpse_factions": [
-          "duty"
-        ]
-      },
-      {
-        "id": "dolg_heavy_redline_outfit",
-        "name": "Dolg Heavy Redline Suit",
-        "icon": "assets/icons/stalker2/dolg_heavy_redline_outfit.png",
-        "rarity": "rare",
-        "weight": 1,
-        "armor_tier": 3,
-        "corpse_factions": [
-          "duty"
-        ]
-      },
-      {
         "id": "dolg_nosorog_outfit",
         "name": "PNG-4UZ Nosorog",
         "icon": "assets/icons/stalker2/dolg_nosorog_outfit.png",
@@ -10206,39 +9457,6 @@
         "cost": "Unknown",
         "sheet_armor": true,
         "weight_kg": 24.04,
-        "corpse_factions": [
-          "duty"
-        ]
-      },
-      {
-        "id": "dolg_pantsir_outfit",
-        "name": "Dolg Pantsir Suit",
-        "icon": "assets/icons/stalker2/dolg_pantsir_outfit.png",
-        "rarity": "rare",
-        "weight": 1,
-        "armor_tier": 3,
-        "corpse_factions": [
-          "duty"
-        ]
-      },
-      {
-        "id": "dolg_proto_exo_outfit",
-        "name": "Dolg Proto Exo Suit",
-        "icon": "assets/icons/stalker2/dolg_proto_exo_outfit.png",
-        "rarity": "rare",
-        "weight": 1,
-        "armor_tier": 3,
-        "corpse_factions": [
-          "duty"
-        ]
-      },
-      {
-        "id": "dolg_specops_red_outfit",
-        "name": "Dolg Specops Red Suit",
-        "icon": "assets/icons/stalker2/dolg_specops_red_outfit.png",
-        "rarity": "rare",
-        "weight": 1,
-        "armor_tier": 3,
         "corpse_factions": [
           "duty"
         ]
@@ -10273,50 +9491,6 @@
         ]
       },
       {
-        "id": "ecolog_proto_exo_outfit",
-        "name": "Ecolog Proto Exo Suit",
-        "icon": "assets/icons/stalker2/ecolog_proto_exo_outfit.png",
-        "rarity": "rare",
-        "weight": 1,
-        "armor_tier": 3,
-        "corpse_factions": [
-          "ecologists"
-        ],
-        "tag": "Scientific Equipment"
-      },
-      {
-        "id": "exo_dolg_outfit",
-        "name": "Exo Dolg Suit",
-        "icon": "assets/icons/stalker2/exo_dolg_outfit.png",
-        "rarity": "rare",
-        "weight": 1,
-        "armor_tier": 3
-      },
-      {
-        "id": "exo_dolg_red_outfit",
-        "name": "Exo Dolg Red Suit",
-        "icon": "assets/icons/stalker2/exo_dolg_red_outfit.png",
-        "rarity": "rare",
-        "weight": 1,
-        "armor_tier": 3
-      },
-      {
-        "id": "exo_dolg_urban_outfit",
-        "name": "Exo Dolg Urban Suit",
-        "icon": "assets/icons/stalker2/exo_dolg_urban_outfit.png",
-        "rarity": "rare",
-        "weight": 1,
-        "armor_tier": 3
-      },
-      {
-        "id": "exo_dolg_wood_outfit",
-        "name": "Exo Dolg Wood Suit",
-        "icon": "assets/icons/stalker2/exo_dolg_wood_outfit.png",
-        "rarity": "rare",
-        "weight": 1,
-        "armor_tier": 3
-      },
-      {
         "id": "exo_merc_grass_outfit",
         "name": "Mercenary Grassland Exosuit",
         "icon": "assets/icons/stalker2/exo_merc_grass_outfit.png",
@@ -10345,14 +9519,6 @@
         ]
       },
       {
-        "id": "exo_merc_urban_outfit",
-        "name": "Exo Merc Urban Suit",
-        "icon": "assets/icons/stalker2/exo_merc_urban_outfit.png",
-        "rarity": "rare",
-        "weight": 1,
-        "armor_tier": 3
-      },
-      {
         "id": "exo_merc_wood_outfit",
         "name": "Mercenary Woodland Exosuit",
         "icon": "assets/icons/stalker2/exo_merc_wood_outfit.png",
@@ -10379,14 +9545,6 @@
         "corpse_factions": [
           "merc"
         ]
-      },
-      {
-        "id": "exo_outfit",
-        "name": "Exo Suit",
-        "icon": "assets/icons/stalker2/exo_outfit.png",
-        "rarity": "rare",
-        "weight": 1,
-        "armor_tier": 5
       },
       {
         "id": "exo_wood_outfit",
@@ -10439,127 +9597,6 @@
         "weight_kg": 8.16
       },
       {
-        "id": "freedom_exo_vineleaf_outfit",
-        "name": "Freedom Exo Vineleaf Suit",
-        "icon": "assets/icons/stalker2/freedom_exo_vineleaf_outfit.png",
-        "rarity": "rare",
-        "weight": 1,
-        "armor_tier": 3,
-        "corpse_factions": [
-          "freedom"
-        ]
-      },
-      {
-        "id": "freedom_nosorog_outfit",
-        "name": "Freedom Nosorog Suit",
-        "icon": "assets/icons/stalker2/freedom_nosorog_outfit.png",
-        "rarity": "rare",
-        "weight": 1,
-        "armor_tier": 3,
-        "corpse_factions": [
-          "freedom"
-        ]
-      },
-      {
-        "id": "greh_exo_outfit",
-        "name": "Greh Exo Suit",
-        "icon": "assets/icons/stalker2/greh_exo_outfit.png",
-        "rarity": "rare",
-        "weight": 1,
-        "armor_tier": 3,
-        "corpse_factions": [
-          "sin"
-        ]
-      },
-      {
-        "id": "isg_exo_outfit",
-        "name": "Isg Exo Suit",
-        "icon": "assets/icons/stalker2/isg_exo_outfit.png",
-        "rarity": "rare",
-        "weight": 1,
-        "armor_tier": 3
-      },
-      {
-        "id": "isg_exolight_outfit",
-        "name": "Isg Exolight Suit",
-        "icon": "assets/icons/stalker2/isg_exolight_outfit.png",
-        "rarity": "rare",
-        "weight": 1,
-        "armor_tier": 3
-      },
-      {
-        "id": "isg_nosorog_outfit",
-        "name": "Isg Nosorog Suit",
-        "icon": "assets/icons/stalker2/isg_nosorog_outfit.png",
-        "rarity": "rare",
-        "weight": 1,
-        "armor_tier": 3
-      },
-      {
-        "id": "isg_proto_exo_outfit",
-        "name": "Isg Proto Exo Suit",
-        "icon": "assets/icons/stalker2/isg_proto_exo_outfit.png",
-        "rarity": "rare",
-        "weight": 1,
-        "armor_tier": 3
-      },
-      {
-        "id": "light_dolg_outfit",
-        "name": "Light Dolg Suit",
-        "icon": "assets/icons/stalker2/light_dolg_outfit.png",
-        "rarity": "rare",
-        "weight": 1,
-        "armor_tier": 3
-      },
-      {
-        "id": "light_freedom_outfit",
-        "name": "Light Freedom Suit",
-        "icon": "assets/icons/stalker2/light_freedom_outfit.png",
-        "rarity": "rare",
-        "weight": 1,
-        "armor_tier": 3
-      },
-      {
-        "id": "light_isg_outfit",
-        "name": "Light Isg Suit",
-        "icon": "assets/icons/stalker2/light_isg_outfit.png",
-        "rarity": "rare",
-        "weight": 1,
-        "armor_tier": 3
-      },
-      {
-        "id": "light_loner_outfit",
-        "name": "Light Loner Suit",
-        "icon": "assets/icons/stalker2/light_loner_outfit.png",
-        "rarity": "rare",
-        "weight": 1,
-        "armor_tier": 3
-      },
-      {
-        "id": "light_merc_outfit",
-        "name": "Light Merc Suit",
-        "icon": "assets/icons/stalker2/light_merc_outfit.png",
-        "rarity": "rare",
-        "weight": 1,
-        "armor_tier": 3
-      },
-      {
-        "id": "light_monolit_outfit",
-        "name": "Light Monolit Suit",
-        "icon": "assets/icons/stalker2/light_monolit_outfit.png",
-        "rarity": "rare",
-        "weight": 1,
-        "armor_tier": 3
-      },
-      {
-        "id": "light_voen_outfit",
-        "name": "Light Voen Suit",
-        "icon": "assets/icons/stalker2/light_voen_outfit.png",
-        "rarity": "rare",
-        "weight": 1,
-        "armor_tier": 3
-      },
-      {
         "id": "merc_exo_outfit",
         "name": "Mercenary Exoskeleton",
         "icon": "assets/icons/stalker2/merc_exo_outfit.png",
@@ -10583,28 +9620,6 @@
         "cost": "Unknown",
         "sheet_armor": true,
         "weight_kg": 18.1,
-        "corpse_factions": [
-          "merc"
-        ]
-      },
-      {
-        "id": "merc_exolight_outfit",
-        "name": "Merc Exolight Suit",
-        "icon": "assets/icons/stalker2/merc_exolight_outfit.png",
-        "rarity": "rare",
-        "weight": 1,
-        "armor_tier": 3,
-        "corpse_factions": [
-          "merc"
-        ]
-      },
-      {
-        "id": "merc_nighthunter_outfit",
-        "name": "Merc Nighthunter Suit",
-        "icon": "assets/icons/stalker2/merc_nighthunter_outfit.png",
-        "rarity": "rare",
-        "weight": 1,
-        "armor_tier": 3,
         "corpse_factions": [
           "merc"
         ]
@@ -10638,17 +9653,6 @@
         ]
       },
       {
-        "id": "military_bandit_outfit",
-        "name": "Military Bandit Suit",
-        "icon": "assets/icons/stalker2/military_bandit_outfit.png",
-        "rarity": "rare",
-        "weight": 1,
-        "armor_tier": 3,
-        "corpse_factions": [
-          "military"
-        ]
-      },
-      {
         "id": "military_exo_outfit",
         "name": "Military Stalker Exoskeleton",
         "icon": "assets/icons/stalker2/military_exo_outfit.png",
@@ -10677,179 +9681,6 @@
         ]
       },
       {
-        "id": "military_exolight_outfit",
-        "name": "Military Exolight Suit",
-        "icon": "assets/icons/stalker2/military_exolight_outfit.png",
-        "rarity": "rare",
-        "weight": 1,
-        "armor_tier": 3,
-        "corpse_factions": [
-          "military"
-        ]
-      },
-      {
-        "id": "military_freedom_outfit",
-        "name": "Military Freedom Suit",
-        "icon": "assets/icons/stalker2/military_freedom_outfit.png",
-        "rarity": "rare",
-        "weight": 1,
-        "armor_tier": 3,
-        "corpse_factions": [
-          "military"
-        ]
-      },
-      {
-        "id": "military_merc_outfit",
-        "name": "Military Merc Suit",
-        "icon": "assets/icons/stalker2/military_merc_outfit.png",
-        "rarity": "rare",
-        "weight": 1,
-        "armor_tier": 3,
-        "corpse_factions": [
-          "military"
-        ]
-      },
-      {
-        "id": "military_monolit_outfit",
-        "name": "Military Monolit Suit",
-        "icon": "assets/icons/stalker2/military_monolit_outfit.png",
-        "rarity": "rare",
-        "weight": 1,
-        "armor_tier": 3,
-        "corpse_factions": [
-          "military"
-        ]
-      },
-      {
-        "id": "military_outfit",
-        "name": "Military Suit",
-        "icon": "assets/icons/stalker2/military_outfit.png",
-        "rarity": "rare",
-        "weight": 1,
-        "armor_tier": 3,
-        "corpse_factions": [
-          "military"
-        ]
-      },
-      {
-        "id": "military_proto_exo_outfit",
-        "name": "Military Proto Exo Suit",
-        "icon": "assets/icons/stalker2/military_proto_exo_outfit.png",
-        "rarity": "rare",
-        "weight": 1,
-        "armor_tier": 3,
-        "corpse_factions": [
-          "military"
-        ]
-      },
-      {
-        "id": "military_sky_outfit",
-        "name": "Military Sky Suit",
-        "icon": "assets/icons/stalker2/military_sky_outfit.png",
-        "rarity": "rare",
-        "weight": 1,
-        "armor_tier": 3,
-        "corpse_factions": [
-          "military"
-        ]
-      },
-      {
-        "id": "monolith_exo_outfit",
-        "name": "Monolith Exo Suit",
-        "icon": "assets/icons/stalker2/monolith_exo_outfit.png",
-        "rarity": "rare",
-        "weight": 1,
-        "armor_tier": 3,
-        "corpse_factions": [
-          "monolith"
-        ]
-      },
-      {
-        "id": "monolith_exolight_outfit",
-        "name": "Monolith Exolight Suit",
-        "icon": "assets/icons/stalker2/monolith_exolight_outfit.png",
-        "rarity": "rare",
-        "weight": 1,
-        "armor_tier": 3,
-        "corpse_factions": [
-          "monolith"
-        ]
-      },
-      {
-        "id": "monolith_nosorog_outfit",
-        "name": "Monolith Nosorog Suit",
-        "icon": "assets/icons/stalker2/monolith_nosorog_outfit.png",
-        "rarity": "rare",
-        "weight": 1,
-        "armor_tier": 3,
-        "corpse_factions": [
-          "monolith"
-        ]
-      },
-      {
-        "id": "monolith_proto_exo_outfit",
-        "name": "Monolith Proto Exo Suit",
-        "icon": "assets/icons/stalker2/monolith_proto_exo_outfit.png",
-        "rarity": "rare",
-        "weight": 1,
-        "armor_tier": 3,
-        "corpse_factions": [
-          "monolith"
-        ]
-      },
-      {
-        "id": "renegade_exo_outfit",
-        "name": "Renegade Exo Suit",
-        "icon": "assets/icons/stalker2/renegade_exo_outfit.png",
-        "rarity": "rare",
-        "weight": 1,
-        "armor_tier": 3,
-        "corpse_factions": [
-          "renegade"
-        ]
-      },
-      {
-        "id": "stalker_proto_exo_outfit",
-        "name": "Stalker Proto Exo Suit",
-        "icon": "assets/icons/stalker2/stalker_proto_exo_outfit.png",
-        "rarity": "rare",
-        "weight": 1,
-        "armor_tier": 3
-      },
-      {
-        "id": "svoboda_exo_outfit",
-        "name": "Svoboda Exo Suit",
-        "icon": "assets/icons/stalker2/svoboda_exo_outfit.png",
-        "rarity": "rare",
-        "weight": 1,
-        "armor_tier": 3,
-        "corpse_factions": [
-          "freedom"
-        ]
-      },
-      {
-        "id": "svoboda_exolight_outfit",
-        "name": "Svoboda Exolight Suit",
-        "icon": "assets/icons/stalker2/svoboda_exolight_outfit.png",
-        "rarity": "rare",
-        "weight": 1,
-        "armor_tier": 3,
-        "corpse_factions": [
-          "freedom"
-        ]
-      },
-      {
-        "id": "svoboda_light_proto_exo_outfit",
-        "name": "Svoboda Light Proto Exo Suit",
-        "icon": "assets/icons/stalker2/svoboda_light_proto_exo_outfit.png",
-        "rarity": "rare",
-        "weight": 1,
-        "armor_tier": 3,
-        "corpse_factions": [
-          "freedom"
-        ]
-      },
-      {
         "id": "sheet_armor_4",
         "rarity": "rare",
         "weight": 1,
@@ -10872,7 +9703,8 @@
         "cost": "3,000₽",
         "sheet_armor": true,
         "weight_kg": 1.75,
-        "armor_tier": 1
+        "armor_tier": 1,
+        "icon": "assets/icons/stalker2/novice_outfit.png"
       },
       {
         "id": "sheet_armor_7",
@@ -11094,7 +9926,8 @@
         "corpse_factions": [
           "ecologists"
         ],
-        "tag": "Scientific Equipment"
+        "tag": "Scientific Equipment",
+        "icon": "assets/icons/stalker2/ecolog_outfit_orange.png"
       },
       {
         "id": "sheet_armor_28",
@@ -11150,7 +9983,8 @@
         "armor_tier": 2,
         "corpse_factions": [
           "loner"
-        ]
+        ],
+        "icon": "assets/icons/stalker2/stalker_outfit.png"
       },
       {
         "id": "sheet_armor_34",
@@ -11515,7 +10349,8 @@
         "armor_tier": 3,
         "corpse_factions": [
           "monolith"
-        ]
+        ],
+        "icon": "assets/icons/stalker2/monolith_outfit.png"
       },
       {
         "id": "sheet_armor_54",
@@ -11572,7 +10407,8 @@
         "corpse_factions": [
           "ecologists"
         ],
-        "tag": "Scientific Equipment"
+        "tag": "Scientific Equipment",
+        "icon": "assets/icons/stalker2/ecolog_outfit_green.png"
       },
       {
         "id": "sheet_armor_56",
@@ -11601,7 +10437,8 @@
         "corpse_factions": [
           "ecologists"
         ],
-        "tag": "Scientific Equipment"
+        "tag": "Scientific Equipment",
+        "icon": "assets/icons/stalker2/ecolog_outfit_white.png"
       },
       {
         "id": "sheet_armor_57",
@@ -11630,7 +10467,8 @@
         "corpse_factions": [
           "ecologists"
         ],
-        "tag": "Scientific Equipment"
+        "tag": "Scientific Equipment",
+        "icon": "assets/icons/stalker2/ecolog_outfit_red.png"
       },
       {
         "id": "sheet_armor_58",
@@ -11659,7 +10497,8 @@
         "corpse_factions": [
           "ecologists"
         ],
-        "tag": "Scientific Equipment"
+        "tag": "Scientific Equipment",
+        "icon": "assets/icons/stalker2/ecolog_outfit_blue.png"
       },
       {
         "id": "sheet_armor_59",
@@ -11883,7 +10722,8 @@
         "armor_tier": 3,
         "corpse_factions": [
           "loner"
-        ]
+        ],
+        "icon": "assets/icons/stalker2/scientific_outfit.png"
       },
       {
         "id": "sheet_armor_67",

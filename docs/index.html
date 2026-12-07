@@ -251,7 +251,7 @@
             </div>
             <div class="panel settings-panel"><div class="panel-body settings-body" tabindex="0" role="region" aria-label="Settings controls">
               <section id="settings-loot" role="tabpanel" aria-labelledby="settings-tab-loot">
-                <h2>GM</h2><label for="gm-username">Username for trader snapshots</label><input id="gm-username" type="text" maxlength="64" autocomplete="off"><p class="hint">Used in snapshot filenames and signatures.</p><h2 id="loot-parameters-heading">Loot Parameters</h2>
+                <h2>Interface sound</h2><label for="sfx-volume">Sound effects volume</label><input id="sfx-volume" type="range" min="0" max="100" step="5" value="100"><h2>GM</h2><label for="gm-username">Username for trader snapshots</label><input id="gm-username" type="text" maxlength="64" autocomplete="off"><p class="hint">Used in snapshot filenames and signatures.</p><h2 id="loot-parameters-heading">Loot Parameters</h2>
                 <label class="loot-parameter">
                   <span>Toolkits on dead stalkers</span>
                   <input type="checkbox" role="switch" data-loot-parameter="corpseToolkits">
@@ -267,7 +267,6 @@
                   <input type="checkbox" role="switch" data-loot-parameter="corpseWeapons" checked>
                   <span class="loot-switch-state" aria-hidden="true"><span>OFF</span><span>ON</span></span>
                 </label>
-                <label class="loot-parameter"><span>Faction patches on dead stalkers</span><input type="checkbox" role="switch" data-loot-parameter="corpsePatches" checked><span class="loot-switch-state" aria-hidden="true"><span>OFF</span><span>ON</span></span></label>
                 <label class="loot-parameter"><span>Limit dead stalkers to one weapon</span><input type="checkbox" role="switch" data-loot-parameter="singleCorpseWeapon"><span class="loot-switch-state" aria-hidden="true"><span>OFF</span><span>ON</span></span></label>
                 <label class="loot-parameter">
                   <span>Scientific gear on dead stalkers</span>
@@ -313,9 +312,16 @@
                 </div>
                 <label for="radio-station">Frequency</label>
                 <select id="radio-station"></select>
+                <div id="radio-custom-grid" class="radio-custom-grid" aria-label="User music"></div>
                 <div class="radio-level">
-                  <label for="radio-volume">Radio volume</label>
-                  <input type="range" id="radio-volume" min="0" max="100" value="35">
+                  <span id="radio-volume-label">Radio volume</span>
+                  <div class="radio-volume-controls" role="group" aria-labelledby="radio-volume-label">
+                    <button type="button" id="radio-volume-down" aria-label="Decrease radio volume">−</button>
+                    <div id="radio-volume-segments" class="radio-volume-segments"></div>
+                    <button type="button" id="radio-volume-up" aria-label="Increase radio volume">+</button>
+                    <output id="radio-volume-value">35%</output>
+                  </div>
+                  <input type="range" id="radio-volume" min="0" max="100" value="35" hidden>
                 </div>
                 <div class="radio-actions">
                   <button type="button" id="radio-add" aria-haspopup="dialog">+ Add Frequency</button>

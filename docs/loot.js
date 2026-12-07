@@ -13,7 +13,6 @@ export const defaultLootParameters = Object.freeze({
   stashToolkits: true,
   corpseWeapons: true,
   singleCorpseWeapon: false,
-  corpsePatches: true,
   corpseScience: true
 });
 
@@ -21,7 +20,7 @@ const isToolkit = item => /\btool ?kits?\b/i.test(item.name) || /gunsmith|drug[_
 const patchFactions = {
   patch_stalker: 'loner', patch_bandit: 'bandit', patch_dolg: 'duty', patch_freedom: 'freedom',
   patch_army: 'military', patch_killer: 'merc', patch_csky: 'clear_sky', patch_ecolog: 'ecologists',
-  patch_monolith: 'monolith', patch_renegade: 'renegade', patch_greh: 'sin'
+  patch_monolith: 'monolith', patch_renegade: 'renegade'
 };
 const scientificEquipment = new Set([
   'itm_scientific_calculator', 'itm_scientist_pda', 'detector_anomaly', 'detector_scientific',
@@ -37,7 +36,7 @@ function eligibleDrop(item, category, context) {
   if (source !== 'corpse') return true;
   if (category === 'weapons' && !(rules?.corpseWeapons ?? defaultLootParameters.corpseWeapons)) return false;
   if (isToolkit(item) && !(rules?.corpseToolkits ?? defaultLootParameters.corpseToolkits)) return false;
-  if (item.id.startsWith('patch_')) return (rules?.corpsePatches ?? true) && Boolean(faction) && patchFactions[item.id] === faction;
+  if (item.id.startsWith('patch_')) return false; // Added once per corpse below.
   const isScientific = item.tag === 'Scientific Equipment' || scientificEquipment.has(item.id);
   const ecologistOnly = item.corpse_factions?.length === 1 && item.corpse_factions[0] === 'ecologists';
   if ((isScientific || ecologistOnly) && !(rules?.corpseScience ?? true)) return false;
@@ -151,6 +150,23 @@ export function lootWeights(data, context) {
   };
   return {bonus,categories,itemWeight,hideWeight:configured(hideWeightKey),magazineChance:configured(magazineChanceKey) / 100};
 }
+// Only explicit weapon families are matched; an unknown weapon never receives an unrelated magazine.
+export function compatibleMagazineIds(weaponId) {
+  const families = [
+    [/^wpn_ak(?:74|s74|12|105)/, 'mag_ak_5.45x39_default'],
+    [/^wpn_ak(?:m|47|103|104)/, 'mag_ak_7.62x39_default'],
+    [/^wpn_ak(?:101|102)/, 'mag_ak_5.56x45_default'],
+    [/^wpn_(?:m4|m16|lr300|l85)/, 'mag_nato_5.56x45_default'],
+    [/^wpn_(?:val|asval)/, 'mag_val_9x39_default'], [/^wpn_(?:vss|vintorez)/, 'mag_vss_9x39_default'],
+    [/^wpn_pkm/, 'mag_pkp_pkm_default'], [/^wpn_svd/, 'mag_svd_7.62x54_default'],
+    [/^wpn_pm(?:_|$)/, 'mag_pm_9x18_default'], [/^wpn_tt(?:33|_|$)/, 'mag_tt33_7.62x25_default'],
+    [/^wpn_beretta/, 'mag_beretta_9x19_default'], [/^wpn_glock/, 'mag_glock_9x19_default'],
+    [/^wpn_mp5/, 'mag_mp5_9x19_default'], [/^wpn_ump/, 'mag_ump45_11.43x23_default'],
+    [/^wpn_m249/, 'mag_m249_5.56x45_default'], [/^wpn_g36/, 'mag_g36_5.56x45_default'],
+    [/^wpn_aug/, 'mag_aug_5.56x45_default'], [/^wpn_p90/, 'mag_p90_5.7x28_default']
+  ];
+  return families.filter(([pattern]) => pattern.test(weaponId)).map(([, id]) => id);
+}
 export function generateCategoryLoot(data, context, searches, random = Math.random) {
   const source = data.sources[context.source_type];
   if (!source || !Number.isInteger(searches) || searches < 1 || searches > 20) throw new Error('Choose a valid source and 1–20 searches.');
@@ -186,6 +202,7 @@ export function generateCategoryLoot(data, context, searches, random = Math.rand
       .map(item => [item, weights.itemWeight(item)])
     : [];
   const items = new Map();
+  const weaponsBySearch = Array.from({length:searches}, () => []);
   function addDrop(definition, category, quantity) {
     const item = items.get(definition.id) || {...definition, category, quantity: 0};
     item.quantity += quantity;
@@ -203,9 +220,15 @@ export function generateCategoryLoot(data, context, searches, random = Math.rand
           if (weaponDropped) continue;
           weaponDropped = true;
         }
+        if (context.source_type === 'corpse' && category === 'weapons') weaponsBySearch[search].push(definition);
         addDrop(definition, category, definition.amount ? roll(definition.amount.min, definition.amount.max) : 1);
       }
     }
+  }
+  if (context.source_type === 'corpse') {
+    const patchId = Object.keys(patchFactions).find(id => patchFactions[id] === context.faction);
+    const patch = (data.items.junk || []).find(item => item.id === patchId);
+    if (patch) addDrop(patch, 'junk', searches);
   }
   // Tier-three special rolls are independent, but respect disabled categories and toolkit settings.
   if (context.source_type === 'stash' && context.source_key !== 'container' && String(context.stash_tier) === '3') {
@@ -228,7 +251,12 @@ export function generateCategoryLoot(data, context, searches, random = Math.rand
   // Resolve bonus magazines after the regular rolls so the base searches consume the same random draws.
   if (ammoBonuses.length) {
     for (let search = 0; search < searches; search++) {
-      if (random() < weights.magazineChance) addDrop(weighted(ammoBonuses, random), 'ammo', 1);
+      let eligible = ammoBonuses;
+      if (context.source_type === 'corpse' && (context.loot_parameters?.corpseWeapons ?? defaultLootParameters.corpseWeapons)) {
+        const ids = new Set(weaponsBySearch[search].flatMap(weapon => compatibleMagazineIds(weapon.id)));
+        eligible = ammoBonuses.filter(([magazine]) => ids.has(magazine.id));
+      }
+      if (eligible.length && random() < weights.magazineChance) addDrop(weighted(eligible, random), 'ammo', 1);
     }
   }
   const drops = [...items.values()].map(item => ({
@@ -247,3 +275,4 @@ export function formatLootReport(heading, report) {
   });
   return [`PDA RECOVERY / ${heading}`, ...(Number.isFinite(report.totalWeight) ? [`${haulWeightLabel(report)}: ${kg(report.totalWeight)}`] : []), ...report.checks, ...(lines.length ? lines : ['No usable items recovered.'])].join('\n');
 }
+

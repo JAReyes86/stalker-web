@@ -55,6 +55,8 @@ export function initPdaFeedback(doc = document, win = window) {
   doc.addEventListener('change', event => { if (event.target.matches('select:not(#radio-station)')) feedback(); });
   sync();
   renderToggle();
+  const volume = doc.getElementById('sfx-volume');
+  if (volume) { volume.value = String(Math.round(audio.volume * 100)); volume.addEventListener('input', () => audio.setVolume(Number(volume.value) / 100)); }
   feedback.boot = () => audio.requestBoot();
   feedback.echo = signal => { if (active()) audio.playEcho(signal); };
   feedback.stopEcho = () => audio.stopEcho();

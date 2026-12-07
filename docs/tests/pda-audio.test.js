@@ -177,3 +177,16 @@ test('boot retries blocked autoplay on a gesture, uses a limiter, and respects m
   audio.requestBoot(); audio.unlock();
   assert.equal(sources.length, 5);
 });
+
+test('volume persists and controls both interface and startup gains', () => {
+  const {host,values} = environment(), audio = new PdaAudio(host);
+  audio.setVolume(.5);
+  assert.equal(values.get('stalkerweb.sfx-volume.v1'), '0.5');
+  const restored = new PdaAudio(host);
+  restored.unlock();
+  assert.equal(restored.master.gain.value, .16);
+  assert.equal(restored.bootGain.gain.value, .425);
+  restored.setVolume(0);
+  assert.equal(restored.master.gain.value, 0);
+  assert.equal(restored.bootGain.gain.value, 0);
+});

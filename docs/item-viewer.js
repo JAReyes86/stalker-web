@@ -91,6 +91,9 @@ export function itemDetails(fields) {
   return details;
 }
 
+const armorFactionNames = {LNR:'Free Stalkers', BND:'Bandits', DLG:'Duty', FRE:'Freedom', MIL:'Military', MRC:'Mercenary', CLS:'Clear Sky', ECO:'Ecologists', MLT:'Monolith', REN:'Renegades', 'N/A':'Unaffiliated'};
+const armorFaction = item => armorFactionNames[item.faction] || item.faction;
+
 function itemCard(item, category, icon, open) {
   const card = itemElement('button', 'item-card');
   card.type = 'button';
@@ -104,6 +107,8 @@ function itemCard(item, category, icon, open) {
     rarity.dataset.rarity = item.rarity;
     badges.append(rarity);
   }
+  if (category === 'armor' && armorFaction(item)) badges.append(itemElement('span', 'category-badge', armorFaction(item)));
+  if (category === 'weapons' && item.bloc) badges.append(itemElement('span', 'category-badge', item.bloc));
   if (item.anomaly_type) badges.append(itemElement('span', 'category-badge', item.anomaly_type));
   info.append(itemElement('h3', '', item.name), itemElement('small', 'item-id', item.id), badges);
 
@@ -132,7 +137,7 @@ export function initItemViewer(items, icons, feedback, artifacts = [], additions
     }
     const fields = [
       ['ID', item.id], ['Category', categoryLabel(category)], ['Rarity', item.rarity && rarityLabel(item.rarity)],
-      ['Anomaly type', item.anomaly_type], ['Weight class', item.weight_class], ['Faction', item.faction], ['Tier', item.tier], ['Series', item.series],
+      ['Anomaly type', item.anomaly_type], ['Weight class', item.weight_class], ['Faction', category === 'armor' ? armorFaction(item) : item.faction], ['Bloc', item.bloc], ['Tier', item.tier], ['Series', item.series],
       ['Weight', Number.isFinite(item.weight_kg) ? kg(item.weight_kg) : ''],
       ['Magazine capacity', Number.isSafeInteger(item.magazine_capacity) ? `${item.magazine_capacity} rounds` : ''],
       ['Amount', item.amount && (item.amount.min === item.amount.max ? item.amount.min : `${item.amount.min}–${item.amount.max}`)],

@@ -832,3 +832,5 @@ nav button { white-space: nowrap; }
   .trader-content .barkeep-stock button { width:26px; }
   .trader-content .barkeep-count { font-size:10px; }
 }
+
+.radio-custom-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:5px;margin:8px 0}.radio-custom-tile{min-height:45px;overflow-wrap:anywhere}.radio-volume-controls{display:flex;align-items:center;gap:5px}.radio-volume-segments{display:flex;flex:1;gap:2px}.radio-volume-segment{min-width:0;flex:1;height:20px;padding:0;background:#252b23}.radio-volume-segment.active{background:#c3a160}.radio-volume-controls output{min-width:3em;text-align:right}

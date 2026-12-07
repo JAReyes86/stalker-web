@@ -251,6 +251,13 @@ export function initPdaRadio(feedback, toast) {
   function listStations() {
     select.replaceChildren(...[...defaults, ...custom].map(item =>
       new Option(`${radioFreqLabel(item.freq)} · ${item.name}`, item.id)));
+    const grid = get('custom-grid');
+    grid.replaceChildren(...custom.map(item => {
+      const button = document.createElement('button'); button.type = 'button'; button.className = 'radio-custom-tile';
+      button.textContent = `♫ ${item.name}`; button.setAttribute('aria-label', `Tune to ${item.name}`);
+      button.addEventListener('click', () => tune(item)); return button;
+    }));
+    grid.hidden = !custom.length;
     renderStation();
   }
 
@@ -755,10 +762,22 @@ export function initPdaRadio(feedback, toast) {
   interference.addEventListener('click', () => {
     interference.setAttribute('aria-checked', String(interference.getAttribute('aria-checked') === 'false'));
   });
-  volume.addEventListener('input', () => {
-    attempt?.setVolume?.(level());
-    syncMeter();
-  });
+  const segments = get('volume-segments');
+  for (let i = 1; i <= 10; i++) {
+    const button = document.createElement('button'); button.type = 'button'; button.className = 'radio-volume-segment';
+    button.setAttribute('aria-label', `Set radio volume to ${i * 10}%`);
+    button.addEventListener('click', () => setVolume(i * 10)); segments.append(button);
+  }
+  function syncVolume() {
+    get('volume-value').textContent = `${volume.value}%`;
+    [...segments.children].forEach((button, index) => button.classList.toggle('active', Number(volume.value) >= (index + 1) * 10));
+    attempt?.setVolume?.(level()); syncMeter();
+  }
+  function setVolume(value) { volume.value = String(Math.max(0, Math.min(100, value))); syncVolume(); }
+  get('volume-down').addEventListener('click', () => setVolume(Number(volume.value) - 10));
+  get('volume-up').addEventListener('click', () => setVolume(Number(volume.value) + 10));
+  volume.addEventListener('input', syncVolume);
+  syncVolume();
   setInterval(() => { if (attempt?.playing) saveProgress(); }, 4000);
   document.addEventListener('visibilitychange', () => { if (document.hidden) saveProgress(); });
   window.addEventListener('beforeunload', saveProgress);

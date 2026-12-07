@@ -941,7 +941,7 @@
   {
     "id": "artifact-the-heart-of-oasis",
     "name": "The Heart of Oasis",
-    "rarity": "unique",
+    "rarity": "legendary",
     "stats": [
       "Inherits the healing properties of the Oasis.",
       "Extremely radioactive."
@@ -989,7 +989,7 @@
   {
     "id": "artifact-death-lamp",
     "name": "Death Lamp",
-    "rarity": "unique",
+    "rarity": "legendary",
     "stats": [
       "Reports associate touching it with madness and disappearances."
     ],

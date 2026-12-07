@@ -84,6 +84,7 @@ test('bonus magazines use the Ammo group and add to regular drops and haul weigh
 
 test('each source category follows category weights and item weight boundaries',()=>{
   const base = structuredClone(tables);
+  base.items.junk = base.items.junk.filter(item => !item.id.startsWith('patch_'));
   for(const [type,source] of Object.entries(base.sources)){
     // Test the boundaries of the original weighted pools independently of the additions.
     for(const category of Object.keys(source.category_weights)){
@@ -92,10 +93,10 @@ test('each source category follows category weights and item weight boundaries',
     const total=Object.values(source.category_weights).reduce((a,b)=>a+b,0);let start=0;
     for(const [category,weight] of Object.entries(source.category_weights)){
       const categoryTicket=(start+weight/2)/total;
-      for(const [itemTicket,expected] of [[0,tables.items[category][0]],[.999999,tables.items[category].at(-1)]]){
+      for(const [itemTicket,expected] of [[0,base.items[category][0]],[.999999,base.items[category].at(-1)]]){
         const draws=source.roll_count.min;
         const values=[0,...Array.from({length:draws},()=>[categoryTicket,itemTicket,...(expected.amount?[0]:[])]).flat()];
-        const report=generateCategoryLoot(base,{source_type:type,source_key:'all',faction:'sin'},1,sequence(...values));
+        const report=generateCategoryLoot(base,{source_type:type,source_key:'all',faction:'monolith'},1,sequence(...values));
         assert.equal(report.items.length,1);assert.equal(report.items[0].id,expected.id);
         assert.equal(report.items[0].category,category);assert.equal(report.items[0].rarity,expected.rarity);
         assert.equal(report.items[0].quantity,draws*(expected.amount?.min??1));
@@ -148,7 +149,7 @@ test('corpse faction rules cover patches, scientific equipment, and explicit all
   assert.equal(roll('ecologists',0).items[0].id,scanner.id);
   assert.equal(roll('ecologists',.99).items[0].id,science.id);
   assert.deepEqual(roll('ecologists',.99,{corpseScience:false}).items,[]);
-  assert.deepEqual(roll('bandit',0,{corpsePatches:false}).items,[]);
+  assert.equal(roll('bandit',0,{corpsePatches:false}).items[0].id, patch.id);
   assert.equal(roll('bandit',.99,{corpseToolkits:true}).items[0].id,kit.id);
   data.items.medical = [{...science,corpse_factions:['bandit']}];
   assert.equal(roll('bandit',.99).items[0].id,science.id);
@@ -277,3 +278,35 @@ test('sheet armor retains stat columns, unknown values and source factions', () 
   assert.equal(items.find(item => item.name === 'Exoskeleton').tier,'5');
 });
 
+
+
+test('viewer armor has stats and retired factions are absent from active pools', () => {
+  const all = Object.values(tables.viewer_items).flat().concat(Object.values(tables.items).flat());
+  assert.ok(tables.viewer_items.armor.every(item => item.stats && Object.keys(item.stats).length));
+  assert.ok(all.every(item => !/unisg|greh|(?:^|_)isg(?:_|$)/i.test(`${item.id} ${item.name}`)));
+  assert.equal(tables.modifiers.factions.sin, undefined);
+  assert.equal(tables.modifiers.factions.unisg, undefined);
+});
+
+test('each body yields its faction patch even with all loot categories disabled', () => {
+  for (const faction of ['loner','bandit','duty','freedom','military','merc','clear_sky','ecologists','monolith','renegade']) {
+    const report = generateCategoryLoot(tables, {source_type:'corpse', faction, rank:'novice', spawn_weights:{corpse:Object.fromEntries(Object.keys(lootSpawnDefaults(tables,'corpse')).map(key=>[key,0]))}}, 3, () => 0);
+    assert.equal(report.items.length, 1);
+    assert.equal(report.items[0].quantity, 3);
+    assert.ok(report.items[0].id.startsWith('patch_'));
+  }
+});
+
+test('corpse bonus magazines match the dropped weapon and random fallback requires disabled weapons', () => {
+  const weapon = {id:'wpn_ak74m', name:'AK-74M', weight:1, weight_kg:1, rarity:'common'};
+  const ak = tables.viewer_items.ammo.find(item => item.id === 'mag_ak_5.45x39_default');
+  const nato = tables.viewer_items.ammo.find(item => item.id === 'mag_nato_5.56x45_default');
+  const source = {label:'Body',roll_count:{min:1,max:1},category_weights:{weapons:1},ammo_bonus_chance:1};
+  const data = {sources:{corpse:source},items:{weapons:[weapon],ammo:[ak,nato]}};
+  const result = generateCategoryLoot(data,{source_type:'corpse'},1,()=>0);
+  assert.deepEqual(result.items.map(item=>item.id), [weapon.id,ak.id]);
+  const empty = generateCategoryLoot({...data, items:{weapons:[{...weapon,id:'wpn_unknown'}],ammo:[ak,nato]}},{source_type:'corpse'},1,()=>0);
+  assert.deepEqual(empty.items.map(item=>item.id), ['wpn_unknown']);
+  const fallback = generateCategoryLoot(data,{source_type:'corpse',loot_parameters:{corpseWeapons:false}},1,()=>0);
+  assert.equal(fallback.items[0].id,ak.id);
+});

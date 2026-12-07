@@ -141,7 +141,6 @@ settingsTabs.forEach((tab, index) => {
   });
 });
 for(const select of document.querySelectorAll('.faction-select')) {if(select.dataset.all)select.add(new Option(select.dataset.all,''));for(const [key,name]of Object.entries(factions))select.add(new Option(name,key));}
-$('loot-faction').querySelector('option[value=unisg]')?.remove();
 $('loot-faction').querySelector('option[value=""]').textContent = 'Unspecified faction';
 for(const [key,label] of [['merc','Mercenary'],['ecologists','Ecologist']])$('loot-faction').querySelector(`option[value="${key}"]`).textContent=label;
 

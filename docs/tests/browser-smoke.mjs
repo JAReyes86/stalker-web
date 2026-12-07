@@ -1063,13 +1063,13 @@ try{
       document.getElementById('tab-loot').click();
       return {text,outer};
     })()`);
-    for (const value of ['Light Armor','BND','11%','Unknown','Ballistic / Armor Rating']) assert.ok(armorDetails.text.includes(value), value);
+    for (const value of ['Light Armor','Bandits','11%','Unknown','Ballistic / Armor Rating']) assert.ok(armorDetails.text.includes(value), value);
     assert.equal(armorDetails.outer,false);
     await call('Emulation.clearDeviceMetricsOverride');
     // A zero roll selects the first regular category and triggers the separate
-    // magazine roll for stashes and corpses. Weight boundaries are covered by the unit suite.
+    // magazine roll for stashes; an unarmed corpse receives no bonus magazine. Weight boundaries are covered by the unit suite.
     for (const [type, regularBadge, bonus] of [
-      ['stash', 'Junk', true], ['corpse', 'Junk', true], ['mutant', 'Mutant Parts', false]
+      ['stash', 'Junk', true], ['corpse', 'Junk', false], ['mutant', 'Mutant Parts', false]
     ]) {
       const result=await evaluate(`(async()=>{
         const type=document.getElementById('loot-type');
@@ -1569,6 +1569,10 @@ try{
     testRadioMedia.pause();
   })()`);
   assert.equal(await evaluate('testRadioMedia.volume'),0.2);
+  await evaluate("document.querySelectorAll('.radio-volume-segment')[6].click()");
+  assert.equal(await evaluate('testRadioMedia.volume'),0.7);
+  await evaluate("document.getElementById('radio-volume-down').click()");
+  assert.equal(await evaluate('testRadioMedia.volume'),0.6);
   await waitFor(`${radioStatus}==='PAUSED'`);
   assert.equal(await evaluate(meterActive),false);
   await evaluate(`(()=>{
@@ -1646,6 +1650,7 @@ try{
   assert.equal(await saveStation(customUrl),false);
   await waitFor(`${radioStatus}==='SIGNAL LOST'`);
   assert.ok(requested.includes(customUrl));
+  assert.equal(await evaluate("document.querySelectorAll('#radio-custom-grid button').length"), 1);
   const savedId=await evaluate("document.querySelector('#radio-station').value");
   const reloadWithStationCount = async count => {
     const previousPage = await evaluate('performance.timeOrigin');
@@ -1675,3 +1680,4 @@ try{
   assert.ok(resolve(profile).startsWith(resolve(tmpdir())+'\\')||resolve(profile).startsWith(resolve(tmpdir())+'/'));
   await rm(profile,{recursive:true,force:true,maxRetries:5,retryDelay:300}).catch(()=>{});
 }
+
