@@ -34,7 +34,9 @@ def import_defaults():
 
     count = 0
     for weapon in data['viewer_items']['weapons']:
-        magazine = resolve(weapon['id'])
+        # The catalog's alternate Vz. 61 lacks an addon section but shares its base model.
+        source_id = {'wpn_vz61_alt': 'wpn_vz61'}.get(weapon['id'], weapon['id'])
+        magazine = resolve(source_id)
         weapon.pop('magazine_ids', None)
         if magazine in valid:
             weapon['magazine_ids'] = [magazine]

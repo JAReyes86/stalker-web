@@ -9175,7 +9175,10 @@
         "id": "wpn_vz61_alt",
         "name": "Vz. 61 (Alternate)",
         "icon": "assets/icons/stalker2/wpn_vz61_alt.png",
-        "summary": "Submachine gun"
+        "summary": "Submachine gun",
+        "magazine_ids": [
+          "mag_vz61_9x19_default"
+        ]
       },
       {
         "id": "wpn_vz61_camo",
