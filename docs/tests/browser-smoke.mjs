@@ -137,7 +137,9 @@ try{
           ['#dice-form [data-dice="2d6"]', '#dice-form .primary', '#skill-form button'],
           ['#system-armor button'],
           ['#system-artifact button[type=submit]', '#system-artifact button[type=submit]', '#system-artifact button[type=submit]'],
-          ['#system-encounter button']
+          ['#system-encounter button'],
+          ['#system-melting button'],
+          ['#system-taskboard button']
         ];
         try {
           for (const [index, tile] of tiles.entries()) {
@@ -151,6 +153,7 @@ try{
             const moduleLayout = measure(['.roller-panel', '.roll-app-bar', '#roll-forms', '.history-panel']);
             const stable = shell() === layout && outerLocked();
             const scrollReset = formScroll.scrollTop === 0;
+            if (modules[index].id === 'system-melting') get('melt-mode').value = 'recharge';
             const labelsRolled = [], echo = [];
             const isEcho = modules[index].id === 'system-artifact';
             const echoLayout = isEcho && measure(['#artifact-readout', '#artifact-readout button']);
@@ -195,11 +198,11 @@ try{
       assert.ok(launcher.startsOnGrid);
       assert.deepEqual(launcher.labels, [
         'Standard Dice & Skill Check', 'Armor & Penetration System',
-        'Artefact Hunting System', 'Randomized Encounter System'
+        'Artefact Hunting System', 'Randomized Encounter System', 'Artefact Melting System', 'PDA Taskboard'
       ]);
       assert.deepEqual(launcher.results.map(app => app.labelsRolled), [
         ['2d6', '2d6', 'Skill check vs. DC 15'], ['Partial penetration / spalling'],
-        ['Artefact sweep · Echo', 'Artefact sweep · Echo', 'Artefact sweep · Echo'], ['Zone encounter']
+        ['Artefact sweep · Echo', 'Artefact sweep · Echo', 'Artefact sweep · Echo'], ['Zone encounter'], ['Artefact melting'], ['Taskboard scan']
       ]);
       const echo = launcher.results[2].echo;
       assert.deepEqual(echo.map(({signal, lit, layoutStable}) => [signal, lit, layoutStable]), [
@@ -221,6 +224,14 @@ try{
       }
       if (height <= 640) assert.ok(launcher.results[0].internalScroll);
     }
+    const aps = await evaluate(`(() => {
+      const armor = document.getElementById('aps-armor'), weapon = document.getElementById('aps-weapon');
+      armor.value = 'army_outfit'; armor.dispatchEvent(new Event('change'));
+      const br = document.getElementById('armor-br').value;
+      weapon.value = 'wpn_ak74'; weapon.dispatchEvent(new Event('change'));
+      return {br, pen:document.getElementById('armor-pen').value, status:document.getElementById('aps-source-status').textContent};
+    })()`);
+    assert.notEqual(aps.br, ''); assert.equal(aps.pen, ''); assert.match(aps.status, /no catalog penetration/);
     const fieldOptions = [
       ['gas', 'Gas', 'rgb(48, 75, 49)'], ['thermal', 'Thermal', 'rgb(81, 64, 35)'],
       ['psi', 'Psi', 'rgb(81, 45, 38)'], ['gravitational', 'Gravitational', 'rgb(60, 66, 71)']
@@ -1586,6 +1597,13 @@ try{
   await press('play');
   await waitFor(`${radioStatus}==='ON AIR' && ${skipToast}`);
   assert.equal(await evaluate('testRadioMedia.src'),streams[0].url);
+  await evaluate("document.getElementById('radio-loop').click(); document.getElementById('radio-loop').click(); window.previousRadioMedia = testRadioMedia; testRadioMedia.dispatchEvent(new Event('ended'))");
+  assert.equal(await evaluate("document.getElementById('radio-loop').textContent"),'Loop current track');
+  assert.equal(await evaluate('testRadioMedia !== previousRadioMedia'),true);
+  assert.equal(await evaluate('testRadioMedia.src'),streams[0].url);
+  await evaluate("document.getElementById('radio-loop').click(); document.getElementById('radio-shuffle').click()");
+  assert.equal(await evaluate("document.getElementById('radio-shuffle').getAttribute('aria-pressed')"),'true');
+  await evaluate("document.getElementById('radio-shuffle').click()");
   assert.deepEqual(await evaluate(measureRadio),radioBaseline);
   await evaluate(`(() => {
     const events = Object.fromEntries(['READY','PLAY','PAUSE','PLAY_PROGRESS','FINISH','ERROR'].map(name => [name, name]));

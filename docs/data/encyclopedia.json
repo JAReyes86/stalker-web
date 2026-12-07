@@ -1214,6 +1214,78 @@
         "Radar": "entry:region-radar",
         "Monolith": "entry:monolith"
       }
+    },
+    {
+      "id": "app-tsm",
+      "category": "RP Guide",
+      "title": "Trader Stock Manager (TSM)",
+      "summary": "Maintain trader inventories locally and export signed snapshots.",
+      "body": [
+        "Configure an HTTPS snapshot Worker and a session GM key in Settings to upload on export. Download latest and check for newer snapshots from the trader panel. The Worker must be deployed and configured before synchronization works."
+      ],
+      "tags": [
+        "Applications"
+      ]
+    },
+    {
+      "id": "app-res",
+      "category": "RP Guide",
+      "title": "Randomized Encounter System",
+      "summary": "Roll a Zone encounter against a location DC.",
+      "body": [
+        "Enter a modifier and select the location to record an encounter result in the shared roll history."
+      ],
+      "tags": [
+        "Applications"
+      ]
+    },
+    {
+      "id": "app-ahs",
+      "category": "RP Guide",
+      "title": "Artefact Hunting System (AHS)",
+      "summary": "Detect and safely extract artifacts.",
+      "body": [
+        "Echo, Bear, Veles and Svarog detectors provide different bonuses. Successful extraction displays a randomly rolled durability from 20 to 70 out of 100; record it on the character sheet."
+      ],
+      "tags": [
+        "Applications"
+      ]
+    },
+    {
+      "id": "app-aps",
+      "category": "RP Guide",
+      "title": "Armor & Penetration System (APS)",
+      "summary": "Compare penetration against ballistic rating.",
+      "body": [
+        "Select an armor to load its numeric ballistic rating. The current weapon catalog has no penetration values; enter PEN manually when the selection has no value. Apply modifiers before resolving."
+      ],
+      "tags": [
+        "Applications"
+      ]
+    },
+    {
+      "id": "app-melting",
+      "category": "RP Guide",
+      "title": "Artefact Melting System",
+      "summary": "Combine same-family artifacts or recharge a worn artifact.",
+      "body": [
+        "Assign tiers according to campaign rules because the catalog does not consistently define them. Same-family higher-tier results can be melted; a duplicate adds 50 durability and a lower-tier donor adds 25, up to 100. The app produces a result for manual recording."
+      ],
+      "tags": [
+        "Applications"
+      ]
+    },
+    {
+      "id": "app-taskboard",
+      "category": "RP Guide",
+      "title": "PDA Taskboard",
+      "summary": "Generate a nearby job prompt.",
+      "body": [
+        "Scan a radius from 1 to 300 metres. Categories are inspired by the iTheon addon; objectives and rewards are suggested GM prompts rather than extracted game quests."
+      ],
+      "tags": [
+        "Applications"
+      ]
     }
   ]
 }

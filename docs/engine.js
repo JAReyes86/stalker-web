@@ -67,3 +67,37 @@ export function generateLoot(data, catalog, context, searches, skill, random = M
   }
   return {items:[...items.values()], checks, pools:pools.map(p=>p.id)};
 }
+
+// Categories follow the iTheon taskboard; objectives and rewards are local GM prompts.
+export const taskboardTemplates = Object.freeze([
+  {category:'Bounty', objective:'Find and apprehend a dangerous stalker.', reward:'2,000–5,000 RU'},
+  {category:'Camp Assault', objective:'Clear a hostile camp and report back.', reward:'4,000–8,000 RU'},
+  {category:'Spy Extraction', objective:'Escort an exposed informant to safety.', reward:'3,000–7,000 RU'},
+  {category:'Delivery', objective:'Deliver a sealed package to a nearby contact.', reward:'1,000–3,000 RU'},
+  {category:'Measure', objective:'Record detector readings at an anomalous field.', reward:'2,000–4,000 RU'},
+  {category:'Fate', objective:'Find a missing stalker and report their fate.', reward:'1,500–4,000 RU'},
+  {category:'Fetch', objective:'Recover a requested supply item for the issuer.', reward:'1,000–3,000 RU'},
+  {category:'Recover Mutant Data', objective:'Recover field notes from a lost research team.', reward:'2,500–5,000 RU'}
+]);
+export function generateTaskboard(radius, factions, random = Math.random) {
+  if (!Number.isInteger(radius) || radius < 1 || radius > 300 || !factions.length) throw Error('Choose a radius from 1 to 300 metres.');
+  const template = pickWithRandom(taskboardTemplates, random), faction = pickWithRandom(factions, random);
+  return {...template, faction, distance:integer(1, radius, random)};
+}
+function pickWithRandom(items, random) { return items[integer(0, items.length - 1, random)]; }
+
+export function artifactFamily(item) {
+  const match = /^(.*?)(\d+)$/.exec(item?.series || '');
+  return match && item.anomaly_type ? `${item.anomaly_type}:${match[1]}` : null;
+}
+export function resolveArtifactMelting(mode, target, donor, result, targetTier, donorTier, resultTier, durability) {
+  if (![targetTier,donorTier,resultTier].every(x => Number.isInteger(x) && x >= 1 && x <= 3) || !Number.isInteger(durability) || durability < 0 || durability > 100) throw Error('Enter tiers 1–3 and durability from 0 to 100.');
+  const family = artifactFamily(target);
+  if (!family || family !== artifactFamily(donor)) throw Error('Choose artifacts from the same catalog family.');
+  if (mode === 'recharge') {
+    if (donor.id !== target.id && donorTier >= targetTier) throw Error('Recharge requires a duplicate or a lower-tier artifact of the same family.');
+    return {name:target.name, durability:Math.min(100,durability + (donor.id === target.id ? 50 : 25)), description:'Recharged'};
+  }
+  if (mode !== 'melt' || family !== artifactFamily(result) || result.id === target.id || result.id === donor.id || resultTier <= Math.max(targetTier, donorTier)) throw Error('Choose a same-family result with a higher tier than both inputs.');
+  return {name:result.name, durability, description:'Melted'};
+}

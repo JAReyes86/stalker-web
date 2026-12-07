@@ -8,7 +8,7 @@ import {initPdaRadio} from './pda-radio.js';
 import {initPdaAbout} from './pda-about.js';
 import {initRoster} from './roster.js';
 import {factions, sampleNames} from './sample-data.js';
-import {pick, rollDice, penetration, artifactHunt, pickHuntedArtifact, encounterCheck, generateLoot} from './engine.js';
+import {pick, rollDice, penetration, artifactHunt, pickHuntedArtifact, encounterCheck, generateLoot, generateTaskboard, artifactFamily, resolveArtifactMelting} from './engine.js';
 
 const pdaFeedback = initPdaFeedback();
 const boot = document.getElementById('pda-boot');
@@ -49,6 +49,13 @@ function save(key,value) { try { localStorage.setItem(key,JSON.stringify(value))
 const gmUsername = $('gm-username');
 try { gmUsername.value = localStorage.getItem('stalkerweb.gm-username.v1') || ''; } catch {}
 gmUsername.addEventListener('change', () => { gmUsername.value = normalizeGmUsername(gmUsername.value); try { localStorage.setItem('stalkerweb.gm-username.v1', gmUsername.value); } catch { toast('Browser storage unavailable.'); } });
+const snapshotEndpoint = $('snapshot-endpoint'), snapshotKey = $('snapshot-key');
+try { snapshotEndpoint.value = localStorage.getItem('stalkerweb.snapshot-endpoint.v1') || ''; snapshotKey.value = sessionStorage.getItem('stalkerweb.snapshot-key.v1') || ''; } catch {}
+snapshotEndpoint.addEventListener('change', () => {
+  try { const url = new URL(snapshotEndpoint.value); if (url.protocol !== 'https:') throw Error(); snapshotEndpoint.value = url.href; localStorage.setItem('stalkerweb.snapshot-endpoint.v1', url.href); }
+  catch { if (!snapshotEndpoint.value) { try { localStorage.removeItem('stalkerweb.snapshot-endpoint.v1'); } catch {} } else toast('Snapshot service must use HTTPS.'); }
+});
+snapshotKey.addEventListener('input', () => { try { sessionStorage.setItem('stalkerweb.snapshot-key.v1', snapshotKey.value); } catch {} });
 const lootParameterKey = 'stalkerweb.loot-parameters.v1';
 const lootParameters = {...defaultLootParameters};
 try {
@@ -325,6 +332,26 @@ function doRoll(expression,modifier){try{const result=rollDice(expression,modifi
 $('dice-form').addEventListener('submit',e=>{e.preventDefault();doRoll($('dice-expression').value,Number($('dice-modifier').value));});
 document.querySelectorAll('[data-dice]').forEach(button=>button.addEventListener('click',()=>{$('dice-expression').value=button.dataset.dice;doRoll(button.dataset.dice,Number($('dice-modifier').value));}));
 $('skill-form').addEventListener('submit',e=>{e.preventDefault();const dc=Number($('skill-dc').value),r=rollDice('d20',Number($('skill-mod').value));logRoll(`Skill check vs. DC ${dc}`,r.total,`${r.detail} · ${r.total>=dc?'SUCCESS':'FAILURE'}`);});
+const apsWeapon = $('aps-weapon'), apsArmor = $('aps-armor');
+for (const item of itemViewer.items.weapons || []) apsWeapon.add(new Option(item.name, item.id));
+for (const item of itemViewer.items.armor || []) if (item.stats && Object.keys(item.stats).length) apsArmor.add(new Option(item.name, item.id));
+function apsStat(item, keys) {
+  for (const key of keys) {
+    const raw = item?.stats?.[key] ?? item?.[key];
+    if (raw !== undefined && raw !== null && String(raw).trim() !== '' && Number.isFinite(Number(raw))) return Number(raw);
+  }
+  return null;
+}
+apsWeapon.addEventListener('change', () => {
+  const item = itemViewer.getItem(apsWeapon.value), value = apsStat(item, ['PEN','Penetration','penetration']);
+  if (value !== null) { $('armor-pen').value = value; $('aps-source-status').textContent = `${item.name}: PEN loaded.`; }
+  else { if (item) $('armor-pen').value = ''; $('aps-source-status').textContent = item ? `${item.name} has no catalog penetration value; enter PEN manually.` : 'Enter PEN manually.'; }
+});
+apsArmor.addEventListener('change', () => {
+  const item = itemViewer.getItem(apsArmor.value), value = apsStat(item, ['Ballistic / Armor Rating','BR','ballistic_rating']);
+  if (value !== null) { $('armor-br').value = value; $('aps-source-status').textContent = `${item.name}: ballistic rating loaded.`; }
+  else { if (item) $('armor-br').value = ''; $('aps-source-status').textContent = item ? `${item.name} has no numeric ballistic rating; enter BR manually.` : 'Enter BR manually.'; }
+});
 $('system-armor').addEventListener('submit',e=>{e.preventDefault();const pen=Number($('armor-pen').value),br=Number($('armor-br').value),r=penetration(pen,br);logRoll(r.label,`Δ ${r.delta}`,`PEN ${pen} − BR ${br} · ${r.damage}% damage before plate effects`);});
 const rollApps = $('roll-apps');
 let activeRollApp;
@@ -454,6 +481,23 @@ artifactForm.addEventListener('submit', event => {
   // Detectors use the shared Echo recording and its Web Audio fallback.
   if (artifactSound.checked) pdaFeedback.echo(signal);
   if (recovered) showFoundArtifact(recovered, durability);
+});
+const meltArtifacts = itemViewer.artifacts.filter(artifactFamily);
+for (const select of [$('melt-target'),$('melt-donor'),$('melt-result')]) for (const item of meltArtifacts) select.add(new Option(`${item.name} · ${artifactFamily(item)}`,item.id));
+$('system-melting').addEventListener('submit', event => {
+  event.preventDefault();
+  try {
+    const result = resolveArtifactMelting($('melt-mode').value, itemViewer.getItem($('melt-target').value), itemViewer.getItem($('melt-donor').value), itemViewer.getItem($('melt-result').value), Number($('melt-target-tier').value), Number($('melt-donor-tier').value), Number($('melt-result-tier').value), Number($('melt-durability').value));
+    $('melt-output').textContent = `${result.description}: ${result.name} · Durability ${result.durability}/100`;
+    logRoll('Artefact melting', result.durability, $('melt-output').textContent);
+  } catch (error) { $('melt-output').textContent = error.message; }
+});
+$('system-taskboard').addEventListener('submit', event => {
+  event.preventDefault();
+  const task = generateTaskboard(Number($('taskboard-radius').value), Object.keys(factions));
+  const issuer = nameFor(task.faction), faction = factions[task.faction];
+  const result = $('taskboard-result'); result.replaceChildren(make('h3','',`${task.category} · ${faction}`), make('p','',task.objective), make('p','',`${issuer}, ${task.distance} m away · Suggested reward ${task.reward}`));
+  logRoll('Taskboard scan', `${task.distance} m`, `${issuer} (${faction}) · ${task.category}: ${task.objective} · ${task.reward}`);
 });
 $('system-encounter').addEventListener('submit',e=>{
   e.preventDefault();

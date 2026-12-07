@@ -61,6 +61,8 @@
               <strong id="roll-title-encounter">Randomized Encounter System</strong>
               <small id="roll-summary-encounter">Check for Zone contacts</small>
             </button>
+            <button class="roll-app" type="button" data-roll-app="system-melting" aria-controls="roll-workspace" aria-labelledby="roll-title-melting" aria-describedby="roll-summary-melting"><span class="roll-app-icon" aria-hidden="true">MELT</span><strong id="roll-title-melting">Artefact Melting System</strong><small id="roll-summary-melting">Combine or recharge artifacts</small></button>
+            <button class="roll-app" type="button" data-roll-app="system-taskboard" aria-controls="roll-workspace" aria-labelledby="roll-title-taskboard" aria-describedby="roll-summary-taskboard"><span class="roll-app-icon" aria-hidden="true">JOB</span><strong id="roll-title-taskboard">PDA Taskboard</strong><small id="roll-summary-taskboard">Scan nearby job offers</small></button>
             <button class="roll-app" id="barkeep-app" type="button" disabled aria-controls="barkeep-workspace">
               <span class="roll-app-icon" aria-hidden="true">BAR</span>
               <strong>Trader Stock Manager (TSM)</strong><small>Manage stocks for Zone traders</small>
@@ -74,7 +76,7 @@
                 <button id="trader-add" type="button">+ Add Trader</button>
                 <button id="trader-import" class="secondary" type="button">Import JSON</button>
                 <input id="trader-import-file" type="file" accept=".json,application/json" hidden>
-                <button id="trader-export" class="secondary" type="button">Export JSON</button>
+                <button id="trader-export" class="secondary" type="button">Export JSON</button><button id="trader-latest" class="secondary" type="button">Download latest</button><button id="trader-check" class="secondary" type="button">Check for updates</button><small id="trader-sync-status" role="status">Snapshot service not configured.</small>
               </aside>
               <div class="panel trader-content">
                 <div class="barkeep-header">
@@ -106,8 +108,23 @@
                     <button class="secondary full">Roll d20 vs. DC</button>
                   </form>
                 </div>
+                <form id="system-melting" aria-label="Artefact Melting System" hidden>
+                  <label for="melt-mode">Operation</label><select id="melt-mode"><option value="melt">Melt into a higher-tier artifact</option><option value="recharge">Recharge an artifact</option></select>
+                  <label for="melt-target">Primary artifact</label><select id="melt-target" required></select><label for="melt-donor">Second artifact</label><select id="melt-donor" required></select>
+                  <label for="melt-result">Higher-tier result (for melting)</label><select id="melt-result" required></select>
+                  <div class="field-row"><div><label for="melt-target-tier">Primary tier</label><input id="melt-target-tier" type="number" min="1" max="3" value="1" required></div><div><label for="melt-donor-tier">Second tier</label><input id="melt-donor-tier" type="number" min="1" max="3" value="1" required></div><div><label for="melt-result-tier">Result tier</label><input id="melt-result-tier" type="number" min="1" max="3" value="2" required></div></div>
+                  <label for="melt-durability">Primary durability (0–100)</label><input id="melt-durability" type="number" min="0" max="100" value="50" required>
+                  <p class="hint">Assign tiers using your campaign rules; the catalog does not consistently define them. Matching families use the catalog series. Duplicate recharge adds 50 durability; lower-tier recharge adds 25. Melting preserves the entered durability.</p>
+                  <button class="primary full">Resolve</button><div id="melt-output" role="status"></div>
+                </form>
+                <form id="system-taskboard" aria-label="PDA Taskboard" hidden>
+                  <label for="taskboard-radius">Scan radius (metres)</label><input id="taskboard-radius" type="number" min="1" max="300" value="100" required>
+                  <p class="hint">Generates a GM prompt inspired by iTheon task categories; distance and rewards are suggestions.</p>
+                  <button class="primary full">Scan for jobs</button><div id="taskboard-result" role="status"></div>
+                </form>
                 <form id="system-armor" aria-label="Armor and penetration" hidden>
-                  <div class="field-row"><div><label for="armor-pen">EFFECTIVE PEN</label><input id="armor-pen" type="number" value="32" min="0" max="10000" required></div><div><label for="armor-br">EFFECTIVE BR</label><input id="armor-br" type="number" value="40" min="0" max="10000" required></div></div>
+                  <label for="aps-weapon">Item Viewer weapon</label><select id="aps-weapon"><option value="">Manual weapon</option></select><label for="aps-armor">Item Viewer armor</label><select id="aps-armor"><option value="">Manual armor</option></select><p id="aps-source-status" class="hint" role="status">Select catalog equipment to populate available values.</p>
+                  <div class="field-row"><div><label for="armor-pen">EFFECTIVE PEN</label><input id="armor-pen" type="number" value="32" min="0" max="10000" step="any" required></div><div><label for="armor-br">EFFECTIVE BR</label><input id="armor-br" type="number" value="40" min="0" max="10000" step="any" required></div></div>
                   <p class="hint">PEN − BR outcome check. Enter values after hit, range and durability modifiers. Damage includes the existing spalling classification.</p>
                   <button class="primary full">Resolve Penetration</button>
                 </form>
@@ -251,7 +268,7 @@
             </div>
             <div class="panel settings-panel"><div class="panel-body settings-body" tabindex="0" role="region" aria-label="Settings controls">
               <section id="settings-loot" role="tabpanel" aria-labelledby="settings-tab-loot">
-                <h2>Interface sound</h2><label for="sfx-volume">Sound effects volume</label><input id="sfx-volume" type="range" min="0" max="100" step="5" value="100"><h2>GM</h2><label for="gm-username">Username for trader snapshots</label><input id="gm-username" type="text" maxlength="64" autocomplete="off"><p class="hint">Used in snapshot filenames and signatures.</p><h2 id="loot-parameters-heading">Loot Parameters</h2>
+                <h2>Interface sound</h2><label for="sfx-volume">Sound effects volume</label><input id="sfx-volume" type="range" min="0" max="100" step="5" value="100"><h2>GM</h2><label for="gm-username">Username for trader snapshots</label><input id="gm-username" type="text" maxlength="64" autocomplete="off"><p class="hint">Used in snapshot filenames and signatures.</p><label for="snapshot-endpoint">Snapshot service URL (HTTPS)</label><input id="snapshot-endpoint" type="url" placeholder="https://your-worker.example/snapshot"><label for="snapshot-key">GM upload key (this browser session)</label><input id="snapshot-key" type="password" autocomplete="off"><p class="hint">The service stores its GitHub token securely. Set the GM upload key for this session.</p><h2 id="loot-parameters-heading">Loot Parameters</h2>
                 <label class="loot-parameter">
                   <span>Toolkits on dead stalkers</span>
                   <input type="checkbox" role="switch" data-loot-parameter="corpseToolkits">
@@ -350,6 +367,7 @@
                 <button type="button" id="radio-forward" disabled>+10s</button>
                 <button type="button" id="radio-previous" disabled>Previous Track</button>
                 <button type="button" id="radio-next" disabled>Next Track</button>
+                <button type="button" id="radio-loop">Loop off</button><button type="button" id="radio-shuffle" aria-pressed="false">Shuffle off</button>
               </div>
             </div>
           </div>

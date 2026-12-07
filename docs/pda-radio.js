@@ -182,6 +182,19 @@ export function initPdaRadio(feedback, toast) {
   const localFile = location.protocol === 'file:';
   let defaults = localFile ? bundledRadioStations : [deadFrequency];
   let station = deadFrequency;
+  let loopMode = 'off', shuffle = false;
+  const loopButton = get('loop'), shuffleButton = get('shuffle');
+  const renderModes = () => {
+    loopButton.textContent = ({off:'Loop off', playlist:'Loop playlist', track:'Loop current track'})[loopMode];
+    shuffleButton.textContent = `Shuffle ${shuffle ? 'on' : 'off'}`;
+    shuffleButton.setAttribute('aria-pressed', String(shuffle));
+    const unsupported = Boolean(radioSpotifySource(station.url));
+    loopButton.disabled = shuffleButton.disabled = unsupported;
+    loopButton.title = shuffleButton.title = unsupported ? 'Spotify controls playback modes in its own player.' : '';
+    attempt?.setModes?.(loopMode, shuffle);
+  };
+  loopButton.addEventListener('click', () => { loopMode = ({off:'playlist',playlist:'track',track:'off'})[loopMode]; renderModes(); });
+  shuffleButton.addEventListener('click', () => { shuffle = !shuffle; renderModes(); });
   let custom = [];
   let attempt;
   let staticContext;
@@ -263,6 +276,7 @@ export function initPdaRadio(feedback, toast) {
 
   function renderStation() {
     select.value = station.id;
+    renderModes();
     trackReadout(station.name);
     const frequencyLabel = get('frequency');
     frequencyLabel.textContent = frequencyLabel.title = radioFreqLabel(station.freq);
@@ -344,6 +358,7 @@ export function initPdaRadio(feedback, toast) {
           showFeedMessage('YouTube unavailable. Select Play to retry.');
         };
         current.snapshot = () => ({playlistIndex: trackIndex, positionSeconds: position});
+        current.setModes = (loop, shuffled) => { if (ready && playlistId) { player.setLoop?.(loop === 'playlist'); player.setShuffle?.(shuffled); } };
         const refreshTrack = () => {
           if (!ready) return;
           const tracks = player.getPlaylist?.();
@@ -426,6 +441,7 @@ export function initPdaRadio(feedback, toast) {
                   ready = true;
                   current.retry = true;
                   event.target.setVolume(level() * 100);
+                  current.setModes(loopMode, shuffle);
                   if (current.playing) {
                     if (playlistId) player.loadPlaylist(playlist);
                     else { if (saved.positionSeconds) player.seekTo(saved.positionSeconds, true); player.playVideo(); }
@@ -441,6 +457,7 @@ export function initPdaRadio(feedback, toast) {
                     onAir();
                   } else if (!current.stopped) {
                     if (event.data === 2 && !consecutiveFailures) settle('PAUSED');
+                    else if (event.data === 0 && !consecutiveFailures && loopMode === 'track') { player.seekTo(0, true); player.playVideo(); }
                     else if (event.data === 0 && !consecutiveFailures && !current.tracks()?.next) settle('STANDBY');
                     else if (event.data === 3) wait(12000);
                   }
@@ -474,6 +491,7 @@ export function initPdaRadio(feedback, toast) {
       const soundcloud = radioSoundCloudSource(station.url);
       if (spotify || soundcloud) {
         let controller, ready = false, position = saved.positionSeconds * 1000, duration = 0, count = 0, index = saved.playlistIndex;
+        const soundPlayed = new Set([index]);
         let soundTitle = station.name;
         let widgetVolume = level() * 100;
         let nextVolumeCheck = 0;
@@ -594,6 +612,15 @@ export function initPdaRadio(feedback, toast) {
             });
             controller.bind(events.FINISH, () => {
               if (attempt !== current) return;
+              if (loopMode === 'track') { controller.seekTo(0); controller.play(); return; }
+              if (shuffle && count > 1) {
+                soundPlayed.add(index);
+                let remaining = Array.from({length:count}, (_, i) => i).filter(i => !soundPlayed.has(i));
+                if (!remaining.length && loopMode === 'playlist') { soundPlayed.clear(); soundPlayed.add(index); remaining = Array.from({length:count}, (_, i) => i).filter(i => i !== index); }
+                if (remaining.length) { const next = remaining[Math.floor(Math.random() * remaining.length)]; soundPlayed.add(next); controller.skip(next); controller.play(); return; }
+                controller.pause(); settle('STANDBY'); return;
+              }
+              if (loopMode === 'playlist' && index >= count - 1 && count) { controller.skip(0); controller.play(); return; }
               refreshSound();
               if (!consecutiveFailures && index >= count - 1) settle('STANDBY');
             });
@@ -643,6 +670,7 @@ export function initPdaRadio(feedback, toast) {
 
       const tracks = radioDirectTracks(station);
       let trackIndex = saved.playlistIndex < tracks.length ? saved.playlistIndex : 0;
+      const played = new Set([trackIndex]);
       let media, listeners, resumeAt = saved.playlistIndex === trackIndex ? saved.positionSeconds : 0;
       current.snapshot = () => ({playlistIndex: trackIndex, positionSeconds: resumeAt || media?.currentTime || 0});
       current.reset = () => {
@@ -709,8 +737,14 @@ export function initPdaRadio(feedback, toast) {
         listen('stalled', () => { if (!media.paused) wait(5000); });
         listen('error', trackFailed);
         listen('ended', () => {
-          if (current.tracks().next) openTrack(trackIndex + 1, true);
-          else dispose();
+          if (loopMode === 'track') { openTrack(trackIndex, true); return; }
+          if (shuffle && tracks.length > 1) {
+            let remaining = tracks.map((_, index) => index).filter(index => !played.has(index));
+            if (!remaining.length && loopMode === 'playlist') { played.clear(); played.add(trackIndex); remaining = tracks.map((_, index) => index).filter(index => index !== trackIndex); }
+            if (remaining.length) { const next = remaining[Math.floor(Math.random() * remaining.length)]; played.add(next); openTrack(next, true); return; }
+          } else if (current.tracks().next) { played.add(trackIndex + 1); openTrack(trackIndex + 1, true); return; }
+          else if (loopMode === 'playlist') { played.clear(); played.add(0); openTrack(0, true); return; }
+          dispose();
         });
         for (const event of ['loadedmetadata', 'progress', 'seeked']) listen(event, syncTransport);
         let lastTime = 0;
