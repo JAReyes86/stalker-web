@@ -11,6 +11,7 @@ Branch: `feat/tsm-and-pda-overhaul`. No push or merge was performed. The pre-exi
 - `5ceb17b` — Map Vz 61 variant
 - `1b01f20` — Add PDA tools and radio modes
 - `049dcd5` — Update PDA controls
+- `47f50fe` — Adjust PDA layouts
 
 Use `git show --stat <hash>` for the authoritative modified-file lists.
 
@@ -34,6 +35,11 @@ Deferred by user: mutant weighting, North/South threat DCs and rare spawns; Ency
 - Settings uses segmented SFX volume controls; the existing `stalkerweb.sfx.v1` master mute and `stalkerweb.sfx-volume.v1` gain remain in use. Individual click, tab and startup toggles are stored in `stalkerweb.sfx-categories.v1`.
 - Radio transport buttons use monochrome SVG symbols with accessible names. Loop and shuffle retain their existing provider restrictions and show their state through highlighting and symbols.
 - Item Viewer sorts within each category group by default order, name, weight, price or rarity; direction and key are stored in `stalkerweb.item-sort.v1`. Missing numeric values sort last.
+
+## Latest layout update
+
+- Applications uses at most four columns, with two- and one-column narrow fallbacks. The Taskboard alone gives the history panel more desktop width; history totals do not wrap.
+- Item Viewer category and sort controls align in height with a gap, and Warsaw Pact/NATO badges have distinct red/blue styles. Browser tests cover geometry at desktop and narrow sizes, history distance, and both badge styles.
 
 ## Verification
 
