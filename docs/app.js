@@ -395,12 +395,11 @@ const artifactFound = $('artifact-found');
 // The shared PDA button listener plays the click for OK.
 $('artifact-found-ok').addEventListener('click', () => artifactFound.close());
 
-function showFoundArtifact(artifact, durability) {
+function showFoundArtifact(artifact) {
   const icon = artifact.icon || (Object.hasOwn(data.icons.data, artifact.id) ? data.icons.data[artifact.id] : null);
   $('artifact-found-name').textContent = artifact.name;
   $('artifact-found-icon').replaceChildren(itemVisual('artifacts', icon, true));
   $('artifact-found-details').replaceChildren(itemDetails([
-    ['Durability', `${durability}/100`],
     ['Anomaly type', artifact.anomaly_type || 'Unknown'],
     ['Stats', Array.isArray(artifact.stats) ? artifact.stats.join('\n') : artifact.stats],
     ['Notes', artifact.notes || artifact.note || artifact.description]
@@ -473,14 +472,13 @@ artifactForm.addEventListener('submit', event => {
     strong: `Roll ${result.total} / DC ${dc + 5}`
   }[signal];
   renderArtifactSignal(signal, label, detail, bonus ? margin : '');
-  const durability = recovered ? Math.floor(Math.random() * 51) + 20 : null;
-  const recovery = recovered ? ` · Recovered ${recovered.name} · Durability ${durability}/100` : ''; 
+  const recovery = recovered ? ` · Recovered ${recovered.name}` : '';
   const field = artifactField.value ? ` · Field ${artifactField.selectedOptions[0].label}` : '';
   logRoll(`Artefact sweep · ${detector.label}`, result.total,
     `${result.detail} · Detector bonus +${bonus} included${field} · DC ${dc} · ${result.outcome}${recovery}`, 'activity');
   // Detectors use the shared Echo recording and its Web Audio fallback.
   if (artifactSound.checked) pdaFeedback.echo(signal);
-  if (recovered) showFoundArtifact(recovered, durability);
+  if (recovered) showFoundArtifact(recovered);
 });
 const meltArtifacts = itemViewer.artifacts.filter(artifactFamily);
 for (const select of [$('melt-target'),$('melt-donor'),$('melt-result')]) for (const item of meltArtifacts) select.add(new Option(`${item.name} · ${artifactFamily(item)}`,item.id));

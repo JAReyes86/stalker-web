@@ -25,8 +25,13 @@ Unreleased, then move them into a dated release or milestone when delivered.
   on specific categories and shares artifact descriptions with the Item Viewer.
   Application documentation now covers the available PDA utilities.
 - APS can load numeric armor ratings from the Item Viewer; weapon PEN remains
-  manual when the catalog has no value. AHS recovery results include a 20–70
-  durability roll without adding durability state to Item Viewer artifacts.
+  manual when the catalog has no value. AHS recovery results no longer roll or
+  display artifact durability; Artefact Melting retains its durability input.
+- Removed 110 non-base weapon variants (camouflage, faction, custom, old/new,
+  and alternate variants) from the catalog and icon map, keeping base weapons
+  intact and recording removed IDs in `purged-items.txt`.
+- Deduplicated multi-part Letter documents (`1 of 2`, `1 of 3`, etc.) to a
+  single entry per letter with part suffixes stripped from titles and IDs.
 - PDA Radio now includes a user-music grid, segmented volume controls, symbolic
   transport buttons, and loop/shuffle modes where the player integration supports
   them. Spotify playback modes remain controlled in its embedded player.

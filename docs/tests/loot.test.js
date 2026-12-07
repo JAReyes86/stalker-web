@@ -327,9 +327,26 @@ test('corpse bonus magazines match the dropped weapon and random fallback requir
   const removed = readFileSync(new URL('../../purged-items.txt', import.meta.url), 'utf8').split(/\r?\n/).filter(line => line.startsWith('weapons: ')).map(line => line.slice(9));
   const weaponPools = [...(tables.items.weapons || []), ...(tables.viewer_items.weapons || [])];
   const icons = JSON.parse(readFileSync(new URL('../data/item_icons.json', import.meta.url), 'utf8'));
-  assert.equal(new Set(removed).size, 20);
+  assert.equal(new Set(removed).size, 130);
   assert.ok(removed.includes('wpn_vintorez_nimble') && removed.includes('wpn_ak74u_snag'));
   for (const id of removed) { assert.ok(!weaponPools.some(item => item.id === id), id); assert.equal(icons[id], undefined, id); }
   assert.ok(weaponPools.every(item => item.rarity !== 'unique'));
   assert.ok(weaponPools.some(item => item.id === 'wpn_ak74'));
+});
+
+test('only base weapon variants and deduplicated letter documents remain', () => {
+  const weapons = tables.viewer_items.weapons || [];
+  const allowedParens = new Set(['wpn_desert_eagle', 'wpn_toz34_obrez']);
+  for (const w of weapons) {
+    if (w.name.includes('(')) assert.ok(allowedParens.has(w.id), `Unexpected weapon variant: ${w.id} (${w.name})`);
+  }
+  assert.ok(weapons.some(w => w.id === 'wpn_desert_eagle'));
+  const docs = tables.viewer_items.documents || [];
+  for (const d of docs) {
+    assert.ok(!/_\d+_of_\d+$/.test(d.id), `Unexpected multi-part letter id: ${d.id}`);
+    assert.ok(!/\b\d+\s+of\s+\d+\b/i.test(d.name), `Unexpected multi-part letter name: ${d.name}`);
+  }
+  for (const id of ['letter_ecologist_report', 'letter_freedom_manual', 'letter_memoirs', 'letter_monolith_prayer', 'letter_stalker_letter']) {
+    assert.ok(docs.some(d => d.id === id), `Missing deduplicated letter: ${id}`);
+  }
 });

@@ -5002,29 +5002,14 @@
     ],
     "documents": [
       {
-        "id": "letter_ecologist_report_1_of_3",
-        "name": "Letter Ecologist Report 1 Of 3",
+        "id": "letter_ecologist_report",
+        "name": "Letter Ecologist Report",
         "icon": "assets/items/generated/maid-letter_ecologist_report_1_of_3.png"
       },
       {
-        "id": "letter_ecologist_report_2_of_3",
-        "name": "Letter Ecologist Report 2 Of 3",
-        "icon": "assets/items/generated/maid-letter_ecologist_report_2_of_3.png"
-      },
-      {
-        "id": "letter_ecologist_report_3_of_3",
-        "name": "Letter Ecologist Report 3 Of 3",
-        "icon": "assets/items/generated/maid-letter_ecologist_report_3_of_3.png"
-      },
-      {
-        "id": "letter_freedom_manual_1_of_2",
-        "name": "Letter Freedom Manual 1 Of 2",
+        "id": "letter_freedom_manual",
+        "name": "Letter Freedom Manual",
         "icon": "assets/items/generated/maid-letter_freedom_manual_1_of_2.png"
-      },
-      {
-        "id": "letter_freedom_manual_2_of_2",
-        "name": "Letter Freedom Manual 2 Of 2",
-        "icon": "assets/items/generated/maid-letter_freedom_manual_2_of_2.png"
       },
       {
         "id": "letter_letter_to_outside",
@@ -5032,14 +5017,9 @@
         "icon": "assets/items/generated/maid-letter_letter_to_outside.png"
       },
       {
-        "id": "letter_memoirs_1_of_2",
-        "name": "Letter Memoirs 1 Of 2",
+        "id": "letter_memoirs",
+        "name": "Letter Memoirs",
         "icon": "assets/items/generated/maid-letter_memoirs_1_of_2.png"
-      },
-      {
-        "id": "letter_memoirs_2_of_2",
-        "name": "Letter Memoirs 2 Of 2",
-        "icon": "assets/items/generated/maid-letter_memoirs_2_of_2.png"
       },
       {
         "id": "letter_mercenary",
@@ -5057,19 +5037,9 @@
         "icon": "assets/items/generated/maid-letter_military_stalker.png"
       },
       {
-        "id": "letter_monolith_prayer_1_of_3",
-        "name": "Letter Monolith Prayer 1 Of 3",
+        "id": "letter_monolith_prayer",
+        "name": "Letter Monolith Prayer",
         "icon": "assets/items/generated/maid-letter_monolith_prayer_1_of_3.png"
-      },
-      {
-        "id": "letter_monolith_prayer_2_of_3",
-        "name": "Letter Monolith Prayer 2 Of 3",
-        "icon": "assets/items/generated/maid-letter_monolith_prayer_2_of_3.png"
-      },
-      {
-        "id": "letter_monolith_prayer_3_of_3",
-        "name": "Letter Monolith Prayer 3 Of 3",
-        "icon": "assets/items/generated/maid-letter_monolith_prayer_3_of_3.png"
       },
       {
         "id": "letter_monolithian_thoughts",
@@ -5077,14 +5047,9 @@
         "icon": "assets/items/generated/maid-letter_monolithian_thoughts.png"
       },
       {
-        "id": "letter_stalker_letter_1_of_2",
-        "name": "Letter Stalker Letter 1 Of 2",
+        "id": "letter_stalker_letter",
+        "name": "Letter Stalker Letter",
         "icon": "assets/items/generated/maid-letter_stalker_letter_1_of_2.png"
-      },
-      {
-        "id": "letter_stalker_letter_2_of_2",
-        "name": "Letter Stalker Letter 2 Of 2",
-        "icon": "assets/items/generated/maid-letter_stalker_letter_2_of_2.png"
       },
       {
         "id": "letter_stalker_letter_3",
@@ -7072,24 +7037,6 @@
         ]
       },
       {
-        "id": "wpn_aek_camo",
-        "name": "AEK (Camouflage)",
-        "icon": "assets/icons/weapons/wpn_aek_camo.png",
-        "bloc": "Warsaw Pact",
-        "magazine_ids": [
-          "mag_ak_5.45x39_modern"
-        ]
-      },
-      {
-        "id": "wpn_aek_duty",
-        "name": "AEK (Duty)",
-        "icon": "assets/icons/weapons/wpn_aek_duty.png",
-        "bloc": "Warsaw Pact",
-        "magazine_ids": [
-          "mag_ak_7.62x39_default"
-        ]
-      },
-      {
         "id": "wpn_ak",
         "name": "AK",
         "icon": "assets/icons/weapons/wpn_ak.png",
@@ -7108,15 +7055,6 @@
         ]
       },
       {
-        "id": "wpn_ak101_camo",
-        "name": "AK-101 (Camouflage)",
-        "icon": "assets/icons/weapons/wpn_ak101_camo.png",
-        "bloc": "Warsaw Pact",
-        "magazine_ids": [
-          "mag_ak_5.56x45_modern"
-        ]
-      },
-      {
         "id": "wpn_ak102",
         "name": "AK-102",
         "icon": "assets/icons/weapons/wpn_ak102.png",
@@ -7129,15 +7067,6 @@
         "id": "wpn_ak103",
         "name": "AK-103",
         "icon": "assets/icons/stalker2/wpn_ak103.png",
-        "bloc": "Warsaw Pact",
-        "magazine_ids": [
-          "mag_ak_7.62x39_modern"
-        ]
-      },
-      {
-        "id": "wpn_ak103_camo",
-        "name": "AK-103 (Camouflage)",
-        "icon": "assets/icons/weapons/wpn_ak103_camo.png",
         "bloc": "Warsaw Pact",
         "magazine_ids": [
           "mag_ak_7.62x39_modern"
@@ -7180,99 +7109,9 @@
         ]
       },
       {
-        "id": "wpn_ak74_alt",
-        "name": "AK-74 (Alternate)",
-        "icon": "assets/icons/weapons/wpn_ak74_alt.png",
-        "bloc": "Warsaw Pact",
-        "magazine_ids": [
-          "mag_ak_5.45x39_default"
-        ]
-      },
-      {
-        "id": "wpn_ak74_custom",
-        "name": "AK-74 (Custom)",
-        "icon": "assets/icons/weapons/wpn_ak74_custom.png",
-        "bloc": "Warsaw Pact",
-        "magazine_ids": [
-          "mag_ak_5.45x39_default"
-        ]
-      },
-      {
-        "id": "wpn_ak74_modern",
-        "name": "AK-74 (Modern)",
-        "icon": "assets/icons/weapons/wpn_ak74_modern.png",
-        "bloc": "Warsaw Pact",
-        "magazine_ids": [
-          "mag_ak_5.45x39_default"
-        ]
-      },
-      {
-        "id": "wpn_ak74_old",
-        "name": "AK-74 (Old)",
-        "icon": "assets/icons/weapons/wpn_ak74_old.png",
-        "bloc": "Warsaw Pact",
-        "magazine_ids": [
-          "mag_ak_5.45x39_default"
-        ]
-      },
-      {
-        "id": "wpn_ak74_rpk",
-        "name": "AK-74 (RPK)",
-        "icon": "assets/icons/weapons/wpn_ak74_rpk.png",
-        "bloc": "Warsaw Pact",
-        "magazine_ids": [
-          "mag_rpk_5.45x39_default"
-        ]
-      },
-      {
         "id": "wpn_ak74m",
         "name": "AK-74M",
         "icon": "assets/icons/stalker2/wpn_ak74m.png",
-        "bloc": "Warsaw Pact",
-        "magazine_ids": [
-          "mag_ak_5.45x39_modern"
-        ]
-      },
-      {
-        "id": "wpn_ak74m_alt",
-        "name": "AK-74M (Alternate)",
-        "icon": "assets/icons/weapons/wpn_ak74m_alt.png",
-        "bloc": "Warsaw Pact",
-        "magazine_ids": [
-          "mag_ak_5.45x39_modern"
-        ]
-      },
-      {
-        "id": "wpn_ak74m_camo",
-        "name": "AK-74M (Camouflage)",
-        "icon": "assets/icons/weapons/wpn_ak74m_camo.png",
-        "bloc": "Warsaw Pact",
-        "magazine_ids": [
-          "mag_ak_5.45x39_modern"
-        ]
-      },
-      {
-        "id": "wpn_ak74m_custom",
-        "name": "AK-74M (Custom)",
-        "icon": "assets/icons/weapons/wpn_ak74m_custom.png",
-        "bloc": "Warsaw Pact",
-        "magazine_ids": [
-          "mag_ak_5.45x39_modern"
-        ]
-      },
-      {
-        "id": "wpn_ak74m_duty",
-        "name": "AK-74M (Duty)",
-        "icon": "assets/icons/weapons/wpn_ak74m_duty.png",
-        "bloc": "Warsaw Pact",
-        "magazine_ids": [
-          "mag_ak_5.45x39_modern"
-        ]
-      },
-      {
-        "id": "wpn_ak74m_pka",
-        "name": "AK-74M (PK-A)",
-        "icon": "assets/icons/weapons/wpn_ak74m_pka.png",
         "bloc": "Warsaw Pact",
         "magazine_ids": [
           "mag_ak_5.45x39_modern"
@@ -7297,15 +7136,6 @@
         ]
       },
       {
-        "id": "wpn_akms_alt",
-        "name": "AKMS (Alternate)",
-        "icon": "assets/icons/stalker2/wpn_akms_alt.png",
-        "bloc": "Warsaw Pact",
-        "magazine_ids": [
-          "mag_ak_7.62x39_default"
-        ]
-      },
-      {
         "id": "wpn_aks",
         "name": "AKS",
         "icon": "assets/icons/weapons/wpn_aks.png",
@@ -7324,15 +7154,6 @@
         ]
       },
       {
-        "id": "wpn_aks74_new",
-        "name": "AKS-74 (New)",
-        "icon": "assets/icons/weapons/wpn_aks74_new.png",
-        "bloc": "Warsaw Pact",
-        "magazine_ids": [
-          "mag_ak_5.45x39_default"
-        ]
-      },
-      {
         "id": "wpn_ak74u",
         "name": "AKS-74U",
         "icon": "assets/icons/weapons/wpn_ak74u.png",
@@ -7342,45 +7163,9 @@
         ]
       },
       {
-        "id": "wpn_ak74u_camo",
-        "name": "AKS-74U (Camouflage)",
-        "icon": "assets/icons/weapons/wpn_ak74u_camo.png",
-        "bloc": "Warsaw Pact",
-        "magazine_ids": [
-          "mag_ak_5.45x39_default"
-        ]
-      },
-      {
-        "id": "wpn_ak74u_custom",
-        "name": "AKS-74U (Custom)",
-        "icon": "assets/icons/weapons/wpn_ak74u_custom.png",
-        "bloc": "Warsaw Pact",
-        "magazine_ids": [
-          "mag_ak_5.45x39_default"
-        ]
-      },
-      {
-        "id": "wpn_ak74u_old",
-        "name": "AKS-74U (Old)",
-        "icon": "assets/icons/weapons/wpn_ak74u_old.png",
-        "bloc": "Warsaw Pact",
-        "magazine_ids": [
-          "mag_ak_5.45x39_default"
-        ]
-      },
-      {
         "id": "wpn_abakan",
         "name": "AN-94 Abakan",
         "icon": "assets/icons/weapons/wpn_abakan.png",
-        "bloc": "Warsaw Pact",
-        "magazine_ids": [
-          "mag_ak_5.45x39_modern"
-        ]
-      },
-      {
-        "id": "wpn_abakan_camo",
-        "name": "AN-94 Abakan (Camouflage)",
-        "icon": "assets/icons/weapons/wpn_abakan_camo.png",
         "bloc": "Warsaw Pact",
         "magazine_ids": [
           "mag_ak_5.45x39_modern"
@@ -7406,15 +7191,6 @@
         ]
       },
       {
-        "id": "wpn_val_modern",
-        "name": "AS Val (Modern)",
-        "icon": "assets/icons/weapons/wpn_val_modern.png",
-        "bloc": "Warsaw Pact",
-        "magazine_ids": [
-          "mag_val_9x39_default"
-        ]
-      },
-      {
         "id": "wpn_ash12",
         "name": "ASh-12",
         "icon": "assets/icons/stalker2/wpn_ash12.png",
@@ -7429,51 +7205,9 @@
         "summary": "Melee weapon"
       },
       {
-        "id": "wpn_axe2",
-        "name": "Axe (Variant 2)",
-        "icon": "assets/icons/stalker2/wpn_axe2.png",
-        "summary": "Melee weapon"
-      },
-      {
-        "id": "wpn_axe3",
-        "name": "Axe (Variant 3)",
-        "icon": "assets/icons/stalker2/wpn_axe3.png",
-        "summary": "Melee weapon"
-      },
-      {
         "id": "wpn_beretta",
         "name": "Beretta",
         "icon": "assets/icons/stalker2/wpn_beretta.png",
-        "summary": "Pistol",
-        "bloc": "NATO",
-        "magazine_ids": [
-          "mag_beretta_9x19_default"
-        ]
-      },
-      {
-        "id": "wpn_beretta_alt",
-        "name": "Beretta (Alternate)",
-        "icon": "assets/icons/weapons/wpn_beretta_alt.png",
-        "summary": "Pistol",
-        "bloc": "NATO",
-        "magazine_ids": [
-          "mag_beretta_9x19_default"
-        ]
-      },
-      {
-        "id": "wpn_beretta_camo",
-        "name": "Beretta (Camouflage)",
-        "icon": "assets/icons/stalker2/wpn_beretta_camo.png",
-        "summary": "Pistol",
-        "bloc": "NATO",
-        "magazine_ids": [
-          "mag_beretta_9x19_default"
-        ]
-      },
-      {
-        "id": "wpn_beretta_modern",
-        "name": "Beretta (Modern)",
-        "icon": "assets/icons/weapons/wpn_beretta_modern.png",
         "summary": "Pistol",
         "bloc": "NATO",
         "magazine_ids": [
@@ -7487,24 +7221,6 @@
         "summary": "Shotgun"
       },
       {
-        "id": "wpn_bm16_alt",
-        "name": "BM-16 (Alternate)",
-        "icon": "assets/icons/stalker2/wpn_bm16_alt.png",
-        "summary": "Shotgun"
-      },
-      {
-        "id": "wpn_bm16_full",
-        "name": "BM-16 (Full Length)",
-        "icon": "assets/icons/stalker2/wpn_bm16_full.png",
-        "summary": "Shotgun"
-      },
-      {
-        "id": "wpn_bm16_full_alt",
-        "name": "BM-16 (Full Length, Alternate)",
-        "icon": "assets/icons/stalker2/wpn_bm16_full_alt.png",
-        "summary": "Shotgun"
-      },
-      {
         "id": "wpn_hpsa",
         "name": "Browning Hi-Power",
         "icon": "assets/icons/stalker2/wpn_hpsa.png",
@@ -7514,97 +7230,9 @@
         ]
       },
       {
-        "id": "wpn_hpsa_alt",
-        "name": "Browning Hi-Power (Alternate)",
-        "icon": "assets/icons/stalker2/wpn_hpsa_alt.png",
-        "summary": "Pistol",
-        "magazine_ids": [
-          "mag_hpsa_9x19_default"
-        ]
-      },
-      {
-        "id": "wpn_colt_kimber",
-        "name": "Colt (Kimber)",
-        "icon": "assets/icons/weapons/wpn_colt_kimber.png",
-        "summary": "Pistol",
-        "magazine_ids": [
-          "mag_colt1911_default"
-        ]
-      },
-      {
         "id": "wpn_colt1911",
         "name": "Colt M1911",
         "icon": "assets/icons/stalker2/wpn_colt1911.png",
-        "summary": "Pistol",
-        "bloc": "NATO",
-        "magazine_ids": [
-          "mag_colt1911_default"
-        ]
-      },
-      {
-        "id": "wpn_colt1911_alt",
-        "name": "Colt M1911 (Alternate)",
-        "icon": "assets/icons/stalker2/wpn_colt1911_alt.png",
-        "summary": "Pistol",
-        "bloc": "NATO",
-        "magazine_ids": [
-          "mag_colt1911_default"
-        ]
-      },
-      {
-        "id": "wpn_colt1911_camo",
-        "name": "Colt M1911 (Camouflage)",
-        "icon": "assets/icons/stalker2/wpn_colt1911_camo.png",
-        "summary": "Pistol",
-        "bloc": "NATO",
-        "magazine_ids": [
-          "mag_colt1911_default"
-        ]
-      },
-      {
-        "id": "wpn_colt1911_custom",
-        "name": "Colt M1911 (Custom)",
-        "icon": "assets/icons/stalker2/wpn_colt1911_custom.png",
-        "summary": "Pistol",
-        "bloc": "NATO",
-        "magazine_ids": [
-          "mag_colt1911_default"
-        ]
-      },
-      {
-        "id": "wpn_colt1911_duty",
-        "name": "Colt M1911 (Duty)",
-        "icon": "assets/icons/stalker2/wpn_colt1911_duty.png",
-        "summary": "Pistol",
-        "bloc": "NATO",
-        "magazine_ids": [
-          "mag_colt1911_default"
-        ]
-      },
-      {
-        "id": "wpn_colt1911_merc",
-        "name": "Colt M1911 (Mercenary)",
-        "icon": "assets/icons/stalker2/wpn_colt1911_merc.png",
-        "summary": "Pistol",
-        "bloc": "NATO",
-        "magazine_ids": [
-          "mag_colt1911_default"
-        ]
-      },
-      {
-        "id": "wpn_colt1911_modern",
-        "name": "Colt M1911 (Modern)",
-        "icon": "assets/icons/stalker2/wpn_colt1911_modern.png",
-        "summary": "Pistol",
-        "bloc": "NATO",
-        "magazine_ids": [
-          "mag_colt1911_default"
-        ]
-      },
-      {
-        "id": "wpn_colt1911_new",
-        "name": "Colt M1911 (New)",
-        "icon": "assets/icons/stalker2/wpn_colt1911_new.png",
         "summary": "Pistol",
         "bloc": "NATO",
         "magazine_ids": [
@@ -7627,33 +7255,6 @@
         "summary": "Pistol",
         "magazine_ids": [
           "mag_cz75_9x19_default"
-        ]
-      },
-      {
-        "id": "wpn_cz75_auto",
-        "name": "CZ 75 (Auto)",
-        "icon": "assets/icons/stalker2/wpn_cz75_auto.png",
-        "summary": "Pistol",
-        "magazine_ids": [
-          "mag_cz75_9x19_default"
-        ]
-      },
-      {
-        "id": "wpn_desert_eagle_custom",
-        "name": "Desert (Eagle Custom)",
-        "icon": "assets/icons/stalker2/wpn_desert_eagle_custom.png",
-        "summary": "Pistol",
-        "magazine_ids": [
-          "mag_deserteagal_default"
-        ]
-      },
-      {
-        "id": "wpn_desert_eagle_modern",
-        "name": "Desert (Eagle Modern)",
-        "icon": "assets/icons/stalker2/wpn_desert_eagle_modern.png",
-        "summary": "Pistol",
-        "magazine_ids": [
-          "mag_deserteagal_default"
         ]
       },
       {
@@ -7693,24 +7294,6 @@
         ]
       },
       {
-        "id": "wpn_fn2000_camo",
-        "name": "FN F2000 (Camouflage)",
-        "icon": "assets/icons/weapons/wpn_fn2000_camo.png",
-        "bloc": "NATO",
-        "magazine_ids": [
-          "mag_nato_5.56x45_default"
-        ]
-      },
-      {
-        "id": "wpn_fn2000_custom",
-        "name": "FN F2000 (Custom)",
-        "icon": "assets/icons/weapons/wpn_fn2000_custom.png",
-        "bloc": "NATO",
-        "magazine_ids": [
-          "mag_nato_5.56x45_default"
-        ]
-      },
-      {
         "id": "wpn_fn57",
         "name": "FN Five-seveN",
         "icon": "assets/icons/stalker2/wpn_fn57.png",
@@ -7729,15 +7312,6 @@
         ]
       },
       {
-        "id": "wpn_fnp45_custom",
-        "name": "FN FNP-45 (Custom)",
-        "icon": "assets/icons/stalker2/wpn_fnp45_custom.png",
-        "summary": "Pistol",
-        "magazine_ids": [
-          "mag_fnp45_default"
-        ]
-      },
-      {
         "id": "wpn_fnx45",
         "name": "FN FNX-45",
         "icon": "assets/icons/stalker2/wpn_fnx45.png",
@@ -7747,45 +7321,9 @@
         ]
       },
       {
-        "id": "wpn_fnx45_alt",
-        "name": "FN FNX-45 (Alternate)",
-        "icon": "assets/icons/stalker2/wpn_fnx45_alt.png",
-        "summary": "Pistol",
-        "magazine_ids": [
-          "mag_fnx45_default"
-        ]
-      },
-      {
-        "id": "wpn_fnx45_custom",
-        "name": "FN FNX-45 (Custom)",
-        "icon": "assets/icons/stalker2/wpn_fnx45_custom.png",
-        "summary": "Pistol",
-        "magazine_ids": [
-          "mag_fnx45_default"
-        ]
-      },
-      {
         "id": "wpn_scar",
         "name": "FN SCAR",
         "icon": "assets/icons/weapons/wpn_scar.png",
-        "bloc": "NATO",
-        "magazine_ids": [
-          "mag_stanag_7.62x51_default"
-        ]
-      },
-      {
-        "id": "wpn_scar_custom",
-        "name": "FN SCAR (Custom)",
-        "icon": "assets/icons/weapons/wpn_scar_custom.png",
-        "bloc": "NATO",
-        "magazine_ids": [
-          "mag_stanag_7.62x51_default"
-        ]
-      },
-      {
-        "id": "wpn_scar_new",
-        "name": "FN SCAR (New)",
-        "icon": "assets/icons/weapons/wpn_scar_new.png",
         "bloc": "NATO",
         "magazine_ids": [
           "mag_stanag_7.62x51_default"
@@ -7833,15 +7371,6 @@
         ]
       },
       {
-        "id": "wpn_g36_camo",
-        "name": "G36 (Camouflage)",
-        "icon": "assets/icons/weapons/wpn_g36_camo.png",
-        "bloc": "NATO",
-        "magazine_ids": [
-          "mag_g36_5.56x45_default"
-        ]
-      },
-      {
         "id": "wpn_g36k",
         "name": "G36K",
         "icon": "assets/icons/weapons/wpn_g36k.png",
@@ -7875,22 +7404,6 @@
         ]
       },
       {
-        "id": "wpn_galil_custom",
-        "name": "Galil (Custom)",
-        "icon": "assets/icons/weapons/wpn_galil_custom.png",
-        "magazine_ids": [
-          "mag_galil_7.62x51_default"
-        ]
-      },
-      {
-        "id": "wpn_galil_modern",
-        "name": "Galil (Modern)",
-        "icon": "assets/icons/weapons/wpn_galil_modern.png",
-        "magazine_ids": [
-          "mag_galil_7.62x51_default"
-        ]
-      },
-      {
         "id": "wpn_ace21",
         "name": "Galil ACE 21",
         "icon": "assets/icons/weapons/wpn_ace21.png",
@@ -7907,26 +7420,6 @@
         "id": "wpn_glock",
         "name": "Glock",
         "icon": "assets/icons/stalker2/wpn_glock.png",
-        "summary": "Pistol",
-        "bloc": "NATO",
-        "magazine_ids": [
-          "mag_glock_9x19_default"
-        ]
-      },
-      {
-        "id": "wpn_glock_custom",
-        "name": "Glock (Custom)",
-        "icon": "assets/icons/stalker2/wpn_glock_custom.png",
-        "summary": "Pistol",
-        "bloc": "NATO",
-        "magazine_ids": [
-          "mag_glock_9x19_default"
-        ]
-      },
-      {
-        "id": "wpn_glock_modern",
-        "name": "Glock (Modern)",
-        "icon": "assets/icons/stalker2/wpn_glock_modern.png",
         "summary": "Pistol",
         "bloc": "NATO",
         "magazine_ids": [
@@ -7952,39 +7445,12 @@
         ]
       },
       {
-        "id": "wpn_gsh18_custom",
-        "name": "GSh-18 (Custom)",
-        "icon": "assets/icons/stalker2/wpn_gsh18_custom.png",
-        "summary": "Pistol",
-        "magazine_ids": [
-          "mag_gsh18_9x19_default"
-        ]
-      },
-      {
         "id": "wpn_usp",
         "name": "HK USP",
         "icon": "assets/icons/stalker2/wpn_usp.png",
         "summary": "Pistol",
         "magazine_ids": [
           "mag_usp_11.43x23_default"
-        ]
-      },
-      {
-        "id": "wpn_usp_custom",
-        "name": "HK USP (Custom)",
-        "icon": "assets/icons/stalker2/wpn_usp_custom.png",
-        "summary": "Pistol",
-        "magazine_ids": [
-          "mag_usp_11.43x23_default"
-        ]
-      },
-      {
-        "id": "wpn_usp_match",
-        "name": "HK USP (Match)",
-        "icon": "assets/icons/stalker2/wpn_usp_match.png",
-        "summary": "Pistol",
-        "magazine_ids": [
-          "mag_usp_9x19_default"
         ]
       },
       {
@@ -8024,30 +7490,6 @@
         "summary": "Melee weapon"
       },
       {
-        "id": "wpn_knife2",
-        "name": "Knife (Variant 2)",
-        "icon": "assets/icons/stalker2/wpn_knife2.png",
-        "summary": "Melee weapon"
-      },
-      {
-        "id": "wpn_knife3",
-        "name": "Knife (Variant 3)",
-        "icon": "assets/icons/stalker2/wpn_knife3.png",
-        "summary": "Melee weapon"
-      },
-      {
-        "id": "wpn_knife4",
-        "name": "Knife (Variant 4)",
-        "icon": "assets/icons/stalker2/wpn_knife4.png",
-        "summary": "Melee weapon"
-      },
-      {
-        "id": "wpn_knife5",
-        "name": "Knife (Variant 5)",
-        "icon": "assets/icons/stalker2/wpn_knife5.png",
-        "summary": "Melee weapon"
-      },
-      {
         "id": "wpn_l85",
         "name": "L85",
         "icon": "assets/icons/weapons/wpn_l85.png",
@@ -8057,63 +7499,9 @@
         ]
       },
       {
-        "id": "wpn_l85_alt",
-        "name": "L85 (Alternate)",
-        "icon": "assets/icons/weapons/wpn_l85_alt.png",
-        "bloc": "NATO",
-        "magazine_ids": [
-          "mag_nato_5.56x45_default"
-        ]
-      },
-      {
-        "id": "wpn_l85_custom",
-        "name": "L85 (Custom)",
-        "icon": "assets/icons/weapons/wpn_l85_custom.png",
-        "bloc": "NATO",
-        "magazine_ids": [
-          "mag_nato_5.56x45_default"
-        ]
-      },
-      {
-        "id": "wpn_l85_modern",
-        "name": "L85 (Modern)",
-        "icon": "assets/icons/weapons/wpn_l85_modern.png",
-        "bloc": "NATO",
-        "magazine_ids": [
-          "mag_nato_5.56x45_default"
-        ]
-      },
-      {
         "id": "wpn_l85a2",
         "name": "L85A2",
         "icon": "assets/icons/weapons/wpn_l85a2.png",
-        "bloc": "NATO",
-        "magazine_ids": [
-          "mag_nato_5.56x45_default"
-        ]
-      },
-      {
-        "id": "wpn_l85a2_alt",
-        "name": "L85A2 (Alternate)",
-        "icon": "assets/icons/weapons/wpn_l85a2_alt.png",
-        "bloc": "NATO",
-        "magazine_ids": [
-          "mag_nato_5.56x45_default"
-        ]
-      },
-      {
-        "id": "wpn_l85a2_custom",
-        "name": "L85A2 (Custom)",
-        "icon": "assets/icons/weapons/wpn_l85a2_custom.png",
-        "bloc": "NATO",
-        "magazine_ids": [
-          "mag_nato_5.56x45_default"
-        ]
-      },
-      {
-        "id": "wpn_l85a2_modern",
-        "name": "L85A2 (Modern)",
-        "icon": "assets/icons/weapons/wpn_l85a2_modern.png",
         "bloc": "NATO",
         "magazine_ids": [
           "mag_nato_5.56x45_default"
@@ -8139,24 +7527,6 @@
         "id": "wpn_lr300",
         "name": "LR300",
         "icon": "assets/icons/weapons/wpn_lr300.png",
-        "bloc": "NATO",
-        "magazine_ids": [
-          "mag_nato_5.56x45_default"
-        ]
-      },
-      {
-        "id": "wpn_lr300_camo",
-        "name": "LR300 (Camouflage)",
-        "icon": "assets/icons/weapons/wpn_lr300_camo.png",
-        "bloc": "NATO",
-        "magazine_ids": [
-          "mag_nato_5.56x45_default"
-        ]
-      },
-      {
-        "id": "wpn_lr300_custom",
-        "name": "LR300 (Custom)",
-        "icon": "assets/icons/weapons/wpn_lr300_custom.png",
         "bloc": "NATO",
         "magazine_ids": [
           "mag_nato_5.56x45_default"
@@ -8216,33 +7586,6 @@
         ]
       },
       {
-        "id": "wpn_m4a1_camo",
-        "name": "M4A1 (Camouflage)",
-        "icon": "assets/icons/weapons/wpn_m4a1_camo.png",
-        "bloc": "NATO",
-        "magazine_ids": [
-          "mag_nato_5.56x45_default"
-        ]
-      },
-      {
-        "id": "wpn_m4a1_custom",
-        "name": "M4A1 (Custom)",
-        "icon": "assets/icons/weapons/wpn_m4a1_custom.png",
-        "bloc": "NATO",
-        "magazine_ids": [
-          "mag_nato_5.56x45_default"
-        ]
-      },
-      {
-        "id": "wpn_m4a1_freedom",
-        "name": "M4A1 (Freedom)",
-        "icon": "assets/icons/weapons/wpn_m4a1_freedom.png",
-        "bloc": "NATO",
-        "magazine_ids": [
-          "mag_nato_5.56x45_default"
-        ]
-      },
-      {
         "id": "wpn_m60",
         "name": "M60",
         "icon": "assets/icons/weapons/wpn_m60.png"
@@ -8273,16 +7616,6 @@
         "id": "wpn_pm",
         "name": "Makarov PM",
         "icon": "assets/icons/stalker2/wpn_pm.png",
-        "summary": "Pistol",
-        "bloc": "Warsaw Pact",
-        "magazine_ids": [
-          "mag_pm_9x18_default"
-        ]
-      },
-      {
-        "id": "wpn_pm_custom",
-        "name": "Makarov PM (Custom)",
-        "icon": "assets/icons/stalker2/wpn_pm_custom.png",
         "summary": "Pistol",
         "bloc": "Warsaw Pact",
         "magazine_ids": [
@@ -8347,49 +7680,9 @@
         ]
       },
       {
-        "id": "wpn_mp5_alt",
-        "name": "MP5 (Alternate)",
-        "icon": "assets/icons/stalker2/wpn_mp5_alt.png",
-        "summary": "Submachine gun",
-        "bloc": "NATO",
-        "magazine_ids": [
-          "mag_mp5_9x19_default"
-        ]
-      },
-      {
-        "id": "wpn_mp5_custom",
-        "name": "MP5 (Custom)",
-        "icon": "assets/icons/stalker2/wpn_mp5_custom.png",
-        "summary": "Submachine gun",
-        "bloc": "NATO",
-        "magazine_ids": [
-          "mag_mp5_9x19_default"
-        ]
-      },
-      {
         "id": "wpn_mp5sd",
         "name": "MP5SD",
         "icon": "assets/icons/stalker2/wpn_mp5sd.png",
-        "summary": "Submachine gun",
-        "bloc": "NATO",
-        "magazine_ids": [
-          "mag_mp5_9x19_default"
-        ]
-      },
-      {
-        "id": "wpn_mp5sd_custom",
-        "name": "MP5SD (Custom)",
-        "icon": "assets/icons/stalker2/wpn_mp5sd_custom.png",
-        "summary": "Submachine gun",
-        "bloc": "NATO",
-        "magazine_ids": [
-          "mag_mp5_9x19_default"
-        ]
-      },
-      {
-        "id": "wpn_mp5sd_new",
-        "name": "MP5SD (New)",
-        "icon": "assets/icons/stalker2/wpn_mp5sd_new.png",
         "summary": "Submachine gun",
         "bloc": "NATO",
         "magazine_ids": [
@@ -8427,15 +7720,6 @@
         "id": "wpn_pb",
         "name": "PB",
         "icon": "assets/icons/stalker2/wpn_pb.png",
-        "summary": "Pistol",
-        "magazine_ids": [
-          "mag_pm_9x18_default"
-        ]
-      },
-      {
-        "id": "wpn_pb_custom",
-        "name": "PB (Custom)",
-        "icon": "assets/icons/stalker2/wpn_pb_custom.png",
         "summary": "Pistol",
         "magazine_ids": [
           "mag_pm_9x18_default"
@@ -8494,43 +7778,9 @@
         ]
       },
       {
-        "id": "wpn_ppsh41_rednew",
-        "name": "PPSh-41 (Rednew)",
-        "icon": "assets/icons/stalker2/wpn_ppsh41_rednew.png",
-        "magazine_ids": [
-          "mag_ppsh_7.62x25_default"
-        ]
-      },
-      {
-        "id": "wpn_ppsh41_woodnew",
-        "name": "PPSh-41 (Woodnew)",
-        "icon": "assets/icons/stalker2/wpn_ppsh41_woodnew.png",
-        "magazine_ids": [
-          "mag_ppsh_7.62x25_default"
-        ]
-      },
-      {
         "id": "wpn_protecta",
         "name": "Protecta",
         "icon": "assets/icons/stalker2/wpn_protecta.png",
-        "summary": "Shotgun"
-      },
-      {
-        "id": "wpn_protecta_aim",
-        "name": "Protecta (Aiming Variant)",
-        "icon": "assets/icons/stalker2/wpn_protecta_aim.png",
-        "summary": "Shotgun"
-      },
-      {
-        "id": "wpn_protecta_camo",
-        "name": "Protecta (Camouflage)",
-        "icon": "assets/icons/stalker2/wpn_protecta_camo.png",
-        "summary": "Shotgun"
-      },
-      {
-        "id": "wpn_protecta_custom",
-        "name": "Protecta (Custom)",
-        "icon": "assets/icons/stalker2/wpn_protecta_custom.png",
         "summary": "Shotgun"
       },
       {
@@ -8602,44 +7852,11 @@
         ]
       },
       {
-        "id": "wpn_sig220_custom",
-        "name": "SIG P220 (Custom)",
-        "icon": "assets/icons/stalker2/wpn_sig220_custom.png",
-        "summary": "Pistol",
-        "magazine_ids": [
-          "mag_sig_11.43x23_default"
-        ]
-      },
-      {
         "id": "wpn_sig550",
         "name": "SIG SG 550",
         "icon": "assets/icons/stalker2/wpn_sig550.png",
         "magazine_ids": [
           "mag_sig_5.56x45_default"
-        ]
-      },
-      {
-        "id": "wpn_sig550_camo",
-        "name": "SIG SG 550 (Camouflage)",
-        "icon": "assets/icons/weapons/wpn_sig550_camo.png",
-        "magazine_ids": [
-          "mag_sig_5.56x45_default"
-        ]
-      },
-      {
-        "id": "wpn_sig550_custom",
-        "name": "SIG SG 550 (Custom)",
-        "icon": "assets/icons/stalker2/wpn_sig550_custom.png",
-        "magazine_ids": [
-          "mag_sig_5.56x45_default"
-        ]
-      },
-      {
-        "id": "wpn_sig550_sniper",
-        "name": "SIG SG 550 (Sniper)",
-        "icon": "assets/icons/stalker2/wpn_sig550_sniper.png",
-        "magazine_ids": [
-          "mag_sig_5.56x45_sniper"
         ]
       },
       {
@@ -8657,21 +7874,9 @@
         "bloc": "Warsaw Pact"
       },
       {
-        "id": "wpn_sks_modern",
-        "name": "SKS (Modern)",
-        "icon": "assets/icons/stalker2/wpn_sks_modern.png",
-        "bloc": "Warsaw Pact"
-      },
-      {
         "id": "wpn_spas12",
         "name": "SPAS-12",
         "icon": "assets/icons/stalker2/wpn_spas12.png",
-        "summary": "Shotgun"
-      },
-      {
-        "id": "wpn_spas12_custom",
-        "name": "SPAS-12 (Custom)",
-        "icon": "assets/icons/stalker2/wpn_spas12_custom.png",
         "summary": "Shotgun"
       },
       {
@@ -8699,57 +7904,9 @@
         ]
       },
       {
-        "id": "wpn_aug_a3",
-        "name": "Steyr AUG (A3)",
-        "icon": "assets/icons/weapons/wpn_aug_a3.png",
-        "magazine_ids": [
-          "mag_aug_5.56x45_default"
-        ]
-      },
-      {
-        "id": "wpn_aug_custom",
-        "name": "Steyr AUG (Custom)",
-        "icon": "assets/icons/weapons/wpn_aug_custom.png",
-        "magazine_ids": [
-          "mag_aug_5.56x45_default"
-        ]
-      },
-      {
-        "id": "wpn_aug_freedom",
-        "name": "Steyr AUG (Freedom)",
-        "icon": "assets/icons/stalker2/wpn_aug_freedom.png",
-        "magazine_ids": [
-          "mag_aug_5.56x45_default"
-        ]
-      },
-      {
-        "id": "wpn_aug_merc",
-        "name": "Steyr AUG (Mercenary)",
-        "icon": "assets/icons/stalker2/wpn_aug_merc.png",
-        "magazine_ids": [
-          "mag_aug_5.56x45_default"
-        ]
-      },
-      {
-        "id": "wpn_aug_modern",
-        "name": "Steyr AUG (Modern)",
-        "icon": "assets/icons/weapons/wpn_aug_modern.png",
-        "magazine_ids": [
-          "mag_aug_5.56x45_default"
-        ]
-      },
-      {
         "id": "wpn_sv98",
         "name": "SV-98",
         "icon": "assets/icons/stalker2/wpn_sv98.png",
-        "magazine_ids": [
-          "mag_sv98_7.62x54_default"
-        ]
-      },
-      {
-        "id": "wpn_sv98_custom",
-        "name": "SV-98 (Custom)",
-        "icon": "assets/icons/stalker2/wpn_sv98_custom.png",
         "magazine_ids": [
           "mag_sv98_7.62x54_default"
         ]
@@ -8764,26 +7921,9 @@
         ]
       },
       {
-        "id": "wpn_svd_custom",
-        "name": "SVD (Custom)",
-        "icon": "assets/icons/stalker2/wpn_svd_custom.png",
-        "bloc": "Warsaw Pact",
-        "magazine_ids": [
-          "mag_svd_7.62x54_default"
-        ]
-      },
-      {
         "id": "wpn_svt40",
         "name": "SVT-40",
         "icon": "assets/icons/stalker2/wpn_svt40.png",
-        "magazine_ids": [
-          "mag_svt_7.62x54_default"
-        ]
-      },
-      {
-        "id": "wpn_svt40_modern",
-        "name": "SVT-40 (Modern)",
-        "icon": "assets/icons/stalker2/wpn_svt40_modern.png",
         "magazine_ids": [
           "mag_svt_7.62x54_default"
         ]
@@ -8798,48 +7938,9 @@
         ]
       },
       {
-        "id": "wpn_svu_alt",
-        "name": "SVU (Alternate)",
-        "icon": "assets/icons/stalker2/wpn_svu_alt.png",
-        "bloc": "Warsaw Pact",
-        "magazine_ids": [
-          "mag_svd_7.62x54_default"
-        ]
-      },
-      {
         "id": "wpn_toz34",
         "name": "TOZ-34",
         "icon": "assets/icons/stalker2/wpn_toz34.png",
-        "summary": "Shotgun"
-      },
-      {
-        "id": "wpn_toz34_custom",
-        "name": "TOZ-34 (Custom)",
-        "icon": "assets/icons/stalker2/wpn_toz34_custom.png",
-        "summary": "Shotgun"
-      },
-      {
-        "id": "wpn_toz34_decor",
-        "name": "TOZ-34 (Decor)",
-        "icon": "assets/icons/stalker2/wpn_toz34_decor.png",
-        "summary": "Shotgun"
-      },
-      {
-        "id": "wpn_toz34_mark4",
-        "name": "TOZ-34 (Mark4)",
-        "icon": "assets/icons/stalker2/wpn_toz34_mark4.png",
-        "summary": "Shotgun"
-      },
-      {
-        "id": "wpn_toz34_obrez_custom",
-        "name": "TOZ-34 (Obrez Custom)",
-        "icon": "assets/icons/stalker2/wpn_toz34_obrez_custom.png",
-        "summary": "Shotgun"
-      },
-      {
-        "id": "wpn_toz34_obrez_decor",
-        "name": "TOZ-34 (Obrez Decor)",
-        "icon": "assets/icons/stalker2/wpn_toz34_obrez_decor.png",
         "summary": "Shotgun"
       },
       {
@@ -8867,16 +7968,6 @@
         ]
       },
       {
-        "id": "wpn_tt33_modern",
-        "name": "TT-33 (Modern)",
-        "icon": "assets/icons/stalker2/wpn_tt33_modern.png",
-        "summary": "Pistol",
-        "bloc": "Warsaw Pact",
-        "magazine_ids": [
-          "mag_tt33_7.62x25_default"
-        ]
-      },
-      {
         "id": "wpn_type63",
         "name": "TYPE63",
         "icon": "assets/icons/weapons/wpn_type63.png",
@@ -8888,16 +7979,6 @@
         "id": "wpn_ump45",
         "name": "UMP45",
         "icon": "assets/icons/stalker2/wpn_ump45.png",
-        "summary": "Submachine gun",
-        "bloc": "NATO",
-        "magazine_ids": [
-          "mag_ump45_11.43x23_default"
-        ]
-      },
-      {
-        "id": "wpn_ump45_custom",
-        "name": "UMP45 (Custom)",
-        "icon": "assets/icons/stalker2/wpn_ump45_custom.png",
         "summary": "Submachine gun",
         "bloc": "NATO",
         "magazine_ids": [
@@ -8949,24 +8030,6 @@
         ]
       },
       {
-        "id": "wpn_vintorez_1pn93",
-        "name": "VSS Vintorez (1PN93)",
-        "icon": "assets/icons/weapons/wpn_vintorez_1pn93.png",
-        "bloc": "Warsaw Pact",
-        "magazine_ids": [
-          "mag_vss_9x39_default"
-        ]
-      },
-      {
-        "id": "wpn_vintorez_alt",
-        "name": "VSS Vintorez (Alternate)",
-        "icon": "assets/icons/weapons/wpn_vintorez_alt.png",
-        "bloc": "Warsaw Pact",
-        "magazine_ids": [
-          "mag_vss_9x39_default"
-        ]
-      },
-      {
         "id": "wpn_vssk",
         "name": "VSSK Vykhlop",
         "icon": "assets/icons/stalker2/wpn_vssk.png",
@@ -8985,45 +8048,9 @@
         ]
       },
       {
-        "id": "wpn_vz61_alt",
-        "name": "Vz. 61 (Alternate)",
-        "icon": "assets/icons/stalker2/wpn_vz61_alt.png",
-        "summary": "Submachine gun",
-        "magazine_ids": [
-          "mag_vz61_9x19_default"
-        ]
-      },
-      {
-        "id": "wpn_vz61_camo",
-        "name": "Vz. 61 (Camouflage)",
-        "icon": "assets/icons/stalker2/wpn_vz61_camo.png",
-        "summary": "Submachine gun",
-        "magazine_ids": [
-          "mag_vz61_9x19_default"
-        ]
-      },
-      {
-        "id": "wpn_vz61_freedom",
-        "name": "Vz. 61 (Freedom)",
-        "icon": "assets/icons/stalker2/wpn_vz61_freedom.png",
-        "summary": "Submachine gun",
-        "magazine_ids": [
-          "mag_vz61_9x19_default"
-        ]
-      },
-      {
         "id": "wpn_walther",
         "name": "Walther P99",
         "icon": "assets/icons/stalker2/wpn_walther.png",
-        "summary": "Pistol",
-        "magazine_ids": [
-          "mag_walther_9x19_default"
-        ]
-      },
-      {
-        "id": "wpn_walther_custom",
-        "name": "Walther P99 (Custom)",
-        "icon": "assets/icons/stalker2/wpn_walther_custom.png",
         "summary": "Pistol",
         "magazine_ids": [
           "mag_walther_9x19_default"
