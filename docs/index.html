@@ -63,11 +63,11 @@
             </button>
             <button class="roll-app" id="barkeep-app" type="button" disabled aria-controls="barkeep-workspace">
               <span class="roll-app-icon" aria-hidden="true">BAR</span>
-              <strong>Trader Stock Tracker</strong><small>Manage stocks for Zone traders</small>
+              <strong>Trader Stock Manager (TSM)</strong><small>Manage stocks for Zone traders</small>
             </button>
           </div>
           <section class="panel barkeep-workspace" id="barkeep-workspace" aria-labelledby="barkeep-title" hidden>
-            <div class="panel-bar roll-app-bar"><h2 id="barkeep-title" tabindex="-1">Trader Stock Tracker</h2><button class="secondary" id="barkeep-back" type="button" aria-controls="roll-apps">← Back to Apps</button></div>
+            <div class="panel-bar roll-app-bar"><h2 id="barkeep-title" tabindex="-1">Trader Stock Manager (TSM)</h2><button class="secondary" id="barkeep-back" type="button" aria-controls="roll-apps">← Back to Apps</button></div>
             <div class="trader-layout">
               <aside class="trader-rail" aria-label="Traders">
                 <div class="settings-rail" id="trader-list" aria-label="Select trader"></div>
@@ -118,7 +118,6 @@
                       <select id="artifact-detector" aria-describedby="artifact-rules">
                         <option value="echo" data-bonus="0" data-item-id="detector_simple">Echo</option>
                         <option value="bear" data-bonus="1" data-item-id="detector_advanced">Bear</option>
-                        <option value="grizzly" data-bonus="2" data-item-id="detector_grizzly">Grizzly</option>
                         <option value="veles" data-bonus="3" data-item-id="detector_elite">Veles</option>
                         <option value="svarog" data-bonus="4" data-item-id="detector_scientific">Svarog</option>
                       </select>
@@ -252,7 +251,7 @@
             </div>
             <div class="panel settings-panel"><div class="panel-body settings-body" tabindex="0" role="region" aria-label="Settings controls">
               <section id="settings-loot" role="tabpanel" aria-labelledby="settings-tab-loot">
-                <h2 id="loot-parameters-heading">Loot Parameters</h2>
+                <h2>GM</h2><label for="gm-username">Username for trader snapshots</label><input id="gm-username" type="text" maxlength="64" autocomplete="off"><p class="hint">Used in snapshot filenames and signatures.</p><h2 id="loot-parameters-heading">Loot Parameters</h2>
                 <label class="loot-parameter">
                   <span>Toolkits on dead stalkers</span>
                   <input type="checkbox" role="switch" data-loot-parameter="corpseToolkits">
@@ -268,11 +267,8 @@
                   <input type="checkbox" role="switch" data-loot-parameter="corpseWeapons" checked>
                   <span class="loot-switch-state" aria-hidden="true"><span>OFF</span><span>ON</span></span>
                 </label>
-                <label class="loot-parameter">
-                  <span>Faction patches on dead stalkers</span>
-                  <input type="checkbox" role="switch" data-loot-parameter="corpsePatches" checked>
-                  <span class="loot-switch-state" aria-hidden="true"><span>OFF</span><span>ON</span></span>
-                </label>
+                <label class="loot-parameter"><span>Faction patches on dead stalkers</span><input type="checkbox" role="switch" data-loot-parameter="corpsePatches" checked><span class="loot-switch-state" aria-hidden="true"><span>OFF</span><span>ON</span></span></label>
+                <label class="loot-parameter"><span>Limit dead stalkers to one weapon</span><input type="checkbox" role="switch" data-loot-parameter="singleCorpseWeapon"><span class="loot-switch-state" aria-hidden="true"><span>OFF</span><span>ON</span></span></label>
                 <label class="loot-parameter">
                   <span>Scientific gear on dead stalkers</span>
                   <input type="checkbox" role="switch" data-loot-parameter="corpseScience" checked>

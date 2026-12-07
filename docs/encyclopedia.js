@@ -18,7 +18,7 @@ export async function initEncyclopedia(feedback, itemViewer, openItem) {
   const detail = document.getElementById('encyclopedia-detail');
   const node = (tag, cls, text) => { const el = document.createElement(tag); if (cls) el.className = cls; if (text != null) el.textContent = text; return el; };
   const archive = new Map(data.entries.filter(Boolean).map(entry => [entry.id, entry]));
-  for (const name of ['All', ...data.categories]) category.add(new Option(name, name === 'All' ? '' : name));
+  for (const name of data.categories.filter(name => name !== 'All')) category.add(new Option(name, name));
   for (const option of category.options) {
     const button = node('button', 'encyclopedia-category', option.textContent);
     button.type = 'button';

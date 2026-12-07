@@ -12,6 +12,7 @@ export const defaultLootParameters = Object.freeze({
   corpseToolkits: false,
   stashToolkits: true,
   corpseWeapons: true,
+  singleCorpseWeapon: false,
   corpsePatches: true,
   corpseScience: true
 });
@@ -193,10 +194,15 @@ export function generateCategoryLoot(data, context, searches, random = Math.rand
   if (availableCategories.length) {
     for (let search = 0; search < searches; search++) {
       const count = roll(source.roll_count.min, source.roll_count.max) + weights.bonus;
+      let weaponDropped = false;
       for (let draw = 0; draw < count; draw++) {
         const category = weighted(availableCategories, random);
         const candidates = candidatesByCategory.get(category);
         const definition = weighted(candidates, random);
+        if (context.source_type === 'corpse' && category === 'weapons' && (context.loot_parameters?.singleCorpseWeapon ?? false)) {
+          if (weaponDropped) continue;
+          weaponDropped = true;
+        }
         addDrop(definition, category, definition.amount ? roll(definition.amount.min, definition.amount.max) : 1);
       }
     }

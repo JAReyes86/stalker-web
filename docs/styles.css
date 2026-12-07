@@ -252,7 +252,8 @@
 .rarity-badge[data-rarity=uncommon]{color:#a8c781}
 .rarity-badge[data-rarity=rare]{color:#88bddd}
 .rarity-badge[data-rarity=very_rare]{color:#cb9ce3}
-.rarity-badge[data-rarity=legendary]{color:#e5bd69}
+.rarity-badge[data-rarity=legendary]{color:#ffe06b;background:#4a2600;border-color:#ffe06b}
+.rarity-badge[data-rarity=unique]{color:#ffb0ed;background:#4a1742;border-color:#ffb0ed}
 .haul-weight{color:var(--amber);padding-bottom:12px;border-bottom:1px solid var(--line);font-size:12px}
 .drop-row .drop-tag{color:var(--amber)}
 .drop-quantity{flex-shrink:0;white-space:nowrap}

@@ -938,11 +938,6 @@
         "name": "Third-Generation Night Vision",
         "description": "",
         "icon": "assets/icons/stalker2/device_torch_nv_3.png"
-      },
-      {
-        "id": "device_weather_radar",
-        "name": "Weather Radar",
-        "description": ""
       }
     ],
     "tool": [
@@ -3250,11 +3245,6 @@
         "icon": "assets/icons/stalker2/ammo_magnum_300.png"
       },
       {
-        "id": "ammo_magnum_300_verybad",
-        "name": ".300 Magnum (Very Worn)",
-        "icon": "assets/icons/stalker2/ammo_magnum_300_verybad.png"
-      },
-      {
         "id": "ammo_magnum_300_bad",
         "name": ".300 Magnum (Worn)",
         "icon": "assets/icons/stalker2/ammo_magnum_300_bad.png"
@@ -3268,11 +3258,6 @@
         "id": "ammo_357_hp_mag",
         "name": ".357 Magnum HP",
         "icon": "assets/icons/stalker2/ammo_357_hp_mag.png"
-      },
-      {
-        "id": "ammo_357_hp_mag_verybad",
-        "name": ".357 Magnum HP (Very Worn)",
-        "icon": "assets/icons/stalker2/ammo_357_hp_mag_verybad.png"
       },
       {
         "id": "ammo_357_hp_mag_bad",
@@ -3296,11 +3281,6 @@
         "icon": "assets/icons/stalker2/ammo_11.43x23_fmj.png"
       },
       {
-        "id": "ammo_11.43x23_fmj_verybad",
-        "name": ".45 ACP FMJ (Very Worn)",
-        "icon": "assets/icons/ammo/ammo_11.43x23_fmj_verybad.png"
-      },
-      {
         "id": "ammo_11.43x23_fmj_bad",
         "name": ".45 ACP FMJ (Worn)",
         "icon": "assets/icons/stalker2/ammo_11.43x23_fmj_bad.png"
@@ -3311,11 +3291,6 @@
         "icon": "assets/icons/stalker2/ammo_11.43x23_hydro.png"
       },
       {
-        "id": "ammo_11.43x23_hydro_verybad",
-        "name": ".45 ACP Hydro (Very Worn)",
-        "icon": "assets/icons/ammo/ammo_11.43x23_hydro_verybad.png"
-      },
-      {
         "id": "ammo_11.43x23_hydro_bad",
         "name": ".45 ACP Hydro (Worn)",
         "icon": "assets/icons/stalker2/ammo_11.43x23_hydro_bad.png"
@@ -3324,11 +3299,6 @@
         "id": "ammo_50_bmg",
         "name": ".50 BMG",
         "icon": "assets/icons/ammo/ammo_50_bmg.png"
-      },
-      {
-        "id": "ammo_50_bmg_verybad",
-        "name": ".50 BMG (Very Worn)",
-        "icon": "assets/icons/ammo/ammo_50_bmg_verybad.png"
       },
       {
         "id": "ammo_50_bmg_bad",
@@ -3396,11 +3366,6 @@
         "icon": "assets/icons/stalker2/ammo_12.7x55_ap.png"
       },
       {
-        "id": "ammo_12.7x55_ap_verybad",
-        "name": "12.7×55 mm AP (Very Worn)",
-        "icon": "assets/icons/ammo/ammo_12.7x55_ap_verybad.png"
-      },
-      {
         "id": "ammo_12.7x55_ap_bad",
         "name": "12.7×55 mm AP (Worn)",
         "icon": "assets/icons/stalker2/ammo_12.7x55_ap_bad.png"
@@ -3411,11 +3376,6 @@
         "icon": "assets/icons/stalker2/ammo_12.7x55_fmj.png"
       },
       {
-        "id": "ammo_12.7x55_fmj_verybad",
-        "name": "12.7×55 mm FMJ (Very Worn)",
-        "icon": "assets/icons/ammo/ammo_12.7x55_fmj_verybad.png"
-      },
-      {
         "id": "ammo_12.7x55_fmj_bad",
         "name": "12.7×55 mm FMJ (Worn)",
         "icon": "assets/icons/stalker2/ammo_12.7x55_fmj_bad.png"
@@ -3424,11 +3384,6 @@
         "id": "ammo_12x70_buck",
         "name": "12×70 Buckshot",
         "icon": "assets/icons/stalker2/ammo_12x70_buck.png"
-      },
-      {
-        "id": "ammo_12x70_buck_verybad",
-        "name": "12×70 Buckshot (Very Worn)",
-        "icon": "assets/icons/stalker2/ammo_12x70_buck_verybad.png"
       },
       {
         "id": "ammo_12x70_buck_bad",
@@ -3446,11 +3401,6 @@
         "icon": "assets/icons/stalker2/ammo_12x76_dart.png"
       },
       {
-        "id": "ammo_12x76_dart_verybad",
-        "name": "12×76 Dart (Very Worn)",
-        "icon": "assets/icons/stalker2/ammo_12x76_dart_verybad.png"
-      },
-      {
         "id": "ammo_12x76_dart_bad",
         "name": "12×76 Dart (Worn)",
         "icon": "assets/icons/stalker2/ammo_12x76_dart_bad.png"
@@ -3464,11 +3414,6 @@
         "id": "ammo_12x76_zhekan",
         "name": "12×76 Zhekan Slug",
         "icon": "assets/icons/stalker2/ammo_12x76_zhekan.png"
-      },
-      {
-        "id": "ammo_12x76_zhekan_verybad",
-        "name": "12×76 Zhekan Slug (Very Worn)",
-        "icon": "assets/icons/stalker2/ammo_12x76_zhekan_verybad.png"
       },
       {
         "id": "ammo_12x76_zhekan_bad",
@@ -3556,11 +3501,6 @@
         "icon": "assets/icons/stalker2/ammo_4.6x30_fmj.png"
       },
       {
-        "id": "ammo_4.6x30_fmj_verybad",
-        "name": "4.6×30 mm FMJ (Very Worn)",
-        "icon": "assets/icons/stalker2/ammo_4.6x30_fmj_verybad.png"
-      },
-      {
         "id": "ammo_4.6x30_fmj_bad",
         "name": "4.6×30 mm FMJ (Worn)",
         "icon": "assets/icons/stalker2/ammo_4.6x30_fmj_bad.png"
@@ -3569,11 +3509,6 @@
         "id": "ammo_5.45x39_ap",
         "name": "5.45×39 mm AP",
         "icon": "assets/icons/stalker2/ammo_5.45x39_ap.png"
-      },
-      {
-        "id": "ammo_5.45x39_ap_verybad",
-        "name": "5.45×39 mm AP (Very Worn)",
-        "icon": "assets/icons/ammo/ammo_5.45x39_ap_verybad.png"
       },
       {
         "id": "ammo_5.45x39_ap_bad",
@@ -3586,11 +3521,6 @@
         "icon": "assets/icons/stalker2/ammo_5.45x39_ep.png"
       },
       {
-        "id": "ammo_5.45x39_ep_verybad",
-        "name": "5.45×39 mm EP (Very Worn)",
-        "icon": "assets/icons/stalker2/ammo_5.45x39_ep_verybad.png"
-      },
-      {
         "id": "ammo_5.45x39_ep_bad",
         "name": "5.45×39 mm EP (Worn)",
         "icon": "assets/icons/stalker2/ammo_5.45x39_ep_bad.png"
@@ -3599,11 +3529,6 @@
         "id": "ammo_5.45x39_fmj",
         "name": "5.45×39 mm FMJ",
         "icon": "assets/icons/stalker2/ammo_5.45x39_fmj.png"
-      },
-      {
-        "id": "ammo_5.45x39_fmj_verybad",
-        "name": "5.45×39 mm FMJ (Very Worn)",
-        "icon": "assets/icons/stalker2/ammo_5.45x39_fmj_verybad.png"
       },
       {
         "id": "ammo_5.45x39_fmj_bad",
@@ -3616,11 +3541,6 @@
         "icon": "assets/icons/stalker2/ammo_5.56x45_ap.png"
       },
       {
-        "id": "ammo_5.56x45_ap_verybad",
-        "name": "5.56×45 mm AP (Very Worn)",
-        "icon": "assets/icons/stalker2/ammo_5.56x45_ap_verybad.png"
-      },
-      {
         "id": "ammo_5.56x45_ap_bad",
         "name": "5.56×45 mm AP (Worn)",
         "icon": "assets/icons/stalker2/ammo_5.56x45_ap_bad.png"
@@ -3629,11 +3549,6 @@
         "id": "ammo_5.56x45_fmj",
         "name": "5.56×45 mm FMJ",
         "icon": "assets/icons/stalker2/ammo_5.56x45_fmj.png"
-      },
-      {
-        "id": "ammo_5.56x45_fmj_verybad",
-        "name": "5.56×45 mm FMJ (Very Worn)",
-        "icon": "assets/icons/stalker2/ammo_5.56x45_fmj_verybad.png"
       },
       {
         "id": "ammo_5.56x45_fmj_bad",
@@ -3646,11 +3561,6 @@
         "icon": "assets/icons/stalker2/ammo_5.56x45_ss190.png"
       },
       {
-        "id": "ammo_5.56x45_ss190_verybad",
-        "name": "5.56×45 mm SS190 (Very Worn)",
-        "icon": "assets/icons/stalker2/ammo_5.56x45_ss190_verybad.png"
-      },
-      {
         "id": "ammo_5.56x45_ss190_bad",
         "name": "5.56×45 mm SS190 (Worn)",
         "icon": "assets/icons/stalker2/ammo_5.56x45_ss190_bad.png"
@@ -3661,11 +3571,6 @@
         "icon": "assets/icons/stalker2/ammo_5.7x28_ss190.png"
       },
       {
-        "id": "ammo_5.7x28_ss190_verybad",
-        "name": "5.7×28 mm SS190 (Very Worn)",
-        "icon": "assets/icons/stalker2/ammo_5.7x28_ss190_verybad.png"
-      },
-      {
         "id": "ammo_5.7x28_ss190_bad",
         "name": "5.7×28 mm SS190 (Worn)",
         "icon": "assets/icons/stalker2/ammo_5.7x28_ss190_bad.png"
@@ -3674,11 +3579,6 @@
         "id": "ammo_5.7x28_ss195",
         "name": "5.7×28 mm SS195",
         "icon": "assets/icons/stalker2/ammo_5.7x28_ss195.png"
-      },
-      {
-        "id": "ammo_5.7x28_ss195_verybad",
-        "name": "5.7×28 mm SS195 (Very Worn)",
-        "icon": "assets/icons/ammo/ammo_5.7x28_ss195_verybad.png"
       },
       {
         "id": "ammo_5.7x28_ss195_bad",
@@ -3713,11 +3613,6 @@
         "icon": "assets/icons/stalker2/ammo_7.62x25_p.png"
       },
       {
-        "id": "ammo_7.62x25_p_verybad",
-        "name": "7.62×25 mm P (Very Worn)",
-        "icon": "assets/icons/ammo/ammo_7.62x25_p_verybad.png"
-      },
-      {
         "id": "ammo_7.62x25_p_bad",
         "name": "7.62×25 mm P (Worn)",
         "icon": "assets/icons/stalker2/ammo_7.62x25_p_bad.png"
@@ -3726,11 +3621,6 @@
         "id": "ammo_7.62x25_ps",
         "name": "7.62×25 mm PS",
         "icon": "assets/icons/stalker2/ammo_7.62x25_ps.png"
-      },
-      {
-        "id": "ammo_7.62x25_ps_verybad",
-        "name": "7.62×25 mm PS (Very Worn)",
-        "icon": "assets/icons/stalker2/ammo_7.62x25_ps_verybad.png"
       },
       {
         "id": "ammo_7.62x25_ps_bad",
@@ -3743,11 +3633,6 @@
         "icon": "assets/icons/stalker2/ammo_7.62x39_ap.png"
       },
       {
-        "id": "ammo_7.62x39_ap_verybad",
-        "name": "7.62×39 mm AP (Very Worn)",
-        "icon": "assets/icons/stalker2/ammo_7.62x39_ap_verybad.png"
-      },
-      {
         "id": "ammo_7.62x39_ap_bad",
         "name": "7.62×39 mm AP (Worn)",
         "icon": "assets/icons/stalker2/ammo_7.62x39_ap_bad.png"
@@ -3756,11 +3641,6 @@
         "id": "ammo_7.62x39_fmj",
         "name": "7.62×39 mm FMJ",
         "icon": "assets/icons/stalker2/ammo_7.62x39_fmj.png"
-      },
-      {
-        "id": "ammo_7.62x39_fmj_verybad",
-        "name": "7.62×39 mm FMJ (Very Worn)",
-        "icon": "assets/icons/stalker2/ammo_7.62x39_fmj_verybad.png"
       },
       {
         "id": "ammo_7.62x39_fmj_bad",
@@ -3773,11 +3653,6 @@
         "icon": "assets/icons/stalker2/ammo_7.62x51_ap.png"
       },
       {
-        "id": "ammo_7.62x51_ap_verybad",
-        "name": "7.62×51 mm AP (Very Worn)",
-        "icon": "assets/icons/stalker2/ammo_7.62x51_ap_verybad.png"
-      },
-      {
         "id": "ammo_7.62x51_ap_bad",
         "name": "7.62×51 mm AP (Worn)",
         "icon": "assets/icons/stalker2/ammo_7.62x51_ap_bad.png"
@@ -3786,11 +3661,6 @@
         "id": "ammo_7.62x51_fmj",
         "name": "7.62×51 mm FMJ",
         "icon": "assets/icons/stalker2/ammo_7.62x51_fmj.png"
-      },
-      {
-        "id": "ammo_7.62x51_fmj_verybad",
-        "name": "7.62×51 mm FMJ (Very Worn)",
-        "icon": "assets/icons/stalker2/ammo_7.62x51_fmj_verybad.png"
       },
       {
         "id": "ammo_7.62x51_fmj_bad",
@@ -3803,11 +3673,6 @@
         "icon": "assets/icons/stalker2/ammo_7.62x54_7h1.png"
       },
       {
-        "id": "ammo_7.62x54_7h1_verybad",
-        "name": "7.62×54 mm 7H1 (Very Worn)",
-        "icon": "assets/icons/stalker2/ammo_7.62x54_7h1_verybad.png"
-      },
-      {
         "id": "ammo_7.62x54_7h1_bad",
         "name": "7.62×54 mm 7H1 (Worn)",
         "icon": "assets/icons/stalker2/ammo_7.62x54_7h1_bad.png"
@@ -3816,11 +3681,6 @@
         "id": "ammo_7.62x54_7h14",
         "name": "7.62×54 mm 7H14",
         "icon": "assets/icons/stalker2/ammo_7.62x54_7h14.png"
-      },
-      {
-        "id": "ammo_7.62x54_7h14_verybad",
-        "name": "7.62×54 mm 7H14 (Very Worn)",
-        "icon": "assets/icons/stalker2/ammo_7.62x54_7h14_verybad.png"
       },
       {
         "id": "ammo_7.62x54_7h14_bad",
@@ -3833,11 +3693,6 @@
         "icon": "assets/icons/stalker2/ammo_7.62x54_ap.png"
       },
       {
-        "id": "ammo_7.62x54_ap_verybad",
-        "name": "7.62×54 mm AP (Very Worn)",
-        "icon": "assets/icons/stalker2/ammo_7.62x54_ap_verybad.png"
-      },
-      {
         "id": "ammo_7.62x54_ap_bad",
         "name": "7.62×54 mm AP (Worn)",
         "icon": "assets/icons/stalker2/ammo_7.62x54_ap_bad.png"
@@ -3846,11 +3701,6 @@
         "id": "ammo_7.92x33_ap",
         "name": "7.92×33 mm AP",
         "icon": "assets/icons/stalker2/ammo_7.92x33_ap.png"
-      },
-      {
-        "id": "ammo_7.92x33_ap_verybad",
-        "name": "7.92×33 mm AP (Very Worn)",
-        "icon": "assets/icons/stalker2/ammo_7.92x33_ap_verybad.png"
       },
       {
         "id": "ammo_7.92x33_ap_bad",
@@ -3863,11 +3713,6 @@
         "icon": "assets/icons/stalker2/ammo_7.92x33_fmj.png"
       },
       {
-        "id": "ammo_7.92x33_fmj_verybad",
-        "name": "7.92×33 mm FMJ (Very Worn)",
-        "icon": "assets/icons/stalker2/ammo_7.92x33_fmj_verybad.png"
-      },
-      {
         "id": "ammo_7.92x33_fmj_bad",
         "name": "7.92×33 mm FMJ (Worn)",
         "icon": "assets/icons/stalker2/ammo_7.92x33_fmj_bad.png"
@@ -3876,11 +3721,6 @@
         "id": "ammo_9x18_ap",
         "name": "9×18 mm AP",
         "icon": "assets/icons/stalker2/ammo_9x18_ap.png"
-      },
-      {
-        "id": "ammo_9x18_ap_verybad",
-        "name": "9×18 mm AP (Very Worn)",
-        "icon": "assets/icons/stalker2/ammo_9x18_ap_verybad.png"
       },
       {
         "id": "ammo_9x18_ap_bad",
@@ -3893,11 +3733,6 @@
         "icon": "assets/icons/stalker2/ammo_9x18_fmj.png"
       },
       {
-        "id": "ammo_9x18_fmj_verybad",
-        "name": "9×18 mm FMJ (Very Worn)",
-        "icon": "assets/icons/stalker2/ammo_9x18_fmj_verybad.png"
-      },
-      {
         "id": "ammo_9x18_fmj_bad",
         "name": "9×18 mm FMJ (Worn)",
         "icon": "assets/icons/stalker2/ammo_9x18_fmj_bad.png"
@@ -3906,11 +3741,6 @@
         "id": "ammo_9x18_pmm",
         "name": "9×18 mm PMM",
         "icon": "assets/icons/stalker2/ammo_9x18_pmm.png"
-      },
-      {
-        "id": "ammo_9x18_pmm_verybad",
-        "name": "9×18 mm PMM (Very Worn)",
-        "icon": "assets/icons/ammo/ammo_9x18_pmm_verybad.png"
       },
       {
         "id": "ammo_9x18_pmm_bad",
@@ -3923,11 +3753,6 @@
         "icon": "assets/icons/stalker2/ammo_9x19_ap.png"
       },
       {
-        "id": "ammo_9x19_ap_verybad",
-        "name": "9×19 mm AP (Very Worn)",
-        "icon": "assets/icons/ammo/ammo_9x19_ap_verybad.png"
-      },
-      {
         "id": "ammo_9x19_ap_bad",
         "name": "9×19 mm AP (Worn)",
         "icon": "assets/icons/stalker2/ammo_9x19_ap_bad.png"
@@ -3938,11 +3763,6 @@
         "icon": "assets/icons/stalker2/ammo_9x19_fmj.png"
       },
       {
-        "id": "ammo_9x19_fmj_verybad",
-        "name": "9×19 mm FMJ (Very Worn)",
-        "icon": "assets/icons/stalker2/ammo_9x19_fmj_verybad.png"
-      },
-      {
         "id": "ammo_9x19_fmj_bad",
         "name": "9×19 mm FMJ (Worn)",
         "icon": "assets/icons/stalker2/ammo_9x19_fmj_bad.png"
@@ -3951,11 +3771,6 @@
         "id": "ammo_9x19_pbp",
         "name": "9×19 mm PBP",
         "icon": "assets/icons/stalker2/ammo_9x19_pbp.png"
-      },
-      {
-        "id": "ammo_9x19_pbp_verybad",
-        "name": "9×19 mm PBP (Very Worn)",
-        "icon": "assets/icons/stalker2/ammo_9x19_pbp_verybad.png"
       },
       {
         "id": "ammo_9x19_pbp_bad",
@@ -3973,11 +3788,6 @@
         "icon": "assets/icons/stalker2/ammo_9x39_ap.png"
       },
       {
-        "id": "ammo_9x39_ap_verybad",
-        "name": "9×39 mm AP (Very Worn)",
-        "icon": "assets/icons/stalker2/ammo_9x39_ap_verybad.png"
-      },
-      {
         "id": "ammo_9x39_ap_bad",
         "name": "9×39 mm AP (Worn)",
         "icon": "assets/icons/stalker2/ammo_9x39_ap_bad.png"
@@ -3986,11 +3796,6 @@
         "id": "ammo_9x39_pab9",
         "name": "9×39 mm PAB9",
         "icon": "assets/icons/stalker2/ammo_9x39_pab9.png"
-      },
-      {
-        "id": "ammo_9x39_pab9_verybad",
-        "name": "9×39 mm PAB9 (Very Worn)",
-        "icon": "assets/icons/stalker2/ammo_9x39_pab9_verybad.png"
       },
       {
         "id": "ammo_9x39_pab9_bad",
@@ -4118,11 +3923,6 @@
         "icon": "assets/icons/stalker2/ammo_gauss.png"
       },
       {
-        "id": "ammo_gauss_verybad",
-        "name": "Gauss Cell (Very Worn)",
-        "icon": "assets/icons/stalker2/ammo_gauss_verybad.png"
-      },
-      {
         "id": "ammo_gauss_bad",
         "name": "Gauss Cell (Worn)",
         "icon": "assets/icons/stalker2/ammo_gauss_bad.png"
@@ -4131,11 +3931,6 @@
         "id": "ammo_m209",
         "name": "M209 Grenade",
         "icon": "assets/icons/stalker2/ammo_m209.png"
-      },
-      {
-        "id": "ammo_m209_verybad",
-        "name": "M209 Grenade (Very Worn)",
-        "icon": "assets/icons/stalker2/ammo_m209_verybad.png"
       },
       {
         "id": "ammo_m209_bad",
@@ -4366,11 +4161,6 @@
         "icon": "assets/icons/stalker2/ammo_og-7b.png"
       },
       {
-        "id": "ammo_og-7b_verybad",
-        "name": "OG-7B Round (Very Worn)",
-        "icon": "assets/icons/stalker2/ammo_og-7b_verybad.png"
-      },
-      {
         "id": "ammo_og-7b_bad",
         "name": "OG-7B Round (Worn)",
         "icon": "assets/icons/stalker2/ammo_og-7b_bad.png"
@@ -4379,11 +4169,6 @@
         "id": "ammo_pkm_100",
         "name": "PKM Ammo Belt",
         "icon": "assets/icons/stalker2/ammo_pkm_100.png"
-      },
-      {
-        "id": "ammo_pkm_100_verybad",
-        "name": "PKM Ammo Belt (Very Worn)",
-        "icon": "assets/icons/stalker2/ammo_pkm_100_verybad.png"
       },
       {
         "id": "ammo_pkm_100_bad",
@@ -5100,11 +4885,6 @@
         "icon": "assets/icons/stalker2/ammo_vog-25.png"
       },
       {
-        "id": "ammo_vog-25_verybad",
-        "name": "VOG-25 Grenade (Very Worn)",
-        "icon": "assets/icons/ammo/ammo_vog-25_verybad.png"
-      },
-      {
         "id": "ammo_vog-25_bad",
         "name": "VOG-25 Grenade (Worn)",
         "icon": "assets/icons/stalker2/ammo_vog-25_bad.png"
@@ -5235,11 +5015,6 @@
         "id": "lead_box",
         "name": "Lead Box",
         "icon": "assets/items/generated/maid-lead_box.png"
-      },
-      {
-        "id": "lead_box_closed",
-        "name": "Lead Box Closed",
-        "icon": "assets/items/generated/maid-lead_box_closed.png"
       },
       {
         "id": "itm_pda_common",
@@ -5746,6 +5521,166 @@
         "id": "water_drink",
         "name": "Water Drink",
         "icon": "assets/icons/stalker2/water_drink.png"
+      },
+      {
+        "id": "meat_bloodsucker_a",
+        "name": "Bloodsucker Meat (A)",
+        "icon": "assets/icons/stalker2/meat_bloodsucker_a.png"
+      },
+      {
+        "id": "meat_bloodsucker_b",
+        "name": "Bloodsucker Meat (B)",
+        "icon": "assets/icons/stalker2/meat_bloodsucker_b.png"
+      },
+      {
+        "id": "meat_bloodsucker",
+        "name": "Bloodsucker Meat (Raw)",
+        "icon": "assets/icons/stalker2/meat_bloodsucker.png",
+        "mutant": "Bloodsucker"
+      },
+      {
+        "id": "meat_boar_a",
+        "name": "Boar Meat (A)",
+        "icon": "assets/icons/stalker2/meat_boar_a.png"
+      },
+      {
+        "id": "meat_boar_b",
+        "name": "Boar Meat (B)",
+        "icon": "assets/icons/stalker2/meat_boar_b.png"
+      },
+      {
+        "id": "meat_boar",
+        "name": "Boar Meat (Raw)",
+        "icon": "assets/icons/stalker2/meat_boar.png",
+        "mutant": "Boar"
+      },
+      {
+        "id": "meat_chimera_a",
+        "name": "Chimera Meat (A)",
+        "icon": "assets/icons/stalker2/meat_chimera_a.png"
+      },
+      {
+        "id": "meat_chimera_b",
+        "name": "Chimera Meat (B)",
+        "icon": "assets/icons/stalker2/meat_chimera_b.png"
+      },
+      {
+        "id": "meat_chimera",
+        "name": "Chimera Meat (Raw)",
+        "icon": "assets/icons/stalker2/meat_chimera.png",
+        "mutant": "Chimera"
+      },
+      {
+        "id": "meat_dog_a",
+        "name": "Dog Meat (A)",
+        "icon": "assets/icons/stalker2/meat_dog_a.png"
+      },
+      {
+        "id": "meat_dog_b",
+        "name": "Dog Meat (B)",
+        "icon": "assets/icons/stalker2/meat_dog_b.png"
+      },
+      {
+        "id": "meat_dog",
+        "name": "Dog Meat (Raw)",
+        "icon": "assets/icons/stalker2/meat_dog.png",
+        "mutant": "Blind Dog"
+      },
+      {
+        "id": "meat_flesh_a",
+        "name": "Flesh Meat (A)",
+        "icon": "assets/icons/stalker2/meat_flesh_a.png"
+      },
+      {
+        "id": "meat_flesh_b",
+        "name": "Flesh Meat (B)",
+        "icon": "assets/icons/stalker2/meat_flesh_b.png"
+      },
+      {
+        "id": "meat_flesh",
+        "name": "Flesh Meat (Raw)",
+        "icon": "assets/icons/stalker2/meat_flesh.png",
+        "mutant": "Flesh"
+      },
+      {
+        "id": "meat_lurker_a",
+        "name": "Lurker Meat (A)",
+        "icon": "assets/icons/stalker2/meat_lurker_a.png"
+      },
+      {
+        "id": "meat_lurker_b",
+        "name": "Lurker Meat (B)",
+        "icon": "assets/icons/stalker2/meat_lurker_b.png"
+      },
+      {
+        "id": "meat_lurker",
+        "name": "Lurker Meat (Raw)",
+        "icon": "assets/icons/stalker2/meat_lurker.png",
+        "mutant": "Lurker"
+      },
+      {
+        "id": "meat_pseudodog_a",
+        "name": "Pseudodog Meat (A)",
+        "icon": "assets/icons/stalker2/meat_pseudodog_a.png"
+      },
+      {
+        "id": "meat_pseudodog_b",
+        "name": "Pseudodog Meat (B)",
+        "icon": "assets/icons/stalker2/meat_pseudodog_b.png"
+      },
+      {
+        "id": "meat_pseudodog",
+        "name": "Pseudodog Meat (Raw)",
+        "icon": "assets/icons/stalker2/meat_pseudodog.png",
+        "mutant": "Pseudodog"
+      },
+      {
+        "id": "meat_psysucker_a",
+        "name": "Psysucker Meat (A)",
+        "icon": "assets/icons/stalker2/meat_psysucker_a.png"
+      },
+      {
+        "id": "meat_psysucker_b",
+        "name": "Psysucker Meat (B)",
+        "icon": "assets/icons/stalker2/meat_psysucker_b.png"
+      },
+      {
+        "id": "meat_psysucker",
+        "name": "Psysucker Meat (Raw)",
+        "icon": "assets/icons/stalker2/meat_psysucker.png",
+        "mutant": "Psysucker"
+      },
+      {
+        "id": "meat_snork_a",
+        "name": "Snork Meat (A)",
+        "icon": "assets/icons/stalker2/meat_snork_a.png"
+      },
+      {
+        "id": "meat_snork_b",
+        "name": "Snork Meat (B)",
+        "icon": "assets/icons/stalker2/meat_snork_b.png"
+      },
+      {
+        "id": "meat_snork",
+        "name": "Snork Meat (Raw)",
+        "icon": "assets/icons/stalker2/meat_snork.png",
+        "mutant": "Snork"
+      },
+      {
+        "id": "meat_tushkano_a",
+        "name": "Tushkano Meat (A)",
+        "icon": "assets/icons/stalker2/meat_tushkano_a.png"
+      },
+      {
+        "id": "meat_tushkano_b",
+        "name": "Tushkano Meat (B)",
+        "icon": "assets/icons/stalker2/meat_tushkano_b.png"
+      },
+      {
+        "id": "meat_tushkano",
+        "name": "Tushkano Meat (Raw)",
+        "icon": "assets/icons/stalker2/meat_tushkano.png",
+        "mutant": "Tushkano"
       }
     ],
     "junk": [
@@ -6253,122 +6188,10 @@
     ],
     "mutant_meat": [
       {
-        "id": "meat_bloodsucker_a",
-        "name": "Bloodsucker Meat (A)",
-        "icon": "assets/icons/stalker2/meat_bloodsucker_a.png"
-      },
-      {
-        "id": "meat_bloodsucker_b",
-        "name": "Bloodsucker Meat (B)",
-        "icon": "assets/icons/stalker2/meat_bloodsucker_b.png"
-      },
-      {
-        "id": "meat_bloodsucker",
-        "name": "Bloodsucker Meat (Raw)",
-        "icon": "assets/icons/stalker2/meat_bloodsucker.png",
-        "mutant": "Bloodsucker"
-      },
-      {
-        "id": "meat_boar_a",
-        "name": "Boar Meat (A)",
-        "icon": "assets/icons/stalker2/meat_boar_a.png"
-      },
-      {
-        "id": "meat_boar_b",
-        "name": "Boar Meat (B)",
-        "icon": "assets/icons/stalker2/meat_boar_b.png"
-      },
-      {
-        "id": "meat_boar",
-        "name": "Boar Meat (Raw)",
-        "icon": "assets/icons/stalker2/meat_boar.png",
-        "mutant": "Boar"
-      },
-      {
-        "id": "meat_chimera_a",
-        "name": "Chimera Meat (A)",
-        "icon": "assets/icons/stalker2/meat_chimera_a.png"
-      },
-      {
-        "id": "meat_chimera_b",
-        "name": "Chimera Meat (B)",
-        "icon": "assets/icons/stalker2/meat_chimera_b.png"
-      },
-      {
-        "id": "meat_chimera",
-        "name": "Chimera Meat (Raw)",
-        "icon": "assets/icons/stalker2/meat_chimera.png",
-        "mutant": "Chimera"
-      },
-      {
-        "id": "meat_dog_a",
-        "name": "Dog Meat (A)",
-        "icon": "assets/icons/stalker2/meat_dog_a.png"
-      },
-      {
-        "id": "meat_dog_b",
-        "name": "Dog Meat (B)",
-        "icon": "assets/icons/stalker2/meat_dog_b.png"
-      },
-      {
-        "id": "meat_dog",
-        "name": "Dog Meat (Raw)",
-        "icon": "assets/icons/stalker2/meat_dog.png",
-        "mutant": "Blind Dog"
-      },
-      {
-        "id": "meat_flesh_a",
-        "name": "Flesh Meat (A)",
-        "icon": "assets/icons/stalker2/meat_flesh_a.png"
-      },
-      {
-        "id": "meat_flesh_b",
-        "name": "Flesh Meat (B)",
-        "icon": "assets/icons/stalker2/meat_flesh_b.png"
-      },
-      {
-        "id": "meat_flesh",
-        "name": "Flesh Meat (Raw)",
-        "icon": "assets/icons/stalker2/meat_flesh.png",
-        "mutant": "Flesh"
-      },
-      {
         "id": "mutant_part_lurker_meat",
         "name": "Lurker Meat",
         "icon": "assets/icons/stalker2/mutant_part_lurker_meat.png",
         "mutant": "Lurker"
-      },
-      {
-        "id": "meat_lurker_a",
-        "name": "Lurker Meat (A)",
-        "icon": "assets/icons/stalker2/meat_lurker_a.png"
-      },
-      {
-        "id": "meat_lurker_b",
-        "name": "Lurker Meat (B)",
-        "icon": "assets/icons/stalker2/meat_lurker_b.png"
-      },
-      {
-        "id": "meat_lurker",
-        "name": "Lurker Meat (Raw)",
-        "icon": "assets/icons/stalker2/meat_lurker.png",
-        "mutant": "Lurker"
-      },
-      {
-        "id": "meat_pseudodog_a",
-        "name": "Pseudodog Meat (A)",
-        "icon": "assets/icons/stalker2/meat_pseudodog_a.png"
-      },
-      {
-        "id": "meat_pseudodog_b",
-        "name": "Pseudodog Meat (B)",
-        "icon": "assets/icons/stalker2/meat_pseudodog_b.png"
-      },
-      {
-        "id": "meat_pseudodog",
-        "name": "Pseudodog Meat (Raw)",
-        "icon": "assets/icons/stalker2/meat_pseudodog.png",
-        "mutant": "Pseudodog"
       },
       {
         "id": "mutant_part_psysucker_meat",
@@ -6377,57 +6200,9 @@
         "mutant": "Psysucker"
       },
       {
-        "id": "meat_psysucker_a",
-        "name": "Psysucker Meat (A)",
-        "icon": "assets/icons/stalker2/meat_psysucker_a.png"
-      },
-      {
-        "id": "meat_psysucker_b",
-        "name": "Psysucker Meat (B)",
-        "icon": "assets/icons/stalker2/meat_psysucker_b.png"
-      },
-      {
-        "id": "meat_psysucker",
-        "name": "Psysucker Meat (Raw)",
-        "icon": "assets/icons/stalker2/meat_psysucker.png",
-        "mutant": "Psysucker"
-      },
-      {
-        "id": "meat_snork_a",
-        "name": "Snork Meat (A)",
-        "icon": "assets/icons/stalker2/meat_snork_a.png"
-      },
-      {
-        "id": "meat_snork_b",
-        "name": "Snork Meat (B)",
-        "icon": "assets/icons/stalker2/meat_snork_b.png"
-      },
-      {
-        "id": "meat_snork",
-        "name": "Snork Meat (Raw)",
-        "icon": "assets/icons/stalker2/meat_snork.png",
-        "mutant": "Snork"
-      },
-      {
         "id": "mutant_part_tushkano_meat",
         "name": "Tushkano Meat",
         "icon": "assets/icons/stalker2/mutant_part_tushkano_meat.png",
-        "mutant": "Tushkano"
-      },
-      {
-        "id": "meat_tushkano_a",
-        "name": "Tushkano Meat (A)",
-        "icon": "assets/icons/stalker2/meat_tushkano_a.png"
-      },
-      {
-        "id": "meat_tushkano_b",
-        "name": "Tushkano Meat (B)",
-        "icon": "assets/icons/stalker2/meat_tushkano_b.png"
-      },
-      {
-        "id": "meat_tushkano",
-        "name": "Tushkano Meat (Raw)",
-        "icon": "assets/icons/stalker2/meat_tushkano.png",
         "mutant": "Tushkano"
       }
     ],
@@ -7170,6 +6945,16 @@
         "id": "toolkit_s",
         "name": "Toolkit S",
         "icon": "assets/icons/stalker2/toolkit_s.png"
+      },
+      {
+        "id": "bolt",
+        "name": "Bolt",
+        "icon": "assets/icons/stalker2/bolt.png"
+      },
+      {
+        "id": "bolt_bullet",
+        "name": "Bolt Bullet",
+        "icon": "assets/icons/stalker2/bolt_bullet.png"
       }
     ],
     "weapon_attachments": [
@@ -7232,16 +7017,6 @@
         "id": "wpn_binoc_inv",
         "name": "Binoculars",
         "icon": "assets/icons/stalker2/wpn_binoc_inv.png"
-      },
-      {
-        "id": "bolt",
-        "name": "Bolt",
-        "icon": "assets/icons/stalker2/bolt.png"
-      },
-      {
-        "id": "bolt_bullet",
-        "name": "Bolt Bullet",
-        "icon": "assets/icons/stalker2/bolt_bullet.png"
       },
       {
         "id": "c-more",

@@ -240,7 +240,7 @@ test('progression profiles and rank quality respond to settings', () => {
   const novice = lootWeights(data, {source_type:'corpse',rank:'novice',tier:'1'});
   const master = lootWeights(data, {source_type:'corpse',rank:'master',tier:'1'});
   const fresh = data.items.ammo.find(item => item.id === 'ammo_5.45x39_fmj');
-  const worn = data.items.ammo.find(item => item.id === 'ammo_5.45x39_fmj_verybad');
+  const worn = data.items.ammo.find(item => item.id === 'ammo_5.45x39_fmj_bad');
   assert.ok(master.bonus > novice.bonus);
   assert.ok(master.itemWeight(fresh) / master.itemWeight(worn) > novice.itemWeight(fresh) / novice.itemWeight(worn));
 });
@@ -276,3 +276,4 @@ test('sheet armor retains stat columns, unknown values and source factions', () 
   assert.deepEqual(jacket.corpse_factions,['bandit']);
   assert.equal(items.find(item => item.name === 'Exoskeleton').tier,'5');
 });
+

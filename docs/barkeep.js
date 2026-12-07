@@ -11,6 +11,11 @@ export const barkeepDefaults = {
   vodka2:6, water_drink:12, medkit:6, bandage:12, tourniquet:6
 };
 const storageKey = 'stalkerweb.traders.v1';
+export const normalizeGmUsername = value => value.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 48) || 'gm';
+export function snapshotFilename(username, date = new Date()) {
+  const pad = n => String(n).padStart(2, '0');
+  return `trader_stock_${normalizeGmUsername(username)}_${pad(date.getMonth()+1)}-${pad(date.getDate())}-${pad(date.getFullYear()%100)}_${pad(date.getHours())}${pad(date.getMinutes())}.json`;
+}
 const oldStorageKey = 'stalkerweb.barkeep-stock.v1';
 const validCount = value => Number.isSafeInteger(value) && value >= 0 && value <= 999999;
 const validMap = value => value && typeof value === 'object' && !Array.isArray(value);
@@ -147,10 +152,13 @@ export function initBarkeep(viewer, encyclopedia, showEncyclopedia, toast) {
   get('barkeep-lore').addEventListener('click', () => { showEncyclopedia(); archive.openById(selected); });
   get('barkeep-reset').addEventListener('click', () => { registry[selected].stock = {...registry[selected].stock, ...registry[selected].defaults}; save(); renderInventory(); });
   get('trader-export').addEventListener('click', () => {
-    const file = new Blob([JSON.stringify({traders:registry}, null, 2) + '\n'], {type:'application/json'});
+    const now = new Date();
+    let username = ''; try { username = localStorage.getItem('stalkerweb.gm-username.v1') || ''; } catch {}
+    const signature = {exported_by:normalizeGmUsername(username), exported_at:now.toISOString(), format:'stalkerweb.trader-stock.v1'};
+    const file = new Blob([JSON.stringify({signature, traders:registry}, null, 2) + '\n'], {type:'application/json'});
     const link = node('a');
     link.href = URL.createObjectURL(file);
-    link.download = 'trader-stocks.json';
+    link.download = snapshotFilename(username, now);
     link.click();
     setTimeout(() => URL.revokeObjectURL(link.href), 1000);
   });

@@ -543,7 +543,7 @@ try{
         return result;
       })()`);
       assert.deepEqual([trader.initial, trader.increased, trader.zero, trader.restocked, trader.reset], ['6 in stock', '7 in stock', '0 · Out of stock', '1 in stock', '6 in stock']);
-      assert.equal(trader.name, 'Trader Stock Tracker'); assert.equal(trader.tile, trader.name);
+      assert.equal(trader.name, 'Trader Stock Manager (TSM)'); assert.equal(trader.tile, trader.name);
       assert.ok(trader.rail.right <= trader.content.left && trader.rail.height > 0 && trader.content.height > 0);
       assert.ok(trader.out && trader.clamped && trader.portrait && trader.images && trader.details && (url.startsWith('file:') || trader.sounds >= 5) && trader.cards >= 30 && trader.stable && trader.locked && !trader.overflow && trader.back, JSON.stringify(trader));
     }
@@ -594,7 +594,7 @@ try{
         URL.createObjectURL = create;
       }
     })()`);
-    assert.equal(backup.name, 'trader-stocks.json');
+    assert.match(backup.name, /^trader_stock_gm_\d{2}-\d{2}-\d{2}_\d{4}\.json$/);
     assert.equal(backup.payload.traders.barkeep.stock.medkit, 7);
     assert.equal(backup.payload.traders['character-sidorovich'].stock.bread, 5);
 
@@ -699,7 +699,7 @@ try{
         const regions = ['.encyclopedia-categories', '.encyclopedia-index', '.encyclopedia-dossier'].map(selector => document.querySelector(selector).getBoundingClientRect());
         return {categories:categories.map(button => button.textContent), failures, regions:regions.map(rect => ({width:rect.width, height:rect.height, top:rect.top, left:rect.left})), outer:document.documentElement.scrollHeight > innerHeight || document.documentElement.scrollWidth > innerWidth};
       })()`);
-      assert.deepEqual(panes.categories, ['All', ...encyclopedia.categories]);
+      assert.deepEqual(panes.categories, encyclopedia.categories.filter(name => name !== 'All'));
       assert.deepEqual(panes.failures, []);
       assert.ok(panes.regions.every(rect => rect.width > 0 && rect.height > 0));
       assert.equal(panes.outer, false);
