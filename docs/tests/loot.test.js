@@ -319,3 +319,14 @@ test('corpse bonus magazines match the dropped weapon and random fallback requir
   const fallback = generateCategoryLoot(data,{source_type:'corpse',loot_parameters:{corpseWeapons:false}},1,()=>0);
   assert.equal(fallback.items[0].id,ak.id);
 });
+
+ test('unique weapons are absent from viewer and loot inputs', () => {
+  const removed = readFileSync(new URL('../../purged-items.txt', import.meta.url), 'utf8').split(/\r?\n/).filter(line => line.startsWith('weapons: ')).map(line => line.slice(9));
+  const weaponPools = [...(tables.items.weapons || []), ...(tables.viewer_items.weapons || [])];
+  const icons = JSON.parse(readFileSync(new URL('../data/item_icons.json', import.meta.url), 'utf8'));
+  assert.equal(new Set(removed).size, 20);
+  assert.ok(removed.includes('wpn_vintorez_nimble') && removed.includes('wpn_ak74u_snag'));
+  for (const id of removed) { assert.ok(!weaponPools.some(item => item.id === id), id); assert.equal(icons[id], undefined, id); }
+  assert.ok(weaponPools.every(item => item.rarity !== 'unique'));
+  assert.ok(weaponPools.some(item => item.id === 'wpn_ak74'));
+});

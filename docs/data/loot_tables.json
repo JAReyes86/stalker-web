@@ -7385,15 +7385,6 @@
         ]
       },
       {
-        "id": "wpn_ak74u_snag",
-        "name": "AKS-74U (Snag)",
-        "icon": "assets/icons/weapons/wpn_ak74u_snag.png",
-        "bloc": "Warsaw Pact",
-        "magazine_ids": [
-          "mag_rpk_5.45x39_default"
-        ]
-      },
-      {
         "id": "wpn_abakan",
         "name": "AN-94 Abakan",
         "icon": "assets/icons/weapons/wpn_abakan.png",
@@ -7682,16 +7673,6 @@
         ]
       },
       {
-        "id": "wpn_desert_eagle_nimble",
-        "name": "Desert (Eagle Nimble)",
-        "icon": "assets/icons/stalker2/wpn_desert_eagle_nimble.png",
-        "summary": "Pistol",
-        "rarity": "unique",
-        "magazine_ids": [
-          "mag_deserteagal_default"
-        ]
-      },
-      {
         "id": "wpn_desert_eagle",
         "name": "Desert (Eagle)",
         "icon": "assets/icons/stalker2/wpn_desert_eagle.png",
@@ -7743,16 +7724,6 @@
         "bloc": "NATO",
         "magazine_ids": [
           "mag_nato_5.56x45_default"
-        ]
-      },
-      {
-        "id": "wpn_fn2000_nimble",
-        "name": "FN F2000 (Nimble)",
-        "icon": "assets/icons/stalker2/wpn_fn2000_nimble.png",
-        "bloc": "NATO",
-        "rarity": "unique",
-        "magazine_ids": [
-          "mag_nato_5.56x45_fast"
         ]
       },
       {
@@ -7855,15 +7826,6 @@
         ]
       },
       {
-        "id": "wpn_fort_snag",
-        "name": "Fort-12 (Snag)",
-        "icon": "assets/icons/stalker2/wpn_fort_snag.png",
-        "summary": "Pistol",
-        "magazine_ids": [
-          "mag_fort_9x18_default"
-        ]
-      },
-      {
         "id": "wpn_fort500",
         "name": "Fort-500",
         "icon": "assets/icons/stalker2/wpn_fort500.png",
@@ -7891,16 +7853,6 @@
         "name": "G36 (Camouflage)",
         "icon": "assets/icons/weapons/wpn_g36_camo.png",
         "bloc": "NATO",
-        "magazine_ids": [
-          "mag_g36_5.56x45_default"
-        ]
-      },
-      {
-        "id": "wpn_g36_nimble",
-        "name": "G36 (Nimble)",
-        "icon": "assets/icons/weapons/wpn_g36_nimble.png",
-        "bloc": "NATO",
-        "rarity": "unique",
         "magazine_ids": [
           "mag_g36_5.56x45_default"
         ]
@@ -7968,11 +7920,6 @@
         "icon": "assets/icons/stalker2/wpn_gauss.png"
       },
       {
-        "id": "wpn_gauss_quest",
-        "name": "Gauss (Quest)",
-        "icon": "assets/icons/stalker2/wpn_gauss_quest.png"
-      },
-      {
         "id": "wpn_glock",
         "name": "Glock",
         "icon": "assets/icons/stalker2/wpn_glock.png",
@@ -8009,16 +7956,6 @@
         "bloc": "Warsaw Pact",
         "magazine_ids": [
           "mag_ots_9x39_default"
-        ]
-      },
-      {
-        "id": "wpn_groza_nimble",
-        "name": "Groza (Nimble)",
-        "icon": "assets/icons/stalker2/wpn_groza_nimble.png",
-        "bloc": "Warsaw Pact",
-        "rarity": "unique",
-        "magazine_ids": [
-          "mag_ak_7.62x39_fast"
         ]
       },
       {
@@ -8062,16 +7999,6 @@
         "name": "HK USP (Match)",
         "icon": "assets/icons/stalker2/wpn_usp_match.png",
         "summary": "Pistol",
-        "magazine_ids": [
-          "mag_usp_9x19_default"
-        ]
-      },
-      {
-        "id": "wpn_usp_nimble",
-        "name": "HK USP (Nimble)",
-        "icon": "assets/icons/stalker2/wpn_usp_nimble.png",
-        "summary": "Pistol",
-        "rarity": "unique",
         "magazine_ids": [
           "mag_usp_9x19_default"
         ]
@@ -8379,16 +8306,6 @@
         ]
       },
       {
-        "id": "wpn_pm_actor",
-        "name": "Makarov PM (Player)",
-        "icon": "assets/icons/stalker2/wpn_pm_actor.png",
-        "summary": "Pistol",
-        "bloc": "Warsaw Pact",
-        "magazine_ids": [
-          "mag_pm_9x18_default"
-        ]
-      },
-      {
         "id": "wpn_mk14",
         "name": "Mk 14",
         "icon": "assets/icons/weapons/wpn_mk14.png",
@@ -8463,17 +8380,6 @@
         "bloc": "NATO",
         "magazine_ids": [
           "mag_mp5_9x19_default"
-        ]
-      },
-      {
-        "id": "wpn_mp5_nimble",
-        "name": "MP5 (Nimble)",
-        "icon": "assets/icons/stalker2/wpn_mp5_nimble.png",
-        "summary": "Submachine gun",
-        "bloc": "NATO",
-        "rarity": "unique",
-        "magazine_ids": [
-          "mag_frasier_11.43x23_default"
         ]
       },
       {
@@ -8555,15 +8461,6 @@
         "id": "wpn_pkm",
         "name": "PKM",
         "icon": "assets/icons/weapons/wpn_pkm.png",
-        "bloc": "Warsaw Pact",
-        "magazine_ids": [
-          "mag_pkp_pkm_default"
-        ]
-      },
-      {
-        "id": "wpn_pkm_zulus",
-        "name": "PKM (Zulus)",
-        "icon": "assets/icons/weapons/wpn_pkm_zulus.png",
         "bloc": "Warsaw Pact",
         "magazine_ids": [
           "mag_pkp_pkm_default"
@@ -8653,13 +8550,6 @@
         "summary": "Shotgun"
       },
       {
-        "id": "wpn_protecta_nimble",
-        "name": "Protecta (Nimble)",
-        "icon": "assets/icons/stalker2/wpn_protecta_nimble.png",
-        "summary": "Shotgun",
-        "rarity": "unique"
-      },
-      {
         "id": "wpn_remington700",
         "name": "Remington 700",
         "icon": "assets/icons/stalker2/wpn_remington700.png",
@@ -8737,16 +8627,6 @@
         ]
       },
       {
-        "id": "wpn_sig220_nimble",
-        "name": "SIG P220 (Nimble)",
-        "icon": "assets/icons/stalker2/wpn_sig220_nimble.png",
-        "summary": "Pistol",
-        "rarity": "unique",
-        "magazine_ids": [
-          "mag_sig_11.43x23_default"
-        ]
-      },
-      {
         "id": "wpn_sig550",
         "name": "SIG SG 550",
         "icon": "assets/icons/stalker2/wpn_sig550.png",
@@ -8766,14 +8646,6 @@
         "id": "wpn_sig550_custom",
         "name": "SIG SG 550 (Custom)",
         "icon": "assets/icons/stalker2/wpn_sig550_custom.png",
-        "magazine_ids": [
-          "mag_sig_5.56x45_default"
-        ]
-      },
-      {
-        "id": "wpn_sig550_luckygun",
-        "name": "SIG SG 550 (Luckygun)",
-        "icon": "assets/icons/weapons/wpn_sig550_luckygun.png",
         "magazine_ids": [
           "mag_sig_5.56x45_default"
         ]
@@ -8817,13 +8689,6 @@
         "name": "SPAS-12 (Custom)",
         "icon": "assets/icons/stalker2/wpn_spas12_custom.png",
         "summary": "Shotgun"
-      },
-      {
-        "id": "wpn_spas12_nimble",
-        "name": "SPAS-12 (Nimble)",
-        "icon": "assets/icons/stalker2/wpn_spas12_nimble.png",
-        "summary": "Shotgun",
-        "rarity": "unique"
       },
       {
         "id": "wpn_sr25",
@@ -8924,16 +8789,6 @@
         ]
       },
       {
-        "id": "wpn_svd_nimble",
-        "name": "SVD (Nimble)",
-        "icon": "assets/icons/stalker2/wpn_svd_nimble.png",
-        "bloc": "Warsaw Pact",
-        "rarity": "unique",
-        "magazine_ids": [
-          "mag_svd_7.62x54_default"
-        ]
-      },
-      {
         "id": "wpn_svt40",
         "name": "SVT-40",
         "icon": "assets/icons/stalker2/wpn_svt40.png",
@@ -8968,25 +8823,9 @@
         ]
       },
       {
-        "id": "wpn_svu_nimble",
-        "name": "SVU (Nimble)",
-        "icon": "assets/icons/stalker2/wpn_svu_nimble.png",
-        "bloc": "Warsaw Pact",
-        "rarity": "unique",
-        "magazine_ids": [
-          "mag_svd_7.62x54_default"
-        ]
-      },
-      {
         "id": "wpn_toz34",
         "name": "TOZ-34",
         "icon": "assets/icons/stalker2/wpn_toz34.png",
-        "summary": "Shotgun"
-      },
-      {
-        "id": "wpn_toz34_bull",
-        "name": "TOZ-34 (Bull)",
-        "icon": "assets/icons/stalker2/wpn_toz34_bull.png",
         "summary": "Shotgun"
       },
       {
@@ -9144,16 +8983,6 @@
         ]
       },
       {
-        "id": "wpn_vintorez_nimble",
-        "name": "VSS Vintorez (Nimble)",
-        "icon": "assets/icons/weapons/wpn_vintorez_nimble.png",
-        "bloc": "Warsaw Pact",
-        "rarity": "unique",
-        "magazine_ids": [
-          "mag_vss_9x39_default"
-        ]
-      },
-      {
         "id": "wpn_vssk",
         "name": "VSSK Vykhlop",
         "icon": "assets/icons/stalker2/wpn_vssk.png",
@@ -9228,12 +9057,6 @@
         "id": "wpn_wincheaster1300",
         "name": "Winchester 1300",
         "icon": "assets/icons/stalker2/wpn_wincheaster1300.png",
-        "summary": "Shotgun"
-      },
-      {
-        "id": "wpn_wincheaster1300_trapper",
-        "name": "Winchester 1300 (Trapper)",
-        "icon": "assets/icons/stalker2/wpn_wincheaster1300_trapper.png",
         "summary": "Shotgun"
       },
       {
