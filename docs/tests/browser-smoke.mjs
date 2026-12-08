@@ -1365,6 +1365,25 @@ try{
     assert.equal(money.cards.length,7);
     assert.ok(money.searched > 0);
     assert.ok(money.empty);
+    const skatIcons=await evaluate(`(async()=>{
+      document.getElementById('tab-items').click();
+      const category=document.getElementById('item-category'), search=document.getElementById('item-search');
+      category.value='armor'; category.dispatchEvent(new Event('change'));
+      const icons=[];
+      for (const id of ['sheet_armor_96','sheet_armor_107']) {
+        search.value=id; search.dispatchEvent(new Event('input'));
+        const img=document.querySelector('#item-list .item-card img');
+        if (!img) return null;
+        img.loading='eager'; await img.decode();
+        icons.push({src:img.getAttribute('src'),width:img.naturalWidth});
+      }
+      search.value=''; search.dispatchEvent(new Event('input'));
+      return icons;
+    })()`);
+    assert.equal(skatIcons?.length,2);
+    assert.equal(skatIcons[0].src,'assets/items/generated/crepis-military_outfit.png');
+    assert.equal(skatIcons[1].src,skatIcons[0].src);
+    assert.ok(skatIcons.every(icon=>icon.width>0));
     const detectors=await evaluate(`(()=>{
       document.getElementById('tab-items').click();
       const category=document.getElementById('item-category'), search=document.getElementById('item-search');

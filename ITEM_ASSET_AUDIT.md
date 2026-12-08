@@ -67,6 +67,7 @@ CR3PIS ICONS 3.0.6, by Crepis; vanilla equipment atlas, with coordinates indexed
 - `sheet_armor_86` (Interceptor Body Armor) → `light_loner_outfit`; grid 98, 9, 2 × 3
 - `sheet_armor_93` (Mercenary STS-N Suit) → `merc_nighthunter_outfit`; grid 90, 15, 2 × 3
 - `sheet_armor_96` (Skat-9 Armored Suit) → `military_outfit`; grid 102, 0, 2 × 3
+- `sheet_armor_107` (Skat-9M Armored Suit) → reused the Skat-9 `military_outfit` icon; grid 102, 0, 2 × 3, as requested.
 - `sheet_armor_106` (Warrior of Freedom [Exo]) → `svoboda_exolight_outfit`; grid 110, 3, 2 × 3
 - `sheet_armor_121` (Bandana) → `helm_bandana`; grid 80, 4, 2 × 2
 - `sheet_armor_122` (Cloth Mask) → `helm_cloth_mask`; grid 80, 0, 2 × 2
@@ -97,7 +98,6 @@ CR3PIS ICONS 3.0.6, by Crepis; vanilla equipment atlas, with coordinates indexed
 - `sheet_armor_103` — PSZ-9d Command Armor
 - `sheet_armor_104` — PSZ-7p Improvised Armor
 - `sheet_armor_105` — PNB Woodland Heavy Armor [Exo]
-- `sheet_armor_107` — Skat-9M Armored Suit
 - `sheet_armor_110` — PSZ-7p Improvised Raid Armor
 - `sheet_armor_112` — PNB Exoskeleton
 - `sheet_armor_114` — Warden of Freedom [ Exo]

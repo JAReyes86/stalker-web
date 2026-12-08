@@ -428,6 +428,15 @@ test('sourced descriptions and armor icons are usable in the catalog', () => {
   assert.ok(readFileSync(new URL(`../${icon}`, import.meta.url)).length > 0);
 });
 
+test('Skat-9M reuses the Skat-9 icon in source and offline catalogs', () => {
+  for (const data of [tables, bundledLoot]) {
+    const armor = new Map(data.viewer_items.armor.map(item => [item.id, item]));
+    assert.equal(armor.get('sheet_armor_96').icon, 'assets/items/generated/crepis-military_outfit.png');
+    assert.equal(armor.get('sheet_armor_107').icon, armor.get('sheet_armor_96').icon);
+    assert.ok(readFileSync(new URL(`../${armor.get('sheet_armor_107').icon}`, import.meta.url)).length > 0);
+  }
+});
+
 test('Crepis mappings cover headgear and preserve indexed source coordinates', () => {
   const index = JSON.parse(readFileSync(new URL('../data/crepis_armor_index.json', import.meta.url), 'utf8'));
   for (const [id, entry] of Object.entries(index)) {

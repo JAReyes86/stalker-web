@@ -82,6 +82,7 @@ Unreleased, then move them into a dated release or milestone when delivered.
 
 ### Fixed
 
+- Skat-9M Armored Suit now reuses the Skat-9 suit icon.
 - Corrected the Echo, Bear, Veles and Svarog detector catalog display names.
 - Radio ten-second transport icons now align without overlapping labels.
 - Dead-stalker searches with a selected faction include its patch and can be
