@@ -907,3 +907,9 @@ nav button { white-space: nowrap; }
 .weapon-categories button[aria-pressed="true"] { border-color: var(--amber); color: var(--amber); }
 .category-badge[data-tag="junk-artifact"] { color: #f0c68d; border-color: #a46f37; background: #493321; }
 @media (max-width: 600px) { .weapon-categories { flex-basis: 100px; padding: 5px; } }
+
+.weapon-parts { margin-top: 18px; }
+.weapon-parts h3 { color: var(--amber); font-size: 13px; margin: 0 0 8px; }
+.weapon-parts-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+.weapon-part { width: 92px; padding: 6px; border: 1px solid var(--line); background: #151915; text-align: center; font-size: 10px; overflow-wrap: anywhere; }
+.weapon-part img { display: block; width: 100%; height: 62px; object-fit: contain; margin-bottom: 4px; }

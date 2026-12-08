@@ -125,6 +125,14 @@ Lists reflect the source pools in `loot_tables.json`; artifact-guide records in 
 - `af_black`: base and mod strings describe Black Stone or Death, while the catalog says Black Slug. The authored catalog description states only that it is an artefact and its effects are unverified; no source effects were assigned.
 - `ammo_magnum_300`: the base section points to .338 Lapua while the catalog says .300 Magnum. The authored description identifies it as a .300 Magnum rifle cartridge and does not use the conflicting source text.
 
+## Weapon parts and compatibility
+
+The base `configs/items/settings/parts.ltx` `[con_parts_list]` is the source for conditional weapon-part lists; part names come from `configs/items/items/items_parts.ltx` and `configs/text/eng/st_items_parts.xml`. `scripts/import_weapon_parts.py` reproduces the import from unpacked configs. The selected MO2 `DATA EXTRACT` profile enables MRAA 1.4.6, whose `mod_parts_mraa_v1_dltx.ltx` supplies the Protecta mapping; this mapping is mod-specific. Other lists use the base configuration.
+
+- 75 numbered placeholder part names were replaced with English source names, preserving the IDs and existing descriptions. The 17 pistol parts below have names but no usable description: the base string is a literal period, and no loose alternative was found.
+- Parts with unresolved descriptions: `prt_w_p_spring_1`, `prt_w_p_spring_2`, `prt_w_p_spring_3`, `prt_w_p_spring_4`, `prt_w_p_spring_5`, `prt_w_p_spring_6`, `prt_w_p_trigger_1`, `prt_w_p_trigger_2`, `prt_w_p_trigger_3`, `prt_w_p_trigger_4`, `prt_w_p_barrel_1`, `prt_w_p_barrel_2`, `prt_w_p_barrel_3`, `prt_w_p_barrel_4`, `prt_w_p_barrel_5`, `prt_w_p_barrel_6`, `prt_w_p_barrel_7`.
+- Nine catalog weapons have no source mapping: `wpn_axe`, `wpn_gauss`, `wpn_knife`, `wpn_m79`, `wpn_p90`, `wpn_rg-6`, `wpn_rpd`, `wpn_rpg7`, `wpn_xm8`. No compatibility was inferred for them.
+
 ## Audio attribution
 
 The following files were copied from `C:/ANOMALY MO2/mods/Classic SFX & Music Pack - [ Bazingarrey ]/gamedata/sounds`:

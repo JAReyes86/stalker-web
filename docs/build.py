@@ -36,8 +36,8 @@ for name in ("loot_tables.json", "items.json", "npc_names.json", "item_icons.jso
     elif destination.exists():
         destination.unlink()
 tables = json.loads((WEB / "data/loot_tables.json").read_text(encoding="utf-8"))
-item_paths = {item["icon"] for group in tables.get("viewer_items", {}).values()
-              for item in group if item.get("icon")}
+item_paths = {item["icon"] for pool in ("items", "viewer_items")
+              for group in tables.get(pool, {}).values() for item in group if item.get("icon")}
 if "item_icons.json" in files:
     icons = json.loads((WEB / "data/item_icons.json").read_text(encoding="utf-8"))
     item_paths.update(icons.values())

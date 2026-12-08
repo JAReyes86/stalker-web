@@ -1588,7 +1588,7 @@
       },
       {
         "id": "prt_w_p_spring_1",
-        "name": "Pistol spring 1",
+        "name": "9mm recoil spring assembly [Soviet]",
         "weight_kg": 0.3,
         "rarity": "uncommon",
         "weight": 1,
@@ -1596,7 +1596,7 @@
       },
       {
         "id": "prt_w_p_spring_2",
-        "name": "Pistol spring 2",
+        "name": "9mm recoil spring assembly [Russian]",
         "weight_kg": 0.3,
         "rarity": "uncommon",
         "weight": 1,
@@ -1604,7 +1604,7 @@
       },
       {
         "id": "prt_w_p_spring_3",
-        "name": "Pistol spring 3",
+        "name": ".45 recoil spring assembly",
         "weight_kg": 0.3,
         "rarity": "uncommon",
         "weight": 1,
@@ -1612,7 +1612,7 @@
       },
       {
         "id": "prt_w_p_spring_4",
-        "name": "Pistol spring 4",
+        "name": "9mm recoil spring assembly [Western]",
         "weight_kg": 0.3,
         "rarity": "uncommon",
         "weight": 1,
@@ -1620,7 +1620,7 @@
       },
       {
         "id": "prt_w_p_spring_5",
-        "name": "Pistol spring 5",
+        "name": "7.62mm recoil spring assembly",
         "weight_kg": 0.3,
         "rarity": "uncommon",
         "weight": 1,
@@ -1628,7 +1628,7 @@
       },
       {
         "id": "prt_w_p_spring_6",
-        "name": "Pistol spring 6",
+        "name": "Recoil Spring Assembly (R1 DE 6\")",
         "weight_kg": 0.3,
         "rarity": "uncommon",
         "weight": 1,
@@ -1636,7 +1636,7 @@
       },
       {
         "id": "prt_w_p_trigger_1",
-        "name": "Pistol trigger 1",
+        "name": "Single-action trigger mechanism",
         "weight_kg": 0.3,
         "rarity": "uncommon",
         "weight": 1,
@@ -1644,7 +1644,7 @@
       },
       {
         "id": "prt_w_p_trigger_2",
-        "name": "Pistol trigger 2",
+        "name": "Double-action trigger mechanism",
         "weight_kg": 0.3,
         "rarity": "uncommon",
         "weight": 1,
@@ -1652,7 +1652,7 @@
       },
       {
         "id": "prt_w_p_trigger_3",
-        "name": "Pistol trigger 3",
+        "name": "Double-action (DA/SA) trigger mechanism",
         "weight_kg": 0.3,
         "rarity": "uncommon",
         "weight": 1,
@@ -1660,7 +1660,7 @@
       },
       {
         "id": "prt_w_p_trigger_4",
-        "name": "Pistol trigger 4",
+        "name": "\"MP412\" double-action trigger mechanism",
         "weight_kg": 0.3,
         "rarity": "uncommon",
         "weight": 1,
@@ -1668,7 +1668,7 @@
       },
       {
         "id": "prt_w_p_barrel_1",
-        "name": "Pistol barrel 1",
+        "name": "9x18mm barrel",
         "weight_kg": 0.3,
         "rarity": "uncommon",
         "weight": 1,
@@ -1676,7 +1676,7 @@
       },
       {
         "id": "prt_w_p_barrel_2",
-        "name": "Pistol barrel 2",
+        "name": "9x19mm barrel",
         "weight_kg": 0.3,
         "rarity": "uncommon",
         "weight": 1,
@@ -1684,7 +1684,7 @@
       },
       {
         "id": "prt_w_p_barrel_3",
-        "name": "Pistol barrel 3",
+        "name": ".45 barrel",
         "weight_kg": 0.3,
         "rarity": "uncommon",
         "weight": 1,
@@ -1692,7 +1692,7 @@
       },
       {
         "id": "prt_w_p_barrel_4",
-        "name": "Pistol barrel 4",
+        "name": "5.7mm barrel",
         "weight_kg": 0.3,
         "rarity": "uncommon",
         "weight": 1,
@@ -1700,7 +1700,7 @@
       },
       {
         "id": "prt_w_p_barrel_5",
-        "name": "Pistol barrel 5",
+        "name": "7.62mm barrel",
         "weight_kg": 0.3,
         "rarity": "uncommon",
         "weight": 1,
@@ -1708,7 +1708,7 @@
       },
       {
         "id": "prt_w_p_barrel_6",
-        "name": "Pistol barrel 6",
+        "name": "9x18mm barrel (enclosed)",
         "weight_kg": 0.3,
         "rarity": "uncommon",
         "weight": 1,
@@ -1716,7 +1716,7 @@
       },
       {
         "id": "prt_w_p_barrel_7",
-        "name": "Pistol barrel 7",
+        "name": ".357 barrel",
         "weight_kg": 0.3,
         "rarity": "uncommon",
         "weight": 1,
@@ -1724,7 +1724,7 @@
       },
       {
         "id": "prt_w_trigger_components_1",
-        "name": "Weapon trigger components 1",
+        "name": "Single-mode hammer type trigger",
         "weight_kg": 0.3,
         "rarity": "uncommon",
         "weight": 1,
@@ -1733,7 +1733,7 @@
       },
       {
         "id": "prt_w_trigger_components_2",
-        "name": "Weapon trigger components 2",
+        "name": "Double fire mode trigger mechanism with hammer",
         "weight_kg": 0.3,
         "rarity": "uncommon",
         "weight": 1,
@@ -1742,7 +1742,7 @@
       },
       {
         "id": "prt_w_trigger_components_3",
-        "name": "Weapon trigger components 3",
+        "name": "Triple fire mode trigger mechanism with hammer",
         "weight_kg": 0.3,
         "rarity": "uncommon",
         "weight": 1,
@@ -1751,7 +1751,7 @@
       },
       {
         "id": "prt_w_trigger_components_4",
-        "name": "Weapon trigger components 4",
+        "name": "Single fire mode trigger mechanism with firing pin",
         "weight_kg": 0.3,
         "rarity": "uncommon",
         "weight": 1,
@@ -1760,7 +1760,7 @@
       },
       {
         "id": "prt_w_trigger_components_5",
-        "name": "Weapon trigger components 5",
+        "name": "Double fire mode trigger mechanism with firing pin",
         "weight_kg": 0.3,
         "rarity": "uncommon",
         "weight": 1,
@@ -1769,7 +1769,7 @@
       },
       {
         "id": "prt_w_trigger_components_6",
-        "name": "Weapon trigger components 6",
+        "name": "Trigger mechanism with hammer [R]",
         "weight_kg": 0.3,
         "rarity": "uncommon",
         "weight": 1,
@@ -1778,7 +1778,7 @@
       },
       {
         "id": "prt_w_bolt_1",
-        "name": "Weapon bolt 1",
+        "name": "Dropping-block breech [R]",
         "weight_kg": 0.3,
         "rarity": "uncommon",
         "weight": 1,
@@ -1787,7 +1787,7 @@
       },
       {
         "id": "prt_w_bolt_2",
-        "name": "Weapon bolt 2",
+        "name": "Rotating locking head [2 locks][P]",
         "weight_kg": 0.3,
         "rarity": "uncommon",
         "weight": 1,
@@ -1796,7 +1796,7 @@
       },
       {
         "id": "prt_w_bolt_3",
-        "name": "Weapon bolt 3",
+        "name": "Rotating locking head [2 locks][K]",
         "weight_kg": 0.3,
         "rarity": "uncommon",
         "weight": 1,
@@ -1805,7 +1805,7 @@
       },
       {
         "id": "prt_w_bolt_4",
-        "name": "Weapon bolt 4",
+        "name": "Rotating locking head [2 locks][V]",
         "weight_kg": 0.3,
         "rarity": "uncommon",
         "weight": 1,
@@ -1814,7 +1814,7 @@
       },
       {
         "id": "prt_w_bolt_5",
-        "name": "Weapon bolt 5",
+        "name": "Rotating locking head [3 locks][V]",
         "weight_kg": 0.3,
         "rarity": "uncommon",
         "weight": 1,
@@ -1823,7 +1823,7 @@
       },
       {
         "id": "prt_w_bolt_6",
-        "name": "Weapon bolt 6",
+        "name": "Rotating locking head [2 locks][А]",
         "weight_kg": 0.3,
         "rarity": "uncommon",
         "weight": 1,
@@ -1832,7 +1832,7 @@
       },
       {
         "id": "prt_w_bolt_7",
-        "name": "Weapon bolt 7",
+        "name": "Rotating locking head [4 locks][AS]",
         "weight_kg": 0.3,
         "rarity": "uncommon",
         "weight": 1,
@@ -1841,7 +1841,7 @@
       },
       {
         "id": "prt_w_bolt_8",
-        "name": "Weapon bolt 8",
+        "name": "Rotating locking head [6 locks][А]",
         "weight_kg": 0.3,
         "rarity": "uncommon",
         "weight": 1,
@@ -1850,7 +1850,7 @@
       },
       {
         "id": "prt_w_bolt_9",
-        "name": "Weapon bolt 9",
+        "name": "Rotating locking head [7 locks][А]",
         "weight_kg": 0.3,
         "rarity": "uncommon",
         "weight": 1,
@@ -1859,7 +1859,7 @@
       },
       {
         "id": "prt_w_bolt_10",
-        "name": "Weapon bolt 10",
+        "name": "Rotating locking head [8 locks][А]",
         "weight_kg": 0.3,
         "rarity": "uncommon",
         "weight": 1,
@@ -1868,7 +1868,7 @@
       },
       {
         "id": "prt_w_bolt_11",
-        "name": "Weapon bolt 11",
+        "name": "Supercharger with hammer from a double-barrel shotgun [R]",
         "weight_kg": 0.3,
         "rarity": "uncommon",
         "weight": 1,
@@ -1877,7 +1877,7 @@
       },
       {
         "id": "prt_w_bolt_12",
-        "name": "Weapon bolt 12",
+        "name": "Hammers from a hammer-type double-barrel shotgun [R]",
         "weight_kg": 0.3,
         "rarity": "uncommon",
         "weight": 1,
@@ -1886,7 +1886,7 @@
       },
       {
         "id": "prt_w_bolt_13",
-        "name": "Weapon bolt 13",
+        "name": "Rotating locking head [2 locks][А][NATO]",
         "weight_kg": 0.3,
         "rarity": "uncommon",
         "weight": 1,
@@ -1895,7 +1895,7 @@
       },
       {
         "id": "prt_w_bolt_14",
-        "name": "Weapon bolt 14",
+        "name": "Rotating locking head [А/PP]",
         "weight_kg": 0.3,
         "rarity": "uncommon",
         "weight": 1,
@@ -1904,7 +1904,7 @@
       },
       {
         "id": "prt_w_bolt_15",
-        "name": "Weapon bolt 15",
+        "name": "Drummer with the mainspring [PP]",
         "weight_kg": 0.3,
         "rarity": "uncommon",
         "weight": 1,
@@ -1913,7 +1913,7 @@
       },
       {
         "id": "prt_w_bolt_16",
-        "name": "Weapon bolt 16",
+        "name": "Drummer with the mainspring [PP][NATO]",
         "weight_kg": 0.3,
         "rarity": "uncommon",
         "weight": 1,
@@ -1922,7 +1922,7 @@
       },
       {
         "id": "prt_w_bolt_17",
-        "name": "Weapon bolt 17",
+        "name": "Drummer with the mainspring [PP][PPSh]",
         "weight_kg": 0.3,
         "rarity": "uncommon",
         "weight": 1,
@@ -1931,7 +1931,7 @@
       },
       {
         "id": "prt_w_bolt_carrier_1",
-        "name": "Weapon bolt carrier 1",
+        "name": "Sliding bolt carrier with turning bolt lock [Russia]",
         "weight_kg": 0.3,
         "rarity": "uncommon",
         "weight": 1,
@@ -1940,7 +1940,7 @@
       },
       {
         "id": "prt_w_bolt_carrier_2",
-        "name": "Weapon bolt carrier 2",
+        "name": "Sliding bolt carrier with turning bolt lock [Russia]",
         "weight_kg": 0.3,
         "rarity": "uncommon",
         "weight": 1,
@@ -1949,7 +1949,7 @@
       },
       {
         "id": "prt_w_bolt_carrier_3",
-        "name": "Weapon bolt carrier 3",
+        "name": "Sliding bolt carrier with turning bolt lock [NATO]",
         "weight_kg": 0.3,
         "rarity": "uncommon",
         "weight": 1,
@@ -1958,7 +1958,7 @@
       },
       {
         "id": "prt_w_bolt_carrier_4",
-        "name": "Weapon bolt carrier 4",
+        "name": "Sliding bolt carrier with a locking bias",
         "weight_kg": 0.3,
         "rarity": "uncommon",
         "weight": 1,
@@ -1967,7 +1967,7 @@
       },
       {
         "id": "prt_w_bolt_carrier_5",
-        "name": "Weapon bolt carrier 5",
+        "name": "Half-free sliding bolt carrier",
         "weight_kg": 0.3,
         "rarity": "uncommon",
         "weight": 1,
@@ -1976,7 +1976,7 @@
       },
       {
         "id": "prt_w_bolt_carrier_6",
-        "name": "Weapon bolt carrier 6",
+        "name": "Sliding bolt carrier with locking bolt",
         "weight_kg": 0.3,
         "rarity": "uncommon",
         "weight": 1,
@@ -1985,7 +1985,7 @@
       },
       {
         "id": "prt_w_bolt_carrier_7",
-        "name": "Weapon bolt carrier 7",
+        "name": "Lever type bolt carrier with locking wedge",
         "weight_kg": 0.3,
         "rarity": "uncommon",
         "weight": 1,
@@ -1994,7 +1994,7 @@
       },
       {
         "id": "prt_w_bolt_carrier_8",
-        "name": "Weapon bolt carrier 8",
+        "name": "Chock from double-barrel shotgun [R]",
         "weight_kg": 0.3,
         "rarity": "uncommon",
         "weight": 1,
@@ -2003,7 +2003,7 @@
       },
       {
         "id": "prt_w_bolt_carrier_9",
-        "name": "Weapon bolt carrier 9",
+        "name": "Chock from a double-barrel shotgun [R]",
         "weight_kg": 0.3,
         "rarity": "uncommon",
         "weight": 1,
@@ -2012,7 +2012,7 @@
       },
       {
         "id": "prt_w_bolt_carrier_10",
-        "name": "Weapon bolt carrier 10",
+        "name": "Sliding bolt carrier with turning bolt lock [NATO]",
         "weight_kg": 0.3,
         "rarity": "uncommon",
         "weight": 1,
@@ -2021,7 +2021,7 @@
       },
       {
         "id": "prt_w_bolt_carrier_11",
-        "name": "Weapon bolt carrier 11",
+        "name": "Longitudinal-a sliding free bolt carrier [PP]",
         "weight_kg": 0.3,
         "rarity": "uncommon",
         "weight": 1,
@@ -2030,7 +2030,7 @@
       },
       {
         "id": "prt_w_gas_tube_1",
-        "name": "Weapon gas tube 1",
+        "name": "Gas tube [K]",
         "weight_kg": 0.3,
         "rarity": "uncommon",
         "weight": 1,
@@ -2039,7 +2039,7 @@
       },
       {
         "id": "prt_w_gas_tube_2",
-        "name": "Weapon gas tube 2",
+        "name": "Handguard [R]",
         "weight_kg": 0.3,
         "rarity": "uncommon",
         "weight": 1,
@@ -2048,7 +2048,7 @@
       },
       {
         "id": "prt_w_gas_tube_3",
-        "name": "Weapon gas tube 3",
+        "name": "Gas tube [V]",
         "weight_kg": 0.3,
         "rarity": "uncommon",
         "weight": 1,
@@ -2057,7 +2057,7 @@
       },
       {
         "id": "prt_w_gas_tube_4",
-        "name": "Weapon gas tube 4",
+        "name": "Gas tube [AS/PP]",
         "weight_kg": 0.3,
         "rarity": "uncommon",
         "weight": 1,
@@ -2066,7 +2066,7 @@
       },
       {
         "id": "prt_w_gas_tube_5",
-        "name": "Weapon gas tube 5",
+        "name": "Gas tube [A|V][Russia]",
         "weight_kg": 0.3,
         "rarity": "uncommon",
         "weight": 1,
@@ -2075,7 +2075,7 @@
       },
       {
         "id": "prt_w_gas_tube_6",
-        "name": "Weapon gas tube 6",
+        "name": "Gas tube [A|V][NATO]",
         "weight_kg": 0.3,
         "rarity": "uncommon",
         "weight": 1,
@@ -2084,7 +2084,7 @@
       },
       {
         "id": "prt_w_gas_tube_7",
-        "name": "Weapon gas tube 7",
+        "name": "Gas tube [P]",
         "weight_kg": 0.3,
         "rarity": "uncommon",
         "weight": 1,
@@ -2093,7 +2093,7 @@
       },
       {
         "id": "prt_w_gas_tube_8",
-        "name": "Weapon gas tube 8",
+        "name": "Ejector [V]",
         "weight_kg": 0.3,
         "rarity": "uncommon",
         "weight": 1,
@@ -2102,7 +2102,7 @@
       },
       {
         "id": "prt_w_gas_tube_9",
-        "name": "Weapon gas tube 9",
+        "name": "Ejector from over-under double-barrel shotgun [R]",
         "weight_kg": 0.3,
         "rarity": "uncommon",
         "weight": 1,
@@ -2111,7 +2111,7 @@
       },
       {
         "id": "prt_w_gas_tube_10",
-        "name": "Weapon gas tube 10",
+        "name": "Ejector from an over-under double barrel shotgun [R]",
         "weight_kg": 0.3,
         "rarity": "uncommon",
         "weight": 1,
@@ -2120,7 +2120,7 @@
       },
       {
         "id": "prt_w_gas_tube_11",
-        "name": "Weapon gas tube 11",
+        "name": "Gas tube [PP]",
         "weight_kg": 0.3,
         "rarity": "uncommon",
         "weight": 1,
@@ -2129,7 +2129,7 @@
       },
       {
         "id": "prt_w_barrel_1",
-        "name": "Weapon barrel 1",
+        "name": "18.5mm barrel [R]",
         "weight_kg": 0.3,
         "rarity": "uncommon",
         "weight": 1,
@@ -2138,7 +2138,7 @@
       },
       {
         "id": "prt_w_barrel_2",
-        "name": "Weapon barrel 2",
+        "name": "18.5mm barrel [R]",
         "weight_kg": 0.3,
         "rarity": "uncommon",
         "weight": 1,
@@ -2147,7 +2147,7 @@
       },
       {
         "id": "prt_w_barrel_3",
-        "name": "Weapon barrel 3",
+        "name": "18.5mm barrel [K]",
         "weight_kg": 0.3,
         "rarity": "uncommon",
         "weight": 1,
@@ -2156,7 +2156,7 @@
       },
       {
         "id": "prt_w_barrel_4",
-        "name": "Weapon barrel 4",
+        "name": "7.62mm barrel [V]",
         "weight_kg": 0.3,
         "rarity": "uncommon",
         "weight": 1,
@@ -2165,7 +2165,7 @@
       },
       {
         "id": "prt_w_barrel_5",
-        "name": "Weapon barrel 5",
+        "name": "7.92mm barrel [V]",
         "weight_kg": 0.3,
         "rarity": "uncommon",
         "weight": 1,
@@ -2174,7 +2174,7 @@
       },
       {
         "id": "prt_w_barrel_6",
-        "name": "Weapon barrel 6",
+        "name": "9mm barrel-silencer [AS/PP]",
         "weight_kg": 0.3,
         "rarity": "uncommon",
         "weight": 1,
@@ -2183,7 +2183,7 @@
       },
       {
         "id": "prt_w_barrel_7",
-        "name": "Weapon barrel 7",
+        "name": "7.62mm barrel [A|V]",
         "weight_kg": 0.3,
         "rarity": "uncommon",
         "weight": 1,
@@ -2192,7 +2192,7 @@
       },
       {
         "id": "prt_w_barrel_8",
-        "name": "Weapon barrel 8",
+        "name": "5.45mm barrel [А]",
         "weight_kg": 0.3,
         "rarity": "uncommon",
         "weight": 1,
@@ -2201,7 +2201,7 @@
       },
       {
         "id": "prt_w_barrel_9",
-        "name": "Weapon barrel 9",
+        "name": "5.56mm barrel [А]",
         "weight_kg": 0.3,
         "rarity": "uncommon",
         "weight": 1,
@@ -2210,7 +2210,7 @@
       },
       {
         "id": "prt_w_barrel_10",
-        "name": "Weapon barrel 10",
+        "name": "7.62mm barrel [P]",
         "weight_kg": 0.3,
         "rarity": "uncommon",
         "weight": 1,
@@ -2219,7 +2219,7 @@
       },
       {
         "id": "prt_w_barrel_11",
-        "name": "Weapon barrel 11",
+        "name": "9mm barrel [AS/PP]",
         "weight_kg": 0.3,
         "rarity": "uncommon",
         "weight": 1,
@@ -2228,7 +2228,7 @@
       },
       {
         "id": "prt_w_barrel_12",
-        "name": "Weapon barrel 12",
+        "name": "7.62mm barrel [PP]",
         "weight_kg": 0.3,
         "rarity": "uncommon",
         "weight": 1,
@@ -2237,7 +2237,7 @@
       },
       {
         "id": "prt_w_barrel_13",
-        "name": "Weapon barrel 13",
+        "name": "12.7x55mm barrel",
         "weight_kg": 0.3,
         "rarity": "uncommon",
         "weight": 1,
@@ -7560,7 +7560,14 @@
           "mag_vsk_9x39_default"
         ],
         "weapon_category": "SMG",
-        "description": "The 9A91 is a gas operated, rotating bolt weapon, which utilises a long stroke gas piston, located above the barrel, and a rotating bolt with 4 lugs. The receiver is made from steel stampings, the forend and pistol grip are made from polymer. The steel stock folds up and above the receiver when not in use. The flip up rear sight has settings for 100 and 200 metres range, but the relatively short sight base and steep trajectory of the subsonic bullet restricts the 9A-91 to ranges of about 100 metres.\n\n\r\nATTACHMENTS:\n\r\n•  EKP-8-02 Kobra, 1P29, PSO,  PSO-1M2-1 scopes\n\r\n•  9A-91/VSK-94 suppressor"
+        "description": "The 9A91 is a gas operated, rotating bolt weapon, which utilises a long stroke gas piston, located above the barrel, and a rotating bolt with 4 lugs. The receiver is made from steel stampings, the forend and pistol grip are made from polymer. The steel stock folds up and above the receiver when not in use. The flip up rear sight has settings for 100 and 200 metres range, but the relatively short sight base and steep trajectory of the subsonic bullet restricts the 9A-91 to ranges of about 100 metres.\n\n\r\nATTACHMENTS:\n\r\n•  EKP-8-02 Kobra, 1P29, PSO,  PSO-1M2-1 scopes\n\r\n•  9A-91/VSK-94 suppressor",
+        "compatible_parts": [
+          "prt_w_barrel_11",
+          "prt_w_trigger_components_2",
+          "prt_w_bolt_carrier_2",
+          "prt_w_bolt_7",
+          "prt_w_gas_tube_4"
+        ]
       },
       {
         "id": "wpn_aek",
@@ -7571,7 +7578,14 @@
           "mag_ak_5.45x39_modern"
         ],
         "weapon_category": "Rifle",
-        "description": "Based on previous AK rifles in internal design and layout, the AEK-971 is also equipped with a recoil-balancing mechanism, resulting in more controllable automatic fire. Small batches of this rifle were manufactured for the Russian MVD.\n\n\r\nATTACHMENTS:\n\r\n•  EKP-8-02 Kobra, 1P29, PSO-1 scopes\n\r\n•  TGP-A suppressor\n\r\n•  GP-25 grenade launcher"
+        "description": "Based on previous AK rifles in internal design and layout, the AEK-971 is also equipped with a recoil-balancing mechanism, resulting in more controllable automatic fire. Small batches of this rifle were manufactured for the Russian MVD.\n\n\r\nATTACHMENTS:\n\r\n•  EKP-8-02 Kobra, 1P29, PSO-1 scopes\n\r\n•  TGP-A suppressor\n\r\n•  GP-25 grenade launcher",
+        "compatible_parts": [
+          "prt_w_barrel_8",
+          "prt_w_trigger_components_3",
+          "prt_w_bolt_carrier_1",
+          "prt_w_bolt_6",
+          "prt_w_gas_tube_5"
+        ]
       },
       {
         "id": "wpn_ak",
@@ -7582,7 +7596,14 @@
           "mag_ak_7.62x39_default"
         ],
         "weapon_category": "Rifle",
-        "description": "The AK-47 can be described as a hybrid of previous rifle technology. Mikhail Kalashnikov designed this automatic rifle combining the best features of the American M1 and the German StG44. The Kalashnikov is a gas operated 7.62x39 assault rifle and by far the most prolific small arm of the 2nd half of the 20th century. It had been and still is, in more or less modified form, manufactured in dozens of countries and has been used in hundreds of conflicts since its introduction.\n\n\r\nATTACHMENTS:\n\r\n•  PBS-1 suppressor\n•  None due to the absence of a dovetail mount\n\r\n•  GP-25 grenade launcher (after modification)"
+        "description": "The AK-47 can be described as a hybrid of previous rifle technology. Mikhail Kalashnikov designed this automatic rifle combining the best features of the American M1 and the German StG44. The Kalashnikov is a gas operated 7.62x39 assault rifle and by far the most prolific small arm of the 2nd half of the 20th century. It had been and still is, in more or less modified form, manufactured in dozens of countries and has been used in hundreds of conflicts since its introduction.\n\n\r\nATTACHMENTS:\n\r\n•  PBS-1 suppressor\n•  None due to the absence of a dovetail mount\n\r\n•  GP-25 grenade launcher (after modification)",
+        "compatible_parts": [
+          "prt_w_barrel_7",
+          "prt_w_trigger_components_2",
+          "prt_w_bolt_carrier_1",
+          "prt_w_bolt_6",
+          "prt_w_gas_tube_5"
+        ]
       },
       {
         "id": "wpn_ak101",
@@ -7593,7 +7614,14 @@
           "mag_ak_5.56x45_modern"
         ],
         "weapon_category": "Rifle",
-        "description": "The AK-101 is an assault rifle of the Kalashnikov family designed for the export market, using 5.56x45mm NATO cartridges; the standard of most NATO countries. The AK-101 is marketed at those looking for a weapon that combines the logistical compatibility and familiarity of the 5.56x45mm NATO round with the reliability of a Kalashnikov. It is designed with modern and composite materials, including plastics to reduce weight and to improve accuracy. Many of the improvements found in the AK-101 are also present in the AK-103 and the rest of the AK-10x series of rifles.\n\n\r\nATTACHMENTS:\n\r\n•  GP-25 grenade launcher (after modification)\n\r\n•  ACOG, Barska ES AC10632, EOTech, EKP-8-02 Kobra, 1P29, PSO-1 scopes\n\r\n•  ATG suppressor"
+        "description": "The AK-101 is an assault rifle of the Kalashnikov family designed for the export market, using 5.56x45mm NATO cartridges; the standard of most NATO countries. The AK-101 is marketed at those looking for a weapon that combines the logistical compatibility and familiarity of the 5.56x45mm NATO round with the reliability of a Kalashnikov. It is designed with modern and composite materials, including plastics to reduce weight and to improve accuracy. Many of the improvements found in the AK-101 are also present in the AK-103 and the rest of the AK-10x series of rifles.\n\n\r\nATTACHMENTS:\n\r\n•  GP-25 grenade launcher (after modification)\n\r\n•  ACOG, Barska ES AC10632, EOTech, EKP-8-02 Kobra, 1P29, PSO-1 scopes\n\r\n•  ATG suppressor",
+        "compatible_parts": [
+          "prt_w_barrel_9",
+          "prt_w_trigger_components_2",
+          "prt_w_bolt_carrier_1",
+          "prt_w_bolt_6",
+          "prt_w_gas_tube_5"
+        ]
       },
       {
         "id": "wpn_ak102",
@@ -7604,7 +7632,14 @@
           "mag_ak_5.56x45_modern"
         ],
         "weapon_category": "Rifle",
-        "description": "The AK-102 is a 5.56x45mm carbine version of the AK-101 rifle. It features a shortened barrel that makes it a middle ground between a full rifle and the more compact AKS-74U. The rifle's receiver is made of stamped steel; magazine is made out of reinforced fibreglass and the stock is made of hollow plastic; making it lighter, more durable, and allowing a field kit to be stored inside of  it.\n\n\r\nATTACHMENTS:\n\r\n•  ACOG, Barska ES AC10632, EOTech, EKP-8-02 Kobra, PSO-1 scopes\n\r\n•  ATG suppressor"
+        "description": "The AK-102 is a 5.56x45mm carbine version of the AK-101 rifle. It features a shortened barrel that makes it a middle ground between a full rifle and the more compact AKS-74U. The rifle's receiver is made of stamped steel; magazine is made out of reinforced fibreglass and the stock is made of hollow plastic; making it lighter, more durable, and allowing a field kit to be stored inside of  it.\n\n\r\nATTACHMENTS:\n\r\n•  ACOG, Barska ES AC10632, EOTech, EKP-8-02 Kobra, PSO-1 scopes\n\r\n•  ATG suppressor",
+        "compatible_parts": [
+          "prt_w_barrel_9",
+          "prt_w_trigger_components_2",
+          "prt_w_bolt_carrier_1",
+          "prt_w_bolt_6",
+          "prt_w_gas_tube_5"
+        ]
       },
       {
         "id": "wpn_ak103",
@@ -7615,7 +7650,14 @@
           "mag_ak_7.62x39_modern"
         ],
         "weapon_category": "Rifle",
-        "description": "The AK-103 assault rifle is a derivative of the AK-74M chambered for 7.62x39mm, same as the AKM and AK-47. The AK-103 can be fitted with a variety of sights including: laser, night vision, and telescopic sights, plus a suppressor and the GP-25 grenade launcher. It uses plastic components where ever possible instead of wood or metal to reduce weight.\n\n\r\nATTACHMENTS:\n\r\n•  GP-25 grenade launcher (after modification)\n\r\n•  EKP-8-02 Kobra, 1P29, PSO-1 scopes\n\r\n•  ATG suppressor"
+        "description": "The AK-103 assault rifle is a derivative of the AK-74M chambered for 7.62x39mm, same as the AKM and AK-47. The AK-103 can be fitted with a variety of sights including: laser, night vision, and telescopic sights, plus a suppressor and the GP-25 grenade launcher. It uses plastic components where ever possible instead of wood or metal to reduce weight.\n\n\r\nATTACHMENTS:\n\r\n•  GP-25 grenade launcher (after modification)\n\r\n•  EKP-8-02 Kobra, 1P29, PSO-1 scopes\n\r\n•  ATG suppressor",
+        "compatible_parts": [
+          "prt_w_barrel_7",
+          "prt_w_trigger_components_2",
+          "prt_w_bolt_carrier_1",
+          "prt_w_bolt_6",
+          "prt_w_gas_tube_5"
+        ]
       },
       {
         "id": "wpn_ak104",
@@ -7626,7 +7668,14 @@
           "mag_ak_7.62x39_modern"
         ],
         "weapon_category": "Rifle",
-        "description": "The AK-104 is a 7.62x39mm carbine version of the AK-103 rifle. It features a shortened barrel that makes it a middle ground between a full rifle and the more compact AKS-74U. The rifle's receiver is made of stamped steel; the magazine is made out of reinforced fibreglass and the stock is made of hollow plastic, making it lighter, more durable, and allowing a field kit to be stored inside of it.\n\n\r\nATTACHMENTS:\n\r\n•  EKP-8-02 Kobra, 1P29, PSO-1 scopes\n\r\n•  ATG suppressor"
+        "description": "The AK-104 is a 7.62x39mm carbine version of the AK-103 rifle. It features a shortened barrel that makes it a middle ground between a full rifle and the more compact AKS-74U. The rifle's receiver is made of stamped steel; the magazine is made out of reinforced fibreglass and the stock is made of hollow plastic, making it lighter, more durable, and allowing a field kit to be stored inside of it.\n\n\r\nATTACHMENTS:\n\r\n•  EKP-8-02 Kobra, 1P29, PSO-1 scopes\n\r\n•  ATG suppressor",
+        "compatible_parts": [
+          "prt_w_barrel_7",
+          "prt_w_trigger_components_2",
+          "prt_w_bolt_carrier_1",
+          "prt_w_bolt_6",
+          "prt_w_gas_tube_5"
+        ]
       },
       {
         "id": "wpn_ak105",
@@ -7637,7 +7686,14 @@
           "mag_ak_5.45x39_modern"
         ],
         "weapon_category": "Rifle",
-        "description": "The AK-105 is a 5.45x39mm carbine version of the AK-74M rifle. The AK-105 is supplementing AKS-74U carbines in Russian Army service. Ideal for CQC (close quarters combat), it's not intended for long range combat. The rifle's reiver is made of stamped steel; the magazine is made out of reinforced fibreglass and the stock is made of hollow plastic, making it lighter, more durable, and allowing a field kit to be stored inside of it.\n\n\r\nATTACHMENTS:\n\r\n•  EKP 1S-03 \"Kobra\", 1P29, PSO-1 scopes\n\r\n•  TGP-A suppressor"
+        "description": "The AK-105 is a 5.45x39mm carbine version of the AK-74M rifle. The AK-105 is supplementing AKS-74U carbines in Russian Army service. Ideal for CQC (close quarters combat), it's not intended for long range combat. The rifle's reiver is made of stamped steel; the magazine is made out of reinforced fibreglass and the stock is made of hollow plastic, making it lighter, more durable, and allowing a field kit to be stored inside of it.\n\n\r\nATTACHMENTS:\n\r\n•  EKP 1S-03 \"Kobra\", 1P29, PSO-1 scopes\n\r\n•  TGP-A suppressor",
+        "compatible_parts": [
+          "prt_w_barrel_8",
+          "prt_w_trigger_components_2",
+          "prt_w_bolt_carrier_1",
+          "prt_w_bolt_6",
+          "prt_w_gas_tube_5"
+        ]
       },
       {
         "id": "wpn_ak12",
@@ -7648,7 +7704,14 @@
           "mag_ak_5.45x39_modern"
         ],
         "weapon_category": "Rifle",
-        "description": "The Kalashnikov AK-12 assault rifle is the newest creation of the IZMASH factory. It is intended to replace older Kalashnikov AK-74M and AK-100 series rifles for domestic use, as well as for export. The rifle is a gas operated, selective fire rifle using traditional \"Kalashnikov type\" action with long stroke gas piston and rotary bolt locking. The bolt group is noticeably lightened to decrease recoil and improve accuracy in automatic fire.\n\n\r\nATTACHMENTS:\n\r\n•  ACOG, Barska ES AC10632, EOTech scopes\n\r\n•  GP-25 grenade launcher\n\r\n•  TGP-A suppressor"
+        "description": "The Kalashnikov AK-12 assault rifle is the newest creation of the IZMASH factory. It is intended to replace older Kalashnikov AK-74M and AK-100 series rifles for domestic use, as well as for export. The rifle is a gas operated, selective fire rifle using traditional \"Kalashnikov type\" action with long stroke gas piston and rotary bolt locking. The bolt group is noticeably lightened to decrease recoil and improve accuracy in automatic fire.\n\n\r\nATTACHMENTS:\n\r\n•  ACOG, Barska ES AC10632, EOTech scopes\n\r\n•  GP-25 grenade launcher\n\r\n•  TGP-A suppressor",
+        "compatible_parts": [
+          "prt_w_barrel_8",
+          "prt_w_trigger_components_3",
+          "prt_w_bolt_carrier_1",
+          "prt_w_bolt_6",
+          "prt_w_gas_tube_5"
+        ]
       },
       {
         "id": "wpn_ak74",
@@ -7659,7 +7722,14 @@
           "mag_ak_5.45x39_default"
         ],
         "weapon_category": "Rifle",
-        "description": "The AK-74 is a 5.45x45mm assault rifle developed in the early 1970s by Mikhail Kalashnikov to replace the earlier AKM. It was introduced in 1974 and first saw service with Soviet forces engaged in the Afghanistan Conflict. The AKM rifle was adapted to fire smaller 5.45x45mm cartridge and fitted with a large muzzle brake.\n\n\r\nATTACHMENTS:\n\r\n•  GP-25 grenade launcher (after modification)\n\r\n•  EKP-8-02 Kobra, 1P29, PSO-1 scopes\n\r\n•  TGP-A suppressor"
+        "description": "The AK-74 is a 5.45x45mm assault rifle developed in the early 1970s by Mikhail Kalashnikov to replace the earlier AKM. It was introduced in 1974 and first saw service with Soviet forces engaged in the Afghanistan Conflict. The AKM rifle was adapted to fire smaller 5.45x45mm cartridge and fitted with a large muzzle brake.\n\n\r\nATTACHMENTS:\n\r\n•  GP-25 grenade launcher (after modification)\n\r\n•  EKP-8-02 Kobra, 1P29, PSO-1 scopes\n\r\n•  TGP-A suppressor",
+        "compatible_parts": [
+          "prt_w_barrel_8",
+          "prt_w_trigger_components_2",
+          "prt_w_bolt_carrier_1",
+          "prt_w_bolt_6",
+          "prt_w_gas_tube_5"
+        ]
       },
       {
         "id": "wpn_ak74m",
@@ -7670,7 +7740,14 @@
           "mag_ak_5.45x39_modern"
         ],
         "weapon_category": "Rifle",
-        "description": "In 1991, the Izhmash factory began production of an improved AK-74 - the AK-74M assault rifle. Apart from several minor production improvements, the rifle also features a new foldable synthetic stock made from a black, glass-filled polyamide. The AK-74M also uses a reinforced muzzle device and dust cover. Each AK-74M is fitted with a side-rail bracket for mounting optics. The AK-74M has been accepted as the new service rifle of the Russian Federation.\n\n\r\nATTACHMENTS:\n\r\n•  GP-25 grenade launcher (after modification)\n\r\n•  EKP-8-02 Kobra, 1P29, PSO-1 scopes\n\r\n•  TGP-A suppressor"
+        "description": "In 1991, the Izhmash factory began production of an improved AK-74 - the AK-74M assault rifle. Apart from several minor production improvements, the rifle also features a new foldable synthetic stock made from a black, glass-filled polyamide. The AK-74M also uses a reinforced muzzle device and dust cover. Each AK-74M is fitted with a side-rail bracket for mounting optics. The AK-74M has been accepted as the new service rifle of the Russian Federation.\n\n\r\nATTACHMENTS:\n\r\n•  GP-25 grenade launcher (after modification)\n\r\n•  EKP-8-02 Kobra, 1P29, PSO-1 scopes\n\r\n•  TGP-A suppressor",
+        "compatible_parts": [
+          "prt_w_barrel_8",
+          "prt_w_trigger_components_2",
+          "prt_w_bolt_carrier_1",
+          "prt_w_bolt_6",
+          "prt_w_gas_tube_5"
+        ]
       },
       {
         "id": "wpn_akm",
@@ -7681,7 +7758,14 @@
           "mag_ak_7.62x39_default"
         ],
         "weapon_category": "Rifle",
-        "description": "The AKM is a 7.62x39mm assault rifle designed by Mikhail Kalashnikov. It is an improved version of the AK-47 rifle and was developed in the 1950's. Introduced to the Red Army in 1959, the AKM is the most ubiquitous variant of the AK series of firearms and it has found widespread use with the former Warsaw Pact states and its many African and Asian allies. The production of AKM rifles was carried out at the Tula Arsenal and Izhevsk Mechanical Works.\n\n\r\nATTACHMENTS:\n\r\n•  PBS-1 suppressor\n\r\n•  EKP-8-02 Kobra, 1P29, PSO-1 scopes\n\r\n•  GP-25 grenade launcher (after modification)"
+        "description": "The AKM is a 7.62x39mm assault rifle designed by Mikhail Kalashnikov. It is an improved version of the AK-47 rifle and was developed in the 1950's. Introduced to the Red Army in 1959, the AKM is the most ubiquitous variant of the AK series of firearms and it has found widespread use with the former Warsaw Pact states and its many African and Asian allies. The production of AKM rifles was carried out at the Tula Arsenal and Izhevsk Mechanical Works.\n\n\r\nATTACHMENTS:\n\r\n•  PBS-1 suppressor\n\r\n•  EKP-8-02 Kobra, 1P29, PSO-1 scopes\n\r\n•  GP-25 grenade launcher (after modification)",
+        "compatible_parts": [
+          "prt_w_barrel_7",
+          "prt_w_trigger_components_2",
+          "prt_w_bolt_carrier_1",
+          "prt_w_bolt_6",
+          "prt_w_gas_tube_5"
+        ]
       },
       {
         "id": "wpn_akms",
@@ -7692,7 +7776,14 @@
           "mag_ak_7.62x39_default"
         ],
         "weapon_category": "Rifle",
-        "description": "A variant of the AKM, equipped with an under-folding metal shoulder stock in place of the fixed wooden stock. The metal stock of the AKMS is somewhat different from the folding stock of the previous AK-47 model as it has a modified locking mechanism, which locks both support arms of the AKMS stock instead of just one.\n\n\r\nATTACHMENTS:\n\r\n•  PBS-1 suppressor\n\r\n•  EKP-8-02 Kobra, 1P29, PSO-1 scopes\n\r\n•  GP-25 grenade launcher (after modification)"
+        "description": "A variant of the AKM, equipped with an under-folding metal shoulder stock in place of the fixed wooden stock. The metal stock of the AKMS is somewhat different from the folding stock of the previous AK-47 model as it has a modified locking mechanism, which locks both support arms of the AKMS stock instead of just one.\n\n\r\nATTACHMENTS:\n\r\n•  PBS-1 suppressor\n\r\n•  EKP-8-02 Kobra, 1P29, PSO-1 scopes\n\r\n•  GP-25 grenade launcher (after modification)",
+        "compatible_parts": [
+          "prt_w_barrel_7",
+          "prt_w_trigger_components_2",
+          "prt_w_bolt_carrier_1",
+          "prt_w_bolt_6",
+          "prt_w_gas_tube_5"
+        ]
       },
       {
         "id": "wpn_aks",
@@ -7703,7 +7794,14 @@
           "mag_ak_7.62x39_default"
         ],
         "weapon_category": "Rifle",
-        "description": "A variant of the AK-47, equipped with an under folding metal shoulder stock in place of the fixed wooden stock. It was designed for use inside armoured vehicles and by paratroopers.\n\n\r\nATTACHMENTS:\n\r\n•  PBS-1 suppressor\n•  None due to the absence of a dovetail mount\n\r\n•  GP-25 grenade launcher (after modification)"
+        "description": "A variant of the AK-47, equipped with an under folding metal shoulder stock in place of the fixed wooden stock. It was designed for use inside armoured vehicles and by paratroopers.\n\n\r\nATTACHMENTS:\n\r\n•  PBS-1 suppressor\n•  None due to the absence of a dovetail mount\n\r\n•  GP-25 grenade launcher (after modification)",
+        "compatible_parts": [
+          "prt_w_barrel_7",
+          "prt_w_trigger_components_2",
+          "prt_w_bolt_carrier_1",
+          "prt_w_bolt_6",
+          "prt_w_gas_tube_5"
+        ]
       },
       {
         "id": "wpn_aks74",
@@ -7714,7 +7812,14 @@
           "mag_ak_5.45x39_default"
         ],
         "weapon_category": "Rifle",
-        "description": "A more accurate and reliable rifle than the AKM, the AK-74 is still used by the majority of countries of the former USSR. The AKS-74 is the foldable stock version of AK-74 and its stock has a triangular shape and lacks the folding shoulder pad of the AKMS and is folded to the left side of the receiver.\n\n\r\nATTACHMENTS:\n\r\n•  GP-25 grenade launcher (after modification)\n\r\n•  EKP-8-02 Kobra, 1P29, PSO-1 scopes\n\r\n•  TGP-A suppressor"
+        "description": "A more accurate and reliable rifle than the AKM, the AK-74 is still used by the majority of countries of the former USSR. The AKS-74 is the foldable stock version of AK-74 and its stock has a triangular shape and lacks the folding shoulder pad of the AKMS and is folded to the left side of the receiver.\n\n\r\nATTACHMENTS:\n\r\n•  GP-25 grenade launcher (after modification)\n\r\n•  EKP-8-02 Kobra, 1P29, PSO-1 scopes\n\r\n•  TGP-A suppressor",
+        "compatible_parts": [
+          "prt_w_barrel_8",
+          "prt_w_trigger_components_2",
+          "prt_w_bolt_carrier_1",
+          "prt_w_bolt_6",
+          "prt_w_gas_tube_5"
+        ]
       },
       {
         "id": "wpn_ak74u",
@@ -7725,7 +7830,14 @@
           "mag_ak_5.45x39_default"
         ],
         "weapon_category": "Rifle",
-        "description": "The AKS-74U was intended for use mainly by Spetsnaz units, airborne infantry, rear-echelon support units and armoured vehicle crews, who require a compact but relatively powerful individual automatic weapon. The AKS-74U is significantly more manoeuvrable in tight quarters than the AKS-74, but a significant decline in muzzle velocity resulted in a decrease in effective range.\n\n\r\nATTACHMENTS:\n\r\n•  EKP-8-02 Kobra, 1P29, PSO-1 scopes\n\r\n•  PBS-4 suppressor"
+        "description": "The AKS-74U was intended for use mainly by Spetsnaz units, airborne infantry, rear-echelon support units and armoured vehicle crews, who require a compact but relatively powerful individual automatic weapon. The AKS-74U is significantly more manoeuvrable in tight quarters than the AKS-74, but a significant decline in muzzle velocity resulted in a decrease in effective range.\n\n\r\nATTACHMENTS:\n\r\n•  EKP-8-02 Kobra, 1P29, PSO-1 scopes\n\r\n•  PBS-4 suppressor",
+        "compatible_parts": [
+          "prt_w_barrel_8",
+          "prt_w_trigger_components_2",
+          "prt_w_bolt_carrier_1",
+          "prt_w_bolt_6",
+          "prt_w_gas_tube_5"
+        ]
       },
       {
         "id": "wpn_abakan",
@@ -7736,7 +7848,14 @@
           "mag_ak_5.45x39_modern"
         ],
         "weapon_category": "Rifle",
-        "description": "A key improvement of the AN-94 over the AK-74 is the introduction of the additional 2-rounds burst mode. Nikonov design delays the force of recoil until the fired rounds have left the barrel, which along with a unique 1800 rpm two-shot burst function increases body armour piercing capabilities of this firearm. Used by Spetsnaz operators as well as Duty members to take out armoured targets at relatively long ranges.\n\n\r\nATTACHMENTS:\n\r\n•  GP-25 grenade launcher (after modification)\n\r\n•  EKP-8-02 Kobra, 1P29, PSO-1 scopes"
+        "description": "A key improvement of the AN-94 over the AK-74 is the introduction of the additional 2-rounds burst mode. Nikonov design delays the force of recoil until the fired rounds have left the barrel, which along with a unique 1800 rpm two-shot burst function increases body armour piercing capabilities of this firearm. Used by Spetsnaz operators as well as Duty members to take out armoured targets at relatively long ranges.\n\n\r\nATTACHMENTS:\n\r\n•  GP-25 grenade launcher (after modification)\n\r\n•  EKP-8-02 Kobra, 1P29, PSO-1 scopes",
+        "compatible_parts": [
+          "prt_w_barrel_8",
+          "prt_w_trigger_components_3",
+          "prt_w_bolt_carrier_1",
+          "prt_w_bolt_6",
+          "prt_w_gas_tube_5"
+        ]
       },
       {
         "id": "wpn_aps",
@@ -7748,7 +7867,12 @@
           "mag_aps_9x18_default"
         ],
         "weapon_category": "Pistol",
-        "description": "The Stechkin APS is a Russian selective fire machine pistol, bearing the name of its designer Igor Stechkin. The Stechkin automatic pistol was originally chambered for 7.62x25mm Tokarev but was changed to the 9x18mm calibre used in the new Makarov pistol, as it became clear that this cartridge was set to become the new service ammunition for handguns in the Soviet Army. In 1951, both the Makarov and Stechkin were introduced into the Soviet military arsenal, replacing the ageing TT-33.\n\n\r\nATTACHMENTS:\n\r\n•  APS suppressor"
+        "description": "The Stechkin APS is a Russian selective fire machine pistol, bearing the name of its designer Igor Stechkin. The Stechkin automatic pistol was originally chambered for 7.62x25mm Tokarev but was changed to the 9x18mm calibre used in the new Makarov pistol, as it became clear that this cartridge was set to become the new service ammunition for handguns in the Soviet Army. In 1951, both the Makarov and Stechkin were introduced into the Soviet military arsenal, replacing the ageing TT-33.\n\n\r\nATTACHMENTS:\n\r\n•  APS suppressor",
+        "compatible_parts": [
+          "prt_w_p_barrel_1",
+          "prt_w_p_trigger_3",
+          "prt_w_p_spring_1"
+        ]
       },
       {
         "id": "wpn_val",
@@ -7759,7 +7883,14 @@
           "mag_val_9x39_default"
         ],
         "weapon_category": "Rifle",
-        "description": "The AS Val is widely used by Russian Army recon units, as well as by MVD (Internal Affairs Ministry) and FSB (Federal Security Bureau) Special Forces. The AS-VAL is a gas operated, integrally suppressed weapon. The receiver is machined from steel forging for improved strength. It has a standard side-mounted rail for optical, night vision or red dot scopes but has no provision for mounting a bayonet or a grenade launcher. The integral suppressor could be easily detached for maintenance, repair, or compact storage, but the rifle should not be fired with the suppressor removed due to safety and reliability issues.\n\n\r\nATTACHMENTS:\n\r\n•  EKP-8-02 Kobra, 1P29,  PSO-1M2-1 scopes\n\r\n•  VSS suppressor (integrated)"
+        "description": "The AS Val is widely used by Russian Army recon units, as well as by MVD (Internal Affairs Ministry) and FSB (Federal Security Bureau) Special Forces. The AS-VAL is a gas operated, integrally suppressed weapon. The receiver is machined from steel forging for improved strength. It has a standard side-mounted rail for optical, night vision or red dot scopes but has no provision for mounting a bayonet or a grenade launcher. The integral suppressor could be easily detached for maintenance, repair, or compact storage, but the rifle should not be fired with the suppressor removed due to safety and reliability issues.\n\n\r\nATTACHMENTS:\n\r\n•  EKP-8-02 Kobra, 1P29,  PSO-1M2-1 scopes\n\r\n•  VSS suppressor (integrated)",
+        "compatible_parts": [
+          "prt_w_barrel_6",
+          "prt_w_trigger_components_5",
+          "prt_w_bolt_carrier_2",
+          "prt_w_bolt_8",
+          "prt_w_gas_tube_4"
+        ]
       },
       {
         "id": "wpn_ash12",
@@ -7769,7 +7900,14 @@
           "mag_ash_12.7x55_default"
         ],
         "weapon_category": "Rifle",
-        "description": "The ASh-12.7 (АШ-12.7, which stands for \"Автомат штурмовой 12.7мм\" or \"Automatic assault rifle, 12.7mm\") battle rifle is a dedicated CQB/Urban Operations weapon, developed by TsKIB SOO (\"Central Design and Research Bureau of Sporting and Hunting Arms\"), a subsidiary of the KBP Instrument Design Bureau of Tula, Russia, by request from the Russian FSB (Federal Security Service). The weapon was designed with extreme short-range stopping power in mind because it is intended for special units of the FSB which operate in urban environments against heavily armed and organized gangsters and terrorists who need to be killed in one shot. According to the Russian press, the first batch of ASh-12.7 assault rifles was delivered to the FSB.\n\n\r\nATTACHMENTS:\n\r\n•  ACOG, Barska ES AC10632, C-more Railway Tactical, EOTech scopes"
+        "description": "The ASh-12.7 (АШ-12.7, which stands for \"Автомат штурмовой 12.7мм\" or \"Automatic assault rifle, 12.7mm\") battle rifle is a dedicated CQB/Urban Operations weapon, developed by TsKIB SOO (\"Central Design and Research Bureau of Sporting and Hunting Arms\"), a subsidiary of the KBP Instrument Design Bureau of Tula, Russia, by request from the Russian FSB (Federal Security Service). The weapon was designed with extreme short-range stopping power in mind because it is intended for special units of the FSB which operate in urban environments against heavily armed and organized gangsters and terrorists who need to be killed in one shot. According to the Russian press, the first batch of ASh-12.7 assault rifles was delivered to the FSB.\n\n\r\nATTACHMENTS:\n\r\n•  ACOG, Barska ES AC10632, C-more Railway Tactical, EOTech scopes",
+        "compatible_parts": [
+          "prt_w_barrel_13",
+          "prt_w_trigger_components_2",
+          "prt_w_bolt_carrier_6",
+          "prt_w_bolt_4",
+          "prt_w_gas_tube_3"
+        ]
       },
       {
         "id": "wpn_axe",
@@ -7789,7 +7927,12 @@
           "mag_beretta_9x19_default"
         ],
         "weapon_category": "Pistol",
-        "description": "The 92F is perhaps best known as the standard pistol of the US Military, replacing the legendary M1911. It is a short-recoil operated, locked-breech weapon with an aluminium frame and a hard chromed barrel bore. A popular sidearm adopted by several countries, it is especially popular among criminals for its high-powered rounds and high-capacity magazine.\n\n\r\nATTACHMENTS:\n\r\n•  9x19 compatible suppressor (after modification)"
+        "description": "The 92F is perhaps best known as the standard pistol of the US Military, replacing the legendary M1911. It is a short-recoil operated, locked-breech weapon with an aluminium frame and a hard chromed barrel bore. A popular sidearm adopted by several countries, it is especially popular among criminals for its high-powered rounds and high-capacity magazine.\n\n\r\nATTACHMENTS:\n\r\n•  9x19 compatible suppressor (after modification)",
+        "compatible_parts": [
+          "prt_w_p_barrel_2",
+          "prt_w_p_trigger_3",
+          "prt_w_p_spring_4"
+        ]
       },
       {
         "id": "wpn_bm16",
@@ -7797,7 +7940,14 @@
         "icon": "assets/icons/stalker2/wpn_bm16.png",
         "summary": "Shotgun",
         "weapon_category": "Shotgun",
-        "description": "A double-barrelled shotgun with shortened barrels. Lighter and more compact, effective at close range. Needing a cheap, short range weapon that's effective and lethal, many rookie stalkers resort to sawing off the buttstock and barrel on the easily acquired TOZ 66. This makes the shotgun quick to wield, but at the cost of range and accuracy."
+        "description": "A double-barrelled shotgun with shortened barrels. Lighter and more compact, effective at close range. Needing a cheap, short range weapon that's effective and lethal, many rookie stalkers resort to sawing off the buttstock and barrel on the easily acquired TOZ 66. This makes the shotgun quick to wield, but at the cost of range and accuracy.",
+        "compatible_parts": [
+          "prt_w_barrel_2",
+          "prt_w_trigger_components_6",
+          "prt_w_bolt_carrier_9",
+          "prt_w_bolt_12",
+          "prt_w_gas_tube_10"
+        ]
       },
       {
         "id": "wpn_hpsa",
@@ -7808,7 +7958,12 @@
           "mag_hpsa_9x19_default"
         ],
         "weapon_category": "Pistol",
-        "description": "The Browning Hi-Power is a single-action, 9mm semi-automatic pistol. It is based on the ideas of American firearms inventor John Browning, created and patented in 1922, later patented by FN Herstal. Browning died in 1926, before he had finished developing a production version, but FN arms designer Dieudonne Saive fully developed it. The Hi-Power pistol was noted for its 13 round magazine capacity, twice that of contemporary designs such as the Luger or Mauser 1910. This modified variant of the Browning HP pistol, despite its venerable age, enjoys popularity around the world.\n\n\r\nATTACHMENTS:\n\r\n•  9x19 compatible suppressor (after modification)"
+        "description": "The Browning Hi-Power is a single-action, 9mm semi-automatic pistol. It is based on the ideas of American firearms inventor John Browning, created and patented in 1922, later patented by FN Herstal. Browning died in 1926, before he had finished developing a production version, but FN arms designer Dieudonne Saive fully developed it. The Hi-Power pistol was noted for its 13 round magazine capacity, twice that of contemporary designs such as the Luger or Mauser 1910. This modified variant of the Browning HP pistol, despite its venerable age, enjoys popularity around the world.\n\n\r\nATTACHMENTS:\n\r\n•  9x19 compatible suppressor (after modification)",
+        "compatible_parts": [
+          "prt_w_p_barrel_2",
+          "prt_w_p_trigger_1",
+          "prt_w_p_spring_4"
+        ]
       },
       {
         "id": "wpn_colt1911",
@@ -7820,7 +7975,12 @@
           "mag_colt1911_default"
         ],
         "weapon_category": "Pistol",
-        "description": "The M1911 was the standard-issue side arm for the US military from 1911 to 1985. An extremely reliable and robust weapon, it's been adopted for military, police and civilian use around the world and remains a very popular firearm to this day.\n\n\r\nATTACHMENTS:\n\r\n•  .45 ACP suppressor (after modification)"
+        "description": "The M1911 was the standard-issue side arm for the US military from 1911 to 1985. An extremely reliable and robust weapon, it's been adopted for military, police and civilian use around the world and remains a very popular firearm to this day.\n\n\r\nATTACHMENTS:\n\r\n•  .45 ACP suppressor (after modification)",
+        "compatible_parts": [
+          "prt_w_p_barrel_3",
+          "prt_w_p_trigger_1",
+          "prt_w_p_spring_3"
+        ]
       },
       {
         "id": "wpn_cz52",
@@ -7831,7 +7991,12 @@
           "mag_cz52_default"
         ],
         "weapon_category": "Pistol",
-        "description": "The CZ 52 (also known by the Czechoslovak military designations vz. 52, for (vz. - vzor = model) \"model of 1952\", and CZ 482) is a semi-automatic pistol designed by two brothers, Jan and Jaroslav Kratochvil, in the early 1950s for the Czechoslovak military. Around 200,000 vz. 52s were made by Ceska Zbrojovka in Strakonice from 1952 to 1954. Before standardizing on the 7.62x25mm vz. 52, the Czechoslovak military used several domestic and foreign pistol models in three different calibers."
+        "description": "The CZ 52 (also known by the Czechoslovak military designations vz. 52, for (vz. - vzor = model) \"model of 1952\", and CZ 482) is a semi-automatic pistol designed by two brothers, Jan and Jaroslav Kratochvil, in the early 1950s for the Czechoslovak military. Around 200,000 vz. 52s were made by Ceska Zbrojovka in Strakonice from 1952 to 1954. Before standardizing on the 7.62x25mm vz. 52, the Czechoslovak military used several domestic and foreign pistol models in three different calibers.",
+        "compatible_parts": [
+          "prt_w_p_barrel_2",
+          "prt_w_p_trigger_1",
+          "prt_w_p_spring_1"
+        ]
       },
       {
         "id": "wpn_cz75",
@@ -7842,7 +8007,12 @@
           "mag_cz75_9x19_default"
         ],
         "weapon_category": "Pistol",
-        "description": "The CZ-75 was developed in the Czech Republic by the Koucky brothers. This semi-automatic pistol first appeared in 1975, entered production in 1976 and was intended for the export market. The CZ-75 accumulated the best features from many preceding designs and the resulting pistol was aesthetically attractive, comfortable to handle, shoot, accurate and reliable in operation. Made by CZ arms in various versions and modifications, the CZ-75 was also widely copied and cloned.\n\n\r\nATTACHMENTS:\n\r\n•  9x19 compatible suppressor"
+        "description": "The CZ-75 was developed in the Czech Republic by the Koucky brothers. This semi-automatic pistol first appeared in 1975, entered production in 1976 and was intended for the export market. The CZ-75 accumulated the best features from many preceding designs and the resulting pistol was aesthetically attractive, comfortable to handle, shoot, accurate and reliable in operation. Made by CZ arms in various versions and modifications, the CZ-75 was also widely copied and cloned.\n\n\r\nATTACHMENTS:\n\r\n•  9x19 compatible suppressor",
+        "compatible_parts": [
+          "prt_w_p_barrel_2",
+          "prt_w_p_trigger_1",
+          "prt_w_p_spring_4"
+        ]
       },
       {
         "id": "wpn_desert_eagle",
@@ -7853,7 +8023,12 @@
           "mag_deserteagal_default"
         ],
         "weapon_category": "Pistol",
-        "description": "The IMI Desert Eagle is a semi-automatic handgun notable for chambering the largest centrefire cartridge of any magazine fed, self-loading pistol and also being the heaviest and blockiest gun of its type. No one knows why IMI thought shooting a calibre of this size out of a handgun was a good idea, even though there are plenty of rounds out there that can do the job without breaking your wrist; this one assumes because of a pissing contest between the .44 and .50 AE. Not only is it heavy and harsh in recoil, you can also use it to bludgeon your enemies to death because of its blockiness and weight. Although militaries and law enforcement around the world, in their moment of sanity, never adopted this brick; Hollywood did, mostly because of its \"cool factor\" and now is the poster child for gangsters and pimps and a status symbol for those who reached a certain rank in a certain console shooter. Rumour is that there's a stalker with a crowbar wandering around the Zone with a rechambered version of this gun, but it's just a rumour."
+        "description": "The IMI Desert Eagle is a semi-automatic handgun notable for chambering the largest centrefire cartridge of any magazine fed, self-loading pistol and also being the heaviest and blockiest gun of its type. No one knows why IMI thought shooting a calibre of this size out of a handgun was a good idea, even though there are plenty of rounds out there that can do the job without breaking your wrist; this one assumes because of a pissing contest between the .44 and .50 AE. Not only is it heavy and harsh in recoil, you can also use it to bludgeon your enemies to death because of its blockiness and weight. Although militaries and law enforcement around the world, in their moment of sanity, never adopted this brick; Hollywood did, mostly because of its \"cool factor\" and now is the poster child for gangsters and pimps and a status symbol for those who reached a certain rank in a certain console shooter. Rumour is that there's a stalker with a crowbar wandering around the Zone with a rechambered version of this gun, but it's just a rumour.",
+        "compatible_parts": [
+          "prt_w_p_barrel_7",
+          "prt_w_p_trigger_1",
+          "prt_w_p_spring_6"
+        ]
       },
       {
         "id": "wpn_fal",
@@ -7864,7 +8039,14 @@
           "mag_hinge_7.62x51_default"
         ],
         "weapon_category": "Rifle",
-        "description": "FN FAL is a NATO firearm produced in Belgium by Fabrique Nationale de Herstal. One of the most recognized and popular automatic rifles. The FN FAL was originally developed for an intermediate 7.92x33 mm cartridge used by the Germans during World War II, then prototypes for the .280 British cartridge appeared. It was later remade chambered for 7.62x51 mm NATO, adopted as a single patron for NATO countries. During the Cold War, it received the nickname \"the right hand of the free world.\"\n\n\r\nATTACHMENTS:\n\r\n•  5.56x45 compatible suppressor\n\r\n•  ACOG, Barska ES AC10632, C-more Railway Tactical, EOTech scopes"
+        "description": "FN FAL is a NATO firearm produced in Belgium by Fabrique Nationale de Herstal. One of the most recognized and popular automatic rifles. The FN FAL was originally developed for an intermediate 7.92x33 mm cartridge used by the Germans during World War II, then prototypes for the .280 British cartridge appeared. It was later remade chambered for 7.62x51 mm NATO, adopted as a single patron for NATO countries. During the Cold War, it received the nickname \"the right hand of the free world.\"\n\n\r\nATTACHMENTS:\n\r\n•  5.56x45 compatible suppressor\n\r\n•  ACOG, Barska ES AC10632, C-more Railway Tactical, EOTech scopes",
+        "compatible_parts": [
+          "prt_w_barrel_7",
+          "prt_w_trigger_components_2",
+          "prt_w_bolt_carrier_4",
+          "prt_w_bolt_4",
+          "prt_w_gas_tube_6"
+        ]
       },
       {
         "id": "wpn_famas3",
@@ -7875,7 +8057,14 @@
           "mag_nato_5.56x45_default"
         ],
         "weapon_category": "Rifle",
-        "description": "FAMAS stands for Fusil d'Assaut de la Manufacture d'Armes de St-Etienne (Assault Rifle by St-Etienne Arms Factory). Development of this rifle began in 1967, by Paul Tellie, a French arms designer. This new rifle was intended to replace the ageing MAS Mle.49/56 semi-automatic rifles, MAT-49 submachine guns and MAC Mle.1929 light machine guns. The first FAMAS prototype had been built in 1971, and French military began to test this rifle in 1972. Meanwhile, France adopted a Swiss-designed SIG SG-540 5.56mm assault rifle as an intermediate solution. The FAMAS was adopted by the French in 1978 and since then became a standard French Army rifle, known among the French soldiers as \"Le Clairon\" (the bulge).\n\n\r\nATTACHMENTS:\n\r\n•  5.56x45 compatible suppressor\n\r\n•  ACOG, Barska ES AC10632, EOTech scopes"
+        "description": "FAMAS stands for Fusil d'Assaut de la Manufacture d'Armes de St-Etienne (Assault Rifle by St-Etienne Arms Factory). Development of this rifle began in 1967, by Paul Tellie, a French arms designer. This new rifle was intended to replace the ageing MAS Mle.49/56 semi-automatic rifles, MAT-49 submachine guns and MAC Mle.1929 light machine guns. The first FAMAS prototype had been built in 1971, and French military began to test this rifle in 1972. Meanwhile, France adopted a Swiss-designed SIG SG-540 5.56mm assault rifle as an intermediate solution. The FAMAS was adopted by the French in 1978 and since then became a standard French Army rifle, known among the French soldiers as \"Le Clairon\" (the bulge).\n\n\r\nATTACHMENTS:\n\r\n•  5.56x45 compatible suppressor\n\r\n•  ACOG, Barska ES AC10632, EOTech scopes",
+        "compatible_parts": [
+          "prt_w_barrel_9",
+          "prt_w_trigger_components_3",
+          "prt_w_bolt_carrier_3",
+          "prt_w_bolt_9",
+          "prt_w_gas_tube_6"
+        ]
       },
       {
         "id": "wpn_fn2000",
@@ -7886,7 +8075,14 @@
           "mag_nato_5.56x45_default"
         ],
         "weapon_category": "Rifle",
-        "description": "From the late 1980s to early 1990s, FN Herstal began to develop a new rifle. The aim was to produce a modern and modular weapon resulting in the FN F2000 rifle, first displayed to the public in 2001. The F2000 offers all of the popular features of the modern assault rifle such as a compact bullpup layout, ambidextrous handling and a modular design with plenty of options and addons available. So far, the FN F2000 rifle has found only a few buyers, including the Armed Forces of Slovenia and Belgian Special Operations Forces.\n\n\r\nATTACHMENTS:\n\r\n•  FN2000 scope (integrated)\n\r\n•  5.56x45 compatible suppressor"
+        "description": "From the late 1980s to early 1990s, FN Herstal began to develop a new rifle. The aim was to produce a modern and modular weapon resulting in the FN F2000 rifle, first displayed to the public in 2001. The F2000 offers all of the popular features of the modern assault rifle such as a compact bullpup layout, ambidextrous handling and a modular design with plenty of options and addons available. So far, the FN F2000 rifle has found only a few buyers, including the Armed Forces of Slovenia and Belgian Special Operations Forces.\n\n\r\nATTACHMENTS:\n\r\n•  FN2000 scope (integrated)\n\r\n•  5.56x45 compatible suppressor",
+        "compatible_parts": [
+          "prt_w_barrel_9",
+          "prt_w_trigger_components_3",
+          "prt_w_bolt_carrier_3",
+          "prt_w_bolt_9",
+          "prt_w_gas_tube_6"
+        ]
       },
       {
         "id": "wpn_fn57",
@@ -7897,7 +8093,11 @@
           "mag_fn57_default"
         ],
         "weapon_category": "Pistol",
-        "description": "The Five-seveN is a delayed blowback operated, semi-automatic firearm. The Five-seveN pistol was designed by FN Herstal as a complimentary sidearm for the P90 submachine gun. The P90 and Five-seveN share the same ammunition, the 5.7x28mm SS190 cartridge. The idea behind the ammunition and weapon is to provide good penetration against targets protected by body armour, while keeping the weapon's weight, dimensions and recoil at reasonable levels."
+        "description": "The Five-seveN is a delayed blowback operated, semi-automatic firearm. The Five-seveN pistol was designed by FN Herstal as a complimentary sidearm for the P90 submachine gun. The P90 and Five-seveN share the same ammunition, the 5.7x28mm SS190 cartridge. The idea behind the ammunition and weapon is to provide good penetration against targets protected by body armour, while keeping the weapon's weight, dimensions and recoil at reasonable levels.",
+        "compatible_parts": [
+          "prt_w_p_barrel_4",
+          "prt_w_p_trigger_1"
+        ]
       },
       {
         "id": "wpn_fnp45",
@@ -7908,7 +8108,12 @@
           "mag_fnp45_default"
         ],
         "weapon_category": "Pistol",
-        "description": "The FN FNP pistol is a series of semi-automatic, polymer framed pistols manufactured in Columbia, South Carolina by FNH USA, a division of Fabrique Nationale de Herstal. Debuted in early 2006, the FNP series weapons are hammer fired weapons utilizing a Browning cam system with an external extractor. The trigger module is housed inside the polymer frame as an individual unit connected to the hammer. The magazine release button is held in place by a retention pin which can be removed to allow the button to be reversed.\n\n\r\nATTACHMENTS:\n\r\n•  GemTech suppressor"
+        "description": "The FN FNP pistol is a series of semi-automatic, polymer framed pistols manufactured in Columbia, South Carolina by FNH USA, a division of Fabrique Nationale de Herstal. Debuted in early 2006, the FNP series weapons are hammer fired weapons utilizing a Browning cam system with an external extractor. The trigger module is housed inside the polymer frame as an individual unit connected to the hammer. The magazine release button is held in place by a retention pin which can be removed to allow the button to be reversed.\n\n\r\nATTACHMENTS:\n\r\n•  GemTech suppressor",
+        "compatible_parts": [
+          "prt_w_p_barrel_3",
+          "prt_w_p_trigger_3",
+          "prt_w_p_spring_3"
+        ]
       },
       {
         "id": "wpn_fnx45",
@@ -7919,7 +8124,12 @@
           "mag_fnx45_default"
         ],
         "weapon_category": "Pistol",
-        "description": "The FNX line of pistols were introduced in 2009 by FNH USA, a US based subsidiary of the Belgian gun company FN Herstal. Originally developed to the requirements of the US Joint Combat Pistol Program, these pistols are manufactured in US and intended for military, law enforcement and civilian use. All FNX handguns are semi-automatic pistols with double/single action trigger and external hammer. Frame of the every FNX pistol is made from impact resistant polymer, with removable backstraps of different sizes. FNX-45 Tactical is a specialised variant of the basic FNX-45, that features extended threaded barrel and raised sights, to be used with detachable sound suppressor.\n\n\r\nATTACHMENTS:\n\r\n•  FNX Tactical sight (integrated)\n\r\n•  GemTech suppressor (integrated)"
+        "description": "The FNX line of pistols were introduced in 2009 by FNH USA, a US based subsidiary of the Belgian gun company FN Herstal. Originally developed to the requirements of the US Joint Combat Pistol Program, these pistols are manufactured in US and intended for military, law enforcement and civilian use. All FNX handguns are semi-automatic pistols with double/single action trigger and external hammer. Frame of the every FNX pistol is made from impact resistant polymer, with removable backstraps of different sizes. FNX-45 Tactical is a specialised variant of the basic FNX-45, that features extended threaded barrel and raised sights, to be used with detachable sound suppressor.\n\n\r\nATTACHMENTS:\n\r\n•  FNX Tactical sight (integrated)\n\r\n•  GemTech suppressor (integrated)",
+        "compatible_parts": [
+          "prt_w_p_barrel_3",
+          "prt_w_p_trigger_3",
+          "prt_w_p_spring_3"
+        ]
       },
       {
         "id": "wpn_scar",
@@ -7930,7 +8140,14 @@
           "mag_stanag_7.62x51_default"
         ],
         "weapon_category": "Rifle",
-        "description": "The Special Operations Forces Combat Assault Rifle (SCAR) is a modular rifle made by FN Herstal for SOCOM to satisfy the requirements of the SCAR competition. This family of rifle consist of two types, the SCAR-H and SCAR-L. The SCAR-H (Heavy) is chambered in 7.62x51mm NATO cartridge.\n\n\r\nATTACHMENTS:\n\r\n•  5.56x45 compatible suppressor\n\r\n•  ACOG, Barska ES AC10632, EOTech scopes\n\r\n•  M203 grenade launcher"
+        "description": "The Special Operations Forces Combat Assault Rifle (SCAR) is a modular rifle made by FN Herstal for SOCOM to satisfy the requirements of the SCAR competition. This family of rifle consist of two types, the SCAR-H and SCAR-L. The SCAR-H (Heavy) is chambered in 7.62x51mm NATO cartridge.\n\n\r\nATTACHMENTS:\n\r\n•  5.56x45 compatible suppressor\n\r\n•  ACOG, Barska ES AC10632, EOTech scopes\n\r\n•  M203 grenade launcher",
+        "compatible_parts": [
+          "prt_w_barrel_7",
+          "prt_w_trigger_components_2",
+          "prt_w_bolt_carrier_3",
+          "prt_w_bolt_8",
+          "prt_w_gas_tube_6"
+        ]
       },
       {
         "id": "wpn_fnc",
@@ -7941,7 +8158,14 @@
           "mag_nato_5.56x45_default"
         ],
         "weapon_category": "Rifle",
-        "description": "The FNC (Fabrique Nationale Carabine) is a 5.56x45mm NATO assault rifle developed by the Belgian arms manufacturer FN Herstal and introduced in the late 1970s.\n\n\r\nATTACHMENTS:\n\r\n•  5.56x45 compatible suppressor"
+        "description": "The FNC (Fabrique Nationale Carabine) is a 5.56x45mm NATO assault rifle developed by the Belgian arms manufacturer FN Herstal and introduced in the late 1970s.\n\n\r\nATTACHMENTS:\n\r\n•  5.56x45 compatible suppressor",
+        "compatible_parts": [
+          "prt_w_barrel_9",
+          "prt_w_trigger_components_3",
+          "prt_w_bolt_carrier_3",
+          "prt_w_bolt_9",
+          "prt_w_gas_tube_6"
+        ]
       },
       {
         "id": "wpn_fort",
@@ -7952,7 +8176,12 @@
           "mag_fort_9x18_default"
         ],
         "weapon_category": "Pistol",
-        "description": "The Fort-17 pistol is the latest development of the Ukrainian state owned FORT factory. It is a polymer framed modification of the earlier Fort-12 pistol, and all the mechanisms and properties are almost identical between the two pistols. However, the Fort-17 is lighter than its predecessor and features a removable grip backstrap, which can be had in various sizes, to adapt the pistol for a particular shooter.\n\n\r\nATTACHMENTS:\n\r\n•  9x19 compatible suppressor"
+        "description": "The Fort-17 pistol is the latest development of the Ukrainian state owned FORT factory. It is a polymer framed modification of the earlier Fort-12 pistol, and all the mechanisms and properties are almost identical between the two pistols. However, the Fort-17 is lighter than its predecessor and features a removable grip backstrap, which can be had in various sizes, to adapt the pistol for a particular shooter.\n\n\r\nATTACHMENTS:\n\r\n•  9x19 compatible suppressor",
+        "compatible_parts": [
+          "prt_w_p_barrel_1",
+          "prt_w_p_trigger_2",
+          "prt_w_p_spring_2"
+        ]
       },
       {
         "id": "wpn_fort500",
@@ -7960,7 +8189,14 @@
         "icon": "assets/icons/stalker2/wpn_fort500.png",
         "summary": "Shotgun",
         "weapon_category": "Shotgun",
-        "description": "The Fort-500 smoothbore rifle was developed by the Fort NGO of the Ministry of Internal Affairs of Ukraine in the late 1990s, and was intended to arm the staff of the Ministry of Internal Affairs and security services of Ukraine. At present, the FORT-500 rifle in limited quantities is in service with the special units of the Ministry of Internal Affairs of Ukraine, and is also sold to citizens of this country in a hunting variant."
+        "description": "The Fort-500 smoothbore rifle was developed by the Fort NGO of the Ministry of Internal Affairs of Ukraine in the late 1990s, and was intended to arm the staff of the Ministry of Internal Affairs and security services of Ukraine. At present, the FORT-500 rifle in limited quantities is in service with the special units of the Ministry of Internal Affairs of Ukraine, and is also sold to citizens of this country in a hunting variant.",
+        "compatible_parts": [
+          "prt_w_barrel_3",
+          "prt_w_trigger_components_1",
+          "prt_w_bolt_carrier_7",
+          "prt_w_bolt_1",
+          "prt_w_gas_tube_2"
+        ]
       },
       {
         "id": "wpn_g3",
@@ -7970,7 +8206,14 @@
           "mag_hinge_7.62x51_default"
         ],
         "weapon_category": "Rifle",
-        "description": "The G3A3 is a battle rifle developed in the 1950s by the German arms manufacturer Heckler & Koch GmbH in collaboration with the Spanish state owned design and development agency CETME (Centro de Estudios Tecnicos de Materiales Especiales). It is designed to use the 7.62x51mm NATO round, and uses a Roller-delayed blowback action. The rifle owes its design to the CETME mod. A, which was designed by the german engineer Dr. Ludwig Vorgrimler. In 1957, Heckler & Koch bought the license to manufacture the rifle, where small modifications were made to the CETME design. Officially adopted into service in 1959, by the Bundeswehr as the G3, it remained in service until 1995 when it was replaced by the G36. Despite having been officially replaced by the German army, it is still in limited use.\n\n\r\nATTACHMENTS:\n\r\n•  5.56x45 compatible suppressor\n\r\n•  ACOG, Barska ES AC10632, EOTech scopes"
+        "description": "The G3A3 is a battle rifle developed in the 1950s by the German arms manufacturer Heckler & Koch GmbH in collaboration with the Spanish state owned design and development agency CETME (Centro de Estudios Tecnicos de Materiales Especiales). It is designed to use the 7.62x51mm NATO round, and uses a Roller-delayed blowback action. The rifle owes its design to the CETME mod. A, which was designed by the german engineer Dr. Ludwig Vorgrimler. In 1957, Heckler & Koch bought the license to manufacture the rifle, where small modifications were made to the CETME design. Officially adopted into service in 1959, by the Bundeswehr as the G3, it remained in service until 1995 when it was replaced by the G36. Despite having been officially replaced by the German army, it is still in limited use.\n\n\r\nATTACHMENTS:\n\r\n•  5.56x45 compatible suppressor\n\r\n•  ACOG, Barska ES AC10632, EOTech scopes",
+        "compatible_parts": [
+          "prt_w_barrel_7",
+          "prt_w_trigger_components_2",
+          "prt_w_bolt_carrier_5",
+          "prt_w_bolt_14",
+          "prt_w_gas_tube_6"
+        ]
       },
       {
         "id": "wpn_g36",
@@ -7981,7 +8224,14 @@
           "mag_g36_5.56x45_default"
         ],
         "weapon_category": "Rifle",
-        "description": "The H&K G-36 was known as the HK-50 project in early 1990s. After the cancellation of the G11 and G41 projects, the Bundeswehr was left with outdated G3 rifles; Heckler & Koch was set to develop a new assault rifle for both the German army and for export. The new 5.56x45mm assault rifle was adopted by the Bundeswehr in 1995 and also found its way into the hands of various law enforcement agencies worldwide, including British police and some US police departments. So far, there have been very few complaints about this rifle. The more common ones being the overheating of the handguards during sustained fire, and the loss of zero on the built in scope of G36KE rifles. Some German soldiers also complained about the position of the dual optical sights and it being easily fogged in bad weather. Otherwise, it is accurate, reliable and simple in maintenance.\n\n\r\nATTACHMENTS:\n\r\n•  5.56x45 compatible suppressor"
+        "description": "The H&K G-36 was known as the HK-50 project in early 1990s. After the cancellation of the G11 and G41 projects, the Bundeswehr was left with outdated G3 rifles; Heckler & Koch was set to develop a new assault rifle for both the German army and for export. The new 5.56x45mm assault rifle was adopted by the Bundeswehr in 1995 and also found its way into the hands of various law enforcement agencies worldwide, including British police and some US police departments. So far, there have been very few complaints about this rifle. The more common ones being the overheating of the handguards during sustained fire, and the loss of zero on the built in scope of G36KE rifles. Some German soldiers also complained about the position of the dual optical sights and it being easily fogged in bad weather. Otherwise, it is accurate, reliable and simple in maintenance.\n\n\r\nATTACHMENTS:\n\r\n•  5.56x45 compatible suppressor",
+        "compatible_parts": [
+          "prt_w_barrel_9",
+          "prt_w_trigger_components_3",
+          "prt_w_bolt_carrier_3",
+          "prt_w_bolt_9",
+          "prt_w_gas_tube_6"
+        ]
       },
       {
         "id": "wpn_g36k",
@@ -7992,7 +8242,14 @@
           "mag_g36_5.56x45_default"
         ],
         "weapon_category": "Rifle",
-        "description": "A shortened variant of the G-36 rifle with a shorter barrel, fitted with an open type flash suppressor, a shorter forend and a bottom rail that can be used to attach tactical accessories, such as a UTL flashlight. The rifle's barrel lacks the ability to launch rifle grenades and will not support a bayonet. G36K in service with German special forces are issued with a 100 round C-Mag drum. There are two variants of the G-36K, first has 3x scope with carry handle attached to the top and the second is fitted with iron sights and rail.\n\n\r\nATTACHMENTS:\n\r\n•  G36 scope (integrated)\n\r\n•  5.56x45 compatible suppressor"
+        "description": "A shortened variant of the G-36 rifle with a shorter barrel, fitted with an open type flash suppressor, a shorter forend and a bottom rail that can be used to attach tactical accessories, such as a UTL flashlight. The rifle's barrel lacks the ability to launch rifle grenades and will not support a bayonet. G36K in service with German special forces are issued with a 100 round C-Mag drum. There are two variants of the G-36K, first has 3x scope with carry handle attached to the top and the second is fitted with iron sights and rail.\n\n\r\nATTACHMENTS:\n\r\n•  G36 scope (integrated)\n\r\n•  5.56x45 compatible suppressor",
+        "compatible_parts": [
+          "prt_w_barrel_9",
+          "prt_w_trigger_components_3",
+          "prt_w_bolt_carrier_3",
+          "prt_w_bolt_9",
+          "prt_w_gas_tube_6"
+        ]
       },
       {
         "id": "wpn_g3sg1",
@@ -8002,7 +8259,14 @@
           "mag_hinge_7.62x51_default"
         ],
         "weapon_category": "Sniper Rifle",
-        "description": "A sniper variant of the G3. The \"SG\" stands for Scharfschutzengewehr, or \"sharpshooting rifle\". The rifles were individually selected from the production line for their accuracy and then modified. A Zeiss 1.5-6x variable power telescopic sight was added using a HK claw mount attached to the receiver. The stock was extended slightly and comes with a heavy, dual-stage buffer and adjustable cheek rest. A special set trigger group was added for a crisp trigger pull of 1 lb. Automatic fire was retained.\n\n\r\nATTACHMENTS:\n\r\n•  G3 scope (integrated)"
+        "description": "A sniper variant of the G3. The \"SG\" stands for Scharfschutzengewehr, or \"sharpshooting rifle\". The rifles were individually selected from the production line for their accuracy and then modified. A Zeiss 1.5-6x variable power telescopic sight was added using a HK claw mount attached to the receiver. The stock was extended slightly and comes with a heavy, dual-stage buffer and adjustable cheek rest. A special set trigger group was added for a crisp trigger pull of 1 lb. Automatic fire was retained.\n\n\r\nATTACHMENTS:\n\r\n•  G3 scope (integrated)",
+        "compatible_parts": [
+          "prt_w_barrel_7",
+          "prt_w_trigger_components_2",
+          "prt_w_bolt_carrier_5",
+          "prt_w_bolt_14",
+          "prt_w_gas_tube_6"
+        ]
       },
       {
         "id": "wpn_g43",
@@ -8012,7 +8276,14 @@
           "mag_g43_7.92x33_default"
         ],
         "weapon_category": "Sniper Rifle",
-        "description": "Adopting a simple gas-operated mechanism from Soviet SVT rifles, Nazi Germany developed the Gewehr 43 semi-automatic rifle. It was renamed Karabiner 43 in 1944. Equipped with the ZF 4 telescopic sight, it is an effective sniper rifle.\n\n\r\nATTACHMENTS:\n\r\n•  ZF-41 scope (integrated)"
+        "description": "Adopting a simple gas-operated mechanism from Soviet SVT rifles, Nazi Germany developed the Gewehr 43 semi-automatic rifle. It was renamed Karabiner 43 in 1944. Equipped with the ZF 4 telescopic sight, it is an effective sniper rifle.\n\n\r\nATTACHMENTS:\n\r\n•  ZF-41 scope (integrated)",
+        "compatible_parts": [
+          "prt_w_barrel_5",
+          "prt_w_trigger_components_4",
+          "prt_w_bolt_carrier_6",
+          "prt_w_bolt_4",
+          "prt_w_gas_tube_8"
+        ]
       },
       {
         "id": "wpn_galil",
@@ -8022,7 +8293,14 @@
           "mag_galil_7.62x51_default"
         ],
         "weapon_category": "Rifle",
-        "description": "Formally accepted into service with the IDF in 1972, the IMI Galil is designed for operation in arid conditions and is based on the Finnish RK 62, which itself was derived from the Soviet AK-47. The Galil is noted for its reliability in combat conditions, and ease of maintenance. It has a line chambered for 5.56x45mm and one for 7.62x51mm.\n\n\r\nATTACHMENTS:\n\r\n•  PBS-1 suppressor\n\r\n•  Galil 4x scope (after modification)"
+        "description": "Formally accepted into service with the IDF in 1972, the IMI Galil is designed for operation in arid conditions and is based on the Finnish RK 62, which itself was derived from the Soviet AK-47. The Galil is noted for its reliability in combat conditions, and ease of maintenance. It has a line chambered for 5.56x45mm and one for 7.62x51mm.\n\n\r\nATTACHMENTS:\n\r\n•  PBS-1 suppressor\n\r\n•  Galil 4x scope (after modification)",
+        "compatible_parts": [
+          "prt_w_barrel_7",
+          "prt_w_trigger_components_2",
+          "prt_w_bolt_carrier_10",
+          "prt_w_bolt_13",
+          "prt_w_gas_tube_6"
+        ]
       },
       {
         "id": "wpn_ace21",
@@ -8032,7 +8310,14 @@
           "mag_ace21_5.56x45_default"
         ],
         "weapon_category": "Rifle",
-        "description": "The Galil ACE family is designed and produced by the Israeli arms company IWI Ltd. The basis of the ACE Galil rifles is the Galil assault rifle, which in its turn is based on Kalashnikov's AK rifle. The Galil ACE focuses on ergonomics, ease of use and integration with additional attachments, as well as flexibility in combat - the Galil ACE family includes the three most common types of ammunition in the world (5.56x45 NATO, 7.62x39 M43 and NATO 7.62x51), with multiple barrel lengths for each type. This particular variant utilises 5.56x45 NATO rounds and has a compact barrel. In the Zone, this assault rifle is a real rarity.\n\n\r\nATTACHMENTS:\n\r\n•  5.56x45 compatible suppressor\n\r\n•  ACOG, Barska ES AC10632, EOTech scopes"
+        "description": "The Galil ACE family is designed and produced by the Israeli arms company IWI Ltd. The basis of the ACE Galil rifles is the Galil assault rifle, which in its turn is based on Kalashnikov's AK rifle. The Galil ACE focuses on ergonomics, ease of use and integration with additional attachments, as well as flexibility in combat - the Galil ACE family includes the three most common types of ammunition in the world (5.56x45 NATO, 7.62x39 M43 and NATO 7.62x51), with multiple barrel lengths for each type. This particular variant utilises 5.56x45 NATO rounds and has a compact barrel. In the Zone, this assault rifle is a real rarity.\n\n\r\nATTACHMENTS:\n\r\n•  5.56x45 compatible suppressor\n\r\n•  ACOG, Barska ES AC10632, EOTech scopes",
+        "compatible_parts": [
+          "prt_w_barrel_7",
+          "prt_w_trigger_components_2",
+          "prt_w_bolt_carrier_10",
+          "prt_w_bolt_13",
+          "prt_w_gas_tube_6"
+        ]
       },
       {
         "id": "wpn_gauss",
@@ -8051,7 +8336,12 @@
           "mag_glock_9x19_default"
         ],
         "weapon_category": "Pistol",
-        "description": "The Glock 19 is a smaller version of the Glock 17. Its reduced size made the Glock 19 easier to conceal and carry by military and police forces. The pistol was debuted by Glock GbmH of Austria in 1988. When compared to the Glock 17, the Glock 19 retains the weight of its slide to keep the short recoil operation in check while at the same time shortening the grip and barrel. Many components of the Glock 19 were made interchangeable with the Glock 17, including the magazine. Simply put, the Glock 19 is a compact version of the 17.\n\n\r\nATTACHMENTS:\n\r\n•  GemTech suppressor (after modification)"
+        "description": "The Glock 19 is a smaller version of the Glock 17. Its reduced size made the Glock 19 easier to conceal and carry by military and police forces. The pistol was debuted by Glock GbmH of Austria in 1988. When compared to the Glock 17, the Glock 19 retains the weight of its slide to keep the short recoil operation in check while at the same time shortening the grip and barrel. Many components of the Glock 19 were made interchangeable with the Glock 17, including the magazine. Simply put, the Glock 19 is a compact version of the 17.\n\n\r\nATTACHMENTS:\n\r\n•  GemTech suppressor (after modification)",
+        "compatible_parts": [
+          "prt_w_p_barrel_2",
+          "prt_w_p_trigger_3",
+          "prt_w_p_spring_4"
+        ]
       },
       {
         "id": "wpn_groza",
@@ -8062,7 +8352,14 @@
           "mag_ots_9x39_default"
         ],
         "weapon_category": "Rifle",
-        "description": "The OTs-14 \"Groza\" (\"Thunder\") modular assault rifle was developed during the early 1990s at the TSKIB SOO. It was intended for various special forces in the Russian Army and Internal Affairs Ministry as an dedicated urban warfare weapon. Briefly manufactured in small numbers at the Tula Arms factory during the mid-1990s, the OTs-14 saw action in Chechnya in 1999, but fell out of favour and are no longer being made. It is a bullpup design, with removable foregrip which can be replaced with a 40mm grenade launcher. Adopted for Spetsnaz forces and specialist front-line combat units, the OTs-14-4A allows for assembly of one of four weapon versions, depending on the mission. This Zone version is equipped with the GP-25 grenade launcher.\n\n\r\nATTACHMENTS:\n\r\n•  PO 4x34 scope\n\r\n•  GP-25 grenade launcher (integrated)"
+        "description": "The OTs-14 \"Groza\" (\"Thunder\") modular assault rifle was developed during the early 1990s at the TSKIB SOO. It was intended for various special forces in the Russian Army and Internal Affairs Ministry as an dedicated urban warfare weapon. Briefly manufactured in small numbers at the Tula Arms factory during the mid-1990s, the OTs-14 saw action in Chechnya in 1999, but fell out of favour and are no longer being made. It is a bullpup design, with removable foregrip which can be replaced with a 40mm grenade launcher. Adopted for Spetsnaz forces and specialist front-line combat units, the OTs-14-4A allows for assembly of one of four weapon versions, depending on the mission. This Zone version is equipped with the GP-25 grenade launcher.\n\n\r\nATTACHMENTS:\n\r\n•  PO 4x34 scope\n\r\n•  GP-25 grenade launcher (integrated)",
+        "compatible_parts": [
+          "prt_w_barrel_11",
+          "prt_w_trigger_components_2",
+          "prt_w_bolt_carrier_2",
+          "prt_w_bolt_8",
+          "prt_w_gas_tube_4"
+        ]
       },
       {
         "id": "wpn_gsh18",
@@ -8073,7 +8370,12 @@
           "mag_gsh18_9x19_default"
         ],
         "weapon_category": "Pistol",
-        "description": "The GSh-18 is a 9x19mm semi-automatic pistol developed in the early 1990s at the KBP Instrument Design Bureau in Tula. The pistol's name is derived from its designers - Gryazev and Shipunow, and the number 18 denotes the magazine capacity. The GSh-18 is a recoil-operated, locked breech pistol. The weapon has an unusual cam-rotated barrel with 10 locking lugs. The GSh-18 is striker fired and features a pre-set trigger that pre-cocks the pistol when the slide recoils after firing a shot, the striker firing pin is then fully cocked by pulling the trigger back to the rear. With the 7N21 and 7N31 armour-piercing bullets, it can pierce 8mm of steel at 20 metres."
+        "description": "The GSh-18 is a 9x19mm semi-automatic pistol developed in the early 1990s at the KBP Instrument Design Bureau in Tula. The pistol's name is derived from its designers - Gryazev and Shipunow, and the number 18 denotes the magazine capacity. The GSh-18 is a recoil-operated, locked breech pistol. The weapon has an unusual cam-rotated barrel with 10 locking lugs. The GSh-18 is striker fired and features a pre-set trigger that pre-cocks the pistol when the slide recoils after firing a shot, the striker firing pin is then fully cocked by pulling the trigger back to the rear. With the 7N21 and 7N31 armour-piercing bullets, it can pierce 8mm of steel at 20 metres.",
+        "compatible_parts": [
+          "prt_w_p_barrel_2",
+          "prt_w_p_trigger_2",
+          "prt_w_p_spring_2"
+        ]
       },
       {
         "id": "wpn_usp",
@@ -8084,7 +8386,12 @@
           "mag_usp_11.43x23_default"
         ],
         "weapon_category": "Pistol",
-        "description": "Originally designed for the American market, the USP, Universal Self loading Pistol, is known as an accurate and reliable handgun. U.S. law enforcement and military provided much of the design criteria for the USP. The controls are uniquely American, influenced by famous designs like the Government Model 1911 pistol. All USPs use a fibre-reinforced polymer frame stiffened by stainless steel inserts at areas subject to stress and friction. Incorporating several successful handgun design elements, the USP Compact .45 is a part of the USP family of handguns designed by H&K. Able to withstand extreme punishment and adverse conditions, it is used by several countries' police and special forces units.\n\n\r\nATTACHMENTS:\n\r\n•  .45 ACP suppressor (after modification)"
+        "description": "Originally designed for the American market, the USP, Universal Self loading Pistol, is known as an accurate and reliable handgun. U.S. law enforcement and military provided much of the design criteria for the USP. The controls are uniquely American, influenced by famous designs like the Government Model 1911 pistol. All USPs use a fibre-reinforced polymer frame stiffened by stainless steel inserts at areas subject to stress and friction. Incorporating several successful handgun design elements, the USP Compact .45 is a part of the USP family of handguns designed by H&K. Able to withstand extreme punishment and adverse conditions, it is used by several countries' police and special forces units.\n\n\r\nATTACHMENTS:\n\r\n•  .45 ACP suppressor (after modification)",
+        "compatible_parts": [
+          "prt_w_p_barrel_3",
+          "prt_w_p_trigger_3",
+          "prt_w_p_spring_3"
+        ]
       },
       {
         "id": "wpn_hk416",
@@ -8094,7 +8401,14 @@
           "mag_nato_5.56x45_default"
         ],
         "weapon_category": "Rifle",
-        "description": "The HK416 is a rifle designed and manufactured by Heckler & Koch to improve the M4. It is available as a complete firearm, or as an upper receiver that fits on any AR-15 type lower receiver. The US Army's Delta Force collaborated with the German arms makers to develop the new rifle. Testing the H&K 416 in 2004 revealed that the piston operating system significantly reduces malfunctions while increasing the life of parts. The project was originally called the H&K M4, but was changed in response to a trademark infringement suit filed by Colt Defence. Currently, it is only available to government and military organisations, hence why this assault rifle is usually carried by Mercenaries.\n\n\r\nATTACHMENTS:\n\r\n•  5.56x45 compatible suppressor\n\r\n•  ACOG, Barska ES AC10632, EOTech scopes\n\r\n•  M203 grenade launcher"
+        "description": "The HK416 is a rifle designed and manufactured by Heckler & Koch to improve the M4. It is available as a complete firearm, or as an upper receiver that fits on any AR-15 type lower receiver. The US Army's Delta Force collaborated with the German arms makers to develop the new rifle. Testing the H&K 416 in 2004 revealed that the piston operating system significantly reduces malfunctions while increasing the life of parts. The project was originally called the H&K M4, but was changed in response to a trademark infringement suit filed by Colt Defence. Currently, it is only available to government and military organisations, hence why this assault rifle is usually carried by Mercenaries.\n\n\r\nATTACHMENTS:\n\r\n•  5.56x45 compatible suppressor\n\r\n•  ACOG, Barska ES AC10632, EOTech scopes\n\r\n•  M203 grenade launcher",
+        "compatible_parts": [
+          "prt_w_barrel_9",
+          "prt_w_trigger_components_3",
+          "prt_w_bolt_carrier_3",
+          "prt_w_bolt_9",
+          "prt_w_gas_tube_6"
+        ]
       },
       {
         "id": "wpn_hk417",
@@ -8104,14 +8418,28 @@
           "mag_stanag_7.62x51_default"
         ],
         "weapon_category": "Rifle",
-        "description": "The Heckler & Koch HK417 is a battle rifle designed and manufactured by Heckler & Koch in Germany. It is the larger caliber version of the HK416, and chambered for the full-power 7.62x51mm NATO rifle cartridge. It is a gas-operated, selective fire rifle with a rotating bolt. The HK417 is intended for use in roles where the greater penetrative power, stopping power, and range of the 7.62x51mm cartridge are required. It has been adopted for service by a number of armed forces, special forces, and police organizations.\n\n\r\nATTACHMENTS:\n\r\n•  5.56x45 compatible suppressor\n\r\n•  ACOG, EOTech scopes"
+        "description": "The Heckler & Koch HK417 is a battle rifle designed and manufactured by Heckler & Koch in Germany. It is the larger caliber version of the HK416, and chambered for the full-power 7.62x51mm NATO rifle cartridge. It is a gas-operated, selective fire rifle with a rotating bolt. The HK417 is intended for use in roles where the greater penetrative power, stopping power, and range of the 7.62x51mm cartridge are required. It has been adopted for service by a number of armed forces, special forces, and police organizations.\n\n\r\nATTACHMENTS:\n\r\n•  5.56x45 compatible suppressor\n\r\n•  ACOG, EOTech scopes",
+        "compatible_parts": [
+          "prt_w_barrel_7",
+          "prt_w_trigger_components_3",
+          "prt_w_bolt_carrier_3",
+          "prt_w_bolt_9",
+          "prt_w_gas_tube_6"
+        ]
       },
       {
         "id": "wpn_k98",
         "name": "K98",
         "icon": "assets/icons/stalker2/wpn_k98.png",
         "weapon_category": "Sniper Rifle",
-        "description": "During World War II, certain Karabiner 98k rifles were selected for their exceptional accuracy and fitted with the ZF39 telescopic sight. These rifles were used by Nazi Germany as sniper rifles. In skilled hands, they had an effective range of up to 1000 metres.\n\n\r\nATTACHMENTS:\n\r\n•  ZF scope series\n\r\n•  5.56x45 compatible suppressor (alternate)"
+        "description": "During World War II, certain Karabiner 98k rifles were selected for their exceptional accuracy and fitted with the ZF39 telescopic sight. These rifles were used by Nazi Germany as sniper rifles. In skilled hands, they had an effective range of up to 1000 metres.\n\n\r\nATTACHMENTS:\n\r\n•  ZF scope series\n\r\n•  5.56x45 compatible suppressor (alternate)",
+        "compatible_parts": [
+          "prt_w_barrel_5",
+          "prt_w_trigger_components_4",
+          "prt_w_bolt_carrier_6",
+          "prt_w_bolt_4",
+          "prt_w_gas_tube_8"
+        ]
       },
       {
         "id": "wpn_kiparis",
@@ -8122,7 +8450,14 @@
           "mag_kiparis_9x18_default"
         ],
         "weapon_category": "SMG",
-        "description": "OTs-02 \"Kiparis\" (Cypress) is a sub-machine gun, developed in 1972 by order of the Ministry of Defence of the USSR by weapon designers from TsKIB COO of Tula. The layout is based on the Czechoslovak sub-machine gun Scorpion Vz.61 (1961 variant). The OTs-02 \"Kiparis\" automatic mechanism is powered by a free bolt recoil. Shots are fired from closed bolt, which increases the accuracy of fire. To increase stability of the weapon, a folding stock is used, which in the compact position is folded on top of the receiver. In the Zone, this weapon is not uncommon and usually used by bandits and loners who can't afford a better weapon.\n\n\r\nATTACHMENTS:\n\r\n•  9x19 compatible suppressor"
+        "description": "OTs-02 \"Kiparis\" (Cypress) is a sub-machine gun, developed in 1972 by order of the Ministry of Defence of the USSR by weapon designers from TsKIB COO of Tula. The layout is based on the Czechoslovak sub-machine gun Scorpion Vz.61 (1961 variant). The OTs-02 \"Kiparis\" automatic mechanism is powered by a free bolt recoil. Shots are fired from closed bolt, which increases the accuracy of fire. To increase stability of the weapon, a folding stock is used, which in the compact position is folded on top of the receiver. In the Zone, this weapon is not uncommon and usually used by bandits and loners who can't afford a better weapon.\n\n\r\nATTACHMENTS:\n\r\n•  9x19 compatible suppressor",
+        "compatible_parts": [
+          "prt_w_barrel_11",
+          "prt_w_trigger_components_2",
+          "prt_w_bolt_carrier_11",
+          "prt_w_bolt_15",
+          "prt_w_gas_tube_4"
+        ]
       },
       {
         "id": "wpn_knife",
@@ -8141,7 +8476,14 @@
           "mag_nato_5.56x45_default"
         ],
         "weapon_category": "Rifle",
-        "description": "The development of the SA80 system, which included two weapons - the SA80 IW assault rifle and SA80 LSW light machine gun, began in the late 1960s when the British Army decided to develop a new rifle, to replace the ageing 7.62x51mm L1 SLR British made FN FAL. The standard individual weapon for the British armed forces, the L85 (in its original A1 version) had numerous performance issues. The improved L85A1 is extremely reliable over a range of climates for various operational scenarios. The current L85A1 rifles are recognised as reliable and accurate, especially when using standard issue SUSAT telescope sights.\n\n\r\nATTACHMENTS:\n\r\n•  SUSAT scope (integrated)\n\r\n•  5.56x45 compatible suppressor (after modification)"
+        "description": "The development of the SA80 system, which included two weapons - the SA80 IW assault rifle and SA80 LSW light machine gun, began in the late 1960s when the British Army decided to develop a new rifle, to replace the ageing 7.62x51mm L1 SLR British made FN FAL. The standard individual weapon for the British armed forces, the L85 (in its original A1 version) had numerous performance issues. The improved L85A1 is extremely reliable over a range of climates for various operational scenarios. The current L85A1 rifles are recognised as reliable and accurate, especially when using standard issue SUSAT telescope sights.\n\n\r\nATTACHMENTS:\n\r\n•  SUSAT scope (integrated)\n\r\n•  5.56x45 compatible suppressor (after modification)",
+        "compatible_parts": [
+          "prt_w_barrel_9",
+          "prt_w_trigger_components_2",
+          "prt_w_bolt_carrier_3",
+          "prt_w_bolt_9",
+          "prt_w_gas_tube_6"
+        ]
       },
       {
         "id": "wpn_l85a2",
@@ -8152,7 +8494,14 @@
           "mag_nato_5.56x45_default"
         ],
         "weapon_category": "Rifle",
-        "description": "The development of the SA80 system, which included two weapons - the SA80 IW assault rifle and SA80 LSW light machine gun, began in the late 1960s when the British Army decided to develop a new rifle, to replace the ageing 7.62x51mm L1 SLR British made FN FAL. The standard individual weapon for the British armed forces, the L85 (in its original A1 version) had numerous performance issues. The improved L85A2 is extremely reliable over a range of climates for various operational scenarios. The current L85A2 rifles are recognised as reliable and accurate, especially when using standard issue SUSAT telescope sights.\n\n\r\nATTACHMENTS:\n\r\n•  SUSAT 4x scope (integrated)\n\r\n•  5.56x45 compatible suppressor (after modification)"
+        "description": "The development of the SA80 system, which included two weapons - the SA80 IW assault rifle and SA80 LSW light machine gun, began in the late 1960s when the British Army decided to develop a new rifle, to replace the ageing 7.62x51mm L1 SLR British made FN FAL. The standard individual weapon for the British armed forces, the L85 (in its original A1 version) had numerous performance issues. The improved L85A2 is extremely reliable over a range of climates for various operational scenarios. The current L85A2 rifles are recognised as reliable and accurate, especially when using standard issue SUSAT telescope sights.\n\n\r\nATTACHMENTS:\n\r\n•  SUSAT 4x scope (integrated)\n\r\n•  5.56x45 compatible suppressor (after modification)",
+        "compatible_parts": [
+          "prt_w_barrel_9",
+          "prt_w_trigger_components_2",
+          "prt_w_bolt_carrier_3",
+          "prt_w_bolt_9",
+          "prt_w_gas_tube_6"
+        ]
       },
       {
         "id": "wpn_l96a1",
@@ -8162,7 +8511,14 @@
           "mag_l96a1_7.62x51_default"
         ],
         "weapon_category": "Sniper Rifle",
-        "description": "The Accuracy International Arctic Warfare rifle is a family of bolt-action sniper rifles designed and manufactured by the British company, Accuracy International. It has proved popular as a civilian, police and military rifle since its introduction in the 1980s. The rifles have some features which improve performance in very cold conditions, without impairing operation in less extreme conditions.\n\n\r\nATTACHMENTS:\n\r\n•  Leupold Mark 4 scope (integrated)"
+        "description": "The Accuracy International Arctic Warfare rifle is a family of bolt-action sniper rifles designed and manufactured by the British company, Accuracy International. It has proved popular as a civilian, police and military rifle since its introduction in the 1980s. The rifles have some features which improve performance in very cold conditions, without impairing operation in less extreme conditions.\n\n\r\nATTACHMENTS:\n\r\n•  Leupold Mark 4 scope (integrated)",
+        "compatible_parts": [
+          "prt_w_barrel_4",
+          "prt_w_trigger_components_4",
+          "prt_w_bolt_carrier_6",
+          "prt_w_bolt_4",
+          "prt_w_gas_tube_8"
+        ]
       },
       {
         "id": "wpn_l96a1m",
@@ -8172,7 +8528,14 @@
           "mag_bolt_300_default"
         ],
         "weapon_category": "Sniper Rifle",
-        "description": "The Accuracy International Arctic Warfare rifle is a family of bolt-action sniper rifles designed and manufactured by the British company, Accuracy International. It has proved popular as a civilian, police and military rifle since its introduction in the 1980s. The rifles have some features which improve performance in very cold conditions, without impairing operation in less extreme conditions. L96 AWSM utilises .338 Lapua Magnum.\n\n\r\nATTACHMENTS:\n\r\n•  Leupold Mark 4 scope (integrated)"
+        "description": "The Accuracy International Arctic Warfare rifle is a family of bolt-action sniper rifles designed and manufactured by the British company, Accuracy International. It has proved popular as a civilian, police and military rifle since its introduction in the 1980s. The rifles have some features which improve performance in very cold conditions, without impairing operation in less extreme conditions. L96 AWSM utilises .338 Lapua Magnum.\n\n\r\nATTACHMENTS:\n\r\n•  Leupold Mark 4 scope (integrated)",
+        "compatible_parts": [
+          "prt_w_barrel_4",
+          "prt_w_trigger_components_4",
+          "prt_w_bolt_carrier_6",
+          "prt_w_bolt_4",
+          "prt_w_gas_tube_8"
+        ]
       },
       {
         "id": "wpn_lr300",
@@ -8183,7 +8546,14 @@
           "mag_nato_5.56x45_default"
         ],
         "weapon_category": "Rifle",
-        "description": "Based on the AR-15, the LR-300 is an excellent weapon system suitable for military use in close quarters battle. Its folding skeletal stock makes it ideal for aggressive and rapid building entries requiring a compact yet powerful selective fire weapon. With excellent ergonomics and lightweight, this weapon is highly accurate but it is sensitive to dirt and is not ideal for difficult field conditions.\n\n\r\nATTACHMENTS:\n\r\n•  5.56x45 compatible suppressor\n\r\n•  ACOG, Barska ES AC10632, EOTech scopes\n\r\n•  M203 grenade launcher (after modification)"
+        "description": "Based on the AR-15, the LR-300 is an excellent weapon system suitable for military use in close quarters battle. Its folding skeletal stock makes it ideal for aggressive and rapid building entries requiring a compact yet powerful selective fire weapon. With excellent ergonomics and lightweight, this weapon is highly accurate but it is sensitive to dirt and is not ideal for difficult field conditions.\n\n\r\nATTACHMENTS:\n\r\n•  5.56x45 compatible suppressor\n\r\n•  ACOG, Barska ES AC10632, EOTech scopes\n\r\n•  M203 grenade launcher (after modification)",
+        "compatible_parts": [
+          "prt_w_barrel_9",
+          "prt_w_trigger_components_3",
+          "prt_w_bolt_carrier_3",
+          "prt_w_bolt_9",
+          "prt_w_gas_tube_6"
+        ]
       },
       {
         "id": "wpn_m16",
@@ -8194,7 +8564,14 @@
           "mag_nato_5.56x45_default"
         ],
         "weapon_category": "Rifle",
-        "description": "The M16 is the U.S. military designation for a family of rifles derived from the ArmaLite AR-15 and further developed by Colt starting in the 1960s. The M16 rifle family including the M16/A1/A2/A3/A4 has been the primary infantry rifle of the United States military since the 1960s. With its variants, it has been in use by 15 NATO countries, and is the most produced firearm in its calibre. The M16 is a lightweight, 5.56x45mm calibre, air cooled, gas operated, magazine fed assault rifle, with a rotating bolt, actuated by direct impingement gas operation. The rifle is made of steel, aluminium, and composite plastics.\n\n\r\nATTACHMENTS:\n\r\n•  5.56x45 compatible suppressor\n\r\n•  ACOG, Barska ES AC10632, EOTech scopes\n\r\n•  M203 grenade launcher"
+        "description": "The M16 is the U.S. military designation for a family of rifles derived from the ArmaLite AR-15 and further developed by Colt starting in the 1960s. The M16 rifle family including the M16/A1/A2/A3/A4 has been the primary infantry rifle of the United States military since the 1960s. With its variants, it has been in use by 15 NATO countries, and is the most produced firearm in its calibre. The M16 is a lightweight, 5.56x45mm calibre, air cooled, gas operated, magazine fed assault rifle, with a rotating bolt, actuated by direct impingement gas operation. The rifle is made of steel, aluminium, and composite plastics.\n\n\r\nATTACHMENTS:\n\r\n•  5.56x45 compatible suppressor\n\r\n•  ACOG, Barska ES AC10632, EOTech scopes\n\r\n•  M203 grenade launcher",
+        "compatible_parts": [
+          "prt_w_barrel_9",
+          "prt_w_trigger_components_3",
+          "prt_w_bolt_carrier_3",
+          "prt_w_bolt_9",
+          "prt_w_gas_tube_6"
+        ]
       },
       {
         "id": "wpn_m16a2",
@@ -8205,7 +8582,14 @@
           "mag_nato_5.56x45_default"
         ],
         "weapon_category": "Rifle",
-        "description": "The M16A2 rifle entered service in the 1980s, chambered to fire the standard NATO round, the Belgian designed M855/M856 cartridge. The M16A2 is a select fire rifle, incorporating design elements requested by the Marine Corps: an adjustable, windage rear sight, longer stock, heavier barrel, case deflector for left-hand shooters and cylindrical hand guards. The M16A2 is manufactured by Colt and the Fabrique Nationale de Herstal arms company, with the variant rifles made elsewhere in the world.\n\n\r\nATTACHMENTS:\n\r\n•  M203 grenade launcher\n\r\n•  5.56x45 compatible suppressor"
+        "description": "The M16A2 rifle entered service in the 1980s, chambered to fire the standard NATO round, the Belgian designed M855/M856 cartridge. The M16A2 is a select fire rifle, incorporating design elements requested by the Marine Corps: an adjustable, windage rear sight, longer stock, heavier barrel, case deflector for left-hand shooters and cylindrical hand guards. The M16A2 is manufactured by Colt and the Fabrique Nationale de Herstal arms company, with the variant rifles made elsewhere in the world.\n\n\r\nATTACHMENTS:\n\r\n•  M203 grenade launcher\n\r\n•  5.56x45 compatible suppressor",
+        "compatible_parts": [
+          "prt_w_barrel_9",
+          "prt_w_trigger_components_3",
+          "prt_w_bolt_carrier_3",
+          "prt_w_bolt_9",
+          "prt_w_gas_tube_6"
+        ]
       },
       {
         "id": "wpn_m24",
@@ -8215,7 +8599,14 @@
           "mag_bolt_300_default"
         ],
         "weapon_category": "Sniper Rifle",
-        "description": "A sniper rifle of the US Army, the M24 Sniper Weapon System (SWS) is based on the Remington 700. Fitted with a Leupold 10x40mm scope, the M24 has a stainless steel barrel and an adjustable composite stock made from Kevlar and graphite.\n\n\r\nATTACHMENTS:\n\r\n•  M24 sniper scope (integrated)"
+        "description": "A sniper rifle of the US Army, the M24 Sniper Weapon System (SWS) is based on the Remington 700. Fitted with a Leupold 10x40mm scope, the M24 has a stainless steel barrel and an adjustable composite stock made from Kevlar and graphite.\n\n\r\nATTACHMENTS:\n\r\n•  M24 sniper scope (integrated)",
+        "compatible_parts": [
+          "prt_w_barrel_4",
+          "prt_w_trigger_components_4",
+          "prt_w_bolt_carrier_6",
+          "prt_w_bolt_4",
+          "prt_w_gas_tube_8"
+        ]
       },
       {
         "id": "wpn_m249",
@@ -8226,7 +8617,14 @@
           "mag_m249_5.56x45_default"
         ],
         "weapon_category": "Machine Gun",
-        "description": "The M249 is a belt fed 5.56x45 machine gun. It is the American adaptation of the Belgian FN Minimi. The M249 has seen action in every major conflict involving the United States since the U.S. invasion of Panama in 1989. Soldiers are generally satisfied with the weapon's performance, though there have been reports of clogging with dirt and sand.\n\n\r\nATTACHMENTS:\n\r\n•  ACOG, Barska ES AC10632, EOTech scopes"
+        "description": "The M249 is a belt fed 5.56x45 machine gun. It is the American adaptation of the Belgian FN Minimi. The M249 has seen action in every major conflict involving the United States since the U.S. invasion of Panama in 1989. Soldiers are generally satisfied with the weapon's performance, though there have been reports of clogging with dirt and sand.\n\n\r\nATTACHMENTS:\n\r\n•  ACOG, Barska ES AC10632, EOTech scopes",
+        "compatible_parts": [
+          "prt_w_barrel_9",
+          "prt_w_trigger_components_3",
+          "prt_w_bolt_carrier_3",
+          "prt_w_bolt_2",
+          "prt_w_gas_tube_7"
+        ]
       },
       {
         "id": "wpn_m4",
@@ -8237,7 +8635,14 @@
           "mag_nato_5.56x45_default"
         ],
         "weapon_category": "Rifle",
-        "description": "The M4 Carbine descends from a family of firearms tracing its lineage back to earlier carbine versions of the M16, all based on the original AR-15 made by ArmaLite. It is a shorter and lighter version of the M16 assault rifle, sharing 80% of its parts. The M4 fires 5.56x45mm NATO ammunition and are gas operated, air cooled, magazine fed, selective fire firearms with a 4 position telescoping stock. As with many carbines, the M4 is handy and more convenient to carry than a full length rifle. It has been adopted by United States Special Operations Command (USSOCOM) and is the preferred weapon of the U.S. Army Special Forces and Navy SEALs.\n\n\r\nATTACHMENTS:\n\r\n•  5.56x45 compatible suppressor\n\r\n•  ACOG, Barska ES AC10632, EOTech scopes\n\r\n•  M203 grenade launcher"
+        "description": "The M4 Carbine descends from a family of firearms tracing its lineage back to earlier carbine versions of the M16, all based on the original AR-15 made by ArmaLite. It is a shorter and lighter version of the M16 assault rifle, sharing 80% of its parts. The M4 fires 5.56x45mm NATO ammunition and are gas operated, air cooled, magazine fed, selective fire firearms with a 4 position telescoping stock. As with many carbines, the M4 is handy and more convenient to carry than a full length rifle. It has been adopted by United States Special Operations Command (USSOCOM) and is the preferred weapon of the U.S. Army Special Forces and Navy SEALs.\n\n\r\nATTACHMENTS:\n\r\n•  5.56x45 compatible suppressor\n\r\n•  ACOG, Barska ES AC10632, EOTech scopes\n\r\n•  M203 grenade launcher",
+        "compatible_parts": [
+          "prt_w_barrel_9",
+          "prt_w_trigger_components_2",
+          "prt_w_bolt_carrier_3",
+          "prt_w_bolt_9",
+          "prt_w_gas_tube_6"
+        ]
       },
       {
         "id": "wpn_m4a1",
@@ -8248,14 +8653,28 @@
           "mag_nato_5.56x45_default"
         ],
         "weapon_category": "Rifle",
-        "description": "Ideal for CQC (Close Quarters Combat), the M4A1 carbine is a fully automatic variant of the M16A2 assault rifle. In military use, it has largely replaced the submachine guns firing pistol cartridges that are inadequate against modern body armour. The M4A1 is a modified variant of the M4 carbine able to fire automatic or semi-automatic.\n\n\r\nATTACHMENTS:\n\r\n•  5.56x45 compatible suppressor\n\r\n•  ACOG, Barska ES AC10632, EOTech scopes\n\r\n•  M203 grenade launcher (after modification)"
+        "description": "Ideal for CQC (Close Quarters Combat), the M4A1 carbine is a fully automatic variant of the M16A2 assault rifle. In military use, it has largely replaced the submachine guns firing pistol cartridges that are inadequate against modern body armour. The M4A1 is a modified variant of the M4 carbine able to fire automatic or semi-automatic.\n\n\r\nATTACHMENTS:\n\r\n•  5.56x45 compatible suppressor\n\r\n•  ACOG, Barska ES AC10632, EOTech scopes\n\r\n•  M203 grenade launcher (after modification)",
+        "compatible_parts": [
+          "prt_w_barrel_9",
+          "prt_w_trigger_components_2",
+          "prt_w_bolt_carrier_3",
+          "prt_w_bolt_9",
+          "prt_w_gas_tube_6"
+        ]
       },
       {
         "id": "wpn_m60",
         "name": "M60",
         "icon": "assets/icons/weapons/wpn_m60.png",
         "weapon_category": "Machine Gun",
-        "description": "The M60, officially the United States Machine Gun, Caliber 7.62 mm, M60, is a family of American general-purpose machine guns firing 7.62x51mm NATO cartridges from a disintegrating belt of M13 links. There are several types of ammunition approved for use in the M60, including ball, tracer, and armor-piercing rounds."
+        "description": "The M60, officially the United States Machine Gun, Caliber 7.62 mm, M60, is a family of American general-purpose machine guns firing 7.62x51mm NATO cartridges from a disintegrating belt of M13 links. There are several types of ammunition approved for use in the M60, including ball, tracer, and armor-piercing rounds.",
+        "compatible_parts": [
+          "prt_w_barrel_10",
+          "prt_w_trigger_components_2",
+          "prt_w_bolt_carrier_5",
+          "prt_w_bolt_14",
+          "prt_w_gas_tube_6"
+        ]
       },
       {
         "id": "wpn_m79",
@@ -8273,7 +8692,14 @@
           "mag_m82_12.7x55_default"
         ],
         "weapon_category": "Sniper Rifle",
-        "description": "Barrett M82, in the documentation of the US Armed Forces M107 - American self-loading large-caliber sniper rifle, manufactured by Barrett Firearms Manufacturing and in service with several countries around the world. The automatics of this rifle are based on a butterfly valve. The rifle belongs to the class of \"antimaterial\", but is more often used as a weapon against enemy infantry."
+        "description": "Barrett M82, in the documentation of the US Armed Forces M107 - American self-loading large-caliber sniper rifle, manufactured by Barrett Firearms Manufacturing and in service with several countries around the world. The automatics of this rifle are based on a butterfly valve. The rifle belongs to the class of \"antimaterial\", but is more often used as a weapon against enemy infantry.",
+        "compatible_parts": [
+          "prt_w_barrel_13",
+          "prt_w_trigger_components_1",
+          "prt_w_bolt_carrier_1",
+          "prt_w_bolt_4",
+          "prt_w_gas_tube_5"
+        ]
       },
       {
         "id": "wpn_m98b",
@@ -8283,7 +8709,14 @@
           "mag_m98b_300_default"
         ],
         "weapon_category": "Sniper Rifle",
-        "description": "The Barrett M98B is a bolt-action sniper rifle chambered in .338 Lapua Mag. Rather than modifying a hunting rifle, Barrett created an original design for the M98B. The M98B features an adjustable stock and cheek pad for comfort, an adjustable trigger for preferable trigger control, a rear monopod and a front bi-pod for stability. Users can further modify the rifle by attaching sights, lights and grips to its rails. The M98B has a simple design making it easy for users to disassemble and clean.\n\n\r\nATTACHMENTS:\n\r\n•  Leupold Mark 4 scope (integrated)\n\r\n•  SR-25 suppressor(after modification)"
+        "description": "The Barrett M98B is a bolt-action sniper rifle chambered in .338 Lapua Mag. Rather than modifying a hunting rifle, Barrett created an original design for the M98B. The M98B features an adjustable stock and cheek pad for comfort, an adjustable trigger for preferable trigger control, a rear monopod and a front bi-pod for stability. Users can further modify the rifle by attaching sights, lights and grips to its rails. The M98B has a simple design making it easy for users to disassemble and clean.\n\n\r\nATTACHMENTS:\n\r\n•  Leupold Mark 4 scope (integrated)\n\r\n•  SR-25 suppressor(after modification)",
+        "compatible_parts": [
+          "prt_w_barrel_4",
+          "prt_w_trigger_components_1",
+          "prt_w_bolt_carrier_6",
+          "prt_w_bolt_5",
+          "prt_w_gas_tube_3"
+        ]
       },
       {
         "id": "wpn_pm",
@@ -8295,7 +8728,12 @@
           "mag_pm_9x18_default"
         ],
         "weapon_category": "Pistol",
-        "description": "This Soviet legacy is the most common pistol in the Zone and is one of the best compact self-defence handguns available. It is small, highly reliable, easy to use and maintain in working order. It also suffers from several drawbacks, including short range, low firing accuracy and poor stopping power, while also losing out to modern pistols in its class in terms of weight and magazine size. In 1951, the Pistol Makarova was selected because of its simplicity, easy manufacturing, accuracy, and reasonable stopping power."
+        "description": "This Soviet legacy is the most common pistol in the Zone and is one of the best compact self-defence handguns available. It is small, highly reliable, easy to use and maintain in working order. It also suffers from several drawbacks, including short range, low firing accuracy and poor stopping power, while also losing out to modern pistols in its class in terms of weight and magazine size. In 1951, the Pistol Makarova was selected because of its simplicity, easy manufacturing, accuracy, and reasonable stopping power.",
+        "compatible_parts": [
+          "prt_w_p_barrel_1",
+          "prt_w_p_trigger_3",
+          "prt_w_p_spring_1"
+        ]
       },
       {
         "id": "wpn_mk14",
@@ -8305,7 +8743,14 @@
           "mag_hinge_7.62x51_default"
         ],
         "weapon_category": "Sniper Rifle",
-        "description": "United States Navy Mark 14 Enhanced Battle Rifle (Mk 14 Enhanced Battle Rifle, \"improved combat rifle\") - American Marksman rifle, created by special operations of the US Navy based on the M14 rifle. Used by a number of special units of the Navy, including SEAL.\n\n\r\nATTACHMENTS:\n\r\n•  ACOG, Barska ES AC10632, C-more Railway Tactical, EOTech scopes"
+        "description": "United States Navy Mark 14 Enhanced Battle Rifle (Mk 14 Enhanced Battle Rifle, \"improved combat rifle\") - American Marksman rifle, created by special operations of the US Navy based on the M14 rifle. Used by a number of special units of the Navy, including SEAL.\n\n\r\nATTACHMENTS:\n\r\n•  ACOG, Barska ES AC10632, C-more Railway Tactical, EOTech scopes",
+        "compatible_parts": [
+          "prt_w_barrel_7",
+          "prt_w_trigger_components_2",
+          "prt_w_bolt_carrier_3",
+          "prt_w_bolt_8",
+          "prt_w_gas_tube_6"
+        ]
       },
       {
         "id": "wpn_mosin",
@@ -8313,7 +8758,14 @@
         "icon": "assets/icons/stalker2/wpn_mosin.png",
         "bloc": "Warsaw Pact",
         "weapon_category": "Sniper Rifle",
-        "description": "A basic version of the Mosin-Nagant with slightly worn interiors. The M1891/30 was produced for standard issue to all Soviet infantry from 1930 to 1945. It was extremely successful in World War II as a sniper rifle when it was equipped with a 4x PE or a 3.5x PU scope.\n\n\r\nATTACHMENTS:\n•  PU scope"
+        "description": "A basic version of the Mosin-Nagant with slightly worn interiors. The M1891/30 was produced for standard issue to all Soviet infantry from 1930 to 1945. It was extremely successful in World War II as a sniper rifle when it was equipped with a 4x PE or a 3.5x PU scope.\n\n\r\nATTACHMENTS:\n•  PU scope",
+        "compatible_parts": [
+          "prt_w_barrel_4",
+          "prt_w_trigger_components_4",
+          "prt_w_bolt_carrier_6",
+          "prt_w_bolt_4",
+          "prt_w_gas_tube_8"
+        ]
       },
       {
         "id": "wpn_mossberg590",
@@ -8321,7 +8773,14 @@
         "icon": "assets/icons/stalker2/wpn_mossberg590.png",
         "summary": "Shotgun",
         "weapon_category": "Shotgun",
-        "description": "Mossberg 590 was developed by O.F.Mossberg & sons company during 1970s in US as a modification of the Mossberg model 500 shotgun for adoption by the US Military. Modifications included strengthening of the receiver, installation of the vented heatshield around the barrel, a bayonet lug and extended magazine and an aluminium trigger guard instead of plastic one. Standard finish is Parkerizing, and the gun is provided with replacement pistol grip, which allows easy conversion to 'Cruiser' modification. Since 1987, this was the standard shotgun of US Armed forces; officially replaced in US Army with Benelli M1014 semi-automatic shotgun, Mossberg 590 shotguns are still used by US Navy and US Marine Corp."
+        "description": "Mossberg 590 was developed by O.F.Mossberg & sons company during 1970s in US as a modification of the Mossberg model 500 shotgun for adoption by the US Military. Modifications included strengthening of the receiver, installation of the vented heatshield around the barrel, a bayonet lug and extended magazine and an aluminium trigger guard instead of plastic one. Standard finish is Parkerizing, and the gun is provided with replacement pistol grip, which allows easy conversion to 'Cruiser' modification. Since 1987, this was the standard shotgun of US Armed forces; officially replaced in US Army with Benelli M1014 semi-automatic shotgun, Mossberg 590 shotguns are still used by US Navy and US Marine Corp.",
+        "compatible_parts": [
+          "prt_w_barrel_3",
+          "prt_w_trigger_components_1",
+          "prt_w_bolt_carrier_7",
+          "prt_w_bolt_1",
+          "prt_w_gas_tube_2"
+        ]
       },
       {
         "id": "wpn_mp412",
@@ -8329,7 +8788,11 @@
         "icon": "assets/icons/stalker2/wpn_mp412.png",
         "summary": "Pistol",
         "weapon_category": "Pistol",
-        "description": "The MP412 REX is a Russian double-action .357 magnum revolver with a break-action chamber and an automatic ejector. It was designed for export (REX, Revolver for EXport), but never put into full production due to lack of a market. The weapon was designed by IZHMECH, the state-owned Russian Izhevsk Mechanical Plant, which also designed and produced the Makarov PM semi-automatic pistol."
+        "description": "The MP412 REX is a Russian double-action .357 magnum revolver with a break-action chamber and an automatic ejector. It was designed for export (REX, Revolver for EXport), but never put into full production due to lack of a market. The weapon was designed by IZHMECH, the state-owned Russian Izhevsk Mechanical Plant, which also designed and produced the Makarov PM semi-automatic pistol.",
+        "compatible_parts": [
+          "prt_w_p_barrel_7",
+          "prt_w_p_trigger_4"
+        ]
       },
       {
         "id": "wpn_mp443",
@@ -8340,7 +8803,12 @@
           "mag_mp443_9x19_default"
         ],
         "weapon_category": "Pistol",
-        "description": "The MP-443 is a short recoil operated, locked breech pistol that was developed for the Russian Army trials, codenamed \"Grach\" (rook). These trials were started by issuing initial requirements for a new military pistol in 1993. Several designs were submitted to the trials and the winner was the pistol designed at the state Izhevsk Mechanical Plant by Vladimir Yarygin. This pistol, initially known as the 6P35 military index during trials or the MP-443 \"Grach\" manufacturer's designation, is adopted by the Russian Government for military and law enforcement use under the PYa designation, and already issued to some Russian Army units."
+        "description": "The MP-443 is a short recoil operated, locked breech pistol that was developed for the Russian Army trials, codenamed \"Grach\" (rook). These trials were started by issuing initial requirements for a new military pistol in 1993. Several designs were submitted to the trials and the winner was the pistol designed at the state Izhevsk Mechanical Plant by Vladimir Yarygin. This pistol, initially known as the 6P35 military index during trials or the MP-443 \"Grach\" manufacturer's designation, is adopted by the Russian Government for military and law enforcement use under the PYa designation, and already issued to some Russian Army units.",
+        "compatible_parts": [
+          "prt_w_p_barrel_2",
+          "prt_w_p_trigger_2",
+          "prt_w_p_spring_2"
+        ]
       },
       {
         "id": "wpn_mp133",
@@ -8348,7 +8816,14 @@
         "icon": "assets/icons/stalker2/wpn_mp133.png",
         "summary": "Shotgun",
         "weapon_category": "Shotgun",
-        "description": "The MP-133 is a product of the Izhevsk Mechanical Plant. This shotgun is an evolution of the earlier IZh-81 pump action shotgun, and is intended for civilian and security markets. It is produced in two basic versions: standard MP-133 with tubular magazine and MP-133K with detachable box magazine, both versions can be in various barrel lengths and styles, wood or polymer furniture, fixed or side folding polymer stock or pistol grip only. The MP-133 shotgun uses traditional pump action with sliding forend that has dual action bars. Locking is achieved by a tilting locking piece, installed in the bolt and engages the notch in the barrel extension when in battery. Feed is from tubular underbarrel magazine that holds 4 rounds, though capacity can be enhanced by installing magazine extension tubes."
+        "description": "The MP-133 is a product of the Izhevsk Mechanical Plant. This shotgun is an evolution of the earlier IZh-81 pump action shotgun, and is intended for civilian and security markets. It is produced in two basic versions: standard MP-133 with tubular magazine and MP-133K with detachable box magazine, both versions can be in various barrel lengths and styles, wood or polymer furniture, fixed or side folding polymer stock or pistol grip only. The MP-133 shotgun uses traditional pump action with sliding forend that has dual action bars. Locking is achieved by a tilting locking piece, installed in the bolt and engages the notch in the barrel extension when in battery. Feed is from tubular underbarrel magazine that holds 4 rounds, though capacity can be enhanced by installing magazine extension tubes.",
+        "compatible_parts": [
+          "prt_w_barrel_3",
+          "prt_w_trigger_components_1",
+          "prt_w_bolt_carrier_7",
+          "prt_w_bolt_1",
+          "prt_w_gas_tube_2"
+        ]
       },
       {
         "id": "wpn_mp153",
@@ -8356,7 +8831,14 @@
         "icon": "assets/icons/stalker2/wpn_mp153.png",
         "summary": "Shotgun",
         "weapon_category": "Shotgun",
-        "description": "The MP-153 self-loading shotgun was the first semi-automatic shotgun designed and manufactured by Izhevsk Mechanical Plant. It was developed along with the pump action MP-133 shotgun and shares many parts and assemblies with it. The MP-153 is one of the most popular semi-automatic shotguns of Russian origin, and is widely used to hunt various games in Russia. It is also sold for export, it is known as Remington \"Spartan\" SPR-453 autoloader in US. MP-153 shotguns are known for solid but somewhat heavy construction and reliability."
+        "description": "The MP-153 self-loading shotgun was the first semi-automatic shotgun designed and manufactured by Izhevsk Mechanical Plant. It was developed along with the pump action MP-133 shotgun and shares many parts and assemblies with it. The MP-153 is one of the most popular semi-automatic shotguns of Russian origin, and is widely used to hunt various games in Russia. It is also sold for export, it is known as Remington \"Spartan\" SPR-453 autoloader in US. MP-153 shotguns are known for solid but somewhat heavy construction and reliability.",
+        "compatible_parts": [
+          "prt_w_barrel_3",
+          "prt_w_trigger_components_1",
+          "prt_w_bolt_carrier_7",
+          "prt_w_bolt_1",
+          "prt_w_gas_tube_1"
+        ]
       },
       {
         "id": "wpn_mp5",
@@ -8368,7 +8850,14 @@
           "mag_mp5_9x19_default"
         ],
         "weapon_category": "SMG",
-        "description": "The MP5 is one of the most famous and wide spread firearms of its class. The MP5's compactness, accuracy and reliability have made it a favourite of numerous military, law enforcement, intelligence and security organisations the world over. The MP5A3 is fitted with a retractable metal stock. Not surprisingly, having flooded the global black markets, it eventually made its way to the Zone.\n\n\r\nATTACHMENTS:\n\r\n•  ACOG, Barska ES AC10632 scopes\n\r\n•  9x19 compatible suppressor (after modification)"
+        "description": "The MP5 is one of the most famous and wide spread firearms of its class. The MP5's compactness, accuracy and reliability have made it a favourite of numerous military, law enforcement, intelligence and security organisations the world over. The MP5A3 is fitted with a retractable metal stock. Not surprisingly, having flooded the global black markets, it eventually made its way to the Zone.\n\n\r\nATTACHMENTS:\n\r\n•  ACOG, Barska ES AC10632 scopes\n\r\n•  9x19 compatible suppressor (after modification)",
+        "compatible_parts": [
+          "prt_w_barrel_11",
+          "prt_w_trigger_components_2",
+          "prt_w_bolt_carrier_5",
+          "prt_w_bolt_14",
+          "prt_w_gas_tube_11"
+        ]
       },
       {
         "id": "wpn_mp5sd",
@@ -8380,7 +8869,14 @@
           "mag_mp5_9x19_default"
         ],
         "weapon_category": "SMG",
-        "description": "A variant of the MP5 with an integrated suppressor. In the Zone, mercenaries prefer this variant to the normal one.\n\n\r\nATTACHMENTS:\n\r\n•  ACOG, Barska ES AC10632 scopes, EOTech scopes\n\r\n•  special MP5SD suppressor (integrated)"
+        "description": "A variant of the MP5 with an integrated suppressor. In the Zone, mercenaries prefer this variant to the normal one.\n\n\r\nATTACHMENTS:\n\r\n•  ACOG, Barska ES AC10632 scopes, EOTech scopes\n\r\n•  special MP5SD suppressor (integrated)",
+        "compatible_parts": [
+          "prt_w_barrel_6",
+          "prt_w_trigger_components_2",
+          "prt_w_bolt_carrier_5",
+          "prt_w_bolt_14",
+          "prt_w_gas_tube_11"
+        ]
       },
       {
         "id": "wpn_mp7",
@@ -8391,7 +8887,14 @@
           "mag_mp7_9x19_default"
         ],
         "weapon_category": "SMG",
-        "description": "The Heckler & Koch MP7 (Maschinenpistole 7) is a German personal defence weapon (PDW) designed and manufactured by Heckler & Koch (H&K) and chambered for the HK 4.6x30mm cartridge. It was designed with the new cartridge to meet NATO requirements published in 1989, as these requirements call for a personal defense weapon (PDW) class firearm, with a greater ability to penetrate body armor than current weapons limited to conventional pistol cartridges. The MP7 went into production in 2001.\n\n\r\nATTACHMENTS:\n\r\n•  9x19 compatible suppressor\n\r\n•  ACOG, Barska ES AC10632, C-more Railway Tactical, EOTech scopes"
+        "description": "The Heckler & Koch MP7 (Maschinenpistole 7) is a German personal defence weapon (PDW) designed and manufactured by Heckler & Koch (H&K) and chambered for the HK 4.6x30mm cartridge. It was designed with the new cartridge to meet NATO requirements published in 1989, as these requirements call for a personal defense weapon (PDW) class firearm, with a greater ability to penetrate body armor than current weapons limited to conventional pistol cartridges. The MP7 went into production in 2001.\n\n\r\nATTACHMENTS:\n\r\n•  9x19 compatible suppressor\n\r\n•  ACOG, Barska ES AC10632, C-more Railway Tactical, EOTech scopes",
+        "compatible_parts": [
+          "prt_w_barrel_11",
+          "prt_w_trigger_components_2",
+          "prt_w_bolt_carrier_5",
+          "prt_w_bolt_14",
+          "prt_w_gas_tube_4"
+        ]
       },
       {
         "id": "wpn_oc33",
@@ -8402,7 +8905,12 @@
           "mag_oc_9x18_default"
         ],
         "weapon_category": "Pistol",
-        "description": "OTs-33 \"Pernach\" (Russian for multivaned mace) is a recent entry into the small class of Russian automatic pistols. The OTs-33 is a blowback-operated weapon firing the 9x18mm Makarov pistol cartridge in automatic and semi-automatic mode. The Pernach was developed in 1995 to replace the Stechkin APS pistol in special paramilitary units. Designed in 1995 by Igor Stechkin at the TSKIB SOO, Central Design Bureau for Sporting and Hunting arms, Tula, Russia, the same designer who developed the APS.\n\n\r\nATTACHMENTS:\n\r\n•  APS suppressor (after modification)"
+        "description": "OTs-33 \"Pernach\" (Russian for multivaned mace) is a recent entry into the small class of Russian automatic pistols. The OTs-33 is a blowback-operated weapon firing the 9x18mm Makarov pistol cartridge in automatic and semi-automatic mode. The Pernach was developed in 1995 to replace the Stechkin APS pistol in special paramilitary units. Designed in 1995 by Igor Stechkin at the TSKIB SOO, Central Design Bureau for Sporting and Hunting arms, Tula, Russia, the same designer who developed the APS.\n\n\r\nATTACHMENTS:\n\r\n•  APS suppressor (after modification)",
+        "compatible_parts": [
+          "prt_w_p_barrel_1",
+          "prt_w_p_trigger_2",
+          "prt_w_p_spring_2"
+        ]
       },
       {
         "id": "wpn_p90",
@@ -8424,7 +8932,12 @@
           "mag_pm_9x18_default"
         ],
         "weapon_category": "Pistol",
-        "description": "The PB (Pistolet Besshumnyj or Silent Pistol), also known in the Soviet army as 6P9, has been developed in 1967 for Spetsnaz units of the Soviet Army, as well as for KGB operatives. The pistol is based on a modified Makarov PM pistol and features an unique integral two part suppressor. Issued into service in 1967, the PB (GRAU index 6P9) is a Soviet silenced pistol based on the Makarov PM. It was intended for use by the KGB and army reconnaissance groups. The front part of the suppressor is detachable, so that the pistol can be broken down into two parts for convenient carry. The PB's integral suppressor also reduces the bullet velocity to below subsonic levels.\n\n\r\nATTACHMENTS:\n\r\n•  6P9 suppressor (integrated)"
+        "description": "The PB (Pistolet Besshumnyj or Silent Pistol), also known in the Soviet army as 6P9, has been developed in 1967 for Spetsnaz units of the Soviet Army, as well as for KGB operatives. The pistol is based on a modified Makarov PM pistol and features an unique integral two part suppressor. Issued into service in 1967, the PB (GRAU index 6P9) is a Soviet silenced pistol based on the Makarov PM. It was intended for use by the KGB and army reconnaissance groups. The front part of the suppressor is detachable, so that the pistol can be broken down into two parts for convenient carry. The PB's integral suppressor also reduces the bullet velocity to below subsonic levels.\n\n\r\nATTACHMENTS:\n\r\n•  6P9 suppressor (integrated)",
+        "compatible_parts": [
+          "prt_w_p_barrel_6",
+          "prt_w_p_trigger_3",
+          "prt_w_p_spring_1"
+        ]
       },
       {
         "id": "wpn_pkm",
@@ -8435,7 +8948,14 @@
           "mag_pkp_pkm_default"
         ],
         "weapon_category": "Machine Gun",
-        "description": "Fitted with a skeleton buttstock made from wood as well as a hinged buttplate and a wooden pistol grip. The rear part of the buttstock houses a cleaning kit, and a disassembled cleaning rod is stored in the right leg of the bipod. A very reliable machine gun."
+        "description": "Fitted with a skeleton buttstock made from wood as well as a hinged buttplate and a wooden pistol grip. The rear part of the buttstock houses a cleaning kit, and a disassembled cleaning rod is stored in the right leg of the bipod. A very reliable machine gun.",
+        "compatible_parts": [
+          "prt_w_barrel_10",
+          "prt_w_trigger_components_1",
+          "prt_w_bolt_carrier_1",
+          "prt_w_bolt_2",
+          "prt_w_gas_tube_7"
+        ]
       },
       {
         "id": "wpn_pkp",
@@ -8445,7 +8965,14 @@
           "mag_pkp_pkm_default"
         ],
         "weapon_category": "Machine Gun",
-        "description": "The PKP \"Pecheneg\" is a Russian light machine gun chambered for the 7.62x54mmR round. It is a modernised PKM machine gun. The Pecheneg is said to be more accurate than all its predecessors due to a heavier, non-removable, forced air cooling barrel with radial cooling ribs and a handle which eliminates the haze effect from hot gases and keeps the barrel cooler, making the weapon more reliable."
+        "description": "The PKP \"Pecheneg\" is a Russian light machine gun chambered for the 7.62x54mmR round. It is a modernised PKM machine gun. The Pecheneg is said to be more accurate than all its predecessors due to a heavier, non-removable, forced air cooling barrel with radial cooling ribs and a handle which eliminates the haze effect from hot gases and keeps the barrel cooler, making the weapon more reliable.",
+        "compatible_parts": [
+          "prt_w_barrel_10",
+          "prt_w_trigger_components_1",
+          "prt_w_bolt_carrier_1",
+          "prt_w_bolt_2",
+          "prt_w_gas_tube_7"
+        ]
       },
       {
         "id": "wpn_pmm",
@@ -8456,7 +8983,12 @@
           "mag_pmm_9x18_default"
         ],
         "weapon_category": "Pistol",
-        "description": "The most widely known variant, the Makarov PMM was a redesign of the original gun. In 1990 a group of engineers reworked the original Makarov, primarily by increasing the load for the cartridge. The result is 25% more gas pressure increasing in muzzle velocity. The PMM magazine holds 12 rounds, compared to the PM's 8 rounds."
+        "description": "The most widely known variant, the Makarov PMM was a redesign of the original gun. In 1990 a group of engineers reworked the original Makarov, primarily by increasing the load for the cartridge. The result is 25% more gas pressure increasing in muzzle velocity. The PMM magazine holds 12 rounds, compared to the PM's 8 rounds.",
+        "compatible_parts": [
+          "prt_w_p_barrel_1",
+          "prt_w_p_trigger_3",
+          "prt_w_p_spring_1"
+        ]
       },
       {
         "id": "wpn_bizon",
@@ -8467,7 +8999,14 @@
           "mag_bizon_9x18_defalt"
         ],
         "weapon_category": "SMG",
-        "description": "This submachine gun has been developed in Izhevsk at the famous IZHMASH state arms factory during the early 1990s, first appearing to the public in 1993. Influenced by the Calico submachine guns, Bizon (Bison) SMG combined high capacity helical magazine with more conventional appearance and layout. The Bizon is built on shortened AKS-74 receivers, made from stamped steel. It featured a simple blowback action, hammer fired from closed bolt. The Bizon is capable of semi-automatic and automatic fire, with typical AK-type safety - selector lever on the right side of the receiver. Sights are similar to ones found on the AKS-74U, with hooded front post and flip up rear.\n\n\r\nATTACHMENTS:\n\r\n•  EKP-8-02 Kobra, 1P29, PSO-1 scopes\n\r\n•  PBS-1 suppressor"
+        "description": "This submachine gun has been developed in Izhevsk at the famous IZHMASH state arms factory during the early 1990s, first appearing to the public in 1993. Influenced by the Calico submachine guns, Bizon (Bison) SMG combined high capacity helical magazine with more conventional appearance and layout. The Bizon is built on shortened AKS-74 receivers, made from stamped steel. It featured a simple blowback action, hammer fired from closed bolt. The Bizon is capable of semi-automatic and automatic fire, with typical AK-type safety - selector lever on the right side of the receiver. Sights are similar to ones found on the AKS-74U, with hooded front post and flip up rear.\n\n\r\nATTACHMENTS:\n\r\n•  EKP-8-02 Kobra, 1P29, PSO-1 scopes\n\r\n•  PBS-1 suppressor",
+        "compatible_parts": [
+          "prt_w_barrel_11",
+          "prt_w_trigger_components_2",
+          "prt_w_bolt_carrier_11",
+          "prt_w_bolt_15",
+          "prt_w_gas_tube_4"
+        ]
       },
       {
         "id": "wpn_pp2000",
@@ -8478,7 +9017,14 @@
           "mag_pp2000_9x19_default"
         ],
         "weapon_category": "SMG",
-        "description": "The PP-2000 is the latest development of the Instrument Design Bureau (KBP) from Tula, Russia. First displayed to the public in 2004, the patent for its layout has been filed in 2001 and was issued in 2003. The niche for the PP-2000 is a personal defence weapon for non-infantry military personnel, as well as close combat weapon for special forces and special law enforcement teams. As such, it is a compact weapon with few parts for reliability, simplified maintenance and low cost. Best suited for close combat.\n\n\r\nATTACHMENTS:\n\r\n•  ACOG, Barska ES AC10632, EOTech scopes\n\r\n•  9x19 compatible suppressor"
+        "description": "The PP-2000 is the latest development of the Instrument Design Bureau (KBP) from Tula, Russia. First displayed to the public in 2004, the patent for its layout has been filed in 2001 and was issued in 2003. The niche for the PP-2000 is a personal defence weapon for non-infantry military personnel, as well as close combat weapon for special forces and special law enforcement teams. As such, it is a compact weapon with few parts for reliability, simplified maintenance and low cost. Best suited for close combat.\n\n\r\nATTACHMENTS:\n\r\n•  ACOG, Barska ES AC10632, EOTech scopes\n\r\n•  9x19 compatible suppressor",
+        "compatible_parts": [
+          "prt_w_barrel_11",
+          "prt_w_trigger_components_3",
+          "prt_w_bolt_carrier_11",
+          "prt_w_bolt_15",
+          "prt_w_gas_tube_4"
+        ]
       },
       {
         "id": "wpn_ppsh41",
@@ -8488,7 +9034,14 @@
           "mag_ppsh_7.62x25_default"
         ],
         "weapon_category": "SMG",
-        "description": "A major infantry weapon of the Soviet armed forces during World War II, the PPSh-41 was a durable, low-maintenance weapon made of cheap, easily-obtained components. They utilise 7.62x25mm cartridge."
+        "description": "A major infantry weapon of the Soviet armed forces during World War II, the PPSh-41 was a durable, low-maintenance weapon made of cheap, easily-obtained components. They utilise 7.62x25mm cartridge.",
+        "compatible_parts": [
+          "prt_w_barrel_12",
+          "prt_w_trigger_components_2",
+          "prt_w_bolt_carrier_11",
+          "prt_w_bolt_17",
+          "prt_w_gas_tube_4"
+        ]
       },
       {
         "id": "wpn_protecta",
@@ -8496,7 +9049,14 @@
         "icon": "assets/icons/stalker2/wpn_protecta.png",
         "summary": "Shotgun",
         "weapon_category": "Shotgun",
-        "description": "The uniquely designed Armsel Protecta is a rotating cylinder fed 12-gauge shotgun developed for riot control and combat. Antiquated now by the Russian Saiga-12 and the American AA-12, the Protecta was a revolutionary weapon created by the Apartheid government in the 1980s. This smoothbore combat revolver-type shotgun was intended to provide extreme firepower for militarised units. The weapon benefits from a large magazine and a high effective rate of fire, but its bulkiness and considerable weight, combined with a long reload time, are the price to be paid for these advantages. Rare in the Zone and used primarily to clear confined spaces of mutants."
+        "description": "The uniquely designed Armsel Protecta is a rotating cylinder fed 12-gauge shotgun developed for riot control and combat. Antiquated now by the Russian Saiga-12 and the American AA-12, the Protecta was a revolutionary weapon created by the Apartheid government in the 1980s. This smoothbore combat revolver-type shotgun was intended to provide extreme firepower for militarised units. The weapon benefits from a large magazine and a high effective rate of fire, but its bulkiness and considerable weight, combined with a long reload time, are the price to be paid for these advantages. Rare in the Zone and used primarily to clear confined spaces of mutants.",
+        "compatible_parts": [
+          "prt_w_barrel_3",
+          "prt_w_trigger_components_2",
+          "prt_w_bolt_carrier_10",
+          "prt_w_bolt_3",
+          "prt_w_gas_tube_1"
+        ]
       },
       {
         "id": "wpn_remington700",
@@ -8506,7 +9066,14 @@
           "mag_rem_7.62x51_default"
         ],
         "weapon_category": "Sniper Rifle",
-        "description": "There are many options for a different rifle cartridge. Standard cartridge - 7.62x51 mm NATO (.308 Win). Technically, it is a magazine rifle with a longitudinally sliding rotary bolt. Store capacity depends on the caliber and can be from 3 to 5. It is a top product from Remington Arms.\n\n\r\nATTACHMENTS:\n\r\n•  KZRZP suppressor (after modification)"
+        "description": "There are many options for a different rifle cartridge. Standard cartridge - 7.62x51 mm NATO (.308 Win). Technically, it is a magazine rifle with a longitudinally sliding rotary bolt. Store capacity depends on the caliber and can be from 3 to 5. It is a top product from Remington Arms.\n\n\r\nATTACHMENTS:\n\r\n•  KZRZP suppressor (after modification)",
+        "compatible_parts": [
+          "prt_w_barrel_7",
+          "prt_w_trigger_components_4",
+          "prt_w_bolt_carrier_6",
+          "prt_w_bolt_4",
+          "prt_w_gas_tube_8"
+        ]
       },
       {
         "id": "wpn_remington870",
@@ -8514,7 +9081,14 @@
         "icon": "assets/icons/stalker2/wpn_remington870.png",
         "summary": "Shotgun",
         "weapon_category": "Shotgun",
-        "description": "Remington 870 is an American gun, first introduced in 1950 by Remington Arms. Due to its characteristic recharge is one of the most famous pump-action rifles in the world. Produced in various versions, it is suitable for both the military and the police, for hunters and athletes, as well as for self-defense.\n\n\r\nATTACHMENTS:\n\r\n•  Barska ES AC10632, C-more Railway Tactical, EOTech scopes"
+        "description": "Remington 870 is an American gun, first introduced in 1950 by Remington Arms. Due to its characteristic recharge is one of the most famous pump-action rifles in the world. Produced in various versions, it is suitable for both the military and the police, for hunters and athletes, as well as for self-defense.\n\n\r\nATTACHMENTS:\n\r\n•  Barska ES AC10632, C-more Railway Tactical, EOTech scopes",
+        "compatible_parts": [
+          "prt_w_barrel_3",
+          "prt_w_trigger_components_1",
+          "prt_w_bolt_carrier_7",
+          "prt_w_bolt_1",
+          "prt_w_gas_tube_2"
+        ]
       },
       {
         "id": "wpn_rg-6",
@@ -8550,7 +9124,14 @@
           "mag_rpk_7.62x39_default"
         ],
         "weapon_category": "Machine Gun",
-        "description": "The RPK is a Soviet light machine gun, developed by Mikhail Kalashnikov in 1961 based on the Kalashnikov assault rifle. Created as part of Soviet efforts to standardise the armoury of the Red Army, the RPK replaced the RPD and is still in use to present day."
+        "description": "The RPK is a Soviet light machine gun, developed by Mikhail Kalashnikov in 1961 based on the Kalashnikov assault rifle. Created as part of Soviet efforts to standardise the armoury of the Red Army, the RPK replaced the RPD and is still in use to present day.",
+        "compatible_parts": [
+          "prt_w_barrel_7",
+          "prt_w_trigger_components_2",
+          "prt_w_bolt_carrier_1",
+          "prt_w_bolt_6",
+          "prt_w_gas_tube_5"
+        ]
       },
       {
         "id": "wpn_rpk74",
@@ -8560,7 +9141,14 @@
           "mag_rpk_5.45x39_default"
         ],
         "weapon_category": "Machine Gun",
-        "description": "The RPK (Ruchnoy Pulemyot Kalashnikova or Kalashnikov hand-held machine gun) is a 5.45x45mm light machine gun, developed by Mikhail Kalashnikov in the late 1950s. It was created as part of a program designed to standardise the small arms inventory of the Red Army, where it replaced the 7.62x39mm RPD light machine gun. Today, the RPK continues to be used by the armed forces of countries of the former Soviet Union and certain African and Asian nations. The Polish Army adopted the weapon in 1974, where it is used in airborne assault, reconnaissance and special operations units. The RPK was also manufactured under license in Bulgaria and Romania.\n\n\r\nATTACHMENTS:\n\r\n•  EKP-8-02 Kobra, 1P29, PSO-1 scopes\n\r\n•  TGP-A suppressor"
+        "description": "The RPK (Ruchnoy Pulemyot Kalashnikova or Kalashnikov hand-held machine gun) is a 5.45x45mm light machine gun, developed by Mikhail Kalashnikov in the late 1950s. It was created as part of a program designed to standardise the small arms inventory of the Red Army, where it replaced the 7.62x39mm RPD light machine gun. Today, the RPK continues to be used by the armed forces of countries of the former Soviet Union and certain African and Asian nations. The Polish Army adopted the weapon in 1974, where it is used in airborne assault, reconnaissance and special operations units. The RPK was also manufactured under license in Bulgaria and Romania.\n\n\r\nATTACHMENTS:\n\r\n•  EKP-8-02 Kobra, 1P29, PSO-1 scopes\n\r\n•  TGP-A suppressor",
+        "compatible_parts": [
+          "prt_w_barrel_8",
+          "prt_w_trigger_components_2",
+          "prt_w_bolt_carrier_1",
+          "prt_w_bolt_6",
+          "prt_w_gas_tube_5"
+        ]
       },
       {
         "id": "wpn_saiga12s",
@@ -8571,7 +9159,14 @@
           "mag_saiga12s_12x70_default"
         ],
         "weapon_category": "Shotgun",
-        "description": "The Saiga-12 is a Kalashnikov pattern, 12 gauge combat shotgun, manufactured by Izhmash. The Saiga-12 is recognizable by its Kalashnikov design with the large lever safety on the right side of the receiver, the optic mounting rail on the left and the large top mounted dust cover held in place by the rear of the recoil spring assembly. Earning respect in the Zone for its lethality, it is intended for engaging targets at short range (50 metres or less) or in confined spaces.\n\n\r\nATTACHMENTS:\n\r\n•  EKP-8-02 Kobra, 1P29, PSO-1 scopes\n\r\n•  PBS-1"
+        "description": "The Saiga-12 is a Kalashnikov pattern, 12 gauge combat shotgun, manufactured by Izhmash. The Saiga-12 is recognizable by its Kalashnikov design with the large lever safety on the right side of the receiver, the optic mounting rail on the left and the large top mounted dust cover held in place by the rear of the recoil spring assembly. Earning respect in the Zone for its lethality, it is intended for engaging targets at short range (50 metres or less) or in confined spaces.\n\n\r\nATTACHMENTS:\n\r\n•  EKP-8-02 Kobra, 1P29, PSO-1 scopes\n\r\n•  PBS-1",
+        "compatible_parts": [
+          "prt_w_barrel_3",
+          "prt_w_trigger_components_1",
+          "prt_w_bolt_carrier_1",
+          "prt_w_bolt_3",
+          "prt_w_gas_tube_1"
+        ]
       },
       {
         "id": "wpn_sig220",
@@ -8582,7 +9177,12 @@
           "mag_sig_11.43x23_default"
         ],
         "weapon_category": "Pistol",
-        "description": "The SIG-Sauer P220, manufactured in the late 1970s by J.P. Sauer & Son Company, is often considered the best out of the box .45 calibre double action pistol. An instant success, the P220 was adopted by the Swiss and Japanese SDF and by many European police organisations. This pistol also found its way into the US, first through the Browning Arms Company of Utah and since the 1980s, through the SIGARMS Company of New Hampshire.\n\n\r\nATTACHMENTS:\n\r\n•  .45 ACP Suppressor"
+        "description": "The SIG-Sauer P220, manufactured in the late 1970s by J.P. Sauer & Son Company, is often considered the best out of the box .45 calibre double action pistol. An instant success, the P220 was adopted by the Swiss and Japanese SDF and by many European police organisations. This pistol also found its way into the US, first through the Browning Arms Company of Utah and since the 1980s, through the SIGARMS Company of New Hampshire.\n\n\r\nATTACHMENTS:\n\r\n•  .45 ACP Suppressor",
+        "compatible_parts": [
+          "prt_w_p_barrel_3",
+          "prt_w_p_trigger_3",
+          "prt_w_p_spring_3"
+        ]
       },
       {
         "id": "wpn_sig550",
@@ -8592,7 +9192,14 @@
           "mag_sig_5.56x45_default"
         ],
         "weapon_category": "Rifle",
-        "description": "Renowned for its high production quality and good performance, the SG 550 is often referred to as the finest 5.56 mm rifle ever made. It has a side-folding skeletonised buttstock and a lightweight aluminium bipod that folds into grooves in the lower handguard.\n\n\r\nATTACHMENTS:\n\r\n•  5.56x45 compatible suppressor\n\r\n•  ACOG, Barska ES AC10632, EOTech scopes\n\r\n•  M203 grenade launcher"
+        "description": "Renowned for its high production quality and good performance, the SG 550 is often referred to as the finest 5.56 mm rifle ever made. It has a side-folding skeletonised buttstock and a lightweight aluminium bipod that folds into grooves in the lower handguard.\n\n\r\nATTACHMENTS:\n\r\n•  5.56x45 compatible suppressor\n\r\n•  ACOG, Barska ES AC10632, EOTech scopes\n\r\n•  M203 grenade launcher",
+        "compatible_parts": [
+          "prt_w_barrel_9",
+          "prt_w_trigger_components_3",
+          "prt_w_bolt_carrier_3",
+          "prt_w_bolt_9",
+          "prt_w_gas_tube_6"
+        ]
       },
       {
         "id": "wpn_sig552",
@@ -8602,7 +9209,14 @@
           "mag_sig_5.56x45_default"
         ],
         "weapon_category": "Rifle",
-        "description": "The SG 552 Commando is designed for urban combat, making it the most compact member of SIG's renowned SG 550 family, which enhances its CQC capabilities.\n\n\r\nATTACHMENTS:\n\r\n•  5.56x45 compatible suppressor\n\r\n•  ACOG, Barska ES AC10632, EOTech scopes"
+        "description": "The SG 552 Commando is designed for urban combat, making it the most compact member of SIG's renowned SG 550 family, which enhances its CQC capabilities.\n\n\r\nATTACHMENTS:\n\r\n•  5.56x45 compatible suppressor\n\r\n•  ACOG, Barska ES AC10632, EOTech scopes",
+        "compatible_parts": [
+          "prt_w_barrel_9",
+          "prt_w_trigger_components_3",
+          "prt_w_bolt_carrier_3",
+          "prt_w_bolt_9",
+          "prt_w_gas_tube_6"
+        ]
       },
       {
         "id": "wpn_sks",
@@ -8610,7 +9224,14 @@
         "icon": "assets/icons/stalker2/wpn_sks.png",
         "bloc": "Warsaw Pact",
         "weapon_category": "Rifle",
-        "description": "The SKS is one of the first weapons chambered for the 7.62x39mm round. Replaced in Soviet front-line service by the AK-47 in the early 1950s, it remained in second-line service for decades and is still used as a ceremonial arm today.\n\n\r\nATTACHMENTS:\n•  PU scope"
+        "description": "The SKS is one of the first weapons chambered for the 7.62x39mm round. Replaced in Soviet front-line service by the AK-47 in the early 1950s, it remained in second-line service for decades and is still used as a ceremonial arm today.\n\n\r\nATTACHMENTS:\n•  PU scope",
+        "compatible_parts": [
+          "prt_w_barrel_4",
+          "prt_w_trigger_components_1",
+          "prt_w_bolt_carrier_4",
+          "prt_w_bolt_4",
+          "prt_w_gas_tube_3"
+        ]
       },
       {
         "id": "wpn_spas12",
@@ -8618,7 +9239,14 @@
         "icon": "assets/icons/stalker2/wpn_spas12.png",
         "summary": "Shotgun",
         "weapon_category": "Shotgun",
-        "description": "The SPAS-12 is a dual-mode shotgun, designed for combat and anti-riot measures. It is employed by many special military and police units around the world. With its distinctive heat shield and folding stock, the SPAS-12 is an iconic firearm. Notable for its reliability and tactical flexibility. Despite its heavy weight, complex mechanism and considerable cost, it is in demand in the Zone due to its effectiveness against mutants."
+        "description": "The SPAS-12 is a dual-mode shotgun, designed for combat and anti-riot measures. It is employed by many special military and police units around the world. With its distinctive heat shield and folding stock, the SPAS-12 is an iconic firearm. Notable for its reliability and tactical flexibility. Despite its heavy weight, complex mechanism and considerable cost, it is in demand in the Zone due to its effectiveness against mutants.",
+        "compatible_parts": [
+          "prt_w_barrel_3",
+          "prt_w_trigger_components_2",
+          "prt_w_bolt_carrier_7",
+          "prt_w_bolt_1",
+          "prt_w_gas_tube_1"
+        ]
       },
       {
         "id": "wpn_sr25",
@@ -8628,7 +9256,14 @@
           "mag_stanag_7.62x51_short"
         ],
         "weapon_category": "Sniper Rifle",
-        "description": "The SR-25, Stoner Rifle, model 25 was developed by Reed Knight, owner of Knights Armament Co. and Eugene Stoner. The SR-25 is an AR-15 rifle scaled up to shoot 7.62x51mm NATO or .308 ammunition. 60% of parts in the rifle is interchangeable with AR-15 components. This rifle sold well among civilian shooters who needed an accurate semi-automatic rifle in 7.62x51mm NATO or .308 calibre for hunting or target shooting. This rifle also found a favour in US Military. All rifles built on the SR-25 platform share the same basic action, the AR-15/M16 system. Because of AR-15 style recoil buffer, which extends rearwards from the receiver, SR-25 cannot be fitted with a folding stock instead it is fitted with telescoping stock.\n\n\r\nATTACHMENTS:\n\r\n•  SR-25 special suppressor\n\r\n•  Leupold Mark 4 scope (integrated)\n\r\n•  M203 grenade launcher"
+        "description": "The SR-25, Stoner Rifle, model 25 was developed by Reed Knight, owner of Knights Armament Co. and Eugene Stoner. The SR-25 is an AR-15 rifle scaled up to shoot 7.62x51mm NATO or .308 ammunition. 60% of parts in the rifle is interchangeable with AR-15 components. This rifle sold well among civilian shooters who needed an accurate semi-automatic rifle in 7.62x51mm NATO or .308 calibre for hunting or target shooting. This rifle also found a favour in US Military. All rifles built on the SR-25 platform share the same basic action, the AR-15/M16 system. Because of AR-15 style recoil buffer, which extends rearwards from the receiver, SR-25 cannot be fitted with a folding stock instead it is fitted with telescoping stock.\n\n\r\nATTACHMENTS:\n\r\n•  SR-25 special suppressor\n\r\n•  Leupold Mark 4 scope (integrated)\n\r\n•  M203 grenade launcher",
+        "compatible_parts": [
+          "prt_w_barrel_4",
+          "prt_w_trigger_components_1",
+          "prt_w_bolt_carrier_7",
+          "prt_w_bolt_9",
+          "prt_w_gas_tube_3"
+        ]
       },
       {
         "id": "wpn_vihr",
@@ -8638,7 +9273,14 @@
           "mag_vihr_9x39_default"
         ],
         "weapon_category": "Rifle",
-        "description": "The SR-3 \"Vikhr\" (\"Whirlwind\") compact assault rifle was developed in CNIITochMash and manufactured by Tula Arms Plant. Initially known as \"MA\" (Malogabaritnyj Avtomat - small size assault rifle), it was based on the suppressed 9x39mm AS-Val assault rifle, and intended for concealed carry by special VIP protection teams and State Security operatives, SR3M Vikhr is result of combining the qualities of SR-3, AS VAL and VSS Vintorez. SR-3M also has a larger capacity of 30 rounds, which also provides more reliable feeding during automatic fire.\n\n\r\nATTACHMENTS:\n\r\n•  EKP-8-02 Kobra, 1P29, PSO-1, PSO-1M2-1 scopes\n\r\n•  SR-3M suppressor"
+        "description": "The SR-3 \"Vikhr\" (\"Whirlwind\") compact assault rifle was developed in CNIITochMash and manufactured by Tula Arms Plant. Initially known as \"MA\" (Malogabaritnyj Avtomat - small size assault rifle), it was based on the suppressed 9x39mm AS-Val assault rifle, and intended for concealed carry by special VIP protection teams and State Security operatives, SR3M Vikhr is result of combining the qualities of SR-3, AS VAL and VSS Vintorez. SR-3M also has a larger capacity of 30 rounds, which also provides more reliable feeding during automatic fire.\n\n\r\nATTACHMENTS:\n\r\n•  EKP-8-02 Kobra, 1P29, PSO-1, PSO-1M2-1 scopes\n\r\n•  SR-3M suppressor",
+        "compatible_parts": [
+          "prt_w_barrel_11",
+          "prt_w_trigger_components_5",
+          "prt_w_bolt_carrier_2",
+          "prt_w_bolt_8",
+          "prt_w_gas_tube_4"
+        ]
       },
       {
         "id": "wpn_aug",
@@ -8648,7 +9290,14 @@
           "mag_aug_5.56x45_default"
         ],
         "weapon_category": "Rifle",
-        "description": "Steyr AUG A1 in standard rifle configuration (military green colour). The AUG is an Austrian bullpup 5.56mm assault rifle, designed in the 1960s by Steyr Mannlicher GmbH & Co KG (formerly Steyr-Daimler-Puch). The AUG (Armee-Universal-Gewehr \"universal army rifle\") was adopted by the Austrian Army as the StG 77 (Sturmgewehr 77) in 1978, where it replaced the 7.62mm StG 58 automatic rifle (a licence-built FN FAL). In production since 1978, it is the standard small arm of the Austrian Bundesheer and various national police units.\n\n\r\nATTACHMENTS:\n\r\n•  5.56x45 compatible suppressor\n\r\n•  1.5x scope (integrated)."
+        "description": "Steyr AUG A1 in standard rifle configuration (military green colour). The AUG is an Austrian bullpup 5.56mm assault rifle, designed in the 1960s by Steyr Mannlicher GmbH & Co KG (formerly Steyr-Daimler-Puch). The AUG (Armee-Universal-Gewehr \"universal army rifle\") was adopted by the Austrian Army as the StG 77 (Sturmgewehr 77) in 1978, where it replaced the 7.62mm StG 58 automatic rifle (a licence-built FN FAL). In production since 1978, it is the standard small arm of the Austrian Bundesheer and various national police units.\n\n\r\nATTACHMENTS:\n\r\n•  5.56x45 compatible suppressor\n\r\n•  1.5x scope (integrated).",
+        "compatible_parts": [
+          "prt_w_barrel_9",
+          "prt_w_trigger_components_2",
+          "prt_w_bolt_carrier_3",
+          "prt_w_bolt_10",
+          "prt_w_gas_tube_6"
+        ]
       },
       {
         "id": "wpn_sv98",
@@ -8658,7 +9307,14 @@
           "mag_sv98_7.62x54_default"
         ],
         "weapon_category": "Sniper Rifle",
-        "description": "The SV-98 (Snaiperskaya Vintovka Model 1998) is a Russian bolt action sniper rifle designed by Vladimir Stronskiy. In 2003 special operations troops were armed with the 7.62 mm 6S11 sniper system comprising the SV-98 sniper rifle (index 6V10) and 7N14 sniper enhanced penetration round. The rifle has been used in combat during operations in Chechnya.\n\n\r\nATTACHMENTS:\n\r\n•  PKS-07 scope (integrated)"
+        "description": "The SV-98 (Snaiperskaya Vintovka Model 1998) is a Russian bolt action sniper rifle designed by Vladimir Stronskiy. In 2003 special operations troops were armed with the 7.62 mm 6S11 sniper system comprising the SV-98 sniper rifle (index 6V10) and 7N14 sniper enhanced penetration round. The rifle has been used in combat during operations in Chechnya.\n\n\r\nATTACHMENTS:\n\r\n•  PKS-07 scope (integrated)",
+        "compatible_parts": [
+          "prt_w_barrel_4",
+          "prt_w_trigger_components_4",
+          "prt_w_bolt_carrier_6",
+          "prt_w_bolt_4",
+          "prt_w_gas_tube_8"
+        ]
       },
       {
         "id": "wpn_svd",
@@ -8669,7 +9325,14 @@
           "mag_svd_7.62x54_default"
         ],
         "weapon_category": "Sniper Rifle",
-        "description": "Originally intended for designated marksmen in every basic Soviet infantry unit, the Dragunov SVD was not designed for specialised sniper teams. Relatively light for a sniper rifle but well-balanced and having semiautomatic fire, its precision is good but not exceptional. It has an effective range of up to 800 metres.\n\n\r\nATTACHMENTS:\n\r\n•  EKP-8-02 Kobra, 1P29, PSO-1 scopes\n\r\n•  KZRZP suppressor (after modification)"
+        "description": "Originally intended for designated marksmen in every basic Soviet infantry unit, the Dragunov SVD was not designed for specialised sniper teams. Relatively light for a sniper rifle but well-balanced and having semiautomatic fire, its precision is good but not exceptional. It has an effective range of up to 800 metres.\n\n\r\nATTACHMENTS:\n\r\n•  EKP-8-02 Kobra, 1P29, PSO-1 scopes\n\r\n•  KZRZP suppressor (after modification)",
+        "compatible_parts": [
+          "prt_w_barrel_4",
+          "prt_w_trigger_components_1",
+          "prt_w_bolt_carrier_1",
+          "prt_w_bolt_5",
+          "prt_w_gas_tube_5"
+        ]
       },
       {
         "id": "wpn_svt40",
@@ -8679,7 +9342,14 @@
           "mag_svt_7.62x54_default"
         ],
         "weapon_category": "Sniper Rifle",
-        "description": "The SVT-40 is a surplus semi-automatic rifle chambered in the 7.62x54mmR round. It saw widespread use in the Red Army and Wehrmacht during WWII.\n\n\r\nATTACHMENTS:\n•  PU special scope"
+        "description": "The SVT-40 is a surplus semi-automatic rifle chambered in the 7.62x54mmR round. It saw widespread use in the Red Army and Wehrmacht during WWII.\n\n\r\nATTACHMENTS:\n•  PU special scope",
+        "compatible_parts": [
+          "prt_w_barrel_4",
+          "prt_w_trigger_components_1",
+          "prt_w_bolt_carrier_4",
+          "prt_w_bolt_4",
+          "prt_w_gas_tube_3"
+        ]
       },
       {
         "id": "wpn_svu",
@@ -8690,7 +9360,14 @@
           "mag_svd_7.62x54_default"
         ],
         "weapon_category": "Sniper Rifle",
-        "description": "The OTs-03 SVU is a rare, compact version of the SVD sniper rifle, created for use by the airborne infantry, but later employed mainly by the Russian Ministry of Internal Affairs. The main difference between it and the SVD is it's compact size and thus improved handling, thanks to a bullpup configuration and shortened barrel, making it sought after by stalkers in the Zone.\n\n\r\nATTACHMENTS:\n\r\n•  EKP-8-02 Kobra, 1P29, PSO-1 scopes"
+        "description": "The OTs-03 SVU is a rare, compact version of the SVD sniper rifle, created for use by the airborne infantry, but later employed mainly by the Russian Ministry of Internal Affairs. The main difference between it and the SVD is it's compact size and thus improved handling, thanks to a bullpup configuration and shortened barrel, making it sought after by stalkers in the Zone.\n\n\r\nATTACHMENTS:\n\r\n•  EKP-8-02 Kobra, 1P29, PSO-1 scopes",
+        "compatible_parts": [
+          "prt_w_barrel_4",
+          "prt_w_trigger_components_1",
+          "prt_w_bolt_carrier_1",
+          "prt_w_bolt_5",
+          "prt_w_gas_tube_5"
+        ]
       },
       {
         "id": "wpn_toz34",
@@ -8698,7 +9375,14 @@
         "icon": "assets/icons/stalker2/wpn_toz34.png",
         "summary": "Shotgun",
         "weapon_category": "Shotgun",
-        "description": "Intended for professional and amateur hunting the TOZ-34 is an over/under shotgun. Though lacking in capacity, only 2 rounds, it compares well with high-grade shotguns due to its high accuracy of hits. The TOZ 34 was designed by N. I. Korovyakov and V. P. Ochnev in 1965. Affordable in price, with high damage output and its ability to unload both rounds instantly make it a popular weapon among rookies on the outskirts of the Zone. Especially useful against mutants thanks to its accuracy and stopping power."
+        "description": "Intended for professional and amateur hunting the TOZ-34 is an over/under shotgun. Though lacking in capacity, only 2 rounds, it compares well with high-grade shotguns due to its high accuracy of hits. The TOZ 34 was designed by N. I. Korovyakov and V. P. Ochnev in 1965. Affordable in price, with high damage output and its ability to unload both rounds instantly make it a popular weapon among rookies on the outskirts of the Zone. Especially useful against mutants thanks to its accuracy and stopping power.",
+        "compatible_parts": [
+          "prt_w_barrel_1",
+          "prt_w_trigger_components_6",
+          "prt_w_bolt_carrier_8",
+          "prt_w_bolt_11",
+          "prt_w_gas_tube_9"
+        ]
       },
       {
         "id": "wpn_toz34_obrez",
@@ -8706,7 +9390,14 @@
         "icon": "assets/icons/stalker2/wpn_toz34_obrez.png",
         "summary": "Shotgun",
         "weapon_category": "Shotgun",
-        "description": "Intended for professional and amateur hunting the TOZ-34 is a over/under shotgun. Modifications made to this gun by removing much of the barrel and the stock makes this shotgun more compact and easier to carry. Popular among rookies and bandits as they can hide it easily in their trench coats."
+        "description": "Intended for professional and amateur hunting the TOZ-34 is a over/under shotgun. Modifications made to this gun by removing much of the barrel and the stock makes this shotgun more compact and easier to carry. Popular among rookies and bandits as they can hide it easily in their trench coats.",
+        "compatible_parts": [
+          "prt_w_barrel_1",
+          "prt_w_trigger_components_6",
+          "prt_w_bolt_carrier_8",
+          "prt_w_bolt_11",
+          "prt_w_gas_tube_9"
+        ]
       },
       {
         "id": "wpn_trg",
@@ -8716,7 +9407,14 @@
           "mag_bolt_300_default"
         ],
         "weapon_category": "Sniper Rifle",
-        "description": "The TRG-42 is not an accurised version of an existing rifle, but was developed from the very beginning as a sniper rifle. Its consistent high accuracy and reliability have made it popular both in long-range competitions and military sniper operations.\n\n\r\nATTACHMENTS:\n\r\n•  FINDOT scope (integrated)"
+        "description": "The TRG-42 is not an accurised version of an existing rifle, but was developed from the very beginning as a sniper rifle. Its consistent high accuracy and reliability have made it popular both in long-range competitions and military sniper operations.\n\n\r\nATTACHMENTS:\n\r\n•  FINDOT scope (integrated)",
+        "compatible_parts": [
+          "prt_w_barrel_4",
+          "prt_w_trigger_components_1",
+          "prt_w_bolt_carrier_6",
+          "prt_w_bolt_5",
+          "prt_w_gas_tube_3"
+        ]
       },
       {
         "id": "wpn_tt33",
@@ -8728,7 +9426,12 @@
           "mag_tt33_7.62x25_default"
         ],
         "weapon_category": "Pistol",
-        "description": "The TT-33 is a Russian 7.62x25mm pistol. It was developed in the early 1930s by Fedor Tokarev as a service pistol for the Soviet military to replace the Nagant M1895 revolver. Many communist or Soviet bloc countries made a variation of the TT-33 pistol, until it was eventually replaced by 9x18mm Makarov PM in 1952. Production of the TT-33 in the USSR ended in 1954."
+        "description": "The TT-33 is a Russian 7.62x25mm pistol. It was developed in the early 1930s by Fedor Tokarev as a service pistol for the Soviet military to replace the Nagant M1895 revolver. Many communist or Soviet bloc countries made a variation of the TT-33 pistol, until it was eventually replaced by 9x18mm Makarov PM in 1952. Production of the TT-33 in the USSR ended in 1954.",
+        "compatible_parts": [
+          "prt_w_p_barrel_5",
+          "prt_w_p_trigger_1",
+          "prt_w_p_spring_5"
+        ]
       },
       {
         "id": "wpn_type63",
@@ -8738,7 +9441,14 @@
           "mag_t63_7.62x39_default"
         ],
         "weapon_category": "Rifle",
-        "description": "The Type 63, often incorrectly referred to as Type 68 by Western sources, is a Chinese-designed rifle with a resemblance to the SKS. However, the weapon uses a rotating bolt working system from the AK-47 rifle instead of the tilting bolt system of the SKS.\n\n\r\nATTACHMENTS:\n\r\n•  PU scope"
+        "description": "The Type 63, often incorrectly referred to as Type 68 by Western sources, is a Chinese-designed rifle with a resemblance to the SKS. However, the weapon uses a rotating bolt working system from the AK-47 rifle instead of the tilting bolt system of the SKS.\n\n\r\nATTACHMENTS:\n\r\n•  PU scope",
+        "compatible_parts": [
+          "prt_w_barrel_4",
+          "prt_w_trigger_components_1",
+          "prt_w_bolt_carrier_4",
+          "prt_w_bolt_4",
+          "prt_w_gas_tube_3"
+        ]
       },
       {
         "id": "wpn_ump45",
@@ -8750,7 +9460,14 @@
           "mag_ump45_11.43x23_default"
         ],
         "weapon_category": "SMG",
-        "description": "The UMP was developed by H&K in the 1990s, first appearing on the market in 1999. The idea behind the UMP was to create lightweight and powerful submachine gun, that was also cheaper than the MP5. The UMP, being targeted primarily for US law enforcement, appeared in .45ACP and .40SW chamberings, and later in 9mm. Providing greater stopping power than the MP5, the UMP45 also produces more recoil. This makes controlling full automatic fire more difficult. The UMP45's cyclic rate of fire was lowered significantly to combat this problem.\n\n\r\nATTACHMENTS:\n\r\n•  ACOG, Barska ES AC10632, EOTech scopes\n\r\n•  Gemtech suppressor"
+        "description": "The UMP was developed by H&K in the 1990s, first appearing on the market in 1999. The idea behind the UMP was to create lightweight and powerful submachine gun, that was also cheaper than the MP5. The UMP, being targeted primarily for US law enforcement, appeared in .45ACP and .40SW chamberings, and later in 9mm. Providing greater stopping power than the MP5, the UMP45 also produces more recoil. This makes controlling full automatic fire more difficult. The UMP45's cyclic rate of fire was lowered significantly to combat this problem.\n\n\r\nATTACHMENTS:\n\r\n•  ACOG, Barska ES AC10632, EOTech scopes\n\r\n•  Gemtech suppressor",
+        "compatible_parts": [
+          "prt_w_barrel_11",
+          "prt_w_trigger_components_3",
+          "prt_w_bolt_carrier_11",
+          "prt_w_bolt_16",
+          "prt_w_gas_tube_4"
+        ]
       },
       {
         "id": "wpn_usas12",
@@ -8761,7 +9478,14 @@
           "mag_usas12_12x70_default"
         ],
         "weapon_category": "Shotgun",
-        "description": "The Daewoo Precision Industries USAS-12 (Universal Sports Automatic Shotgun 12 gauge) is an automatic shotgun designed for combat manufactured in South Korea by Daewoo Precision Industries in 1980s. How a Korean gun made it into Ukraine is something stalkers would very much like to know. Maybe there's a K2 rifle out there."
+        "description": "The Daewoo Precision Industries USAS-12 (Universal Sports Automatic Shotgun 12 gauge) is an automatic shotgun designed for combat manufactured in South Korea by Daewoo Precision Industries in 1980s. How a Korean gun made it into Ukraine is something stalkers would very much like to know. Maybe there's a K2 rifle out there.",
+        "compatible_parts": [
+          "prt_w_barrel_3",
+          "prt_w_trigger_components_2",
+          "prt_w_bolt_carrier_10",
+          "prt_w_bolt_3",
+          "prt_w_gas_tube_1"
+        ]
       },
       {
         "id": "wpn_vepr",
@@ -8772,7 +9496,14 @@
           "mag_vepr_12x70_default"
         ],
         "weapon_category": "Rifle",
-        "description": "The Vepr-12 is a multi-purpose semi-automatic shotgun, created by Molot-Oruzhie Ltd. It is patterned after Kalashnikov rifles, and built on the heavy RPK light machine gun receiver. Like the Kalashnikov rifle, it is a rotating bolt, gas operated gun that feeds from a 10 round magazine.\n\n\r\nATTACHMENTS:\n\r\n•  EKP-8-02 Kobra, 1P29, PSO-1 scopes\n\r\n•  PBS-1 suppressor"
+        "description": "The Vepr-12 is a multi-purpose semi-automatic shotgun, created by Molot-Oruzhie Ltd. It is patterned after Kalashnikov rifles, and built on the heavy RPK light machine gun receiver. Like the Kalashnikov rifle, it is a rotating bolt, gas operated gun that feeds from a 10 round magazine.\n\n\r\nATTACHMENTS:\n\r\n•  EKP-8-02 Kobra, 1P29, PSO-1 scopes\n\r\n•  PBS-1 suppressor",
+        "compatible_parts": [
+          "prt_w_barrel_3",
+          "prt_w_trigger_components_1",
+          "prt_w_bolt_carrier_1",
+          "prt_w_bolt_3",
+          "prt_w_gas_tube_1"
+        ]
       },
       {
         "id": "wpn_vityaz",
@@ -8783,7 +9514,14 @@
           "mag_vityaz_9x19_default"
         ],
         "weapon_category": "SMG",
-        "description": "A variant of PP-19 with 30-round magazine chambered for 9x19mm, designed in 2004. It is used by patrol groups, Russian traffic police, Russian security police, and by units of the MVD.\n\n\r\nATTACHMENTS:\n\r\n•  ACOG, Barska ES AC10632, EOTech scopes\n\r\n•  PBS-1 suppressor"
+        "description": "A variant of PP-19 with 30-round magazine chambered for 9x19mm, designed in 2004. It is used by patrol groups, Russian traffic police, Russian security police, and by units of the MVD.\n\n\r\nATTACHMENTS:\n\r\n•  ACOG, Barska ES AC10632, EOTech scopes\n\r\n•  PBS-1 suppressor",
+        "compatible_parts": [
+          "prt_w_barrel_11",
+          "prt_w_trigger_components_3",
+          "prt_w_bolt_carrier_11",
+          "prt_w_bolt_15",
+          "prt_w_gas_tube_4"
+        ]
       },
       {
         "id": "wpn_vsk94",
@@ -8793,7 +9531,14 @@
           "mag_vsk_9x39_default"
         ],
         "weapon_category": "Sniper Rifle",
-        "description": "The VSK-94 is a 9x39mm suppressed sniper rifle developed by the Russian KBP Instrument Design Bureau as a low-cost alternative to the VSS rifle. The rifle is based on the 9A-91 carbine. The VSK-94 was designed to accurately engage unarmoured targets at ranges up to 400m.\n\n\r\nATTACHMENTS:\n\r\n•  EKP-8-02 Kobra, 1P29, PSO-1M2-1 scopes\n\r\n•  9A-91/VSK-94 suppressor (integrated)"
+        "description": "The VSK-94 is a 9x39mm suppressed sniper rifle developed by the Russian KBP Instrument Design Bureau as a low-cost alternative to the VSS rifle. The rifle is based on the 9A-91 carbine. The VSK-94 was designed to accurately engage unarmoured targets at ranges up to 400m.\n\n\r\nATTACHMENTS:\n\r\n•  EKP-8-02 Kobra, 1P29, PSO-1M2-1 scopes\n\r\n•  9A-91/VSK-94 suppressor (integrated)",
+        "compatible_parts": [
+          "prt_w_barrel_6",
+          "prt_w_trigger_components_2",
+          "prt_w_bolt_carrier_2",
+          "prt_w_bolt_8",
+          "prt_w_gas_tube_4"
+        ]
       },
       {
         "id": "wpn_vintorez",
@@ -8804,7 +9549,14 @@
           "mag_vss_9x39_default"
         ],
         "weapon_category": "Sniper Rifle",
-        "description": "Designed at TsNIITochMash by Peter Serdyukov and his team, the new rifle was intended for various Spetsnaz troops of the Soviet Army, KGB and MVD. The VSS is quite popular among its users for its stealthy capabilities and the great lethality of the heavy 9x39mm bullets. The effective range of the VSS is limited to 300-400 metres. Standard sighting equipment consists of side rail on the receiver, which usually accommodates the 4x  PSO-1M2-1 scope. Any other scope or night vision sight can be mounted on the appropriate mount. Backup iron sights consist of tangent rear and blade front. The rear sight is graduated for up to 400 metres.\n\n\r\nATTACHMENTS:\n\r\n•  EKP-8-02 Kobra, 1P29, PSO-1M2-1 scopes\n\r\n•  VSS suppressor (integrated)"
+        "description": "Designed at TsNIITochMash by Peter Serdyukov and his team, the new rifle was intended for various Spetsnaz troops of the Soviet Army, KGB and MVD. The VSS is quite popular among its users for its stealthy capabilities and the great lethality of the heavy 9x39mm bullets. The effective range of the VSS is limited to 300-400 metres. Standard sighting equipment consists of side rail on the receiver, which usually accommodates the 4x  PSO-1M2-1 scope. Any other scope or night vision sight can be mounted on the appropriate mount. Backup iron sights consist of tangent rear and blade front. The rear sight is graduated for up to 400 metres.\n\n\r\nATTACHMENTS:\n\r\n•  EKP-8-02 Kobra, 1P29, PSO-1M2-1 scopes\n\r\n•  VSS suppressor (integrated)",
+        "compatible_parts": [
+          "prt_w_barrel_6",
+          "prt_w_trigger_components_5",
+          "prt_w_bolt_carrier_2",
+          "prt_w_bolt_8",
+          "prt_w_gas_tube_4"
+        ]
       },
       {
         "id": "wpn_vssk",
@@ -8815,7 +9567,14 @@
           "mag_vsk_12.7x55_default"
         ],
         "weapon_category": "Sniper Rifle",
-        "description": "The VSSK is a Russian bullpup, straight-pull bolt-action sniper rifle chambered for the 12.7x55mm subsonic round. The weapon is also known by its other name, Vykhlop. It was developed in 2002 for special forces units of FSB.\n\n\r\nATTACHMENTS:\n\r\n•  PKS-07 scope (integrated)"
+        "description": "The VSSK is a Russian bullpup, straight-pull bolt-action sniper rifle chambered for the 12.7x55mm subsonic round. The weapon is also known by its other name, Vykhlop. It was developed in 2002 for special forces units of FSB.\n\n\r\nATTACHMENTS:\n\r\n•  PKS-07 scope (integrated)",
+        "compatible_parts": [
+          "prt_w_barrel_13",
+          "prt_w_trigger_components_1",
+          "prt_w_bolt_carrier_6",
+          "prt_w_bolt_4",
+          "prt_w_gas_tube_3"
+        ]
       },
       {
         "id": "wpn_vz61",
@@ -8826,7 +9585,14 @@
           "mag_vz61_9x19_default"
         ],
         "weapon_category": "SMG",
-        "description": "Originally chambered for .32 ACP when adopted by the Czechoslovak Army in 1961, mass production of the Skorpion vz. 68 never took place. Even so, a large number of pre-production vz. 68 models made their way into the Zone.\n\n\r\nATTACHMENTS:\n\r\n•  9x19 compatible suppressor (after modification)"
+        "description": "Originally chambered for .32 ACP when adopted by the Czechoslovak Army in 1961, mass production of the Skorpion vz. 68 never took place. Even so, a large number of pre-production vz. 68 models made their way into the Zone.\n\n\r\nATTACHMENTS:\n\r\n•  9x19 compatible suppressor (after modification)",
+        "compatible_parts": [
+          "prt_w_barrel_11",
+          "prt_w_trigger_components_2",
+          "prt_w_bolt_carrier_11",
+          "prt_w_bolt_15",
+          "prt_w_gas_tube_4"
+        ]
       },
       {
         "id": "wpn_walther",
@@ -8837,7 +9603,12 @@
           "mag_walther_9x19_default"
         ],
         "weapon_category": "Pistol",
-        "description": "Ergonomics being a key focus in its design, the Walther P99 is a recoil-operated pistol with a fibreglass polymer frame. Developed for law enforcement and the civilian shooting market, it's employed by police units in a number of countries.\n\n\r\nATTACHMENTS:\n\r\n•  9x19 compatible suppressor"
+        "description": "Ergonomics being a key focus in its design, the Walther P99 is a recoil-operated pistol with a fibreglass polymer frame. Developed for law enforcement and the civilian shooting market, it's employed by police units in a number of countries.\n\n\r\nATTACHMENTS:\n\r\n•  9x19 compatible suppressor",
+        "compatible_parts": [
+          "prt_w_p_barrel_2",
+          "prt_w_p_trigger_3",
+          "prt_w_p_spring_4"
+        ]
       },
       {
         "id": "wpn_wa2000",
@@ -8847,7 +9618,14 @@
           "mag_wa_7.62x51_default"
         ],
         "weapon_category": "Sniper Rifle",
-        "description": "The Walther WA 2000 is a semi-automatic bullpup sniper rifle produced by the Carl Walther GmbH Sportwaffen company from 1982 until 1988. It was produced in three different calibers. Production of the rifle was limited and it was shortly stopped because it was too expensive to achieve widespread sales and not robust enough for military use as a sniper rifle. Only 176 were built due to its high cost, making it one of the rarest and most sought production firearms ever made.\n\n\r\nATTACHMENTS:\n\r\n•  KZRZP suppressor (after modification)"
+        "description": "The Walther WA 2000 is a semi-automatic bullpup sniper rifle produced by the Carl Walther GmbH Sportwaffen company from 1982 until 1988. It was produced in three different calibers. Production of the rifle was limited and it was shortly stopped because it was too expensive to achieve widespread sales and not robust enough for military use as a sniper rifle. Only 176 were built due to its high cost, making it one of the rarest and most sought production firearms ever made.\n\n\r\nATTACHMENTS:\n\r\n•  KZRZP suppressor (after modification)",
+        "compatible_parts": [
+          "prt_w_barrel_4",
+          "prt_w_trigger_components_1",
+          "prt_w_bolt_carrier_6",
+          "prt_w_bolt_5",
+          "prt_w_gas_tube_3"
+        ]
       },
       {
         "id": "wpn_wincheaster1300",
@@ -8855,7 +9633,14 @@
         "icon": "assets/icons/stalker2/wpn_wincheaster1300.png",
         "summary": "Shotgun",
         "weapon_category": "Shotgun",
-        "description": "The TOZ-194 is a 12 Gauge, pump action shotgun manufactured by the Tula Arms Plant. Designed during the last years of the Soviet Union, the manufacture of this firearm has started after its collapse, and since then it has gained a certain popularity within civilian shooters in Russia and in Europe and is reported to be in use with some Russian Security forces."
+        "description": "The TOZ-194 is a 12 Gauge, pump action shotgun manufactured by the Tula Arms Plant. Designed during the last years of the Soviet Union, the manufacture of this firearm has started after its collapse, and since then it has gained a certain popularity within civilian shooters in Russia and in Europe and is reported to be in use with some Russian Security forces.",
+        "compatible_parts": [
+          "prt_w_barrel_3",
+          "prt_w_trigger_components_1",
+          "prt_w_bolt_carrier_7",
+          "prt_w_bolt_1",
+          "prt_w_gas_tube_2"
+        ]
       },
       {
         "id": "wpn_xm8",

@@ -34,9 +34,11 @@ Use `git show --stat <hash>` for the authoritative modified-file lists.
 - Taskboard uses eight categories and 16 locally authored GM-prompt objectives inspired by the local iTheon addon. Its responsive board shows four offers; accepting marks a row ASSIGNED and records it in roll history, and Next cycles to a different objective in the same category. Extracted game quest definitions, objective records, and reward records: **0**. The addon queries the running game rather than containing those definitions. The UI identifies the output as suggested prompts. Monolith is excluded from Taskboard issuers but remains available elsewhere.
 - Radio loop/shuffle work with direct audio and supported YouTube/SoundCloud APIs. Spotify controls are disabled because its embedded player does not expose equivalent controls through the integration. Provider behavior should be verified against real services, not only the browser fakes.
 
-Deferred by user: mutant weighting, North/South threat DCs and rare spawns; Encyclopedia region/location layout and custom sublocations; WPO part ID renames and weapon-to-part compatibility.
+Deferred by user: mutant weighting, North/South threat DCs and rare spawns; Encyclopedia region/location layout and custom sublocations.
 
 ## Current update
+
+- Imported source names for 75 weapon parts and conditional compatibility for 119 weapons, including the enabled MRAA Protecta override. Weapon details show named part icons; 17 pistol parts have only placeholder source descriptions and nine weapons have no verified mapping. Details and provenance are in `ITEM_ASSET_AUDIT.md`.
 
 - Crepis equipment atlas supplies 37 indexed armor/headgear icons, including 28 previously unmatched records; 15 armor icons remain unmatched. Added 28 descriptions, and clarified the two conflicted catalog descriptions without adopting unsupported effects. See `ITEM_ASSET_AUDIT.md` for grid coordinates and attribution.
 
@@ -69,7 +71,7 @@ Deferred by user: mutant weighting, North/South threat DCs and rare spawns; Ency
 
 ## Verification
 
-- `npm test` in `docs`: 59 passed.
+- `npm test` in `docs`: 60 passed.
 - `python docs/build.py`: passed; offline bundle and packaged manifest regenerated.
 - `python -m unittest discover -s tests -q` in `stalker-bot`: 90 passed.
 - `node docs/tests/browser-smoke.mjs`: passed served, file, fallback, PDA and radio checks.

@@ -179,6 +179,30 @@ export function initItemViewer(items, icons, feedback, artifacts = [], additions
       ['Field applications', item.applications]
     ];
     content.replaceChildren(visuals, itemDetails(fields));
+    if (category === 'weapons' && Array.isArray(item.compatible_parts)) {
+      const compatible = item.compatible_parts.map(id => itemIndex.get(id)?.item).filter(Boolean);
+      if (compatible.length) {
+        const section = itemElement('section', 'weapon-parts');
+        section.append(itemElement('h3', '', 'Compatible weapon parts'));
+        const grid = itemElement('div', 'weapon-parts-grid');
+        for (const part of compatible) {
+          const tile = itemElement('div', 'weapon-part');
+          tile.title = part.name;
+          const path = iconFor(part);
+          if (path && isItemIcon(path)) {
+            const image = itemElement('img');
+            image.alt = part.name;
+            image.addEventListener('error', () => image.remove(), {once:true});
+            image.src = path;
+            tile.append(image);
+          }
+          tile.append(itemElement('span', '', part.name));
+          grid.append(tile);
+        }
+        section.append(grid);
+        content.append(section);
+      }
+    }
     dialog.showModal();
     feedback('click');
   }

@@ -391,3 +391,19 @@ test('Crepis mappings cover headgear and preserve indexed source coordinates', (
   assert.equal(index.sheet_armor_124.section, 'helm_resp');
   assert.equal(index.sheet_armor_125.section, 'helm_respirator');
 });
+
+test('weapon part names and compatibility follow the conditional parts list', () => {
+  const parts = new Map(tables.items.parts.map(item => [item.id, item]));
+  const weapons = new Map(tables.viewer_items.weapons.map(item => [item.id, item]));
+  assert.equal(parts.get('prt_w_p_barrel_1').name, '9x18mm barrel');
+  assert.equal(parts.get('prt_w_p_spring_1').name, '9mm recoil spring assembly [Soviet]');
+  assert.equal(parts.get('prt_w_p_barrel_1').description, undefined);
+  assert.deepEqual(weapons.get('wpn_ak74').compatible_parts, ['prt_w_barrel_8','prt_w_trigger_components_2','prt_w_bolt_carrier_1','prt_w_bolt_6','prt_w_gas_tube_5']);
+  assert.deepEqual(weapons.get('wpn_pm').compatible_parts, ['prt_w_p_barrel_1','prt_w_p_trigger_3','prt_w_p_spring_1']);
+  assert.deepEqual(weapons.get('wpn_protecta').compatible_parts, ['prt_w_barrel_3','prt_w_trigger_components_2','prt_w_bolt_carrier_10','prt_w_bolt_3','prt_w_gas_tube_1']);
+  assert.equal(weapons.get('wpn_knife').compatible_parts, undefined);
+  for (const weapon of weapons.values()) for (const id of weapon.compatible_parts || []) {
+    const part = parts.get(id); assert.ok(part && part.name && part.icon, `${weapon.id}: ${id}`);
+    assert.ok(readFileSync(new URL(`../${part.icon}`, import.meta.url)).length > 0);
+  }
+});

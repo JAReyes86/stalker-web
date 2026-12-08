@@ -126,6 +126,13 @@ try{
       const reset=!!document.querySelector('[data-item-id="wpn_ak74"]');
       category.value='armor'; category.dispatchEvent(new Event('change')); const hidden=panel.hidden;
       category.value='weapons'; category.dispatchEvent(new Event('change'));
+      document.querySelector('[data-item-id="wpn_ak74"]').click();
+      const parts=[...document.querySelectorAll('#item-dialog .weapon-part')];
+      const partTiles=parts.length===5 && parts.every(tile => tile.title && tile.querySelector('img')?.alt === tile.title && tile.textContent === tile.title);
+      get('item-dialog-close').click();
+      document.querySelector('[data-item-id="wpn_knife"]').click();
+      const noParts=!document.querySelector('#item-dialog .weapon-parts');
+      get('item-dialog-close').click();
       const badge=id=>document.querySelector('[data-item-id="'+id+'"] [data-bloc]');
       const colors=['wpn_ak74','wpn_beretta'].map(id=>{const node=badge(id), css=getComputedStyle(node); return [node.dataset.bloc,css.color,css.backgroundColor,css.borderColor];});
       category.value=''; category.dispatchEvent(new Event('change'));
@@ -137,9 +144,9 @@ try{
       const saved=JSON.parse(localStorage.getItem('stalkerweb.item-sort.v1'));
       sort.value='default'; sort.dispatchEvent(new Event('change')); get('item-sort-direction').click();
       get('tab-loot').click();
-      return {volume,categories,saved,sorted,colors,visible,pistol,reset,hidden};
+      return {volume,categories,saved,sorted,colors,visible,pistol,reset,hidden,partTiles,noParts};
     })()`);
-    assert.ok(preferences.visible && preferences.pistol && preferences.reset && preferences.hidden);
+    assert.ok(preferences.visible && preferences.pistol && preferences.reset && preferences.hidden && preferences.partTiles && preferences.noParts);
     assert.equal(preferences.volume,'0.5'); assert.equal(preferences.categories.click,false); assert.equal(preferences.categories.tab,true);
     assert.deepEqual(preferences.saved,{key:'weight',descending:true}); assert.equal(preferences.sorted,true);
     assert.deepEqual(preferences.colors.map(value=>value[0]),['warsaw','nato']);
