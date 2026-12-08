@@ -391,6 +391,18 @@ test('only base weapon variants and deduplicated letter documents remain', () =>
   assert.ok(armors.filter(a => a.armor_tier === 1).every(a => a.rarity === 'common'));
 });
 
+test('detector catalog names retain their IDs in source and offline data', () => {
+  const expected = {detector_simple: "'Echo' Detector", detector_advanced: "'Bear' Detector", detector_elite: "'Veles' Detector", detector_scientific: "'Svarog' Detector"};
+  for (const data of [tables, bundledLoot]) {
+    const items = [...Object.values(data.items).flat(), ...Object.values(data.viewer_items).flat()];
+    for (const [id, name] of Object.entries(expected)) {
+      const matches = items.filter(item => item.id === id);
+      assert.equal(matches.length, 1, id);
+      assert.equal(matches[0].name, name, id);
+    }
+  }
+});
+
 test('item display names preserve IDs and distinguish food and medical variants', () => {
   const items = tables.viewer_items;
   const find = (category, id) => items[category].find(item => item.id === id)?.name;

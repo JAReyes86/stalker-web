@@ -38,6 +38,8 @@ Deferred by user: mutant weighting, North/South threat DCs and rare spawns; Ency
 
 ## Current update
 
+- Corrected the four detector display names in the catalog and offline bundle; their IDs remain unchanged.
+
 - Stash settings control multiple toolkits and weapons per search, including Tier 3 special rolls. Tier 2 and 3 can roll 2–4 of an eligible item; Tier 3 favors rarer items. Recovery-row search buttons open shared item details, with drop metadata as a fallback.
 
 - Removed 13 redundant `money_*` bracket entries from the viewer and icon map; the seven ruble loot denominations remain. IDs are recorded in `purged-items.txt`.
@@ -84,7 +86,7 @@ Deferred by user: mutant weighting, North/South threat DCs and rare spawns; Ency
 
 ## Verification
 
-- `npm test` in `docs`: 67 passed.
+- `npm test` in `docs`: 68 passed.
 - `python docs/build.py`: passed; offline bundle and packaged manifest regenerated.
 - `python -m unittest discover -s tests -q` in `stalker-bot`: 90 passed.
 - `node docs/tests/browser-smoke.mjs`: passed served, file, fallback, PDA and radio checks.

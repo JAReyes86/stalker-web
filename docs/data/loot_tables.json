@@ -209,7 +209,7 @@
       },
       {
         "id": "detector_simple",
-        "name": "Basic Anomaly Detector",
+        "name": "'Echo' Detector",
         "viewer_category": "device",
         "summary": "Echo Detector",
         "weight_kg": 0.32,
@@ -221,7 +221,7 @@
       },
       {
         "id": "detector_advanced",
-        "name": "Advanced Anomaly Detector",
+        "name": "'Bear' Detector",
         "viewer_category": "device",
         "summary": "Bear Detector",
         "weight_kg": 0.36,
@@ -233,7 +233,7 @@
       },
       {
         "id": "detector_elite",
-        "name": "Elite Anomaly Detector",
+        "name": "'Veles' Detector",
         "viewer_category": "device",
         "summary": "Veles Detector",
         "weight_kg": 0.4,
@@ -850,7 +850,7 @@
     "device": [
       {
         "id": "detector_scientific",
-        "name": "Svarog Detector",
+        "name": "'Svarog' Detector",
         "icon": "assets/icons/stalker2/detector_scientific.png",
         "description": "A prototype of an expanded functionality anomalous frequency scanner. This device comes with a program used to identify static areas of anomalous activity stored in its database, while retaining the ability to locate artefacts. The position of anomalous areas and artefacts is displayed on a special screen. The artefact search mode, which can be activated by opening the front LED display, has been modified to detect anomalous formations currently unknown to science.\n\nPROPERTIES:\n\n•  technological item\n\n•  high electric power consumption"
       },

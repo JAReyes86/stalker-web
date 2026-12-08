@@ -1365,6 +1365,20 @@ try{
     assert.equal(money.cards.length,7);
     assert.ok(money.searched > 0);
     assert.ok(money.empty);
+    const detectors=await evaluate(`(()=>{
+      document.getElementById('tab-items').click();
+      const category=document.getElementById('item-category'), search=document.getElementById('item-search');
+      category.value=''; category.dispatchEvent(new Event('change'));
+      const names={};
+      for(const id of ['detector_simple','detector_advanced','detector_elite','detector_scientific']) {
+        search.value=id; search.dispatchEvent(new Event('input'));
+        const card=document.querySelector('#item-list .item-card');
+        names[id]=card?.querySelector('h3')?.textContent;
+      }
+      search.value=''; search.dispatchEvent(new Event('input'));
+      return names;
+    })()`);
+    assert.deepEqual(detectors,{detector_simple:"'Echo' Detector",detector_advanced:"'Bear' Detector",detector_elite:"'Veles' Detector",detector_scientific:"'Svarog' Detector"});
     const item=await evaluate(`(async()=>{
       document.getElementById('tab-items').click();
       const category=document.getElementById('item-category'),search=document.getElementById('item-search');
