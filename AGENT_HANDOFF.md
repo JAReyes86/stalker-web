@@ -1,6 +1,6 @@
 # Agent handoff
 
-Branch: `feat/tsm-and-pda-overhaul`. No push or merge was performed. The pre-existing untracked image directories under `assets/encyclopedia/images/` remain untouched.
+Branch: `feat/tsm-and-pda-overhaul`. See git status and log for the current push state.
 
 ## Recent commits
 
@@ -38,6 +38,8 @@ Deferred by user: mutant weighting, North/South threat DCs and rare spawns; Ency
 
 ## Current update
 
+- Food suffixes, document titles and three medical pack names were cleaned up without changing IDs. Mapkits 1–9 have numbered anomaly map labels: their existing names, IDs and assets do not establish a region, so region assignments remain open pending evidence.
+
 - Removed `itm_actor_backpack`, `af_monolith`, `monolith_shard`, and `af_death_lamp_lead_box` from item pools and icon mappings; see `purged-items.txt`.
 - Weapons have explicit category metadata and a Weapons-only selector. Junk Artifact badge support is available but is not assigned to existing items. Radio ten-second controls use aligned icons.
 
@@ -62,7 +64,7 @@ Deferred by user: mutant weighting, North/South threat DCs and rare spawns; Ency
 
 ## Verification
 
-- `npm test` in `docs`: 55 passed.
+- `npm test` in `docs`: 56 passed.
 - `python docs/build.py`: passed; offline bundle and packaged manifest regenerated.
 - `python -m unittest discover -s tests -q` in `stalker-bot`: 90 passed.
 - `node docs/tests/browser-smoke.mjs`: passed served, file, fallback, PDA and radio checks.

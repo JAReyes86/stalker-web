@@ -354,3 +354,17 @@ test('only base weapon variants and deduplicated letter documents remain', () =>
   assert.ok(rarities.has('common') && rarities.has('uncommon') && rarities.has('rare') && rarities.has('very_rare') && rarities.has('legendary'));
   assert.ok(armors.filter(a => a.armor_tier === 1).every(a => a.rarity === 'common'));
 });
+
+test('item display names preserve IDs and distinguish food and medical variants', () => {
+  const items = tables.viewer_items;
+  const find = (category, id) => items[category].find(item => item.id === id)?.name;
+  for (const item of items.food_and_drink.filter(item => /^meat_.*_[ab]$/.test(item.id))) {
+    assert.match(item.name, item.id.endsWith('_a') ? / \(Zone-produced\)$/ : / \(Stewed\)$/);
+  }
+  assert.equal(find('documents', 'letter_ecologist_report'), 'Ecologist Report');
+  assert.equal(find('documents', 'letter_letter_to_outside'), 'Letter To Outside');
+  assert.equal(find('medical', 'medkit_ai1'), 'Medical Pack (Basic)');
+  assert.equal(find('medical', 'medkit_ai2'), 'Medical Pack (Scientific)');
+  assert.equal(find('medical', 'medkit_ai3'), 'Medical Pack (Army)');
+  for (let n = 1; n <= 9; n++) assert.equal(find('tool', `itm_mapkit_${n}`), `Anomaly Map (${n})`);
+});

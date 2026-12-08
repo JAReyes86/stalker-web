@@ -12,6 +12,7 @@ Unreleased, then move them into a dated release or milestone when delivered.
 
 ### Changed
 
+- Cleaned Item Viewer food, document, mapkit and medical pack display names. Numbered anomaly maps retain neutral labels where their regions are unknown.
 - Item Viewer adds a Weapons-only category selector and a ready Junk Artifact tag style.
 - Renamed Trader Stock Tracker to **Trader Stock Manager (TSM)**. GMs can save a
   filename-safe username and export signed, timestamped JSON snapshots; a

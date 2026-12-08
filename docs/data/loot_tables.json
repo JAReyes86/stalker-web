@@ -4989,57 +4989,57 @@
     "documents": [
       {
         "id": "letter_ecologist_report",
-        "name": "Letter Ecologist Report",
+        "name": "Ecologist Report",
         "icon": "assets/items/generated/maid-letter_ecologist_report_1_of_3.png"
       },
       {
         "id": "letter_freedom_manual",
-        "name": "Letter Freedom Manual",
+        "name": "Freedom Manual",
         "icon": "assets/items/generated/maid-letter_freedom_manual_1_of_2.png"
       },
       {
         "id": "letter_letter_to_outside",
-        "name": "Letter Letter To Outside",
+        "name": "Letter To Outside",
         "icon": "assets/items/generated/maid-letter_letter_to_outside.png"
       },
       {
         "id": "letter_memoirs",
-        "name": "Letter Memoirs",
+        "name": "Memoirs",
         "icon": "assets/items/generated/maid-letter_memoirs_1_of_2.png"
       },
       {
         "id": "letter_mercenary",
-        "name": "Letter Mercenary",
+        "name": "Mercenary",
         "icon": "assets/items/generated/maid-letter_mercenary.png"
       },
       {
         "id": "letter_military_log",
-        "name": "Letter Military Log",
+        "name": "Military Log",
         "icon": "assets/items/generated/maid-letter_military_log.png"
       },
       {
         "id": "letter_military_stalker",
-        "name": "Letter Military Stalker",
+        "name": "Military Stalker",
         "icon": "assets/items/generated/maid-letter_military_stalker.png"
       },
       {
         "id": "letter_monolith_prayer",
-        "name": "Letter Monolith Prayer",
+        "name": "Monolith Prayer",
         "icon": "assets/items/generated/maid-letter_monolith_prayer_1_of_3.png"
       },
       {
         "id": "letter_monolithian_thoughts",
-        "name": "Letter Monolithian Thoughts",
+        "name": "Monolithian Thoughts",
         "icon": "assets/items/generated/maid-letter_monolithian_thoughts.png"
       },
       {
         "id": "letter_stalker_letter",
-        "name": "Letter Stalker Letter",
+        "name": "Stalker Letter",
         "icon": "assets/items/generated/maid-letter_stalker_letter_1_of_2.png"
       },
       {
         "id": "letter_stalker_letter_3",
-        "name": "Letter Stalker Letter 3",
+        "name": "Stalker Letter 3",
         "icon": "assets/items/generated/maid-letter_stalker_letter_3.png"
       },
       {
@@ -5443,12 +5443,12 @@
       },
       {
         "id": "meat_bloodsucker_a",
-        "name": "Bloodsucker Meat (A)",
+        "name": "Bloodsucker Meat (Zone-produced)",
         "icon": "assets/icons/stalker2/meat_bloodsucker_a.png"
       },
       {
         "id": "meat_bloodsucker_b",
-        "name": "Bloodsucker Meat (B)",
+        "name": "Bloodsucker Meat (Stewed)",
         "icon": "assets/icons/stalker2/meat_bloodsucker_b.png"
       },
       {
@@ -5459,12 +5459,12 @@
       },
       {
         "id": "meat_boar_a",
-        "name": "Boar Meat (A)",
+        "name": "Boar Meat (Zone-produced)",
         "icon": "assets/icons/stalker2/meat_boar_a.png"
       },
       {
         "id": "meat_boar_b",
-        "name": "Boar Meat (B)",
+        "name": "Boar Meat (Stewed)",
         "icon": "assets/icons/stalker2/meat_boar_b.png"
       },
       {
@@ -5475,12 +5475,12 @@
       },
       {
         "id": "meat_chimera_a",
-        "name": "Chimera Meat (A)",
+        "name": "Chimera Meat (Zone-produced)",
         "icon": "assets/icons/stalker2/meat_chimera_a.png"
       },
       {
         "id": "meat_chimera_b",
-        "name": "Chimera Meat (B)",
+        "name": "Chimera Meat (Stewed)",
         "icon": "assets/icons/stalker2/meat_chimera_b.png"
       },
       {
@@ -5491,12 +5491,12 @@
       },
       {
         "id": "meat_dog_a",
-        "name": "Dog Meat (A)",
+        "name": "Dog Meat (Zone-produced)",
         "icon": "assets/icons/stalker2/meat_dog_a.png"
       },
       {
         "id": "meat_dog_b",
-        "name": "Dog Meat (B)",
+        "name": "Dog Meat (Stewed)",
         "icon": "assets/icons/stalker2/meat_dog_b.png"
       },
       {
@@ -5507,12 +5507,12 @@
       },
       {
         "id": "meat_flesh_a",
-        "name": "Flesh Meat (A)",
+        "name": "Flesh Meat (Zone-produced)",
         "icon": "assets/icons/stalker2/meat_flesh_a.png"
       },
       {
         "id": "meat_flesh_b",
-        "name": "Flesh Meat (B)",
+        "name": "Flesh Meat (Stewed)",
         "icon": "assets/icons/stalker2/meat_flesh_b.png"
       },
       {
@@ -5523,12 +5523,12 @@
       },
       {
         "id": "meat_lurker_a",
-        "name": "Lurker Meat (A)",
+        "name": "Lurker Meat (Zone-produced)",
         "icon": "assets/icons/stalker2/meat_lurker_a.png"
       },
       {
         "id": "meat_lurker_b",
-        "name": "Lurker Meat (B)",
+        "name": "Lurker Meat (Stewed)",
         "icon": "assets/icons/stalker2/meat_lurker_b.png"
       },
       {
@@ -5539,12 +5539,12 @@
       },
       {
         "id": "meat_pseudodog_a",
-        "name": "Pseudodog Meat (A)",
+        "name": "Pseudodog Meat (Zone-produced)",
         "icon": "assets/icons/stalker2/meat_pseudodog_a.png"
       },
       {
         "id": "meat_pseudodog_b",
-        "name": "Pseudodog Meat (B)",
+        "name": "Pseudodog Meat (Stewed)",
         "icon": "assets/icons/stalker2/meat_pseudodog_b.png"
       },
       {
@@ -5555,12 +5555,12 @@
       },
       {
         "id": "meat_psysucker_a",
-        "name": "Psysucker Meat (A)",
+        "name": "Psysucker Meat (Zone-produced)",
         "icon": "assets/icons/stalker2/meat_psysucker_a.png"
       },
       {
         "id": "meat_psysucker_b",
-        "name": "Psysucker Meat (B)",
+        "name": "Psysucker Meat (Stewed)",
         "icon": "assets/icons/stalker2/meat_psysucker_b.png"
       },
       {
@@ -5571,12 +5571,12 @@
       },
       {
         "id": "meat_snork_a",
-        "name": "Snork Meat (A)",
+        "name": "Snork Meat (Zone-produced)",
         "icon": "assets/icons/stalker2/meat_snork_a.png"
       },
       {
         "id": "meat_snork_b",
-        "name": "Snork Meat (B)",
+        "name": "Snork Meat (Stewed)",
         "icon": "assets/icons/stalker2/meat_snork_b.png"
       },
       {
@@ -5587,12 +5587,12 @@
       },
       {
         "id": "meat_tushkano_a",
-        "name": "Tushkano Meat (A)",
+        "name": "Tushkano Meat (Zone-produced)",
         "icon": "assets/icons/stalker2/meat_tushkano_a.png"
       },
       {
         "id": "meat_tushkano_b",
-        "name": "Tushkano Meat (B)",
+        "name": "Tushkano Meat (Stewed)",
         "icon": "assets/icons/stalker2/meat_tushkano_b.png"
       },
       {
@@ -5964,17 +5964,17 @@
       },
       {
         "id": "medkit_ai1",
-        "name": "Medkit Ai1",
+        "name": "Medical Pack (Basic)",
         "icon": "assets/icons/stalker2/medkit_ai1.png"
       },
       {
         "id": "medkit_ai2",
-        "name": "Medkit Ai2",
+        "name": "Medical Pack (Scientific)",
         "icon": "assets/icons/stalker2/medkit_ai2.png"
       },
       {
         "id": "medkit_ai3",
-        "name": "Medkit Ai3",
+        "name": "Medical Pack (Army)",
         "icon": "assets/icons/stalker2/medkit_ai3.png"
       },
       {
@@ -6697,47 +6697,47 @@
       },
       {
         "id": "itm_mapkit_1",
-        "name": "Mapkit 1",
+        "name": "Anomaly Map (1)",
         "icon": "assets/icons/stalker2/itm_mapkit_1.png"
       },
       {
         "id": "itm_mapkit_2",
-        "name": "Mapkit 2",
+        "name": "Anomaly Map (2)",
         "icon": "assets/icons/stalker2/itm_mapkit_2.png"
       },
       {
         "id": "itm_mapkit_3",
-        "name": "Mapkit 3",
+        "name": "Anomaly Map (3)",
         "icon": "assets/icons/stalker2/itm_mapkit_3.png"
       },
       {
         "id": "itm_mapkit_4",
-        "name": "Mapkit 4",
+        "name": "Anomaly Map (4)",
         "icon": "assets/icons/stalker2/itm_mapkit_4.png"
       },
       {
         "id": "itm_mapkit_5",
-        "name": "Mapkit 5",
+        "name": "Anomaly Map (5)",
         "icon": "assets/icons/stalker2/itm_mapkit_5.png"
       },
       {
         "id": "itm_mapkit_6",
-        "name": "Mapkit 6",
+        "name": "Anomaly Map (6)",
         "icon": "assets/icons/stalker2/itm_mapkit_6.png"
       },
       {
         "id": "itm_mapkit_7",
-        "name": "Mapkit 7",
+        "name": "Anomaly Map (7)",
         "icon": "assets/icons/stalker2/itm_mapkit_7.png"
       },
       {
         "id": "itm_mapkit_8",
-        "name": "Mapkit 8",
+        "name": "Anomaly Map (8)",
         "icon": "assets/icons/stalker2/itm_mapkit_8.png"
       },
       {
         "id": "itm_mapkit_9",
-        "name": "Mapkit 9",
+        "name": "Anomaly Map (9)",
         "icon": "assets/icons/stalker2/itm_mapkit_9.png"
       },
       {
