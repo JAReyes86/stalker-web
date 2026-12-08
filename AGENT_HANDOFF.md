@@ -28,13 +28,18 @@ Use `git show --stat <hash>` for the authoritative modified-file lists.
 - The local Magazines Redux definitions and their inherited sections supply defaults for 197 of 238 weapons, including an explicit Vz. 61 alternate alias. `scripts/import_magazine_defaults.py` reproduces the import. The remaining 41 have no verified compatible bonus-magazine record (many are melee, tube-fed, break-action, internal-magazine or otherwise unsupported); no unrelated random magazine is spawned for them while weapon drops are enabled.
 - Restored 106 no-stat armor records with original metadata and icons; three Renegade armors were subsequently purged. `removed-armor-items.txt` now lists the 103 that remain restored. APS still excludes no-stat armor. `purged-items.txt` contains 27 faction-associated IDs (including the four Renegade items listed below) and 20 removed unique weapon IDs; they remain absent from the catalog and icon map. Old saved records are retained, and unreferenced legacy image files were not deleted.
 - APS loads numeric armor ratings and catalog weapon PEN when available. The current weapon dataset has no PEN values, so selections require manual PEN input. Do not infer weapon stats or a unit conversion without an authoritative source.
-- AHS no longer rolls or displays durability for recovered artifacts. Melting uses same-series families and GM-entered tiers; recharge and output are calculated locally and are not persisted to an inventory. The source artifact dataset does not consistently supply tiers.
+- AHS no longer rolls or displays durability for recovered artifacts. The early Artefact Melting prototype is preserved at `feat/artefact-melting-prototype` and removed from the active app.
 - Removed 110 non-base weapon variants (recorded in `purged-items.txt`, bringing total removed weapon IDs to 130) and deduplicated multi-part Letter documents (`1 of 2`, `1 of 3`, etc.) to single entries.
 - Restored tiered armor rarities (`common`, `uncommon`, `rare`, `very_rare`, `legendary`) from `armor_tier` across all 233 armor entries.
 - Taskboard uses eight categories and 16 locally authored GM-prompt objectives inspired by the local iTheon addon. Its responsive board shows four offers; accepting marks a row ASSIGNED and records it in roll history, and Next cycles to a different objective in the same category. Extracted game quest definitions, objective records, and reward records: **0**. The addon queries the running game rather than containing those definitions. The UI identifies the output as suggested prompts. Monolith is excluded from Taskboard issuers but remains available elsewhere.
 - Radio loop/shuffle work with direct audio and supported YouTube/SoundCloud APIs. Spotify controls are disabled because its embedded player does not expose equivalent controls through the integration. Provider behavior should be verified against real services, not only the browser fakes.
 
 Deferred by user: mutant weighting, North/South threat DCs and rare spawns; Encyclopedia region/location layout and custom sublocations; WPO part ID renames and weapon-to-part compatibility.
+
+## Current update
+
+- Removed `itm_actor_backpack`, `af_monolith`, `monolith_shard`, and `af_death_lamp_lead_box` from item pools and icon mappings; see `purged-items.txt`.
+- Weapons have explicit category metadata and a Weapons-only selector. Junk Artifact badge support is available but is not assigned to existing items. Radio ten-second controls use aligned icons.
 
 ## Latest UI update
 
@@ -57,7 +62,7 @@ Deferred by user: mutant weighting, North/South threat DCs and rare spawns; Ency
 
 ## Verification
 
-- `npm test` in `docs`: 54 passed.
+- `npm test` in `docs`: 55 passed.
 - `python docs/build.py`: passed; offline bundle and packaged manifest regenerated.
 - `python -m unittest discover -s tests -q` in `stalker-bot`: 90 passed.
 - `node docs/tests/browser-smoke.mjs`: passed served, file, fallback, PDA and radio checks.

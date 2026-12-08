@@ -1264,18 +1264,6 @@
       ]
     },
     {
-      "id": "app-melting",
-      "category": "RP Guide",
-      "title": "Artefact Melting System",
-      "summary": "Combine same-family artifacts or recharge a worn artifact.",
-      "body": [
-        "Assign tiers according to campaign rules because the catalog does not consistently define them. Same-family higher-tier results can be melted; a duplicate adds 50 durability and a lower-tier donor adds 25, up to 100. The app produces a result for manual recording."
-      ],
-      "tags": [
-        "Applications"
-      ]
-    },
-    {
       "id": "app-taskboard",
       "category": "RP Guide",
       "title": "PDA Taskboard",

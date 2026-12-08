@@ -12,6 +12,7 @@ Unreleased, then move them into a dated release or milestone when delivered.
 
 ### Changed
 
+- Item Viewer adds a Weapons-only category selector and a ready Junk Artifact tag style.
 - Renamed Trader Stock Tracker to **Trader Stock Manager (TSM)**. GMs can save a
   filename-safe username and export signed, timestamped JSON snapshots; a
   configurable snapshot service supports upload, latest download and update
@@ -26,7 +27,7 @@ Unreleased, then move them into a dated release or milestone when delivered.
   Application documentation now covers the available PDA utilities.
 - APS can load numeric armor ratings from the Item Viewer; weapon PEN remains
   manual when the catalog has no value. AHS recovery results no longer roll or
-  display artifact durability; Artefact Melting retains its durability input.
+  display artifact durability.
 - Removed 110 non-base weapon variants (camouflage, faction, custom, old/new,
   and alternate variants) from the catalog and icon map, keeping base weapons
   intact and recording removed IDs in `purged-items.txt`.
@@ -50,8 +51,7 @@ Unreleased, then move them into a dated release or milestone when delivered.
 
 ### Added
 
-- **Artefact Melting System** for same-family melting and recharge calculations
-  using GM-entered tiers, and an iTheon-inspired **PDA Taskboard** with nearby
+- An iTheon-inspired **PDA Taskboard** with nearby
   generated GM prompts, assignable rows and same-category task cycling.
   Monolith operatives are excluded as issuers.
 - A configurable snapshot Worker with separate GM upload authentication and
@@ -62,6 +62,8 @@ Unreleased, then move them into a dated release or milestone when delivered.
 
 ### Removed
 
+- The early Artefact Melting prototype is isolated on `feat/artefact-melting-prototype`.
+- Actor Backpack, Monolith, Monolith Shard and Cased Death Lamp were removed from item pools.
 - Sin, UNISG and Renegades from active faction and item pools, and 20 named or unique
   single-instance weapons from the Item Viewer and its loot/index data; the
   affected IDs are recorded in `purged-items.txt`. Removed the Grizzly detector,
@@ -70,6 +72,7 @@ Unreleased, then move them into a dated release or milestone when delivered.
 
 ### Fixed
 
+- Radio ten-second transport icons now align without overlapping labels.
 - Dead-stalker searches with a selected faction include its patch and can be
   limited to one weapon per body. Bonus magazines use verified weapon defaults from the local Magazines
   Redux data; unmapped weapons do not receive an unrelated random magazine.

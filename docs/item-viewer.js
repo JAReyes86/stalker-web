@@ -114,6 +114,13 @@ function itemCard(item, category, icon, open) {
     else if (item.bloc === 'NATO') badge.dataset.bloc = 'nato';
     badges.append(badge);
   }
+  for (const tag of [item.tag, ...(Array.isArray(item.tags) ? item.tags : [])]) {
+    if (typeof tag === 'string' && tag.toLowerCase() === 'junk artifact') {
+      const badge = itemElement('span', 'category-badge', 'Junk Artifact');
+      badge.dataset.tag = 'junk-artifact';
+      badges.append(badge);
+    }
+  }
   if (item.anomaly_type) badges.append(itemElement('span', 'category-badge', item.anomaly_type));
   info.append(itemElement('h3', '', item.name), itemElement('small', 'item-id', item.id), badges);
 
@@ -197,18 +204,30 @@ export function initItemViewer(items, icons, feedback, artifacts = [], additions
   const saveSort = () => { try { localStorage.setItem('stalkerweb.item-sort.v1', JSON.stringify({key:sortKey.value, descending})); } catch {} };
   const showDirection = () => { sortDirection.textContent = descending ? 'Descending ↓' : 'Ascending ↑'; sortDirection.setAttribute('aria-label', `Sort direction: ${descending ? 'descending' : 'ascending'}`); };
   showDirection();
+  const weaponPanel = document.getElementById('weapon-categories');
+  const weaponOptions = document.getElementById('weapon-category-options');
+  let weaponCategory = '';
+  for (const label of ['All', 'Pistol', 'SMG', 'Rifle', 'Shotgun', 'Sniper Rifle', 'Machine Gun', 'Launcher', 'Melee']) {
+    const button = itemElement('button', '', label);
+    button.type = 'button';
+    button.dataset.weaponCategory = label === 'All' ? '' : label;
+    button.addEventListener('click', () => { weaponCategory = button.dataset.weaponCategory; render(); });
+    weaponOptions.append(button);
+  }
   const list = document.getElementById('item-list');
   const status = document.getElementById('item-count');
   const total = [...groups.values()].reduce((count, entries) => count + entries.length, 0);
   for (const [key] of groups) category.add(new Option(categoryLabel(key), key));
 
   function render() {
+    weaponPanel.hidden = category.value !== 'weapons';
+    for (const button of weaponOptions.children) button.setAttribute('aria-pressed', String(button.dataset.weaponCategory === weaponCategory));
     const query = search.value.trim().toLowerCase();
     const fragment = document.createDocumentFragment();
     let count = 0;
     for (const [key, entries] of groups) {
       if (category.value && key !== category.value) continue;
-      const matches = entries.filter(item => [item.name, item.id, item.summary, item.anomaly_type,
+      const matches = entries.filter(item => (!weaponCategory || category.value !== 'weapons' || item.weapon_category === weaponCategory) && [item.name, item.id, item.summary, item.anomaly_type,
         item.rarity && rarityLabel(item.rarity), item.tier]
         .some(value => typeof value === 'string' && value.toLowerCase().includes(query)));
       if (!matches.length) continue;
@@ -229,7 +248,7 @@ export function initItemViewer(items, icons, feedback, artifacts = [], additions
 
   sortKey.addEventListener('change', () => { saveSort(); render(); });
   sortDirection.addEventListener('click', () => { descending = !descending; showDirection(); saveSort(); render(); });
-  category.addEventListener('change', render);
+  category.addEventListener('change', () => { weaponCategory = ''; render(); });
   search.addEventListener('input', render);
   render();
 
@@ -247,6 +266,7 @@ export function initItemViewer(items, icons, feedback, artifacts = [], additions
       const target = itemIndex.get(id);
       if (!target) return;
       category.value = target.key;
+      weaponCategory = '';
       search.value = '';
       render();
       const card = list.querySelector(`[data-item-id="${CSS.escape(id)}"]`);

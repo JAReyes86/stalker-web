@@ -2,16 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {factions,sampleNames} from '../sample-data.js';
-import {generateTaskboard, resolveArtifactMelting, taskboardTemplates} from '../engine.js';
-const a={id:'a',name:'First',series:'F1',anomaly_type:'Thermal'}, b={id:'b',name:'Second',series:'F2',anomaly_type:'Thermal'}, c={id:'c',name:'Other',series:'F2',anomaly_type:'Gas'};
-test('melting and recharge enforce family and tier rules', () => {
-  assert.deepEqual(resolveArtifactMelting('melt',a,a,b,1,1,2,50),{name:'Second',durability:50,description:'Melted'});
-  assert.equal(resolveArtifactMelting('recharge',b,a,null,2,1,3,80).durability,100);
-  assert.equal(resolveArtifactMelting('recharge',a,a,null,1,1,2,20).durability,70);
-  assert.throws(()=>resolveArtifactMelting('recharge',a,b,null,1,2,3,30),/lower-tier/);
-  assert.throws(()=>resolveArtifactMelting('melt',a,a,c,1,1,2,50),/same-family/);
-  assert.throws(()=>resolveArtifactMelting('melt',a,a,a,1,1,2,50),/higher tier/);
-});
+import {generateTaskboard, taskboardTemplates} from '../engine.js';
 test('taskboard respects scan bounds and allowed factions', () => {
   const offer=generateTaskboard(300,['Duty'],()=>.9999);
   assert.equal(offer.distance,300); assert.equal(offer.faction,'Duty');
@@ -44,4 +35,17 @@ test('active faction data excludes Renegades while retaining Monolith', () => {
   }
   assert.ok(!encyclopedia.entries.some(entry=>/renegad/i.test([entry.id,entry.title,...(entry.tags||[])].join(' '))));
   assert.ok(encyclopedia.entries.some(entry=>entry.id==='monolith'));
+});
+
+test('purged items stay out of all catalog pools and icon mappings', () => {
+  const load = name => JSON.parse(readFileSync(new URL(`../data/${name}`, import.meta.url), 'utf8'));
+  const tables = load('loot_tables.json'), icons = load('item_icons.json');
+  const ids = ['itm_actor_backpack','af_monolith','monolith_shard','af_death_lamp_lead_box'];
+  for (const id of ids) {
+    assert.ok(!Object.hasOwn(icons, id));
+    assert.ok(!Object.values(tables.items).flat().some(item => item.id === id));
+    assert.ok(!Object.values(tables.viewer_items).flat().some(item => item.id === id));
+  }
+  assert.ok(tables.viewer_items.weapons.every(item => item.weapon_category));
+  assert.ok(!Object.values(tables.viewer_items).flat().some(item => [item.tag, ...(item.tags || [])].includes('Junk Artifact')));
 });

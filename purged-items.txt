@@ -156,3 +156,7 @@ weapons: wpn_vz61_alt
 weapons: wpn_vz61_camo
 weapons: wpn_vz61_freedom
 weapons: wpn_walther_custom
+tool: itm_actor_backpack
+artifacts: af_monolith
+artifacts: monolith_shard
+artifacts: af_death_lamp_lead_box

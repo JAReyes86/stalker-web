@@ -8,7 +8,7 @@ import {initPdaRadio} from './pda-radio.js';
 import {initPdaAbout} from './pda-about.js';
 import {initRoster} from './roster.js';
 import {factions, sampleNames} from './sample-data.js';
-import {pick, rollDice, penetration, artifactHunt, pickHuntedArtifact, encounterCheck, generateLoot, generateTaskboard, artifactFamily, resolveArtifactMelting} from './engine.js';
+import {pick, rollDice, penetration, artifactHunt, pickHuntedArtifact, encounterCheck, generateLoot, generateTaskboard} from './engine.js';
 
 const pdaFeedback = initPdaFeedback();
 const boot = document.getElementById('pda-boot');
@@ -480,16 +480,7 @@ artifactForm.addEventListener('submit', event => {
   if (artifactSound.checked) pdaFeedback.echo(signal);
   if (recovered) showFoundArtifact(recovered);
 });
-const meltArtifacts = itemViewer.artifacts.filter(artifactFamily);
-for (const select of [$('melt-target'),$('melt-donor'),$('melt-result')]) for (const item of meltArtifacts) select.add(new Option(`${item.name} · ${artifactFamily(item)}`,item.id));
-$('system-melting').addEventListener('submit', event => {
-  event.preventDefault();
-  try {
-    const result = resolveArtifactMelting($('melt-mode').value, itemViewer.getItem($('melt-target').value), itemViewer.getItem($('melt-donor').value), itemViewer.getItem($('melt-result').value), Number($('melt-target-tier').value), Number($('melt-donor-tier').value), Number($('melt-result-tier').value), Number($('melt-durability').value));
-    $('melt-output').textContent = `${result.description}: ${result.name} · Durability ${result.durability}/100`;
-    logRoll('Artefact melting', result.durability, $('melt-output').textContent);
-  } catch (error) { $('melt-output').textContent = error.message; }
-});
+
 const taskboardFactions = Object.keys(factions).filter(faction => faction !== 'monolith');
 let taskboardOffers = [];
 function makeTaskOffer(radius, category = null, previousObjective = null) {

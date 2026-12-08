@@ -4875,10 +4875,6 @@
         "icon": "assets/icons/stalker2/af_black.png"
       },
       {
-        "id": "af_death_lamp_lead_box",
-        "name": "Cased Death Lamp"
-      },
-      {
         "id": "af_kogot",
         "name": "Claw",
         "icon": "assets/icons/stalker2/af_kogot.png"
@@ -4917,16 +4913,6 @@
         "id": "af_mincer_meat",
         "name": "Meat Chunk",
         "icon": "assets/icons/stalker2/af_mincer_meat.png"
-      },
-      {
-        "id": "af_monolith",
-        "name": "Monolith",
-        "icon": "assets/icons/stalker2/af_monolith.png"
-      },
-      {
-        "id": "monolith_shard",
-        "name": "Monolith Shard",
-        "icon": "assets/icons/stalker2/monolith_shard.png"
       },
       {
         "id": "af_moh",
@@ -6575,11 +6561,6 @@
     ],
     "tool": [
       {
-        "id": "itm_actor_backpack",
-        "name": "Actor Backpack",
-        "icon": "assets/icons/stalker2/itm_actor_backpack.png"
-      },
-      {
         "id": "itm_ammokit",
         "name": "Ammokit",
         "icon": "assets/icons/stalker2/itm_ammokit.png"
@@ -7025,7 +7006,8 @@
         "bloc": "Warsaw Pact",
         "magazine_ids": [
           "mag_vsk_9x39_default"
-        ]
+        ],
+        "weapon_category": "SMG"
       },
       {
         "id": "wpn_aek",
@@ -7034,7 +7016,8 @@
         "bloc": "Warsaw Pact",
         "magazine_ids": [
           "mag_ak_5.45x39_modern"
-        ]
+        ],
+        "weapon_category": "Rifle"
       },
       {
         "id": "wpn_ak",
@@ -7043,7 +7026,8 @@
         "bloc": "Warsaw Pact",
         "magazine_ids": [
           "mag_ak_7.62x39_default"
-        ]
+        ],
+        "weapon_category": "Rifle"
       },
       {
         "id": "wpn_ak101",
@@ -7052,7 +7036,8 @@
         "bloc": "Warsaw Pact",
         "magazine_ids": [
           "mag_ak_5.56x45_modern"
-        ]
+        ],
+        "weapon_category": "Rifle"
       },
       {
         "id": "wpn_ak102",
@@ -7061,7 +7046,8 @@
         "bloc": "Warsaw Pact",
         "magazine_ids": [
           "mag_ak_5.56x45_modern"
-        ]
+        ],
+        "weapon_category": "Rifle"
       },
       {
         "id": "wpn_ak103",
@@ -7070,7 +7056,8 @@
         "bloc": "Warsaw Pact",
         "magazine_ids": [
           "mag_ak_7.62x39_modern"
-        ]
+        ],
+        "weapon_category": "Rifle"
       },
       {
         "id": "wpn_ak104",
@@ -7079,7 +7066,8 @@
         "bloc": "Warsaw Pact",
         "magazine_ids": [
           "mag_ak_7.62x39_modern"
-        ]
+        ],
+        "weapon_category": "Rifle"
       },
       {
         "id": "wpn_ak105",
@@ -7088,7 +7076,8 @@
         "bloc": "Warsaw Pact",
         "magazine_ids": [
           "mag_ak_5.45x39_modern"
-        ]
+        ],
+        "weapon_category": "Rifle"
       },
       {
         "id": "wpn_ak12",
@@ -7097,7 +7086,8 @@
         "bloc": "Warsaw Pact",
         "magazine_ids": [
           "mag_ak_5.45x39_modern"
-        ]
+        ],
+        "weapon_category": "Rifle"
       },
       {
         "id": "wpn_ak74",
@@ -7106,7 +7096,8 @@
         "bloc": "Warsaw Pact",
         "magazine_ids": [
           "mag_ak_5.45x39_default"
-        ]
+        ],
+        "weapon_category": "Rifle"
       },
       {
         "id": "wpn_ak74m",
@@ -7115,7 +7106,8 @@
         "bloc": "Warsaw Pact",
         "magazine_ids": [
           "mag_ak_5.45x39_modern"
-        ]
+        ],
+        "weapon_category": "Rifle"
       },
       {
         "id": "wpn_akm",
@@ -7124,7 +7116,8 @@
         "bloc": "Warsaw Pact",
         "magazine_ids": [
           "mag_ak_7.62x39_default"
-        ]
+        ],
+        "weapon_category": "Rifle"
       },
       {
         "id": "wpn_akms",
@@ -7133,7 +7126,8 @@
         "bloc": "Warsaw Pact",
         "magazine_ids": [
           "mag_ak_7.62x39_default"
-        ]
+        ],
+        "weapon_category": "Rifle"
       },
       {
         "id": "wpn_aks",
@@ -7142,7 +7136,8 @@
         "bloc": "Warsaw Pact",
         "magazine_ids": [
           "mag_ak_7.62x39_default"
-        ]
+        ],
+        "weapon_category": "Rifle"
       },
       {
         "id": "wpn_aks74",
@@ -7151,7 +7146,8 @@
         "bloc": "Warsaw Pact",
         "magazine_ids": [
           "mag_ak_5.45x39_default"
-        ]
+        ],
+        "weapon_category": "Rifle"
       },
       {
         "id": "wpn_ak74u",
@@ -7160,7 +7156,8 @@
         "bloc": "Warsaw Pact",
         "magazine_ids": [
           "mag_ak_5.45x39_default"
-        ]
+        ],
+        "weapon_category": "Rifle"
       },
       {
         "id": "wpn_abakan",
@@ -7169,7 +7166,8 @@
         "bloc": "Warsaw Pact",
         "magazine_ids": [
           "mag_ak_5.45x39_modern"
-        ]
+        ],
+        "weapon_category": "Rifle"
       },
       {
         "id": "wpn_aps",
@@ -7179,7 +7177,8 @@
         "bloc": "Warsaw Pact",
         "magazine_ids": [
           "mag_aps_9x18_default"
-        ]
+        ],
+        "weapon_category": "Pistol"
       },
       {
         "id": "wpn_val",
@@ -7188,7 +7187,8 @@
         "bloc": "Warsaw Pact",
         "magazine_ids": [
           "mag_val_9x39_default"
-        ]
+        ],
+        "weapon_category": "Rifle"
       },
       {
         "id": "wpn_ash12",
@@ -7196,13 +7196,15 @@
         "icon": "assets/icons/stalker2/wpn_ash12.png",
         "magazine_ids": [
           "mag_ash_12.7x55_default"
-        ]
+        ],
+        "weapon_category": "Rifle"
       },
       {
         "id": "wpn_axe",
         "name": "Axe",
         "icon": "assets/icons/stalker2/wpn_axe.png",
-        "summary": "Melee weapon"
+        "summary": "Melee weapon",
+        "weapon_category": "Melee"
       },
       {
         "id": "wpn_beretta",
@@ -7212,13 +7214,15 @@
         "bloc": "NATO",
         "magazine_ids": [
           "mag_beretta_9x19_default"
-        ]
+        ],
+        "weapon_category": "Pistol"
       },
       {
         "id": "wpn_bm16",
         "name": "BM-16",
         "icon": "assets/icons/stalker2/wpn_bm16.png",
-        "summary": "Shotgun"
+        "summary": "Shotgun",
+        "weapon_category": "Shotgun"
       },
       {
         "id": "wpn_hpsa",
@@ -7227,7 +7231,8 @@
         "summary": "Pistol",
         "magazine_ids": [
           "mag_hpsa_9x19_default"
-        ]
+        ],
+        "weapon_category": "Pistol"
       },
       {
         "id": "wpn_colt1911",
@@ -7237,7 +7242,8 @@
         "bloc": "NATO",
         "magazine_ids": [
           "mag_colt1911_default"
-        ]
+        ],
+        "weapon_category": "Pistol"
       },
       {
         "id": "wpn_cz52",
@@ -7246,7 +7252,8 @@
         "summary": "Pistol",
         "magazine_ids": [
           "mag_cz52_default"
-        ]
+        ],
+        "weapon_category": "Pistol"
       },
       {
         "id": "wpn_cz75",
@@ -7255,7 +7262,8 @@
         "summary": "Pistol",
         "magazine_ids": [
           "mag_cz75_9x19_default"
-        ]
+        ],
+        "weapon_category": "Pistol"
       },
       {
         "id": "wpn_desert_eagle",
@@ -7264,7 +7272,8 @@
         "summary": "Pistol",
         "magazine_ids": [
           "mag_deserteagal_default"
-        ]
+        ],
+        "weapon_category": "Pistol"
       },
       {
         "id": "wpn_fal",
@@ -7273,7 +7282,8 @@
         "bloc": "NATO",
         "magazine_ids": [
           "mag_hinge_7.62x51_default"
-        ]
+        ],
+        "weapon_category": "Rifle"
       },
       {
         "id": "wpn_famas3",
@@ -7282,7 +7292,8 @@
         "bloc": "NATO",
         "magazine_ids": [
           "mag_nato_5.56x45_default"
-        ]
+        ],
+        "weapon_category": "Rifle"
       },
       {
         "id": "wpn_fn2000",
@@ -7291,7 +7302,8 @@
         "bloc": "NATO",
         "magazine_ids": [
           "mag_nato_5.56x45_default"
-        ]
+        ],
+        "weapon_category": "Rifle"
       },
       {
         "id": "wpn_fn57",
@@ -7300,7 +7312,8 @@
         "summary": "Pistol",
         "magazine_ids": [
           "mag_fn57_default"
-        ]
+        ],
+        "weapon_category": "Pistol"
       },
       {
         "id": "wpn_fnp45",
@@ -7309,7 +7322,8 @@
         "summary": "Pistol",
         "magazine_ids": [
           "mag_fnp45_default"
-        ]
+        ],
+        "weapon_category": "Pistol"
       },
       {
         "id": "wpn_fnx45",
@@ -7318,7 +7332,8 @@
         "summary": "Pistol",
         "magazine_ids": [
           "mag_fnx45_default"
-        ]
+        ],
+        "weapon_category": "Pistol"
       },
       {
         "id": "wpn_scar",
@@ -7327,7 +7342,8 @@
         "bloc": "NATO",
         "magazine_ids": [
           "mag_stanag_7.62x51_default"
-        ]
+        ],
+        "weapon_category": "Rifle"
       },
       {
         "id": "wpn_fnc",
@@ -7336,7 +7352,8 @@
         "bloc": "NATO",
         "magazine_ids": [
           "mag_nato_5.56x45_default"
-        ]
+        ],
+        "weapon_category": "Rifle"
       },
       {
         "id": "wpn_fort",
@@ -7345,13 +7362,15 @@
         "summary": "Pistol",
         "magazine_ids": [
           "mag_fort_9x18_default"
-        ]
+        ],
+        "weapon_category": "Pistol"
       },
       {
         "id": "wpn_fort500",
         "name": "Fort-500",
         "icon": "assets/icons/stalker2/wpn_fort500.png",
-        "summary": "Shotgun"
+        "summary": "Shotgun",
+        "weapon_category": "Shotgun"
       },
       {
         "id": "wpn_g3",
@@ -7359,7 +7378,8 @@
         "icon": "assets/icons/weapons/wpn_g3.png",
         "magazine_ids": [
           "mag_hinge_7.62x51_default"
-        ]
+        ],
+        "weapon_category": "Rifle"
       },
       {
         "id": "wpn_g36",
@@ -7368,7 +7388,8 @@
         "bloc": "NATO",
         "magazine_ids": [
           "mag_g36_5.56x45_default"
-        ]
+        ],
+        "weapon_category": "Rifle"
       },
       {
         "id": "wpn_g36k",
@@ -7377,7 +7398,8 @@
         "bloc": "NATO",
         "magazine_ids": [
           "mag_g36_5.56x45_default"
-        ]
+        ],
+        "weapon_category": "Rifle"
       },
       {
         "id": "wpn_g3sg1",
@@ -7385,7 +7407,8 @@
         "icon": "assets/icons/weapons/wpn_g3sg1.png",
         "magazine_ids": [
           "mag_hinge_7.62x51_default"
-        ]
+        ],
+        "weapon_category": "Sniper Rifle"
       },
       {
         "id": "wpn_g43",
@@ -7393,7 +7416,8 @@
         "icon": "assets/icons/stalker2/wpn_g43.png",
         "magazine_ids": [
           "mag_g43_7.92x33_default"
-        ]
+        ],
+        "weapon_category": "Sniper Rifle"
       },
       {
         "id": "wpn_galil",
@@ -7401,7 +7425,8 @@
         "icon": "assets/icons/weapons/wpn_galil.png",
         "magazine_ids": [
           "mag_galil_7.62x51_default"
-        ]
+        ],
+        "weapon_category": "Rifle"
       },
       {
         "id": "wpn_ace21",
@@ -7409,12 +7434,14 @@
         "icon": "assets/icons/weapons/wpn_ace21.png",
         "magazine_ids": [
           "mag_ace21_5.56x45_default"
-        ]
+        ],
+        "weapon_category": "Rifle"
       },
       {
         "id": "wpn_gauss",
         "name": "Gauss",
-        "icon": "assets/icons/stalker2/wpn_gauss.png"
+        "icon": "assets/icons/stalker2/wpn_gauss.png",
+        "weapon_category": "Sniper Rifle"
       },
       {
         "id": "wpn_glock",
@@ -7424,7 +7451,8 @@
         "bloc": "NATO",
         "magazine_ids": [
           "mag_glock_9x19_default"
-        ]
+        ],
+        "weapon_category": "Pistol"
       },
       {
         "id": "wpn_groza",
@@ -7433,7 +7461,8 @@
         "bloc": "Warsaw Pact",
         "magazine_ids": [
           "mag_ots_9x39_default"
-        ]
+        ],
+        "weapon_category": "Rifle"
       },
       {
         "id": "wpn_gsh18",
@@ -7442,7 +7471,8 @@
         "summary": "Pistol",
         "magazine_ids": [
           "mag_gsh18_9x19_default"
-        ]
+        ],
+        "weapon_category": "Pistol"
       },
       {
         "id": "wpn_usp",
@@ -7451,7 +7481,8 @@
         "summary": "Pistol",
         "magazine_ids": [
           "mag_usp_11.43x23_default"
-        ]
+        ],
+        "weapon_category": "Pistol"
       },
       {
         "id": "wpn_hk416",
@@ -7459,7 +7490,8 @@
         "icon": "assets/icons/weapons/wpn_hk416.png",
         "magazine_ids": [
           "mag_nato_5.56x45_default"
-        ]
+        ],
+        "weapon_category": "Rifle"
       },
       {
         "id": "wpn_hk417",
@@ -7467,12 +7499,14 @@
         "icon": "assets/icons/weapons/wpn_hk417.png",
         "magazine_ids": [
           "mag_stanag_7.62x51_default"
-        ]
+        ],
+        "weapon_category": "Rifle"
       },
       {
         "id": "wpn_k98",
         "name": "K98",
-        "icon": "assets/icons/stalker2/wpn_k98.png"
+        "icon": "assets/icons/stalker2/wpn_k98.png",
+        "weapon_category": "Sniper Rifle"
       },
       {
         "id": "wpn_kiparis",
@@ -7481,13 +7515,15 @@
         "summary": "Submachine gun",
         "magazine_ids": [
           "mag_kiparis_9x18_default"
-        ]
+        ],
+        "weapon_category": "SMG"
       },
       {
         "id": "wpn_knife",
         "name": "Knife",
         "icon": "assets/icons/stalker2/wpn_knife.png",
-        "summary": "Melee weapon"
+        "summary": "Melee weapon",
+        "weapon_category": "Melee"
       },
       {
         "id": "wpn_l85",
@@ -7496,7 +7532,8 @@
         "bloc": "NATO",
         "magazine_ids": [
           "mag_nato_5.56x45_default"
-        ]
+        ],
+        "weapon_category": "Rifle"
       },
       {
         "id": "wpn_l85a2",
@@ -7505,7 +7542,8 @@
         "bloc": "NATO",
         "magazine_ids": [
           "mag_nato_5.56x45_default"
-        ]
+        ],
+        "weapon_category": "Rifle"
       },
       {
         "id": "wpn_l96a1",
@@ -7513,7 +7551,8 @@
         "icon": "assets/icons/stalker2/wpn_l96a1.png",
         "magazine_ids": [
           "mag_l96a1_7.62x51_default"
-        ]
+        ],
+        "weapon_category": "Sniper Rifle"
       },
       {
         "id": "wpn_l96a1m",
@@ -7521,7 +7560,8 @@
         "icon": "assets/icons/stalker2/wpn_l96a1m.png",
         "magazine_ids": [
           "mag_bolt_300_default"
-        ]
+        ],
+        "weapon_category": "Sniper Rifle"
       },
       {
         "id": "wpn_lr300",
@@ -7530,7 +7570,8 @@
         "bloc": "NATO",
         "magazine_ids": [
           "mag_nato_5.56x45_default"
-        ]
+        ],
+        "weapon_category": "Rifle"
       },
       {
         "id": "wpn_m16",
@@ -7539,7 +7580,8 @@
         "bloc": "NATO",
         "magazine_ids": [
           "mag_nato_5.56x45_default"
-        ]
+        ],
+        "weapon_category": "Rifle"
       },
       {
         "id": "wpn_m16a2",
@@ -7548,7 +7590,8 @@
         "bloc": "NATO",
         "magazine_ids": [
           "mag_nato_5.56x45_default"
-        ]
+        ],
+        "weapon_category": "Rifle"
       },
       {
         "id": "wpn_m24",
@@ -7556,7 +7599,8 @@
         "icon": "assets/icons/stalker2/wpn_m24.png",
         "magazine_ids": [
           "mag_bolt_300_default"
-        ]
+        ],
+        "weapon_category": "Sniper Rifle"
       },
       {
         "id": "wpn_m249",
@@ -7565,7 +7609,8 @@
         "bloc": "NATO",
         "magazine_ids": [
           "mag_m249_5.56x45_default"
-        ]
+        ],
+        "weapon_category": "Machine Gun"
       },
       {
         "id": "wpn_m4",
@@ -7574,7 +7619,8 @@
         "bloc": "NATO",
         "magazine_ids": [
           "mag_nato_5.56x45_default"
-        ]
+        ],
+        "weapon_category": "Rifle"
       },
       {
         "id": "wpn_m4a1",
@@ -7583,18 +7629,21 @@
         "bloc": "NATO",
         "magazine_ids": [
           "mag_nato_5.56x45_default"
-        ]
+        ],
+        "weapon_category": "Rifle"
       },
       {
         "id": "wpn_m60",
         "name": "M60",
-        "icon": "assets/icons/weapons/wpn_m60.png"
+        "icon": "assets/icons/weapons/wpn_m60.png",
+        "weapon_category": "Machine Gun"
       },
       {
         "id": "wpn_m79",
         "name": "M79",
         "icon": "assets/icons/stalker2/wpn_m79.png",
-        "summary": "Launcher"
+        "summary": "Launcher",
+        "weapon_category": "Launcher"
       },
       {
         "id": "wpn_m82",
@@ -7602,7 +7651,8 @@
         "icon": "assets/icons/stalker2/wpn_m82.png",
         "magazine_ids": [
           "mag_m82_12.7x55_default"
-        ]
+        ],
+        "weapon_category": "Sniper Rifle"
       },
       {
         "id": "wpn_m98b",
@@ -7610,7 +7660,8 @@
         "icon": "assets/icons/stalker2/wpn_m98b.png",
         "magazine_ids": [
           "mag_m98b_300_default"
-        ]
+        ],
+        "weapon_category": "Sniper Rifle"
       },
       {
         "id": "wpn_pm",
@@ -7620,7 +7671,8 @@
         "bloc": "Warsaw Pact",
         "magazine_ids": [
           "mag_pm_9x18_default"
-        ]
+        ],
+        "weapon_category": "Pistol"
       },
       {
         "id": "wpn_mk14",
@@ -7628,25 +7680,29 @@
         "icon": "assets/icons/weapons/wpn_mk14.png",
         "magazine_ids": [
           "mag_hinge_7.62x51_default"
-        ]
+        ],
+        "weapon_category": "Sniper Rifle"
       },
       {
         "id": "wpn_mosin",
         "name": "Mosin-Nagant",
         "icon": "assets/icons/stalker2/wpn_mosin.png",
-        "bloc": "Warsaw Pact"
+        "bloc": "Warsaw Pact",
+        "weapon_category": "Sniper Rifle"
       },
       {
         "id": "wpn_mossberg590",
         "name": "Mossberg 590",
         "icon": "assets/icons/stalker2/wpn_mossberg590.png",
-        "summary": "Shotgun"
+        "summary": "Shotgun",
+        "weapon_category": "Shotgun"
       },
       {
         "id": "wpn_mp412",
         "name": "MP-412 REX",
         "icon": "assets/icons/stalker2/wpn_mp412.png",
-        "summary": "Pistol"
+        "summary": "Pistol",
+        "weapon_category": "Pistol"
       },
       {
         "id": "wpn_mp443",
@@ -7655,19 +7711,22 @@
         "summary": "Pistol",
         "magazine_ids": [
           "mag_mp443_9x19_default"
-        ]
+        ],
+        "weapon_category": "Pistol"
       },
       {
         "id": "wpn_mp133",
         "name": "MP133",
         "icon": "assets/icons/stalker2/wpn_mp133.png",
-        "summary": "Shotgun"
+        "summary": "Shotgun",
+        "weapon_category": "Shotgun"
       },
       {
         "id": "wpn_mp153",
         "name": "MP153",
         "icon": "assets/icons/stalker2/wpn_mp153.png",
-        "summary": "Shotgun"
+        "summary": "Shotgun",
+        "weapon_category": "Shotgun"
       },
       {
         "id": "wpn_mp5",
@@ -7677,7 +7736,8 @@
         "bloc": "NATO",
         "magazine_ids": [
           "mag_mp5_9x19_default"
-        ]
+        ],
+        "weapon_category": "SMG"
       },
       {
         "id": "wpn_mp5sd",
@@ -7687,7 +7747,8 @@
         "bloc": "NATO",
         "magazine_ids": [
           "mag_mp5_9x19_default"
-        ]
+        ],
+        "weapon_category": "SMG"
       },
       {
         "id": "wpn_mp7",
@@ -7696,7 +7757,8 @@
         "summary": "Submachine gun",
         "magazine_ids": [
           "mag_mp7_9x19_default"
-        ]
+        ],
+        "weapon_category": "SMG"
       },
       {
         "id": "wpn_oc33",
@@ -7705,7 +7767,8 @@
         "summary": "Pistol",
         "magazine_ids": [
           "mag_oc_9x18_default"
-        ]
+        ],
+        "weapon_category": "Pistol"
       },
       {
         "id": "wpn_p90",
@@ -7714,7 +7777,8 @@
         "summary": "Submachine gun",
         "magazine_ids": [
           "mag_p90_5.7x28_default"
-        ]
+        ],
+        "weapon_category": "SMG"
       },
       {
         "id": "wpn_pb",
@@ -7723,7 +7787,8 @@
         "summary": "Pistol",
         "magazine_ids": [
           "mag_pm_9x18_default"
-        ]
+        ],
+        "weapon_category": "Pistol"
       },
       {
         "id": "wpn_pkm",
@@ -7732,7 +7797,8 @@
         "bloc": "Warsaw Pact",
         "magazine_ids": [
           "mag_pkp_pkm_default"
-        ]
+        ],
+        "weapon_category": "Machine Gun"
       },
       {
         "id": "wpn_pkp",
@@ -7740,7 +7806,8 @@
         "icon": "assets/icons/weapons/wpn_pkp.png",
         "magazine_ids": [
           "mag_pkp_pkm_default"
-        ]
+        ],
+        "weapon_category": "Machine Gun"
       },
       {
         "id": "wpn_pmm",
@@ -7749,7 +7816,8 @@
         "summary": "Pistol",
         "magazine_ids": [
           "mag_pmm_9x18_default"
-        ]
+        ],
+        "weapon_category": "Pistol"
       },
       {
         "id": "wpn_bizon",
@@ -7758,7 +7826,8 @@
         "summary": "Submachine gun",
         "magazine_ids": [
           "mag_bizon_9x18_defalt"
-        ]
+        ],
+        "weapon_category": "SMG"
       },
       {
         "id": "wpn_pp2000",
@@ -7767,7 +7836,8 @@
         "summary": "Submachine gun",
         "magazine_ids": [
           "mag_pp2000_9x19_default"
-        ]
+        ],
+        "weapon_category": "SMG"
       },
       {
         "id": "wpn_ppsh41",
@@ -7775,13 +7845,15 @@
         "icon": "assets/icons/stalker2/wpn_ppsh41.png",
         "magazine_ids": [
           "mag_ppsh_7.62x25_default"
-        ]
+        ],
+        "weapon_category": "SMG"
       },
       {
         "id": "wpn_protecta",
         "name": "Protecta",
         "icon": "assets/icons/stalker2/wpn_protecta.png",
-        "summary": "Shotgun"
+        "summary": "Shotgun",
+        "weapon_category": "Shotgun"
       },
       {
         "id": "wpn_remington700",
@@ -7789,19 +7861,22 @@
         "icon": "assets/icons/stalker2/wpn_remington700.png",
         "magazine_ids": [
           "mag_rem_7.62x51_default"
-        ]
+        ],
+        "weapon_category": "Sniper Rifle"
       },
       {
         "id": "wpn_remington870",
         "name": "Remington 870",
         "icon": "assets/icons/stalker2/wpn_remington870.png",
-        "summary": "Shotgun"
+        "summary": "Shotgun",
+        "weapon_category": "Shotgun"
       },
       {
         "id": "wpn_rg-6",
         "name": "RG-6",
         "icon": "assets/icons/weapons/wpn_rg-6.png",
-        "summary": "Launcher"
+        "summary": "Launcher",
+        "weapon_category": "Launcher"
       },
       {
         "id": "wpn_rpd",
@@ -7809,13 +7884,15 @@
         "icon": "assets/icons/stalker2/wpn_rpd.png",
         "magazine_ids": [
           "mag_rpd_7.62x39_default"
-        ]
+        ],
+        "weapon_category": "Machine Gun"
       },
       {
         "id": "wpn_rpg7",
         "name": "RPG-7",
         "icon": "assets/icons/stalker2/wpn_rpg7.png",
-        "summary": "Launcher"
+        "summary": "Launcher",
+        "weapon_category": "Launcher"
       },
       {
         "id": "wpn_rpk",
@@ -7823,7 +7900,8 @@
         "icon": "assets/icons/stalker2/wpn_rpk.png",
         "magazine_ids": [
           "mag_rpk_7.62x39_default"
-        ]
+        ],
+        "weapon_category": "Machine Gun"
       },
       {
         "id": "wpn_rpk74",
@@ -7831,7 +7909,8 @@
         "icon": "assets/icons/weapons/wpn_rpk74.png",
         "magazine_ids": [
           "mag_rpk_5.45x39_default"
-        ]
+        ],
+        "weapon_category": "Machine Gun"
       },
       {
         "id": "wpn_saiga12s",
@@ -7840,7 +7919,8 @@
         "summary": "Shotgun",
         "magazine_ids": [
           "mag_saiga12s_12x70_default"
-        ]
+        ],
+        "weapon_category": "Shotgun"
       },
       {
         "id": "wpn_sig220",
@@ -7849,7 +7929,8 @@
         "summary": "Pistol",
         "magazine_ids": [
           "mag_sig_11.43x23_default"
-        ]
+        ],
+        "weapon_category": "Pistol"
       },
       {
         "id": "wpn_sig550",
@@ -7857,7 +7938,8 @@
         "icon": "assets/icons/stalker2/wpn_sig550.png",
         "magazine_ids": [
           "mag_sig_5.56x45_default"
-        ]
+        ],
+        "weapon_category": "Rifle"
       },
       {
         "id": "wpn_sig552",
@@ -7865,19 +7947,22 @@
         "icon": "assets/icons/weapons/wpn_sig552.png",
         "magazine_ids": [
           "mag_sig_5.56x45_default"
-        ]
+        ],
+        "weapon_category": "Rifle"
       },
       {
         "id": "wpn_sks",
         "name": "SKS",
         "icon": "assets/icons/stalker2/wpn_sks.png",
-        "bloc": "Warsaw Pact"
+        "bloc": "Warsaw Pact",
+        "weapon_category": "Rifle"
       },
       {
         "id": "wpn_spas12",
         "name": "SPAS-12",
         "icon": "assets/icons/stalker2/wpn_spas12.png",
-        "summary": "Shotgun"
+        "summary": "Shotgun",
+        "weapon_category": "Shotgun"
       },
       {
         "id": "wpn_sr25",
@@ -7885,7 +7970,8 @@
         "icon": "assets/icons/stalker2/wpn_sr25.png",
         "magazine_ids": [
           "mag_stanag_7.62x51_short"
-        ]
+        ],
+        "weapon_category": "Sniper Rifle"
       },
       {
         "id": "wpn_vihr",
@@ -7893,7 +7979,8 @@
         "icon": "assets/icons/stalker2/wpn_vihr.png",
         "magazine_ids": [
           "mag_vihr_9x39_default"
-        ]
+        ],
+        "weapon_category": "Rifle"
       },
       {
         "id": "wpn_aug",
@@ -7901,7 +7988,8 @@
         "icon": "assets/icons/stalker2/wpn_aug.png",
         "magazine_ids": [
           "mag_aug_5.56x45_default"
-        ]
+        ],
+        "weapon_category": "Rifle"
       },
       {
         "id": "wpn_sv98",
@@ -7909,7 +7997,8 @@
         "icon": "assets/icons/stalker2/wpn_sv98.png",
         "magazine_ids": [
           "mag_sv98_7.62x54_default"
-        ]
+        ],
+        "weapon_category": "Sniper Rifle"
       },
       {
         "id": "wpn_svd",
@@ -7918,7 +8007,8 @@
         "bloc": "Warsaw Pact",
         "magazine_ids": [
           "mag_svd_7.62x54_default"
-        ]
+        ],
+        "weapon_category": "Sniper Rifle"
       },
       {
         "id": "wpn_svt40",
@@ -7926,7 +8016,8 @@
         "icon": "assets/icons/stalker2/wpn_svt40.png",
         "magazine_ids": [
           "mag_svt_7.62x54_default"
-        ]
+        ],
+        "weapon_category": "Sniper Rifle"
       },
       {
         "id": "wpn_svu",
@@ -7935,19 +8026,22 @@
         "bloc": "Warsaw Pact",
         "magazine_ids": [
           "mag_svd_7.62x54_default"
-        ]
+        ],
+        "weapon_category": "Sniper Rifle"
       },
       {
         "id": "wpn_toz34",
         "name": "TOZ-34",
         "icon": "assets/icons/stalker2/wpn_toz34.png",
-        "summary": "Shotgun"
+        "summary": "Shotgun",
+        "weapon_category": "Shotgun"
       },
       {
         "id": "wpn_toz34_obrez",
         "name": "TOZ-34 (Obrez)",
         "icon": "assets/icons/stalker2/wpn_toz34_obrez.png",
-        "summary": "Shotgun"
+        "summary": "Shotgun",
+        "weapon_category": "Shotgun"
       },
       {
         "id": "wpn_trg",
@@ -7955,7 +8049,8 @@
         "icon": "assets/icons/stalker2/wpn_trg.png",
         "magazine_ids": [
           "mag_bolt_300_default"
-        ]
+        ],
+        "weapon_category": "Sniper Rifle"
       },
       {
         "id": "wpn_tt33",
@@ -7965,7 +8060,8 @@
         "bloc": "Warsaw Pact",
         "magazine_ids": [
           "mag_tt33_7.62x25_default"
-        ]
+        ],
+        "weapon_category": "Pistol"
       },
       {
         "id": "wpn_type63",
@@ -7973,7 +8069,8 @@
         "icon": "assets/icons/weapons/wpn_type63.png",
         "magazine_ids": [
           "mag_t63_7.62x39_default"
-        ]
+        ],
+        "weapon_category": "Rifle"
       },
       {
         "id": "wpn_ump45",
@@ -7983,7 +8080,8 @@
         "bloc": "NATO",
         "magazine_ids": [
           "mag_ump45_11.43x23_default"
-        ]
+        ],
+        "weapon_category": "SMG"
       },
       {
         "id": "wpn_usas12",
@@ -7992,7 +8090,8 @@
         "summary": "Shotgun",
         "magazine_ids": [
           "mag_usas12_12x70_default"
-        ]
+        ],
+        "weapon_category": "Shotgun"
       },
       {
         "id": "wpn_vepr",
@@ -8001,7 +8100,8 @@
         "summary": "Shotgun",
         "magazine_ids": [
           "mag_vepr_12x70_default"
-        ]
+        ],
+        "weapon_category": "Rifle"
       },
       {
         "id": "wpn_vityaz",
@@ -8010,7 +8110,8 @@
         "summary": "Submachine gun",
         "magazine_ids": [
           "mag_vityaz_9x19_default"
-        ]
+        ],
+        "weapon_category": "SMG"
       },
       {
         "id": "wpn_vsk94",
@@ -8018,7 +8119,8 @@
         "icon": "assets/icons/weapons/wpn_vsk94.png",
         "magazine_ids": [
           "mag_vsk_9x39_default"
-        ]
+        ],
+        "weapon_category": "Sniper Rifle"
       },
       {
         "id": "wpn_vintorez",
@@ -8027,7 +8129,8 @@
         "bloc": "Warsaw Pact",
         "magazine_ids": [
           "mag_vss_9x39_default"
-        ]
+        ],
+        "weapon_category": "Sniper Rifle"
       },
       {
         "id": "wpn_vssk",
@@ -8036,7 +8139,8 @@
         "bloc": "Warsaw Pact",
         "magazine_ids": [
           "mag_vsk_12.7x55_default"
-        ]
+        ],
+        "weapon_category": "Sniper Rifle"
       },
       {
         "id": "wpn_vz61",
@@ -8045,7 +8149,8 @@
         "summary": "Submachine gun",
         "magazine_ids": [
           "mag_vz61_9x19_default"
-        ]
+        ],
+        "weapon_category": "SMG"
       },
       {
         "id": "wpn_walther",
@@ -8054,7 +8159,8 @@
         "summary": "Pistol",
         "magazine_ids": [
           "mag_walther_9x19_default"
-        ]
+        ],
+        "weapon_category": "Pistol"
       },
       {
         "id": "wpn_wa2000",
@@ -8062,13 +8168,15 @@
         "icon": "assets/icons/stalker2/wpn_wa2000.png",
         "magazine_ids": [
           "mag_wa_7.62x51_default"
-        ]
+        ],
+        "weapon_category": "Sniper Rifle"
       },
       {
         "id": "wpn_wincheaster1300",
         "name": "Winchester 1300",
         "icon": "assets/icons/stalker2/wpn_wincheaster1300.png",
-        "summary": "Shotgun"
+        "summary": "Shotgun",
+        "weapon_category": "Shotgun"
       },
       {
         "id": "wpn_xm8",
@@ -8076,7 +8184,8 @@
         "icon": "assets/icons/weapons/wpn_xm8.png",
         "magazine_ids": [
           "mag_g36_5.56x45_default"
-        ]
+        ],
+        "weapon_category": "Rifle"
       }
     ],
     "armor": [

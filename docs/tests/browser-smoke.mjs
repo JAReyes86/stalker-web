@@ -118,6 +118,14 @@ try{
       click.click(); get('sfx-volume-segments').children[9].click();
       get('tab-items').click();
       const category=get('item-category'); category.value='weapons'; category.dispatchEvent(new Event('change'));
+      const panel=get('weapon-categories');
+      const visible=!panel.hidden;
+      panel.querySelector('[data-weapon-category="Pistol"]').click();
+      const pistol=!!document.querySelector('[data-item-id="wpn_beretta"]') && !document.querySelector('[data-item-id="wpn_ak74"]');
+      panel.querySelector('[data-weapon-category=""]').click();
+      const reset=!!document.querySelector('[data-item-id="wpn_ak74"]');
+      category.value='armor'; category.dispatchEvent(new Event('change')); const hidden=panel.hidden;
+      category.value='weapons'; category.dispatchEvent(new Event('change'));
       const badge=id=>document.querySelector('[data-item-id="'+id+'"] [data-bloc]');
       const colors=['wpn_ak74','wpn_beretta'].map(id=>{const node=badge(id), css=getComputedStyle(node); return [node.dataset.bloc,css.color,css.backgroundColor,css.borderColor];});
       category.value=''; category.dispatchEvent(new Event('change'));
@@ -129,8 +137,9 @@ try{
       const saved=JSON.parse(localStorage.getItem('stalkerweb.item-sort.v1'));
       sort.value='default'; sort.dispatchEvent(new Event('change')); get('item-sort-direction').click();
       get('tab-loot').click();
-      return {volume,categories,saved,sorted,colors};
+      return {volume,categories,saved,sorted,colors,visible,pistol,reset,hidden};
     })()`);
+    assert.ok(preferences.visible && preferences.pistol && preferences.reset && preferences.hidden);
     assert.equal(preferences.volume,'0.5'); assert.equal(preferences.categories.click,false); assert.equal(preferences.categories.tab,true);
     assert.deepEqual(preferences.saved,{key:'weight',descending:true}); assert.equal(preferences.sorted,true);
     assert.deepEqual(preferences.colors.map(value=>value[0]),['warsaw','nato']);
@@ -171,7 +180,6 @@ try{
           ['#system-armor button'],
           ['#system-artifact button[type=submit]', '#system-artifact button[type=submit]', '#system-artifact button[type=submit]'],
           ['#system-encounter button'],
-          ['#system-melting button'],
           ['#system-taskboard button']
         ];
         try {
@@ -186,7 +194,6 @@ try{
             const moduleLayout = measure(['.roller-panel', '.roll-app-bar', '#roll-forms', '.history-panel']);
             const stable = shell() === layout && outerLocked();
             const scrollReset = formScroll.scrollTop === 0;
-            if (modules[index].id === 'system-melting') get('melt-mode').value = 'recharge';
             const labelsRolled = [], echo = [];
             const isEcho = modules[index].id === 'system-artifact';
             const echoLayout = isEcho && measure(['#artifact-readout', '#artifact-readout button']);
@@ -236,11 +243,11 @@ try{
       if (width === 1240) { assert.equal(launcher.firstRow,4); assert.ok(launcher.fifthWrapped); }
       assert.deepEqual(launcher.labels, [
         'Standard Dice & Skill Check', 'Armor & Penetration System',
-        'Artefact Hunting System', 'Randomized Encounter System', 'Artefact Melting System', 'PDA Taskboard'
+        'Artefact Hunting System', 'Randomized Encounter System', 'PDA Taskboard'
       ]);
       assert.deepEqual(launcher.results.map(app => app.labelsRolled), [
         ['2d6', '2d6', 'Skill check vs. DC 15'], ['Partial penetration / spalling'],
-        ['Artefact sweep · Echo', 'Artefact sweep · Echo', 'Artefact sweep · Echo'], ['Zone encounter'], ['Artefact melting'], ['Taskboard scan']
+        ['Artefact sweep · Echo', 'Artefact sweep · Echo', 'Artefact sweep · Echo'], ['Zone encounter'], ['Taskboard scan']
       ]);
       const echo = launcher.results[2].echo;
       assert.deepEqual(echo.map(({signal, lit, layoutStable}) => [signal, lit, layoutStable]), [
@@ -250,18 +257,18 @@ try{
       assert.equal(echo[1].summary, 'Extraction unsafe');
       assert.equal(echo[2].summary, `Recovered ${artifacts.at(-1).name}`);
       assert.deepEqual(echo.map(sample => sample.found), [false, false, true]);
-      const taskDistance=launcher.results[5].distanceStyle;
+      const taskDistance=launcher.results[4].distanceStyle;
       assert.equal(taskDistance.whiteSpace,'nowrap'); assert.match(taskDistance.text,/^\d+ m$/);
       assert.ok(taskDistance.height <= taskDistance.lineHeight + 1);
       if (width > 780) {
-        const baseline=JSON.parse(launcher.results[0].moduleLayout), task=JSON.parse(launcher.results[5].moduleLayout);
+        const baseline=JSON.parse(launcher.results[0].moduleLayout), task=JSON.parse(launcher.results[4].moduleLayout);
         assert.ok(task[0].width / baseline[0].width > .79 && task[0].width / baseline[0].width < .85);
         assert.ok(task[3].width > baseline[3].width);
       }
       for (const [index, app] of launcher.results.entries()) {
         assert.ok(app.opened && app.stable && app.returned && app.scrollReset && app.backVisible,
           `Launcher geometry and navigation at ${width}×${height}: ${JSON.stringify(app)}`);
-        if (index !== 5 || width <= 780) assert.equal(app.moduleLayout, launcher.results[0].moduleLayout);
+        if (index !== 4 || width <= 780) assert.equal(app.moduleLayout, launcher.results[0].moduleLayout);
         assert.equal(app.history, app.labelsRolled.length);
         if (!url.startsWith('file:')) {
           const rollSounds = app.echo.length ? ['click'] : app.labelsRolled.map(() => 'generate');

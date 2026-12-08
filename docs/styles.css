@@ -897,3 +897,13 @@ nav button { white-space: nowrap; }
 }
 @container (max-width: 300px) { .taskboard-actions { flex-direction:column; align-items:start; } }
 
+
+.item-results-layout { display: flex; flex: 1; min-height: 0; gap: 10px; }
+.item-results-layout .item-list { min-width: 0; }
+.weapon-categories { flex: 0 0 clamp(110px, 12%, 160px); overflow-y: auto; padding: 8px; border: 1px solid var(--line); background: #1b201b; }
+.weapon-categories[hidden] { display: none; }
+.weapon-categories strong { display: block; color: var(--amber); font-size: 11px; margin-bottom: 8px; }
+.weapon-categories button { display: block; width: 100%; text-align: left; margin-bottom: 4px; padding: 6px; font-size: 11px; }
+.weapon-categories button[aria-pressed="true"] { border-color: var(--amber); color: var(--amber); }
+.category-badge[data-tag="junk-artifact"] { color: #f0c68d; border-color: #a46f37; background: #493321; }
+@media (max-width: 600px) { .weapon-categories { flex-basis: 100px; padding: 5px; } }
