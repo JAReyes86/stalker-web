@@ -314,6 +314,10 @@ $('loot-form').addEventListener('submit',e=>{
     for(const check of report.checks)result.append(make('p','hint',check));
     for(const item of report.items){
       const row=make('div','drop-row'),info=make('div','drop-info'),title=make('div','drop-title',item.name);
+      const inspect=make('button','drop-inspect','⌕');
+      inspect.type='button'; inspect.setAttribute('aria-label', `View details for ${item.name}`);
+      inspect.addEventListener('click',()=>itemViewer.openDetails(item.id,item));
+      title.append(inspect);
       title.append(make('span','category-badge',categoryLabel(item.category)));
       if(item.rarity){const badge=make('span','rarity-badge',rarityLabel(item.rarity));badge.dataset.rarity=item.rarity;title.append(badge);}
       info.append(title);

@@ -300,6 +300,36 @@ test('restored armor is available with icons and retired factions remain absent'
   assert.ok(all.some(item => item.id === 'patch_monolith'));
 });
 
+test('stash limits apply per search and include special rolls', () => {
+  const data=structuredClone(tables);
+  data.sources.stash.roll_count={min:2,max:2};
+  data.modifiers={};
+  const weapon={id:'test_weapon',name:'Weapon',weight:1,weight_kg:1,rarity:'common'};
+  const toolkit={id:'test_toolkit',name:'Toolkit',weight:1,weight_kg:1,rarity:'common'};
+  for (const [category,item,parameter] of [['weapons',weapon,'multipleStashWeapons'],['tool',toolkit,'multipleStashToolkits']]) {
+    data.items[category]=category === 'tool' ? [item, {...item,id:'itm_repairkit_tier_1'}] : [item];
+    const defaults=lootSpawnDefaults(data,'stash-3');
+    const weights=Object.fromEntries(Object.keys(defaults).map(key=>[key,key===category?100:0]));
+    const context={source_type:'stash',source_key:'stash',stash_tier:'3',spawn_weights:{'stash-3':weights},loot_parameters:{[parameter]:false}};
+    const limited=generateCategoryLoot(data,context,2,()=>0);
+    assert.equal(limited.items.reduce((sum,i)=>sum+i.quantity,0),2);
+    const allowed=generateCategoryLoot(data,{...context,loot_parameters:{[parameter]:true}},1,()=>0);
+    assert.ok(allowed.items.find(i=>i.id===item.id).quantity>=4);
+  }
+});
+
+test('higher stash tiers can stack regular items and favor rare loot', () => {
+  const data=structuredClone(tables); data.modifiers={}; data.sources.stash.roll_count={min:1,max:1};
+  data.items.junk=[{id:'test_junk',name:'Test',weight:1,weight_kg:1,rarity:'common'}];
+  const weights=Object.fromEntries(Object.keys(lootSpawnDefaults(data,'stash-2')).map(key=>[key,key==='junk'?100:0]));
+  const report=generateCategoryLoot(data,{source_type:'stash',source_key:'stash',stash_tier:'2',spawn_weights:{'stash-2':weights}},1,()=>0);
+  assert.equal(report.items[0].quantity,2);
+  const high=lootWeights(tables,{source_type:'stash',stash_tier:'3'});
+  const low=lootWeights(tables,{source_type:'stash',stash_tier:'2'});
+  const common={id:'test',name:'Test',weight:1,rarity:'common'}, rare={...common,rarity:'rare'};
+  assert.ok(high.itemWeight(rare)/high.itemWeight(common)>low.itemWeight(rare)/low.itemWeight(common));
+});
+
 test('money retains ruble denominations without redundant bracket entries', () => {
   assert.deepEqual(tables.items.money.map(item => item.id),
     ['rubles_coins', 'rubles_10', 'rubles_50', 'rubles_100', 'rubles_500', 'rubles_1000', 'rubles_5000']);

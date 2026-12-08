@@ -3172,10 +3172,11 @@
           "money": 1.3
         },
         "rarity_multipliers": {
-          "common": 1,
-          "uncommon": 1.5,
-          "rare": 2,
-          "very_rare": 2.4
+          "common": 0.8,
+          "uncommon": 1.7,
+          "rare": 2.8,
+          "very_rare": 3.5,
+          "legendary": 4
         }
       }
     },

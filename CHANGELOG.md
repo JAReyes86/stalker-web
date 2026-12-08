@@ -12,6 +12,7 @@ Unreleased, then move them into a dated release or milestone when delivered.
 
 ### Changed
 
+- Added per-stash multiple-toolkit and multiple-weapon settings, higher-tier item stacks, and stronger Tier 3 rarity weights. Recovery rows now open Item Viewer details.
 - Moved Binoculars to Tools, filled additional weapon bloc badges, and activated the indexed DeadEnvoy backpack icons in the catalog and packaged build.
 - Filled three missing tool icons from Crepis and indexed DeadEnvoy backpack alternatives, subsequently activated in the catalog.
 - Backfilled weapon bloc badges and added Armor and Weapon Attachments category selectors in Item Viewer.

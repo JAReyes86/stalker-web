@@ -295,9 +295,13 @@ export function initItemViewer(items, icons, feedback, artifacts = [], additions
       entries.filter(item => item.name.trim())),
     getItem: id => itemIndex.get(id)?.item,
     getIcon: id => { const item = itemIndex.get(id)?.item; return item ? iconFor(item) : null; },
-    openDetails(id) {
+    openDetails(id, fallback) {
       const target = itemIndex.get(id);
       if (target) open(target.item, target.key, iconFor(target.item));
+      else if (fallback?.name) {
+        open(fallback, fallback.category || 'unknown', iconFor(fallback));
+        content.prepend(itemElement('p', 'hint', 'Catalog match unavailable; showing recovered drop details.'));
+      }
     },
     openById(id) {
       const target = itemIndex.get(id);

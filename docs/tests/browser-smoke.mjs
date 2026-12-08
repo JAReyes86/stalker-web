@@ -1182,6 +1182,15 @@ try{
     assert.deepEqual(spawn,{profiles:['stash-1','stash-2','stash-3','container','corpse','mutant'],
       readout:'0 weight',internal:true,outer:false,independent:true,skinning:['Hides','Parts','Meat'],
       stored:true,hiddenTier:true,empty:true,reset:true,armorStored:true,armorPersisted:true,armorReset:true});
+    const stashToggles=await evaluate(`(()=>{
+      document.getElementById('tab-settings').click(); document.getElementById('settings-tab-loot').click();
+      const controls=['multipleStashToolkits','multipleStashWeapons'].map(key=>document.querySelector('[data-loot-parameter='+key+']'));
+      controls.forEach(control=>control.click());
+      const saved=JSON.parse(localStorage.getItem('stalkerweb.loot-parameters.v1'));
+      const ok=controls.every(control=>saved[control.dataset.lootParameter]===control.checked);
+      controls.forEach(control=>control.click()); document.getElementById('tab-loot').click(); return ok;
+    })()`);
+    assert.ok(stashToggles);
     const armorDetails=await evaluate(`(()=>{
       document.getElementById('tab-items').click();
       const category=document.getElementById('item-category'), search=document.getElementById('item-search');
@@ -1213,6 +1222,12 @@ try{
           Math.random=()=>0;
           document.getElementById('loot-form').dispatchEvent(new Event('submit',{cancelable:true}));
         } finally { Math.random=random; }
+        const button=document.querySelector('#loot-result .drop-inspect');
+        button.focus(); button.click();
+        const dialog=document.getElementById('item-dialog');
+        const detail=dialog.open && dialog.textContent.includes('ID') && dialog.textContent.includes('Category');
+        document.getElementById('item-dialog-close').click();
+        const focusRestored=document.activeElement===button;
         let text='';
         Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async value=>{text=value;}}});
         document.getElementById('copy-loot').click();
@@ -1220,8 +1235,9 @@ try{
         const drops=[...document.querySelectorAll('#loot-result .drop-title')].map(title=>({
           name:title.firstChild.textContent,badge:title.querySelector('.category-badge').textContent
         }));
-        return {drops,text,weight:document.querySelector('#loot-result .haul-weight')?.textContent};
+        return {drops,text,detail,focusRestored,weight:document.querySelector('#loot-result .haul-weight')?.textContent};
       })()`);
+      assert.ok(result.detail && result.focusRestored,type);
       assert.deepEqual(result.drops.map(drop=>drop.badge),bonus?[regularBadge,'Ammo']:[regularBadge],type);
       for (const {name,badge} of result.drops) {
         assert.ok(result.text.split('\n').some(line=>line.includes('['+badge+']') && line.includes(name)),name);

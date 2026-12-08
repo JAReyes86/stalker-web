@@ -11,6 +11,8 @@ const validChance = value => Number.isFinite(value) && value >= 0 && value <= 1;
 export const defaultLootParameters = Object.freeze({
   corpseToolkits: false,
   stashToolkits: true,
+  multipleStashToolkits: true,
+  multipleStashWeapons: true,
   corpseWeapons: true,
   singleCorpseWeapon: false,
   corpseScience: true
@@ -188,7 +190,22 @@ export function generateCategoryLoot(data, context, searches, random = Math.rand
     : [];
   const items = new Map();
   const weaponsBySearch = Array.from({length:searches}, () => []);
-  function addDrop(definition, category, quantity) {
+  const stashCounts = Array.from({length:searches}, () => ({toolkits:0, weapons:0}));
+  const stashLimit = (definition, category, search) => {
+    if (context.source_type !== 'stash') return false;
+    const counts = stashCounts[search], rules = context.loot_parameters;
+    return (category === 'weapons' && !(rules?.multipleStashWeapons ?? defaultLootParameters.multipleStashWeapons) && counts.weapons >= 1) ||
+      (isToolkit(definition) && !(rules?.multipleStashToolkits ?? defaultLootParameters.multipleStashToolkits) && counts.toolkits >= 1);
+  };
+  function addDrop(definition, category, quantity, search) {
+    if (search != null && context.source_type === 'stash') {
+      if (stashLimit(definition, category, search)) return;
+      const rules = context.loot_parameters;
+      if ((category === 'weapons' && !(rules?.multipleStashWeapons ?? defaultLootParameters.multipleStashWeapons)) ||
+          (isToolkit(definition) && !(rules?.multipleStashToolkits ?? defaultLootParameters.multipleStashToolkits))) quantity = 1;
+      if (category === 'weapons') stashCounts[search].weapons += quantity;
+      if (isToolkit(definition)) stashCounts[search].toolkits += quantity;
+    }
     const item = items.get(definition.id) || {...definition, category, quantity: 0};
     item.quantity += quantity;
     items.set(definition.id, item);
@@ -206,7 +223,10 @@ export function generateCategoryLoot(data, context, searches, random = Math.rand
           weaponDropped = true;
         }
         if (context.source_type === 'corpse' && category === 'weapons') weaponsBySearch[search].push(definition);
-        addDrop(definition, category, definition.amount ? roll(definition.amount.min, definition.amount.max) : 1);
+        const tier = context.source_type === 'stash' && context.source_key !== 'container' ? Number(context.stash_tier) : 0;
+        const quantity = definition.amount ? roll(definition.amount.min, definition.amount.max) :
+          tier >= 2 && definition.rarity !== 'unique' && random() < (tier === 3 ? 0.25 : 0.12) ? roll(2, 4) : 1;
+        addDrop(definition, category, quantity, search);
       }
     }
   }
@@ -220,15 +240,15 @@ export function generateCategoryLoot(data, context, searches, random = Math.rand
     const enabled = category => weights.categories.some(([key, value]) => key === category && value > 0);
     for (let search = 0; search < searches; search++) {
       const gear = ['weapons', 'armor', 'outfit'].filter(enabled).flatMap(category =>
-        (data.items[category] || []).filter(item => eligibleDrop(item, category, context)).map(item => [item, weights.itemWeight(item), category]));
-      if (gear.length) { const item = weighted(gear, random); addDrop(item, gear.find(entry => entry[0] === item)[2], 1); }
+        (data.items[category] || []).filter(item => eligibleDrop(item, category, context) && !stashLimit(item, category, search)).map(item => [item, weights.itemWeight(item), category]));
+      if (gear.length) { const item = weighted(gear, random); addDrop(item, gear.find(entry => entry[0] === item)[2], 1, search); }
       const artifactCategory = Object.keys(data.items).find(isArtifactCategory);
       const artifacts = artifactCategory && enabled(artifactCategory) ? data.items[artifactCategory].filter(item => /Tier [23]$/i.test(item.tier || '')) : [];
       if (artifacts.length && random() < 0.5) addDrop(weighted(artifacts.map(item => [item, weights.itemWeight(item)]), random), artifactCategory, 1);
       if (enabled('tool') && (context.loot_parameters?.stashToolkits ?? defaultLootParameters.stashToolkits)) {
         for (const [id, chance] of [['itm_repairkit_tier_3', .25], ['itm_repairkit_tier_2', .4], ['itm_repairkit_tier_1', .6]]) {
           const item = (data.items.tool || []).find(entry => entry.id === id);
-          if (item && random() < chance) addDrop(item, 'tool', 1);
+          if (item && !stashLimit(item, 'tool', search) && random() < chance) addDrop(item, 'tool', 1, search);
         }
       }
     }
