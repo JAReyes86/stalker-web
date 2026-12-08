@@ -91,6 +91,8 @@ export function itemDetails(fields) {
   return details;
 }
 
+export const isVeryWornAmmo = item => /very\s+worn/i.test(item?.name || '') || /_verybad$/i.test(item?.id || '');
+
 const armorFactionNames = {LNR:'Free Stalkers', BND:'Bandits', DLG:'Duty', FRE:'Freedom', MIL:'Military', MRC:'Mercenary', CLS:'Clear Sky', ECO:'Ecologists', MLT:'Monolith', 'N/A':'Unaffiliated'};
 const armorFaction = item => armorFactionNames[item.faction] || item.faction;
 
@@ -155,13 +157,52 @@ export function initItemViewer(items, icons, feedback, artifacts = [], additions
   const dialog = document.getElementById('item-dialog');
   const content = document.getElementById('item-dialog-content');
   const closeButton = document.getElementById('item-dialog-close');
-  let opener;
+  let opener, tooltipTarget;
+  const tooltip = itemElement('div', 'weapon-icon-tooltip');
+  tooltip.setAttribute('role', 'tooltip');
+  tooltip.hidden = true;
+  dialog.append(tooltip);
+  function hideTooltip() { tooltip.hidden = true; tooltipTarget = null; }
+  function positionTooltip() {
+    if (!tooltipTarget || tooltip.hidden) return;
+    const icon = tooltipTarget.getBoundingClientRect(), bounds = dialog.getBoundingClientRect();
+    const leftBound = Math.max(4, bounds.left + 4), rightBound = Math.min(innerWidth - 4, bounds.right - 4);
+    if (icon.bottom <= bounds.top || icon.top >= bounds.bottom) { hideTooltip(); return; }
+    tooltip.style.maxWidth = `${Math.max(0, rightBound - leftBound)}px`;
+    const width = tooltip.offsetWidth;
+    const center = icon.left + icon.width / 2;
+    const left = Math.max(leftBound, Math.min(center - width / 2, rightBound - width));
+    tooltip.style.left = `${left}px`;
+    tooltip.style.top = `${icon.top - tooltip.offsetHeight - 8}px`;
+    tooltip.style.setProperty('--arrow-x', `${Math.max(8, Math.min(width - 8, center - left))}px`);
+  }
+  dialog.addEventListener('scroll', positionTooltip);
+  window.addEventListener('resize', positionTooltip);
+  dialog.addEventListener('close', hideTooltip);
+  function compatibilityIcon(entry, className, fallbackCategory) {
+    const target = itemIndex.get(entry.id);
+    const tile = itemElement(target ? 'button' : 'span', `weapon-icon ${className}`);
+    if (target) {
+      tile.type = 'button';
+      tile.addEventListener('click', () => { hideTooltip(); open(target.item, target.key, iconFor(target.item)); });
+    } else tile.tabIndex = 0;
+    tile.setAttribute('aria-label', entry.name);
+    const path = target ? iconFor(target.item) : iconFor(entry);
+    tile.append(itemVisual(target?.key || fallbackCategory, isItemIcon(path) ? path : null));
+    const show = () => { tooltipTarget = tile; tooltip.textContent = entry.name; tooltip.hidden = false; positionTooltip(); };
+    tile.addEventListener('mouseenter', show);
+    tile.addEventListener('mouseleave', () => { if (document.activeElement !== tile) hideTooltip(); });
+    tile.addEventListener('focus', show);
+    tile.addEventListener('blur', hideTooltip);
+    return tile;
+  }
   function close() { if (dialog.open) dialog.close(); }
   closeButton.addEventListener('click', close);
   dialog.addEventListener('click', event => { if (event.target === dialog) close(); });
   dialog.addEventListener('close', () => { feedback('click'); opener?.focus({preventScroll:true}); });
   function open(item, category, icon) {
-    opener = document.activeElement;
+    hideTooltip();
+    if (!dialog.open) opener = document.activeElement;
     document.getElementById('item-dialog-title').textContent = item.name;
     const visuals = itemElement('div', 'item-dialog-visuals');
     for (const path of [icon, ...(item.alternate_icons || [])]) {
@@ -179,6 +220,23 @@ export function initItemViewer(items, icons, feedback, artifacts = [], additions
       ['Field applications', item.applications]
     ];
     content.replaceChildren(visuals, itemDetails(fields));
+    if (category === 'weapons') {
+      for (const [title, entries, empty] of [
+        ['Compatible ammunition', item.compatible_ammo, 'No ammunition listed.'],
+        ['Compatible magazines', item.compatible_magazines, 'No detachable magazines listed.']
+      ]) {
+        const section = itemElement('section', 'weapon-compatibility');
+        section.append(itemElement('h3', '', title));
+        const list = itemElement('div', 'weapon-compatibility-list');
+        const valid = Array.isArray(entries) ? entries.filter(entry => typeof entry?.name === 'string' && entry.name.trim() && (title !== 'Compatible ammunition' || !isVeryWornAmmo(entry))) : [];
+        for (const entry of valid) {
+          list.append(compatibilityIcon(entry, 'weapon-compatibility-entry', 'ammo'));
+        }
+        if (!valid.length) list.append(itemElement('p', 'hint', empty));
+        section.append(list);
+        content.append(section);
+      }
+    }
     if (category === 'weapons' && Array.isArray(item.compatible_parts)) {
       const compatible = item.compatible_parts.map(id => itemIndex.get(id)?.item).filter(Boolean);
       if (compatible.length) {
@@ -186,32 +244,24 @@ export function initItemViewer(items, icons, feedback, artifacts = [], additions
         section.append(itemElement('h3', '', 'Compatible weapon parts'));
         const grid = itemElement('div', 'weapon-parts-grid');
         for (const part of compatible) {
-          const tile = itemElement('div', 'weapon-part');
-          tile.title = part.name;
-          const path = iconFor(part);
-          if (path && isItemIcon(path)) {
-            const image = itemElement('img');
-            image.alt = part.name;
-            image.addEventListener('error', () => image.remove(), {once:true});
-            image.src = path;
-            tile.append(image);
-          }
-          tile.append(itemElement('span', '', part.name));
-          grid.append(tile);
+          grid.append(compatibilityIcon(part, 'weapon-part', 'parts'));
         }
         section.append(grid);
         content.append(section);
       }
     }
-    dialog.showModal();
+    if (!dialog.open) dialog.showModal();
     feedback('click');
   }
   const groups = new Map(Object.keys(items).map(key => [key, []]));
   for (const [key, entries] of Object.entries(items)) {
-    for (const item of entries) groups.get(groups.has(item.viewer_category) ? item.viewer_category : key).push(item);
+    for (const item of entries) {
+      const destination = groups.has(item.viewer_category) ? item.viewer_category : key;
+      if (destination !== 'ammo' || !isVeryWornAmmo(item)) groups.get(destination).push(item);
+    }
   }
   for (const [key, entries] of Object.entries(additions)) {
-    groups.set(key, [...(groups.get(key) || []), ...entries]);
+    groups.set(key, [...(groups.get(key) || []), ...entries.filter(item => key !== 'ammo' || !isVeryWornAmmo(item))]);
   }
   if (artifacts.length) {
     const key = [...groups.keys()].find(isArtifactCategory) || 'artifacts';

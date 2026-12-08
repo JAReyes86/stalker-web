@@ -915,3 +915,20 @@ nav button { white-space: nowrap; }
 .weapon-part img { display: block; width: 100%; height: 62px; object-fit: contain; margin-bottom: 4px; }
 
 .drop-inspect{padding:2px 6px;line-height:1;font-size:16px;color:var(--amber)}
+
+.weapon-compatibility { margin-top: 1rem; }
+.weapon-compatibility h3 { margin: 0 0 .5rem; }
+.weapon-compatibility-list { display: flex; flex-wrap: wrap; gap: .4rem; }
+.weapon-compatibility-entry { display: inline-block; padding: .35rem .55rem; border: 1px solid var(--line, #53604c); border-radius: 3px; font: inherit; }
+button.weapon-compatibility-entry { cursor: pointer; }
+
+/* Compact compatibility tiles and a viewport-clamped callout. */
+.weapon-parts, .weapon-compatibility { margin-top: 14px; }
+.weapon-parts h3, .weapon-compatibility h3 { color: var(--amber); font-size: 13px; margin: 0 0 7px; }
+.weapon-parts-grid, .weapon-compatibility-list { display: flex; flex-wrap: wrap; gap: 5px; }
+.weapon-icon { display: inline-flex; align-items: center; justify-content: center; width: 50px; height: 42px; padding: 2px; border: 1px solid var(--line); border-radius: 2px; background: #151915; vertical-align: middle; }
+.weapon-icon .item-visual { width: 100%; height: 100%; min-height: 0; padding: 0; }
+.weapon-icon .item-visual img { width: 100%; height: 100%; object-fit: contain; margin: 0; }
+.weapon-icon .item-placeholder { font-size: 8px; }
+.weapon-icon-tooltip { position: fixed; z-index: 20; width: max-content; max-width: min(260px, 90vw); padding: 7px 9px; border: 1px solid #87926b; border-radius: 3px; background: #252c23; color: #edf0e7; font-size: 11px; line-height: 1.3; box-shadow: 0 4px 12px #0009; pointer-events: none; }
+.weapon-icon-tooltip::after { content: ''; position: absolute; left: var(--arrow-x, 50%); bottom: -7px; transform: translateX(-50%); border-left: 7px solid transparent; border-right: 7px solid transparent; border-top: 7px solid #87926b; }
