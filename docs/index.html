@@ -240,7 +240,7 @@
             <div><label for="item-category">CATEGORY</label><div class="item-category-row"><select id="item-category"><option value="">All categories</option></select><details class="item-sort"><summary title="Sort by" aria-label="Sort by">⇅</summary><div class="item-sort-menu"><label for="item-sort-key">Sort by</label><select id="item-sort-key"><option value="default">Default</option><option value="name">Name</option><option value="weight">Weight</option><option value="price">Price</option><option value="rarity">Rarity</option></select><button type="button" id="item-sort-direction" aria-label="Sort direction: ascending">Ascending ↑</button></div></details></div></div>
           </div>
           <p id="item-count" class="item-count" role="status"></p>
-          <div class="item-results-layout"><aside id="weapon-categories" class="weapon-categories" aria-label="Weapon categories" hidden><strong>Weapon categories</strong><div id="weapon-category-options"></div></aside><div id="item-list" class="item-list" tabindex="0" role="region" aria-label="Item results"></div></div>
+          <div class="item-results-layout"><aside id="weapon-categories" class="weapon-categories" aria-label="Weapon categories" hidden><strong>Weapon categories</strong><div id="weapon-category-options"></div><section id="armor-factions" aria-label="Armor factions" hidden><strong>Armor factions</strong><div id="armor-faction-options"></div></section></aside><div id="item-list" class="item-list" tabindex="0" role="region" aria-label="Item results"></div></div>
         </section>
         <section id="encyclopedia" role="tabpanel" aria-labelledby="tab-encyclopedia" hidden>
           <div class="page-heading"><div><p class="eyebrow">ZONE ARCHIVE / FIELD INTELLIGENCE</p><h1>Encyclopedia</h1></div></div>
@@ -256,6 +256,7 @@
             <div class="settings-rail" role="tablist" aria-label="Settings sections" aria-orientation="vertical">
               <button type="button" role="tab" id="settings-tab-loot" aria-controls="settings-loot" aria-selected="true" tabindex="0">Loot</button>
               <button type="button" role="tab" id="settings-tab-dispatch" aria-controls="settings-dispatch" aria-selected="false" tabindex="-1">Dispatch &amp; Clock</button>
+              <button type="button" role="tab" id="settings-tab-economy" aria-controls="settings-economy" aria-selected="false" tabindex="-1">Economy</button>
             </div>
             <div class="panel settings-panel"><div class="panel-body settings-body" tabindex="0" role="region" aria-label="Settings controls">
               <section id="settings-loot" role="tabpanel" aria-labelledby="settings-tab-loot">
@@ -294,6 +295,15 @@
                   <div id="loot-spawn-sliders" class="loot-spawn-sliders"></div>
                   <button type="button" id="loot-spawn-reset">Reset to Defaults</button>
                 </div>
+              </section>
+              <section id="settings-economy" role="tabpanel" aria-labelledby="settings-tab-economy" hidden>
+                <h2>Economy</h2>
+                <p class="hint">Buy and sell prices multiply the base price by the category and global modifiers, then round to the nearest RU.</p>
+                <label class="economy-global" for="economy-buy"><span>Buy modifier</span><input id="economy-buy" type="number" min="0" max="3" step="any" value="1.25" inputmode="decimal"></label>
+                <label class="economy-global" for="economy-sell"><span>Sell modifier</span><input id="economy-sell" type="number" min="0" max="3" step="any" value="0.75" inputmode="decimal"></label>
+                <h2 class="economy-category-heading">Category modifiers</h2>
+                <div id="economy-sliders" class="loot-spawn-sliders"></div>
+                <button type="button" id="economy-reset">Reset Economy Defaults</button>
               </section>
               <form id="settings-form" aria-labelledby="bot-configuration-heading"><div id="settings-dispatch" role="tabpanel" aria-labelledby="settings-tab-dispatch" hidden>
                 <h2 id="bot-configuration-heading">Bot dispatch &amp; clock parameters</h2>

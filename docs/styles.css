@@ -355,6 +355,10 @@ input[readonly]{color:var(--muted)}
 .item-visual img.loaded { visibility: visible; }
 .item-placeholder { color: var(--muted); font-size: 9px; text-align: center; text-transform: uppercase; }
 .item-info h3 { margin: 0 0 3px; font-size: 13px; }
+.item-info { min-width: 0; }
+.item-card-heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; }
+.item-card-heading h3 { flex: 1 1 90px; min-width: 0; }
+.item-price { margin-left: auto; color: var(--amber); font-size: 11px; white-space: nowrap; }
 .item-id { display: block; font-size: 10px; }
 .item-badges { display: flex; flex-wrap: wrap; gap: 5px; margin: 6px 0; }
 .item-details {
@@ -525,6 +529,11 @@ nav button:active { transform: none; }
 .loot-spawn-slider label { letter-spacing: 0; font-size: 11px; }
 .loot-spawn-value { color: var(--amber); font-size: 11px; }
 .loot-spawn-slider input { grid-column: 1 / -1; margin: 0; padding: 0; height: 22px; accent-color: var(--amber); }
+.economy-global { display: grid; grid-template-columns: minmax(0, 1fr) 90px; align-items: center; gap: 10px; min-height: 48px; border-bottom: 1px solid var(--line); color: var(--text); font-size: 12px; letter-spacing: 0; }
+.economy-global input { margin: 4px 0; padding: 7px; text-align: right; background: #212621; border-color: #515b42; }
+.economy-category-heading { margin-top: 22px; }
+.item-adjusted-prices { display: flex; flex-wrap: wrap; gap: 2px 9px; color: #b5c2a7; font-size: 10px; }
+.item-adjusted-prices span { white-space: nowrap; }
 #settings-form { min-width: 0; }
 .settings-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .settings-actions .primary { margin: 0; }
@@ -932,3 +941,18 @@ button.weapon-compatibility-entry { cursor: pointer; }
 .weapon-icon .item-placeholder { font-size: 8px; }
 .weapon-icon-tooltip { position: fixed; z-index: 20; width: max-content; max-width: min(260px, 90vw); padding: 7px 9px; border: 1px solid #87926b; border-radius: 3px; background: #252c23; color: #edf0e7; font-size: 11px; line-height: 1.3; box-shadow: 0 4px 12px #0009; pointer-events: none; }
 .weapon-icon-tooltip::after { content: ''; position: absolute; left: var(--arrow-x, 50%); bottom: -7px; transform: translateX(-50%); border-left: 7px solid transparent; border-right: 7px solid transparent; border-top: 7px solid #87926b; }
+
+/* Armor factions share the same colors in item cards and details. */
+#armor-factions { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); }
+#armor-factions[hidden] { display: none; }
+.armor-faction-badge { display: inline-block; }
+.armor-faction-badge[data-faction="LNR"] { color:#ffe5a3; border-color:#d5a74b; background:#493817; }
+.armor-faction-badge[data-faction="DLG"] { color:#ffd2cd; border-color:#de7770; background:#512326; }
+.armor-faction-badge[data-faction="MRC"] { color:#d4e9ff; border-color:#80b6e9; background:#1e3a55; }
+.armor-faction-badge[data-faction="MIL"] { color:#e3edb4; border-color:#a6b46a; background:#394326; }
+.armor-faction-badge[data-faction="ECO"] { color:#b8f1ed; border-color:#66bcb9; background:#1d4444; }
+.armor-faction-badge[data-faction="FRE"] { color:#d5f7b2; border-color:#8ac766; background:#29451f; }
+.armor-faction-badge[data-faction="CLS"] { color:#c8f0ff; border-color:#7cc3dd; background:#254554; }
+.armor-faction-badge[data-faction="BND"] { color:#efddc8; border-color:#b39679; background:#433326; }
+.armor-faction-badge[data-faction="MLT"] { color:#e5d6ff; border-color:#b499dc; background:#3e3152; }
+.armor-faction-badge[data-faction="N/A"] { color:#e0e3da; border-color:#a1a79b; background:#383d36; }

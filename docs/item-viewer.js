@@ -1,6 +1,24 @@
 import {categoryLabel, isArtifactCategory, rarityLabel, kg, validCorpseFactions} from './loot.js';
 
-const gmFields = {description:'Description', cost:'Cost', stats:'Stats', buffs:'Buffs', debuffs:'Debuffs'};
+const gmFields = {description:'Description', stats:'Stats', buffs:'Buffs', debuffs:'Debuffs'};
+
+function numericItemPrice(value) {
+  if (typeof value !== 'number' && typeof value !== 'string') return '';
+  const match = /^(\d[\d,]*(?:\.\d+)?)\s*(?:₽|RU|RUB)?$/i.exec(String(value).trim());
+  if (!match) return null;
+  const price = Number(match[1].replace(/,/g, ''));
+  return Number.isFinite(price) ? price : null;
+}
+export function formatItemPrice(value) {
+  const price = numericItemPrice(value);
+  return price !== null && price !== '' ? `${price.toLocaleString('en-US', {maximumFractionDigits: 2})} RU` : '';
+}
+function adjustedPrices(item, category, economy) {
+  const base = numericItemPrice(item.economy_price ?? item.cost);
+  if (base === null || base === '') return null;
+  const modifier = economy.categories[category] ?? 1;
+  return {buy: formatItemPrice(Math.round(base * modifier * economy.buy)), sell: formatItemPrice(Math.round(base * modifier * economy.sell))};
+}
 
 const isItemIcon = path => typeof path === 'string' &&
   /^assets\/(?:items|icons\/(?:devices|weapons|junk|ammo|armor|stalker2))\/(?:[\w .-]+\/)*[\w .-]+\.(png|webp)$/i.test(path) &&
@@ -23,6 +41,7 @@ export function validViewerItems(items, additions) {
           (item.icon != null && !isItemIcon(item.icon)) ||
           (item.rarity != null && typeof item.rarity !== 'string') ||
           (item.magazine_bonus != null && typeof item.magazine_bonus !== 'boolean') ||
+          (item.low_qty != null && typeof item.low_qty !== 'boolean') ||
           (item.magazine_capacity != null && (!Number.isSafeInteger(item.magazine_capacity) || item.magazine_capacity < 1)) ||
           !validCorpseFactions(item.corpse_factions) ||
           (item.description != null && typeof item.description !== 'string')) return false;
@@ -129,9 +148,23 @@ export function attachmentCatalogId(name) {
 }
 
 const armorFactionNames = {LNR:'Free Stalkers', BND:'Bandits', DLG:'Duty', FRE:'Freedom', MIL:'Military', MRC:'Mercenary', CLS:'Clear Sky', ECO:'Ecologists', MLT:'Monolith', 'N/A':'Unaffiliated'};
-const armorFaction = item => armorFactionNames[item.faction] || item.faction;
+export const armorFactionKey = item => {
+  const faction = typeof item.faction === 'string' ? item.faction.trim() : '';
+  if (faction) return faction.toUpperCase() === 'DOLG' ? 'DLG' : faction;
+  const id = typeof item.id === 'string' ? item.id : '';
+  if (/(?:^|_)dolg(?:_|$)/i.test(id)) return 'DLG';
+  if (/(?:^|_)ecolog(?:_|$)/i.test(id)) return 'ECO';
+  if (/merc/i.test(id)) return 'MRC';
+  return 'unknown';
+};
+const armorFaction = item => armorFactionNames[armorFactionKey(item)] || item.faction;
+function armorFactionBadge(item) {
+  const badge = itemElement('span', 'category-badge armor-faction-badge', armorFaction(item));
+  badge.dataset.faction = armorFactionKey(item);
+  return badge;
+}
 
-function itemCard(item, category, icon, open) {
+function itemCard(item, category, icon, open, economy) {
   const card = itemElement('button', 'item-card');
   card.type = 'button';
   card.dataset.itemId = item.id;
@@ -144,7 +177,7 @@ function itemCard(item, category, icon, open) {
     rarity.dataset.rarity = item.rarity;
     badges.append(rarity);
   }
-  if (category === 'armor' && armorFaction(item)) badges.append(itemElement('span', 'category-badge', armorFaction(item)));
+  if (category === 'armor' && armorFaction(item)) badges.append(armorFactionBadge(item));
   if (category === 'weapons' && item.bloc) {
     const badge = itemElement('span', 'category-badge', item.bloc);
     if (item.bloc === 'Warsaw Pact') badge.dataset.bloc = 'warsaw';
@@ -159,7 +192,17 @@ function itemCard(item, category, icon, open) {
     }
   }
   if (item.anomaly_type) badges.append(itemElement('span', 'category-badge', item.anomaly_type));
-  info.append(itemElement('h3', '', item.name), itemElement('small', 'item-id', item.id), badges);
+  const heading = itemElement('div', 'item-card-heading');
+  heading.append(itemElement('h3', '', item.name));
+  const price = formatItemPrice(item.economy_price ?? item.cost);
+  if (price) heading.append(itemElement('span', 'item-price', price));
+  info.append(heading, itemElement('small', 'item-id', item.id), badges);
+  const adjusted = adjustedPrices(item, category, economy);
+  if (adjusted) {
+    const prices = itemElement('div', 'item-adjusted-prices');
+    prices.append(itemElement('span', '', `Buy ${adjusted.buy}`), itemElement('span', '', `Sell ${adjusted.sell}`));
+    info.append(prices);
+  }
 
   const summary = item.summary || item.note || item.description?.split(/[.!?]/)[0] || item.tag || categoryLabel(category);
   info.append(itemElement('p', 'item-summary', summary));
@@ -174,7 +217,7 @@ export function sortViewerItems(items, key, descending = false) {
   const value = item => {
     if (key === 'name') return item.name || '';
     if (key === 'rarity') { const n = rarityOrder.indexOf(item.rarity); return n < 0 ? null : n; }
-    const raw = key === 'weight' ? item.weight_kg : item.cost;
+    const raw = key === 'weight' ? item.weight_kg : (item.economy_price ?? item.cost);
     if (raw == null || raw === '') return null;
     const text = String(raw).trim();
     const numeric = key === 'price' ? /^(\d[\d,]*(?:\.\d+)?)\s*(?:₽|RU|RUB)?$/i.exec(text) : /^(\d[\d,]*(?:\.\d+)?)$/.exec(text);
@@ -188,7 +231,7 @@ export function sortViewerItems(items, key, descending = false) {
   });
 }
 
-export function initItemViewer(items, icons, feedback, artifacts = [], additions = {}) {
+export function initItemViewer(items, icons, feedback, artifacts = [], additions = {}, getEconomy = () => ({buy:1, sell:1, categories:{}})) {
   const dialog = document.getElementById('item-dialog');
   const content = document.getElementById('item-dialog-content');
   const closeButton = document.getElementById('item-dialog-close');
@@ -243,10 +286,12 @@ export function initItemViewer(items, icons, feedback, artifacts = [], additions
     for (const path of [icon, ...(item.alternate_icons || [])]) {
       visuals.append(itemVisual(category, path, true));
     }
+    const prices = adjustedPrices(item, category, getEconomy());
     const attachmentInfo = category === 'weapons' ? parseWeaponAttachments(item.description) : null;
     const fields = [
-      ['ID', item.id], ['Category', categoryLabel(category)], ['Rarity', item.rarity && rarityLabel(item.rarity)],
-      ['Anomaly type', item.anomaly_type], ['Weight class', item.weight_class], ['Faction', category === 'armor' ? armorFaction(item) : item.faction], ['Bloc', item.bloc], ['Tier', item.tier], ['Series', item.series],
+      ['Base price', formatItemPrice(item.economy_price ?? item.cost)], ['Buy', prices?.buy], ['Sell', prices?.sell], ['ID', item.id], ['Category', categoryLabel(category)], ['Rarity', item.rarity && rarityLabel(item.rarity)],
+      ['Cost', !formatItemPrice(item.cost) ? item.cost : ''],
+      ['Armor sheet name', category === 'armor' && item.sheet_name !== item.name ? item.sheet_name : ''], ['Anomaly type', item.anomaly_type], ['Weight class', item.weight_class], ['Faction', category === 'armor' ? armorFaction(item) : item.faction], ['Bloc', item.bloc], ['Tier', item.tier], ['Series', item.series],
       ['Weight', Number.isFinite(item.weight_kg) ? kg(item.weight_kg) : ''],
       ['Magazine capacity', Number.isSafeInteger(item.magazine_capacity) ? `${item.magazine_capacity} rounds` : ''],
       ['Amount', item.amount && (item.amount.min === item.amount.max ? item.amount.min : `${item.amount.min}–${item.amount.max}`)],
@@ -255,7 +300,12 @@ export function initItemViewer(items, icons, feedback, artifacts = [], additions
         isArtifactCategory(category) && key === 'stats' && Array.isArray(item.stats) ? item.stats.join('\n') : key === 'description' && attachmentInfo ? attachmentInfo.description : item[key]]),
       ['Field applications', item.applications]
     ];
-    content.replaceChildren(visuals, itemDetails(fields));
+    const details = itemDetails(fields);
+    if (category === 'armor' && armorFaction(item)) {
+      const label = [...details.querySelectorAll('dt')].find(node => node.textContent === 'Faction');
+      label?.nextElementSibling?.replaceChildren(armorFactionBadge(item));
+    }
+    content.replaceChildren(visuals, details);
     if (category === 'weapons') {
       for (const [title, entries, empty] of [
         ['Compatible ammunition', item.compatible_ammo, 'No ammunition listed.'],
@@ -318,6 +368,10 @@ export function initItemViewer(items, icons, feedback, artifacts = [], additions
     groups.set(key, [...artifacts, ...(groups.get(key) || []).filter(item => !importedIds.has(item.id))]);
   }
   const itemIndex = new Map([...groups].flatMap(([key, entries]) => entries.map(item => [item.id, {item, key}])));
+  for (const target of [...itemIndex.values()]) {
+    const alias = target.item.sheet_armor_id;
+    if (alias && !itemIndex.has(alias)) itemIndex.set(alias, target);
+  }
   const iconFor = item => item.icon || (Object.hasOwn(icons, item.id) ? icons[item.id] : null);
   const category = document.getElementById('item-category');
   const search = document.getElementById('item-search');
@@ -329,7 +383,11 @@ export function initItemViewer(items, icons, feedback, artifacts = [], additions
   showDirection();
   const weaponPanel = document.getElementById('weapon-categories');
   const weaponOptions = document.getElementById('weapon-category-options');
-  let selectedSubcategory = '';
+  let selectedSubcategory = '', selectedArmorFaction = '';
+  const factionPanel = document.getElementById('armor-factions');
+  const factionOptions = document.getElementById('armor-faction-options');
+  const armorFactions = [...new Set((groups.get('armor') || []).map(armorFactionKey))]
+    .sort((a, b) => (armorFactionNames[a] || (a === 'unknown' ? 'Unspecified' : a)).localeCompare(armorFactionNames[b] || (b === 'unknown' ? 'Unspecified' : b)));
   const categoryPanels = {
     weapons: {title:'Weapon categories', field:'weapon_category', labels:['Pistol', 'SMG', 'Rifle', 'Shotgun', 'Sniper Rifle', 'Machine Gun', 'Launcher', 'Melee']},
     armor: {title:'Armor categories', field:'armor_category', labels:['Light', 'Medium', 'Heavy', 'Exo']},
@@ -339,6 +397,18 @@ export function initItemViewer(items, icons, feedback, artifacts = [], additions
     const config = categoryPanels[category.value];
     weaponPanel.hidden = !config;
     weaponOptions.replaceChildren();
+    factionPanel.hidden = category.value !== 'armor';
+    factionOptions.replaceChildren();
+    if (category.value === 'armor') {
+      for (const key of ['', ...armorFactions]) {
+        const label = key ? (armorFactionNames[key] || (key === 'unknown' ? 'Unspecified' : key)) : 'All';
+        const button = itemElement('button', '', label);
+        button.type = 'button';
+        button.dataset.armorFaction = key;
+        button.addEventListener('click', () => { selectedArmorFaction = key; render(); });
+        factionOptions.append(button);
+      }
+    }
     if (!config) return;
     weaponPanel.setAttribute('aria-label', config.title);
     weaponPanel.querySelector('strong').textContent = config.title;
@@ -357,19 +427,21 @@ export function initItemViewer(items, icons, feedback, artifacts = [], additions
 
   function render() {
     for (const button of weaponOptions.children) button.setAttribute('aria-pressed', String(button.dataset.weaponCategory === selectedSubcategory));
+    for (const button of factionOptions.children) button.setAttribute('aria-pressed', String(button.dataset.armorFaction === selectedArmorFaction));
     const query = search.value.trim().toLowerCase();
     const fragment = document.createDocumentFragment();
     let count = 0;
     for (const [key, entries] of groups) {
       if (category.value && key !== category.value) continue;
-      const matches = entries.filter(item => (!selectedSubcategory || !categoryPanels[key] || item[categoryPanels[key].field] === selectedSubcategory) && [item.name, item.id, item.summary, item.anomaly_type,
+      const matches = entries.filter(item => (!selectedSubcategory || !categoryPanels[key] || item[categoryPanels[key].field] === selectedSubcategory) &&
+        (key !== 'armor' || !selectedArmorFaction || armorFactionKey(item) === selectedArmorFaction) && [item.name, item.id, item.sheet_name, item.sheet_armor_id, item.summary, item.anomaly_type,
         item.rarity && rarityLabel(item.rarity), item.tier]
         .some(value => typeof value === 'string' && value.toLowerCase().includes(query)));
       if (!matches.length) continue;
       const group = itemElement('section', 'item-group');
       const grid = itemElement('div', 'item-grid');
       for (const item of sortViewerItems(matches, sortKey.value, descending)) {
-        grid.append(itemCard(item, key, iconFor(item), open));
+        grid.append(itemCard(item, key, iconFor(item), open, getEconomy()));
       }
       group.append(itemElement('h2', '', categoryLabel(key)), grid);
       fragment.append(group);
@@ -383,12 +455,13 @@ export function initItemViewer(items, icons, feedback, artifacts = [], additions
 
   sortKey.addEventListener('change', () => { saveSort(); render(); });
   sortDirection.addEventListener('click', () => { descending = !descending; showDirection(); saveSort(); render(); });
-  category.addEventListener('change', () => { selectedSubcategory = ''; updateCategoryPanel(); render(); });
+  category.addEventListener('change', () => { selectedSubcategory = ''; selectedArmorFaction = ''; updateCategoryPanel(); render(); });
   search.addEventListener('input', render);
   updateCategoryPanel();
   render();
 
   return {
+    refreshPrices() { const scroll = list.scrollTop; render(); list.scrollTop = scroll; },
     items: Object.fromEntries(groups),
     artifacts: [...groups].filter(([key]) => isArtifactCategory(key)).flatMap(([, entries]) =>
       entries.filter(item => item.name.trim())),
@@ -406,11 +479,11 @@ export function initItemViewer(items, icons, feedback, artifacts = [], additions
       const target = itemIndex.get(id);
       if (!target) return;
       category.value = target.key;
-      selectedSubcategory = '';
+      selectedSubcategory = ''; selectedArmorFaction = '';
       updateCategoryPanel();
       search.value = '';
       render();
-      const card = list.querySelector(`[data-item-id="${CSS.escape(id)}"]`);
+      const card = list.querySelector(`[data-item-id="${CSS.escape(target.item.id)}"]`);
       list.scrollTop += card.getBoundingClientRect().top - list.getBoundingClientRect().top;
       card.focus({preventScroll:true});
       open(target.item, target.key, iconFor(target.item));

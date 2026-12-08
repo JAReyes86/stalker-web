@@ -1,0 +1,610 @@
+{
+  "source": "S-15 Armor Sheet - Armor Sheet.csv; base Anomaly config/localization",
+  "matches": {
+    "3": {
+      "outfit_id": "ghillie_outfit",
+      "method": "Previously imported sheet association",
+      "sheet_name": "Ghillie Suit",
+      "anomaly_name": "Ghillie suit"
+    },
+    "4": {
+      "outfit_id": "novice_outfit",
+      "method": "Identical item description",
+      "sheet_name": "Leather Jacket",
+      "anomaly_name": "Leather jacket"
+    },
+    "5": {
+      "outfit_id": "novice_outfit_tourist",
+      "method": "Previously imported sheet association",
+      "sheet_name": "Tourist's Jacket",
+      "anomaly_name": "Tourist’s jacket"
+    },
+    "7": {
+      "outfit_id": "novice_outfit_camo",
+      "method": "Anomaly localization and identical description",
+      "sheet_name": "Firearm Enthusiast's Jacket",
+      "anomaly_name": "Firearm enthusiast's jacket"
+    },
+    "8": {
+      "outfit_id": "cs_novice_outfit",
+      "method": "Previously imported sheet association",
+      "sheet_name": "[CS] Leather Jacket",
+      "anomaly_name": "Clear Sky leather jacket"
+    },
+    "9": {
+      "outfit_id": "dolg_novice_outfit",
+      "method": "Previously imported sheet association",
+      "sheet_name": "[DLG] Leather Jacket",
+      "anomaly_name": "Duty leather jacket"
+    },
+    "10": {
+      "outfit_id": "svoboda_novice_outfit",
+      "method": "Previously imported sheet association",
+      "sheet_name": "[FRE] Leather Jacket",
+      "anomaly_name": "Freedom leather jacket"
+    },
+    "11": {
+      "outfit_id": "trenchcoat_outfit",
+      "method": "Previously imported sheet association",
+      "sheet_name": "Overcoat",
+      "anomaly_name": "Overcoat"
+    },
+    "14": {
+      "outfit_id": "cs_light_novice_outfit",
+      "method": "Identical item description",
+      "sheet_name": "CS-1",
+      "anomaly_name": "CS-1 body armour"
+    },
+    "15": {
+      "outfit_id": "cs_light_outfit",
+      "method": "Identical item description",
+      "sheet_name": "CS-2a",
+      "anomaly_name": "CS-2a body armour"
+    },
+    "16": {
+      "outfit_id": "stalker_predator_outfit",
+      "method": "Previously imported sheet association",
+      "sheet_name": "Predator Stalker Suit",
+      "anomaly_name": "\"Predator\" stalker suit"
+    },
+    "17": {
+      "outfit_id": "bandit_novice_outfit",
+      "method": "Previously imported sheet association",
+      "sheet_name": "Armored Leather Jacket",
+      "anomaly_name": "Black leather jacket"
+    },
+    "18": {
+      "outfit_id": "merc_scout_outfit",
+      "method": "Reviewed section, localization, or explicit variant correspondence",
+      "sheet_name": "Mercenary LC-S Suit",
+      "anomaly_name": "Mercenary LC-S suit"
+    },
+    "19": {
+      "outfit_id": "merc_fighter_outfit",
+      "method": "Identical item description",
+      "sheet_name": "Mercenary LC-F Suit",
+      "anomaly_name": "Mercenary LC-F suit"
+    },
+    "20": {
+      "outfit_id": "army_outfit",
+      "method": "Previously imported sheet association",
+      "sheet_name": "Military Service Outfit",
+      "anomaly_name": "Military service outfit"
+    },
+    "21": {
+      "outfit_id": "banditmerc_outfit",
+      "method": "Identical item description",
+      "sheet_name": "Fenced LC Suit",
+      "anomaly_name": "Fenced LC suit"
+    },
+    "24": {
+      "outfit_id": "trenchcoat_brown_outfit",
+      "method": "Previously imported sheet association",
+      "sheet_name": "Heavy Overcoat",
+      "anomaly_name": "Heavy brown overcoat"
+    },
+    "25": {
+      "outfit_id": "stalker_salamander_outfit",
+      "method": "Previously imported sheet association",
+      "sheet_name": "\"Salamander\" Stalker Suit",
+      "anomaly_name": "\"Salamander\" stalker suit"
+    },
+    "26": {
+      "outfit_id": "ecolog_outfit_orange",
+      "method": "Reviewed section, localization, or explicit variant correspondence",
+      "sheet_name": "SSP-99 \"Ecologist\"",
+      "anomaly_name": "SSP-99 Ecologist"
+    },
+    "27": {
+      "outfit_id": "stalker_tigerstripe_outfit",
+      "method": "Previously imported sheet association",
+      "sheet_name": "\"Tigerstripe\" Stalker Suit",
+      "anomaly_name": "\"Tigerstripe\" stalker suit"
+    },
+    "28": {
+      "outfit_id": "travel_outfit",
+      "method": "Identical item description",
+      "sheet_name": "\"Voyager\" Stalker Suit",
+      "anomaly_name": "\"Voyager\" stalker suit"
+    },
+    "29": {
+      "outfit_id": "stalker_graphite_outfit",
+      "method": "Previously imported sheet association",
+      "sheet_name": "\"Graphite\" Stalker Suit",
+      "anomaly_name": "\"Graphite\" stalker suit"
+    },
+    "30": {
+      "outfit_id": "stalker_drought_outfit",
+      "method": "Previously imported sheet association",
+      "sheet_name": "\"Drought\" Stalker Suit",
+      "anomaly_name": "\"Drought\" stalker suit"
+    },
+    "31": {
+      "outfit_id": "stalker_autumn_outfit",
+      "method": "Previously imported sheet association",
+      "sheet_name": "\"Autumn\" Stalker Suit",
+      "anomaly_name": "\"Autumn\" stalker suit"
+    },
+    "32": {
+      "outfit_id": "stalker_outfit",
+      "method": "Identical item description",
+      "sheet_name": "\"Sunrise\" Stalker Suit",
+      "anomaly_name": "\"Sunrise\" stalker suit"
+    },
+    "33": {
+      "outfit_id": "stalker_bear_outfit",
+      "method": "Previously imported sheet association",
+      "sheet_name": "\"Bear\" Stalker Suit",
+      "anomaly_name": "\"Bear\" stalker suit"
+    },
+    "34": {
+      "outfit_id": "ecolog_outfit_green",
+      "method": "Identical item description",
+      "sheet_name": "SSP-99M Suit",
+      "anomaly_name": "SSP-99M suit"
+    },
+    "36": {
+      "outfit_id": "svoboda_light_outfit",
+      "method": "Identical item description",
+      "sheet_name": "Wind Of Freedom",
+      "anomaly_name": "Wind of Freedom"
+    },
+    "37": {
+      "outfit_id": "nbc_outfit",
+      "method": "Previously imported sheet association",
+      "sheet_name": "NBC Suit",
+      "anomaly_name": "NBC suit"
+    },
+    "38": {
+      "outfit_id": "bandit_nbc_outfit",
+      "method": "Previously imported sheet association",
+      "sheet_name": "Looted NBC Suit",
+      "anomaly_name": "Looted NBC suit"
+    },
+    "39": {
+      "outfit_id": "cs_nbc_outfit",
+      "method": "Previously imported sheet association",
+      "sheet_name": "CS-NBC Body Armor",
+      "anomaly_name": "CS-3 NBC body armour"
+    },
+    "40": {
+      "outfit_id": "nbc_dolg_outfit",
+      "method": "Reviewed section, localization, or explicit variant correspondence",
+      "sheet_name": "PS5-NBC Enrionmental Protection",
+      "anomaly_name": "PS5-Md NBC suit"
+    },
+    "41": {
+      "outfit_id": "nbc_freedom_outfit",
+      "method": "Identical item description",
+      "sheet_name": "Keeper of Freedom",
+      "anomaly_name": "Keeper of Freedom"
+    },
+    "42": {
+      "outfit_id": "nbc_merc_outfit",
+      "method": "Previously imported sheet association",
+      "sheet_name": "Mercenary NBC Suit",
+      "anomaly_name": "Mercenary NBC suit"
+    },
+    "43": {
+      "outfit_id": "bandit_sun_outfit",
+      "method": "Identical item description",
+      "sheet_name": "\"Sunset\" Tactical Suit",
+      "anomaly_name": "\"Sunset\" tactical suit"
+    },
+    "44": {
+      "outfit_id": "cs_stalker_outfit",
+      "method": "Identical item description",
+      "sheet_name": "CS-2b Body Armor",
+      "anomaly_name": "CS-2b body armour"
+    },
+    "45": {
+      "outfit_id": "wastelander_outfit",
+      "method": "Previously imported sheet association",
+      "sheet_name": "\"Wastelander\" Stalker Suit",
+      "anomaly_name": "\"Wastelander\" stalker suit"
+    },
+    "46": {
+      "outfit_id": "svoboda_heavy_outfit_2",
+      "method": "Identical item description",
+      "sheet_name": "Sentinel Of Freedom",
+      "anomaly_name": "Sentinel of Freedom"
+    },
+    "47": {
+      "outfit_id": "nomad_outfit",
+      "method": "Previously imported sheet association",
+      "sheet_name": "\"Nomad\" Stalker Suit",
+      "anomaly_name": "\"Nomad\" stalker suit"
+    },
+    "48": {
+      "outfit_id": "merc_sun_outfit",
+      "method": "Identical item description",
+      "sheet_name": "\"Twilight\" Tactical Suit",
+      "anomaly_name": "\"Twilight\" tactical suit"
+    },
+    "49": {
+      "outfit_id": "monolith_scientific_outfit",
+      "method": "Previously imported sheet association",
+      "sheet_name": "Monolith Scientific Suit",
+      "anomaly_name": "Monolith scientific suit"
+    },
+    "50": {
+      "outfit_id": "cs_medium_outfit",
+      "method": "Identical item description",
+      "sheet_name": "CS-3a Body Armor",
+      "anomaly_name": "CS-3a body armour"
+    },
+    "51": {
+      "outfit_id": "svoboda_scientific_outfit",
+      "method": "Identical item description",
+      "sheet_name": "Watchman Of Freedom",
+      "anomaly_name": "Watchman of Freedom"
+    },
+    "52": {
+      "outfit_id": "svoboda_heavy_outfit",
+      "method": "Identical item description",
+      "sheet_name": "Guardian Of Freedom",
+      "anomaly_name": "Guardian of Freedom"
+    },
+    "53": {
+      "outfit_id": "monolith_outfit",
+      "method": "Identical item description",
+      "sheet_name": "Monolith X-18 Suit",
+      "anomaly_name": "Monolith X-18 suit"
+    },
+    "54": {
+      "outfit_id": "merc_wolven_outfit",
+      "method": "Identical item description",
+      "sheet_name": "Mercnary STS-W Suit",
+      "anomaly_name": "Mercenary STS-W body armour"
+    },
+    "55": {
+      "outfit_id": "ecolog_outfit_yello",
+      "method": "Reviewed section, localization, or explicit variant correspondence",
+      "sheet_name": "SSP-99 \"Topaz\"",
+      "anomaly_name": "SSP-99 Topaz"
+    },
+    "56": {
+      "outfit_id": "ecolog_outfit_white",
+      "method": "Reviewed section, localization, or explicit variant correspondence",
+      "sheet_name": "SSP-99 \"Diamond\"",
+      "anomaly_name": "SSP-99 Diamond"
+    },
+    "57": {
+      "outfit_id": "ecolog_outfit_red",
+      "method": "Reviewed section, localization, or explicit variant correspondence",
+      "sheet_name": "SSP-99 \"Ruby\"",
+      "anomaly_name": "SSP-99М Ruby"
+    },
+    "58": {
+      "outfit_id": "ecolog_outfit_blue",
+      "method": "Reviewed section, localization, or explicit variant correspondence",
+      "sheet_name": "SSP-99 \"Sapphire\"",
+      "anomaly_name": "SSP-99M Sapphire"
+    },
+    "59": {
+      "outfit_id": "bandit_scientific_dark_outfit",
+      "method": "Identical item description",
+      "sheet_name": "Patchwork Closed Cycle Suit",
+      "anomaly_name": "Patchwork closed cycle apparatus"
+    },
+    "60": {
+      "outfit_id": "bandit_scientific_outfit",
+      "method": "Identical item description",
+      "sheet_name": "Looted SEVA Suit",
+      "anomaly_name": "Looted SEVA suit"
+    },
+    "61": {
+      "outfit_id": "monolith_scientific_light_outfit",
+      "method": "Identical item description",
+      "sheet_name": "Monolith Patchwork Suit",
+      "anomaly_name": "Monolith patchwork science suit"
+    },
+    "62": {
+      "outfit_id": "merc_sunset_outfit",
+      "method": "Identical item description",
+      "sheet_name": "Mercenary LCz Suit",
+      "anomaly_name": "Mercenary LCz suit"
+    },
+    "63": {
+      "outfit_id": "merc_jackal_outfit",
+      "method": "Identical item description",
+      "sheet_name": "Mercenary LTS-J Suit",
+      "anomaly_name": "Mercenary LTS-J body suit"
+    },
+    "64": {
+      "outfit_id": "merc_coyote_outfit",
+      "method": "Identical item description",
+      "sheet_name": "Mercenary MTS-C Suit",
+      "anomaly_name": "Mercenary MTS-C body suit"
+    },
+    "65": {
+      "outfit_id": "bandit_ps5_outfit",
+      "method": "Identical item description",
+      "sheet_name": "Fenced PS5-M Uni. Protection",
+      "anomaly_name": "Fenced PS5-M universal protection"
+    },
+    "66": {
+      "outfit_id": "scientific_outfit",
+      "method": "Identical item description",
+      "sheet_name": "SEVA Bodysuit",
+      "anomaly_name": "SEVA bodysuit"
+    },
+    "67": {
+      "outfit_id": "cs_scientific_outfit",
+      "method": "Identical item description",
+      "sheet_name": "CS-4a SEVA Suit",
+      "anomaly_name": "CS-4a SEVA suit"
+    },
+    "68": {
+      "outfit_id": "cs_scientific_outfit_good",
+      "method": "Identical item description",
+      "sheet_name": "CS-4a Pathfinder",
+      "anomaly_name": "CS-4a pathfinder"
+    },
+    "69": {
+      "outfit_id": "specops_bandit_outfit",
+      "method": "Identical item description",
+      "sheet_name": "Deserter's B-5M Suit",
+      "anomaly_name": "Deserter's B-5M armoured suit"
+    },
+    "70": {
+      "outfit_id": "merc_scientific_outfit",
+      "method": "Previously imported sheet association",
+      "sheet_name": "Mercenary SEVA Suit",
+      "anomaly_name": "Mercenary SEVA suit"
+    },
+    "71": {
+      "outfit_id": "dolg_outfit",
+      "method": "Identical item description",
+      "sheet_name": "PS5-M Universal Protection",
+      "anomaly_name": "PS5-M universal protection"
+    },
+    "72": {
+      "outfit_id": "ecolog_guard_outfit",
+      "method": "Identical item description",
+      "sheet_name": "ISRIT Guard Jumpsuit",
+      "anomaly_name": "ISRIT guard jumpsuit"
+    },
+    "73": {
+      "outfit_id": "merc_outfit",
+      "method": "Identical item description",
+      "sheet_name": "Mercenary LC Suit",
+      "anomaly_name": "Mercenary LC suit"
+    },
+    "74": {
+      "outfit_id": "merc_scientific_armored_outfit",
+      "method": "Identical item description",
+      "sheet_name": "Mercenary SEVA Body Armor",
+      "anomaly_name": "Mercenary SEVA body armour"
+    },
+    "75": {
+      "outfit_id": "merc_ace_outfit",
+      "method": "Previously imported sheet association",
+      "sheet_name": "Mercenary ACE Suit",
+      "anomaly_name": "Mercenary ACE scientific suit"
+    },
+    "76": {
+      "outfit_id": "dolg_scientific_outfit",
+      "method": "Identical item description",
+      "sheet_name": "PS5-9Md Universal Science Suit",
+      "anomaly_name": "PS5-9Md universal scientific suit"
+    },
+    "77": {
+      "outfit_id": "dolg_scientific_red_outfit",
+      "method": "Identical item description",
+      "sheet_name": "PS5-9Md Scientific Guard Suit",
+      "anomaly_name": "PS5-9Md scientific guard suit"
+    },
+    "78": {
+      "outfit_id": "dolg_voin_outfit",
+      "method": "Identical item description",
+      "sheet_name": "PS6-V Warrior Suit",
+      "anomaly_name": "PS6-V warrior suit"
+    },
+    "79": {
+      "outfit_id": "specops_outfit",
+      "method": "Identical item description",
+      "sheet_name": "Berill-5M Armored Suit",
+      "anomaly_name": "Berill-5M armoured suit"
+    },
+    "80": {
+      "outfit_id": "specops_merc_outfit",
+      "method": "Identical item description",
+      "sheet_name": "Mercenary B-5M Suit",
+      "anomaly_name": "Mercenary B-5M armoured suit"
+    },
+    "81": {
+      "outfit_id": "merc_combat_scientific_outfit",
+      "method": "Identical item description",
+      "sheet_name": "Mercenary Pathfinder",
+      "anomaly_name": "Mercenary pathfinder"
+    },
+    "82": {
+      "outfit_id": "specops_dolg_outfit",
+      "method": "Identical item description",
+      "sheet_name": "PS5-B Battle Armor",
+      "anomaly_name": "PS5-B battle armour"
+    },
+    "83": {
+      "outfit_id": "dolg_scientific_wood_outfit",
+      "method": "Identical item description",
+      "sheet_name": "PS5-9Md Pathfinder",
+      "anomaly_name": "PS5-9Md pathfinder"
+    },
+    "86": {
+      "outfit_id": "light_loner_outfit",
+      "method": "Identical item description",
+      "sheet_name": "Interceptor Body Armor",
+      "anomaly_name": "Interceptor body armour"
+    },
+    "87": {
+      "outfit_id": "hybrid_outfit",
+      "method": "Identical item description",
+      "sheet_name": "Hybrid Armoured Suit",
+      "anomaly_name": "Hybrid armoured suit"
+    },
+    "88": {
+      "outfit_id": "light_dolg_outfit",
+      "method": "Identical item description",
+      "sheet_name": "IBAz Universal Protection",
+      "anomaly_name": "IBAz universal protection"
+    },
+    "89": {
+      "outfit_id": "light_merc_outfit",
+      "method": "Identical item description",
+      "sheet_name": "Mercenary IBAz Suit",
+      "anomaly_name": "Mercenary IBAz suit"
+    },
+    "91": {
+      "outfit_id": "light_freedom_outfit",
+      "method": "Identical item description",
+      "sheet_name": "Defender of Freedom",
+      "anomaly_name": "Defender of Freedom"
+    },
+    "92": {
+      "outfit_id": "light_voen_outfit",
+      "method": "Identical item description",
+      "sheet_name": "Military Stalker IBAz Suit",
+      "anomaly_name": "Military stalker IBAz suit"
+    },
+    "93": {
+      "outfit_id": "merc_nighthunter_outfit",
+      "method": "Identical item description",
+      "sheet_name": "Mercenary STS-N Suit",
+      "anomaly_name": "Mercenary STS-N body armour"
+    },
+    "94": {
+      "outfit_id": "bandit_exo_outfit",
+      "method": "Previously imported sheet association",
+      "sheet_name": "Heisted Exoskeleton",
+      "anomaly_name": "Heisted exoskeleton"
+    },
+    "95": {
+      "outfit_id": "exo_outfit",
+      "method": "Identical item description",
+      "sheet_name": "Exoskeleton",
+      "anomaly_name": "Exoskeleton"
+    },
+    "96": {
+      "outfit_id": "military_outfit",
+      "method": "Reviewed section, localization, or explicit variant correspondence",
+      "sheet_name": "Skat-9 Armored Suit",
+      "anomaly_name": "Skat-9 armoured suit"
+    },
+    "99": {
+      "outfit_id": "cs_exo_outfit",
+      "method": "Previously imported sheet association",
+      "sheet_name": "CS-4UZ Exoskeleton",
+      "anomaly_name": "CS-5 exoskeleton"
+    },
+    "100": {
+      "outfit_id": "ecolog_exo_outfit",
+      "method": "Previously imported sheet association",
+      "sheet_name": "Scientific Exoskeleton",
+      "anomaly_name": "Scientific exoskeleton"
+    },
+    "101": {
+      "outfit_id": "exolight_outfit",
+      "method": "Previously imported sheet association",
+      "sheet_name": "Exosuit",
+      "anomaly_name": "Exosuit"
+    },
+    "102": {
+      "outfit_id": "exo_wood_outfit",
+      "method": "Previously imported sheet association",
+      "sheet_name": "Woodland Exosuit",
+      "anomaly_name": "Woodland exosuit"
+    },
+    "104": {
+      "outfit_id": "dolg_pantsir_outfit",
+      "method": "Reviewed section, localization, or explicit variant correspondence",
+      "sheet_name": "PSZ-7p Improvised Armor",
+      "anomaly_name": "PSZ-7p shell armour"
+    },
+    "105": {
+      "outfit_id": "exo_dolg_wood_outfit",
+      "method": "Reviewed section, localization, or explicit variant correspondence",
+      "sheet_name": "PNB Woodland Heavy Armor [Exo]",
+      "anomaly_name": "PSZ-10l forest battlesuit"
+    },
+    "106": {
+      "outfit_id": "svoboda_exolight_outfit",
+      "method": "Identical item description",
+      "sheet_name": "Warrior of Freedom [Exo]",
+      "anomaly_name": "Warrior of Freedom"
+    },
+    "108": {
+      "outfit_id": "exo_merc_grass_outfit",
+      "method": "Previously imported sheet association",
+      "sheet_name": "Mercenary Grassland Exosuit",
+      "anomaly_name": "Mercenary grassland exosuit"
+    },
+    "109": {
+      "outfit_id": "exo_merc_wood_outfit",
+      "method": "Previously imported sheet association",
+      "sheet_name": "Mercenary Woodland Exosuit",
+      "anomaly_name": "Mercenary woodland exosuit"
+    },
+    "111": {
+      "outfit_id": "merc_exo_outfit",
+      "method": "Previously imported sheet association",
+      "sheet_name": "Mercenary Exoskeleton",
+      "anomaly_name": "Mercenary exoskeleton"
+    },
+    "113": {
+      "outfit_id": "military_exo_outfit",
+      "method": "Previously imported sheet association",
+      "sheet_name": "Military Stalker Exoskeleton",
+      "anomaly_name": "Military stalker exoskeleton"
+    },
+    "115": {
+      "outfit_id": "freedom_nosorog_outfit",
+      "method": "Reviewed section, localization, or explicit variant correspondence",
+      "sheet_name": "Juggernaut of Freedom [Nosorog]",
+      "anomaly_name": "Champion of Freedom"
+    },
+    "116": {
+      "outfit_id": "army_nosorog_outfit",
+      "method": "Previously imported sheet association",
+      "sheet_name": "Military Stalker Nosorog",
+      "anomaly_name": "Military stalker Nosorog"
+    },
+    "117": {
+      "outfit_id": "merc_nosorog_outfit",
+      "method": "Previously imported sheet association",
+      "sheet_name": "Mercenary Nosorog",
+      "anomaly_name": "Mercenary Nosorog"
+    },
+    "118": {
+      "outfit_id": "dolg_nosorog_outfit",
+      "method": "Previously imported sheet association",
+      "sheet_name": "PNG-4UZ Nosorog",
+      "anomaly_name": "PSZ-10d Nosorog"
+    }
+  },
+  "notes": [
+    "Row 12 was incorrectly attached to merc_scout_outfit; the Scout description and localization identify row 18, so row 12 remains a separate sheet entry.",
+    "Similar icon art alone is not proof that two sheet variants are the same item.",
+    "Row 6 was incorrectly attached to novice_outfit_camo; Anomaly localization and the description identify row 7 instead, so row 6 remains separate."
+  ]
+}

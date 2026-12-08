@@ -103,6 +103,7 @@ try{
   await call('Emulation.setFocusEmulationEnabled',{enabled:true});
   for(const url of [`http://127.0.0.1:${server.address().port}/`,pathToFileURL(join(root,'index.html')).href]){
     await call('Page.navigate',{url});
+    await call('Page.bringToFront');
     for(let i=0;i<100;i++){if(await evaluate("document.getElementById('loot-type')?.options.length===3"))break;await new Promise(r=>setTimeout(r,50));}
     assert.equal(await evaluate("document.getElementById('loot-type').options.length"),3);
     const startup=await evaluate(`(()=>{const b=document.getElementById('pda-boot'),s=document.querySelector('.screen'),r=b.getBoundingClientRect(),sr=s.getBoundingClientRect();return {visible:!b.hidden,quote:document.getElementById('boot-quote').textContent,inside:r.left>=sr.left&&r.right<=sr.right&&r.top>=sr.top&&r.bottom<=sr.bottom,scroll:document.documentElement.scrollHeight>innerHeight};})()`);
@@ -127,9 +128,34 @@ try{
       category.value='armor'; category.dispatchEvent(new Event('change'));
       const armorVisible=!panel.hidden && panel.getAttribute('aria-label')==='Armor categories';
       panel.querySelector('[data-weapon-category="Exo"]').click();
-      const armorFilter=!!document.querySelector('[data-item-id="sheet_armor_95"]') && !document.querySelector('[data-item-id="sheet_armor_14"]');
+      const armorFilter=!!document.querySelector('[data-item-id="exo_outfit"]') && !document.querySelector('[data-item-id="cs_light_novice_outfit"]');
       panel.querySelector('[data-weapon-category=""]').click();
-      const armorReset=!!document.querySelector('[data-item-id="sheet_armor_14"]');
+      const armorReset=!!document.querySelector('[data-item-id="cs_light_novice_outfit"]');
+      const factionPanel=get('armor-factions'), factionOptions=get('armor-faction-options');
+      const factionKeys=[...factionOptions.children].map(button=>button.dataset.armorFaction);
+      const factionsVisible=!factionPanel.hidden && ['','LNR','DLG','MRC','MIL','ECO','FRE','CLS','BND','MLT','N/A','unknown'].every(key=>factionKeys.includes(key));
+      const factionButton=key=>factionOptions.querySelector('[data-armor-faction="'+key+'"]');
+      factionButton('DLG').click(); panel.querySelector('[data-weapon-category="Exo"]').click();
+      const combined=!!document.querySelector('[data-item-id="dolg_nosorog_outfit"]') && !document.querySelector('[data-item-id="merc_nosorog_outfit"]') && !document.querySelector('[data-item-id="dolg_novice_outfit"]') && factionButton('DLG').getAttribute('aria-pressed')==='true' && panel.querySelector('[data-weapon-category="Exo"]').getAttribute('aria-pressed')==='true';
+      const dutyBadge=document.querySelector('[data-item-id="dolg_nosorog_outfit"] .armor-faction-badge');
+      const dutyColor=getComputedStyle(dutyBadge).color, dutyBackground=getComputedStyle(dutyBadge).backgroundColor;
+      document.querySelector('[data-item-id="dolg_nosorog_outfit"]').click();
+      const modalBadge=get('item-dialog-content').querySelector('.armor-faction-badge');
+      const factionModal=modalBadge?.textContent==='Duty' && getComputedStyle(modalBadge).color===dutyColor && getComputedStyle(modalBadge).backgroundColor===dutyBackground && get('item-dialog-content').textContent.includes('RU');
+      get('item-dialog-close').click();
+      factionButton('FRE').click();
+      const freedomBadge=document.querySelector('[data-item-id="svoboda_exolight_outfit"] .armor-faction-badge');
+      const factionColors=!!freedomBadge && getComputedStyle(freedomBadge).color!==dutyColor && getComputedStyle(freedomBadge).backgroundColor!==dutyBackground;
+      factionButton('').click(); panel.querySelector('[data-weapon-category=""]').click();
+      const factionReset=!!document.querySelector('[data-item-id="dolg_novice_outfit"]') && !!document.querySelector('[data-item-id="merc_nosorog_outfit"]') && factionButton('').getAttribute('aria-pressed')==='true';
+      factionButton('DLG').click();
+      const inferredDuty=document.querySelector('[data-item-id="dolg_outfit"] .armor-faction-badge')?.textContent==='Duty';
+      factionButton('ECO').click();
+      const inferredEcologist=document.querySelector('[data-item-id="ecolog_outfit_blue"] .armor-faction-badge')?.textContent==='Ecologists' && !document.querySelector('[data-item-id="dolg_outfit"]');
+      factionButton('MRC').click();
+      const inferredMercenary=document.querySelector('[data-item-id="merc_exolight_outfit"] .armor-faction-badge')?.textContent==='Mercenary' && !document.querySelector('[data-item-id="banditmerc_outfit"]');
+      factionButton('').click();
+      const factionLocked=document.documentElement.scrollWidth===innerWidth && document.documentElement.scrollHeight===innerHeight && !scrollX && !scrollY;
       category.value='weapon_attachments'; category.dispatchEvent(new Event('change'));
       const attachmentVisible=!panel.hidden && panel.getAttribute('aria-label')==='Weapon attachment categories';
       panel.querySelector('[data-weapon-category="Optics"]').click();
@@ -141,11 +167,55 @@ try{
       panel.querySelector('[data-weapon-category=""]').click();
       const attachmentReset=!!document.querySelector('[data-item-id="1p29"]') && !document.querySelector('[data-item-id="wpn_binoc_inv"]');
       category.value='documents'; category.dispatchEvent(new Event('change')); const hidden=panel.hidden;
-      category.value='weapons'; category.dispatchEvent(new Event('change'));
-      document.querySelector('[data-item-id="wpn_ak74"]').click();
-      const parts=[...document.querySelectorAll('#item-dialog .weapon-part')];
-      const partTiles=parts.length===5 && parts.every(tile => tile.title && tile.querySelector('img')?.alt === tile.title && tile.textContent === tile.title);
+      const unpricedCard=document.querySelector('[data-item-id="letter_ecologist_report"]');
+      const unpriced=!unpricedCard.querySelector('.item-price');
+      unpricedCard.click();
+      const unpricedDetails=!document.querySelector('#item-dialog-content').textContent.includes('NaN RU') && !document.querySelector('#item-dialog-content').textContent.includes('undefined RU');
       get('item-dialog-close').click();
+      category.value='weapons'; category.dispatchEvent(new Event('change'));
+      const cardPrice=document.querySelector('[data-item-id="wpn_ak74"] .item-price')?.textContent;
+      document.querySelector('[data-item-id="wpn_ak74"]').click();
+      const modalPrice=document.querySelector('#item-dialog-content').textContent.includes('87,199 RU');
+      const defaultPrices=document.querySelector('#item-dialog-content').textContent.includes('108,999 RU') && document.querySelector('#item-dialog-content').textContent.includes('65,399 RU');
+      const parts=[...document.querySelectorAll('#item-dialog .weapon-part')];
+      const partTiles=parts.length===5 && parts.every(tile => tile.getAttribute('aria-label') && tile.querySelector('img') && tile.clientWidth <= 50);
+      const ammoTiles=[...document.querySelectorAll('.weapon-compatibility:first-of-type .weapon-icon')];
+      const allTiles=[...document.querySelectorAll('.weapon-compatibility .weapon-icon')];
+      const noVeryWorn=allTiles.length > 0 && allTiles.every(tile => !/very worn/i.test(tile.getAttribute('aria-label')));
+      const wornPresent=allTiles.some(tile => /\(worn\)/i.test(tile.getAttribute('aria-label')));
+      const tile=allTiles[0]; tile.scrollIntoView({block:'center'}); tile.focus({preventScroll:true});
+      const tooltip=document.querySelector('.weapon-icon-tooltip'), tipRect=tooltip.getBoundingClientRect(), iconRect=tile.getBoundingClientRect(), dialogRect=get('item-dialog').getBoundingClientRect();
+      let tooltipWorks=!tooltip.hidden && tooltip.textContent===tile.getAttribute('aria-label') && tipRect.bottom < iconRect.top && tipRect.left >= dialogRect.left && tipRect.right <= dialogRect.right && getComputedStyle(tooltip,'::after').borderTopWidth !== '0px';
+      for (const edgeTile of [allTiles[0], allTiles[allTiles.length-1], parts[parts.length-1]]) {
+        edgeTile.scrollIntoView({block:'center'}); edgeTile.focus({preventScroll:true});
+        const r=tooltip.getBoundingClientRect(), i=edgeTile.getBoundingClientRect(), d=get('item-dialog').getBoundingClientRect();
+        tooltipWorks &&= !tooltip.hidden && r.left >= Math.max(0,d.left) && r.right <= Math.min(innerWidth,d.right) && r.bottom < i.top;
+      }
+      const attachmentSections=[...document.querySelectorAll('#item-dialog .weapon-compatibility')];
+      const attachmentRows=['optics','suppressors','launchers'].every(type => attachmentSections.some(section => section.querySelector('h3')?.textContent === 'Compatible '+type && section.querySelector('.weapon-attachment img')));
+      const attachmentTile=document.querySelector('.weapon-attachment'); attachmentTile.scrollIntoView({block:'center'}); attachmentTile.focus({preventScroll:true});
+      const ar=attachmentTile.getBoundingClientRect(), tr=tooltip.getBoundingClientRect(), dr=get('item-dialog').getBoundingClientRect();
+      const attachmentTooltip=!tooltip.hidden && tooltip.textContent===attachmentTile.getAttribute('aria-label') && tr.bottom < ar.top && tr.left >= dr.left && tr.right <= dr.right;
+      attachmentTile.click(); const attachmentOpens=get('item-dialog-title').textContent==='GP-25 Grenade Launcher';
+      get('item-dialog-close').click();
+      document.querySelector('[data-item-id="wpn_m4a1"]').click();
+      const natoRows=['optics','suppressors','launchers'].every(type => [...document.querySelectorAll('#item-dialog .weapon-compatibility h3')].some(h => h.textContent==='Compatible '+type));
+      get('item-dialog-close').click();
+      get('tab-settings').click(); get('settings-tab-economy').click();
+      const buy=get('economy-buy'), sell=get('economy-sell'), slider=get('economy-category-weapons');
+      buy.value='4'; buy.dispatchEvent(new Event('change')); sell.value='-1'; sell.dispatchEvent(new Event('change'));
+      const clamped=buy.value==='3' && sell.value==='0';
+      buy.value=''; buy.dispatchEvent(new Event('change')); const invalidReset=buy.value==='1.25';
+      slider.value='2'; slider.dispatchEvent(new Event('input'));
+      const savedEconomy=JSON.parse(localStorage.getItem('stalkerweb.economy.v1'));
+      get('tab-items').click();
+      const adjustedCard=document.querySelector('[data-item-id="wpn_ak74"] .item-adjusted-prices').textContent;
+      document.querySelector('[data-item-id="wpn_ak74"]').click();
+      const adjustedModal=get('item-dialog-content').textContent.includes('217,998 RU') && get('item-dialog-content').textContent.includes('0 RU');
+      get('item-dialog-close').click();
+      get('tab-settings').click(); get('settings-tab-economy').click(); get('economy-reset').click();
+      const resetEconomy=JSON.parse(localStorage.getItem('stalkerweb.economy.v1'));
+      get('tab-items').click();
       document.querySelector('[data-item-id="wpn_knife"]').click();
       const noParts=!document.querySelector('#item-dialog .weapon-parts');
       get('item-dialog-close').click();
@@ -171,13 +241,48 @@ try{
       const saved=JSON.parse(localStorage.getItem('stalkerweb.item-sort.v1'));
       sort.value='default'; sort.dispatchEvent(new Event('change')); get('item-sort-direction').click();
       get('tab-loot').click();
-      return {volume,categories,saved,sorted,colors,visible,pistol,reset,hidden,partTiles,noParts,armorVisible,armorFilter,armorReset,attachmentVisible,optics,muzzle,launchers,attachmentReset,gunsmithIcon,binocularInTools,backpackIcon};
+      return {volume,categories,saved,sorted,colors,visible,pistol,reset,hidden,partTiles,noVeryWorn,wornPresent,tooltipWorks,attachmentRows,attachmentTooltip,attachmentOpens,natoRows,noParts,armorVisible,armorFilter,armorReset,factionsVisible,combined,factionModal,factionColors,factionReset,inferredDuty,inferredEcologist,inferredMercenary,factionLocked,attachmentVisible,optics,muzzle,launchers,attachmentReset,gunsmithIcon,binocularInTools,backpackIcon,cardPrice,modalPrice,unpriced,unpricedDetails,defaultPrices,clamped,invalidReset,savedEconomy,adjustedCard,adjustedModal,resetEconomy};
     })()`);
-    assert.ok(preferences.visible && preferences.pistol && preferences.reset && preferences.hidden && preferences.partTiles && preferences.noParts && preferences.armorVisible && preferences.armorFilter && preferences.armorReset && preferences.attachmentVisible && preferences.optics && preferences.muzzle && preferences.launchers && preferences.attachmentReset && preferences.gunsmithIcon && preferences.binocularInTools && preferences.backpackIcon);
+    assert.equal(preferences.cardPrice, '87,199 RU');
+    assert.ok(preferences.modalPrice && preferences.unpriced && preferences.unpricedDetails);
+    assert.ok(preferences.defaultPrices && preferences.clamped && preferences.invalidReset && preferences.adjustedModal);
+    assert.equal(preferences.savedEconomy.categories.weapons, 2);
+    assert.match(preferences.adjustedCard, /Buy 217,998 RU/);
+    assert.match(preferences.adjustedCard, /Sell 0 RU/);
+    assert.equal(preferences.resetEconomy.categories.weapons, 1);
+    assert.equal(preferences.resetEconomy.buy, 1.25);
     assert.equal(preferences.volume,'0.5'); assert.equal(preferences.categories.click,false); assert.equal(preferences.categories.tab,true);
     assert.deepEqual(preferences.saved,{key:'weight',descending:true}); assert.equal(preferences.sorted,true);
     assert.deepEqual(preferences.colors.map(value=>value[0]),['warsaw','nato']);
     assert.notEqual(preferences.colors[0][1],preferences.colors[1][1]); assert.notEqual(preferences.colors[0][2],preferences.colors[1][2]); assert.notEqual(preferences.colors[0][3],preferences.colors[1][3]);
+    const junkPrices = await evaluate(`(() => {
+      const get=id=>document.getElementById(id);
+      get('tab-items').click();
+      const category=get('item-category');
+      const card=id=>document.querySelector('[data-item-id="'+id+'"]');
+      category.value='device'; category.dispatchEvent(new Event('change'));
+      const baseCard=card('device_pda_1').textContent;
+      card('device_pda_1').click(); const baseModal=get('item-dialog-content').textContent; get('item-dialog-close').click();
+      category.value='junk'; category.dispatchEvent(new Event('change'));
+      const nokia=card('itm_nokia_3310').textContent;
+      const variant=card('nj_book2').textContent;
+      card('itm_nokia_3310').click(); const modal=get('item-dialog-content').textContent; get('item-dialog-close').click();
+      get('tab-settings').click(); get('settings-tab-economy').click();
+      const slider=get('economy-category-junk'); slider.value='2'; slider.dispatchEvent(new Event('input'));
+      get('tab-items').click(); const adjusted=card('itm_nokia_3310').textContent;
+      card('itm_nokia_3310').click(); const adjustedModal=get('item-dialog-content').textContent; get('item-dialog-close').click();
+      const locked=document.documentElement.scrollWidth===innerWidth && document.documentElement.scrollHeight===innerHeight && !scrollX && !scrollY;
+      get('tab-settings').click(); get('settings-tab-economy').click(); get('economy-reset').click(); get('tab-loot').click();
+      return {nokia,variant,modal,adjusted,adjustedModal,locked,baseCard,baseModal};
+    })()`);
+    for (const text of [junkPrices.baseCard, junkPrices.baseModal]) { assert.match(text, /4,000 RU/); assert.match(text, /5,000 RU/); assert.match(text, /3,000 RU/); }
+    assert.match(junkPrices.nokia, /1,000 RU/); assert.match(junkPrices.variant, /685 RU/);
+    assert.match(junkPrices.modal, /1,000 RU/); assert.match(junkPrices.modal, /1,250 RU/); assert.match(junkPrices.modal, /750 RU/);
+    for (const text of [junkPrices.adjusted, junkPrices.adjustedModal]) {
+      assert.match(text, /2,500 RU/); assert.match(text, /1,500 RU/); assert.doesNotMatch(text, /(?:NaN|undefined) RU/);
+    }
+    assert.ok(junkPrices.locked);
+    assert.ok(preferences.visible && preferences.pistol && preferences.reset && preferences.hidden && preferences.partTiles && preferences.noVeryWorn && preferences.wornPresent && preferences.tooltipWorks && preferences.attachmentRows && preferences.attachmentTooltip && preferences.attachmentOpens && preferences.natoRows && preferences.noParts && preferences.armorVisible && preferences.armorFilter && preferences.armorReset && preferences.factionsVisible && preferences.combined && preferences.factionModal && preferences.factionColors && preferences.factionReset && preferences.inferredDuty && preferences.inferredEcologist && preferences.inferredMercenary && preferences.factionLocked && preferences.attachmentVisible && preferences.optics && preferences.muzzle && preferences.launchers && preferences.attachmentReset && preferences.gunsmithIcon && preferences.binocularInTools && preferences.backpackIcon, JSON.stringify(preferences));
     const layoutBefore=await evaluate("document.querySelector('.device').getBoundingClientRect().toJSON()");
     for (const [width, height] of [[1240, 820], [360, 640], [320, 568], [640, 360]]) {
       await call('Emulation.setDeviceMetricsOverride', {width, height, deviceScaleFactor:1, mobile:false});
@@ -340,9 +445,9 @@ try{
       armor.value = 'army_outfit'; armor.dispatchEvent(new Event('change'));
       const br = document.getElementById('armor-br').value;
       weapon.value = 'wpn_ak74'; weapon.dispatchEvent(new Event('change'));
-      return {br, pen:document.getElementById('armor-pen').value, status:document.getElementById('aps-source-status').textContent, noStatExcluded:![...armor.options].some(option => option.value === 'novice_outfit')};
+      return {br, pen:document.getElementById('armor-pen').value, status:document.getElementById('aps-source-status').textContent, enrichedIncluded:[...armor.options].some(option => option.value === 'novice_outfit')};
     })()`);
-    assert.notEqual(aps.br, ''); assert.equal(aps.pen, ''); assert.match(aps.status, /no catalog penetration/); assert.equal(aps.noStatExcluded,true);
+    assert.notEqual(aps.br, ''); assert.equal(aps.pen, ''); assert.match(aps.status, /no catalog penetration/); assert.equal(aps.enrichedIncluded,true);
     const restoredArmor = await evaluate(`(async () => {
       document.getElementById('tab-items').click();
       const category=document.getElementById('item-category'), search=document.getElementById('item-search');
@@ -1099,6 +1204,7 @@ try{
     })()`);
     assert.equal(settings.config.dispatch_min_seconds,25); assert.equal(settings.config.dispatch_max_seconds,300);
     assert.equal(settings.config.reply_min_seconds,2); assert.equal(settings.config.idle_minutes,10);
+    assert.equal(settings.config.economy.buy, 1.25); assert.equal(settings.config.economy.categories.weapons, 1);
     assert.ok(settings.aligned && !settings.scroll); assert.equal(settings.reset,'10');
     await call('Emulation.setDeviceMetricsOverride',{width:360,height:640,deviceScaleFactor:1,mobile:false});
     const settingsMobile=await evaluate(`(()=>{
@@ -1365,12 +1471,26 @@ try{
     assert.equal(money.cards.length,7);
     assert.ok(money.searched > 0);
     assert.ok(money.empty);
+    const mergedArmor=await evaluate(`(async()=>{
+      const get=id=>document.getElementById(id); get('tab-items').click();
+      const category=get('item-category'), search=get('item-search'); category.value='armor'; category.dispatchEvent(new Event('change'));
+      search.value='sheet_armor_105'; search.dispatchEvent(new Event('input'));
+      const cards=[...document.querySelectorAll('#item-list .item-card')], card=cards[0];
+      const badge=card?.querySelector('.armor-faction-badge'); const image=card?.querySelector('img');
+      if (image) { image.loading='eager'; await image.decode(); }
+      const cardOk=cards.length===1 && card.dataset.itemId==='exo_dolg_wood_outfit' && badge?.textContent==='Duty' && card.textContent.includes('654,223 RU') && image?.naturalWidth>0;
+      card.click(); const detail=get('item-dialog-content').textContent;
+      const modalOk=['PNB Woodland Heavy Armor [Exo]','654,223 RU','Weight class','Heavy Armor','Tier','5','7.25 kg','AC','Ballistic / Armor Rating','5.5','Radiation Protection','64%','Rupture Protection','Impact Protection','Burn Protection','Electrical Protection','Chemical Protection','Psi Protection','Duty','exoskeleton'].every(text=>detail.includes(text));
+      get('item-dialog-close').click(); search.value=''; search.dispatchEvent(new Event('input'));
+      return {cardOk,modalOk};
+    })()`);
+    assert.ok(mergedArmor.cardOk && mergedArmor.modalOk, JSON.stringify(mergedArmor));
     const csIcons=await evaluate(`(async()=>{
       document.getElementById('tab-items').click();
       const category=document.getElementById('item-category'), search=document.getElementById('item-search');
       category.value='armor'; category.dispatchEvent(new Event('change'));
       const icons=[];
-      for (const id of ['sheet_armor_50','sheet_armor_35']) {
+      for (const id of ['cs_medium_outfit','sheet_armor_35']) {
         search.value=id; search.dispatchEvent(new Event('input'));
         const img=document.querySelector('#item-list .item-card img');
         if (!img) return null;
@@ -1381,15 +1501,15 @@ try{
       return icons;
     })()`);
     assert.equal(csIcons?.length,2);
-    assert.equal(csIcons[0].src,'assets/items/generated/crepis-cs_medium_outfit.png');
-    assert.equal(csIcons[1].src,csIcons[0].src);
+    assert.equal(csIcons[0].src,'assets/icons/stalker2/cs_medium_outfit.png');
+    assert.equal(csIcons[1].src,'assets/items/generated/crepis-cs_medium_outfit.png');
     assert.ok(csIcons.every(icon=>icon.width>0));
     const skatIcons=await evaluate(`(async()=>{
       document.getElementById('tab-items').click();
       const category=document.getElementById('item-category'), search=document.getElementById('item-search');
       category.value='armor'; category.dispatchEvent(new Event('change'));
       const icons=[];
-      for (const id of ['sheet_armor_96','sheet_armor_107']) {
+      for (const id of ['military_outfit','sheet_armor_107']) {
         search.value=id; search.dispatchEvent(new Event('input'));
         const img=document.querySelector('#item-list .item-card img');
         if (!img) return null;
@@ -1400,8 +1520,8 @@ try{
       return icons;
     })()`);
     assert.equal(skatIcons?.length,2);
-    assert.equal(skatIcons[0].src,'assets/items/generated/crepis-military_outfit.png');
-    assert.equal(skatIcons[1].src,skatIcons[0].src);
+    assert.equal(skatIcons[0].src,'assets/icons/stalker2/military_outfit.png');
+    assert.equal(skatIcons[1].src,'assets/items/generated/crepis-military_outfit.png');
     assert.ok(skatIcons.every(icon=>icon.width>0));
     const detectors=await evaluate(`(()=>{
       document.getElementById('tab-items').click();

@@ -82,6 +82,54 @@ test('bonus magazines use the Ammo group and add to regular drops and haul weigh
   assert.deepEqual(mutant.items.map(item=>item.id),[boar.id]);
 });
 
+test('cartridge drops are individual rounds across stash tiers, containers and corpse tiers',()=>{
+  const round = {id:'ammo_test', name:'Test cartridge', weight:1, weight_kg:0.012, rarity:'common'};
+  const unknown = {id:'unknown', name:'Unknown weight', weight:1, rarity:'common'};
+  const source = {label:'Test', roll_count:{min:1,max:1}, category_weights:{ammo:1}};
+  const data = {sources:{stash:source,corpse:source},items:{ammo:[round]}};
+  const contexts = [
+    ...['1','2','3'].map(stash_tier => ({source_type:'stash',stash_tier})),
+    {source_type:'stash',source_key:'container'},
+    ...['1','2','3'].map(tier => ({source_type:'corpse',tier,rank:'novice'}))
+  ];
+  for (const context of contexts) for (const [ticket, expected] of [[0,6],[0.999999,20]]) {
+    const report = generateCategoryLoot(data,context,1,()=>ticket);
+    assert.equal(report.items[0].quantity,expected);
+    assert.equal(report.items[0].totalWeight,expected * round.weight_kg);
+    assert.equal(report.totalWeight,expected * round.weight_kg);
+    report.items.push({...unknown,category:'device',quantity:1,totalWeight:null});
+    report.weightIncomplete = true;
+    const text = formatLootReport('Test',report);
+    assert.match(text,new RegExp(`\\[Ammo\\] ${expected} × Test cartridge`));
+    assert.match(text,/Known haul weight:/);
+  }
+});
+
+test('launcher rounds roll one or two pieces while ordinary cartridges remain bulk rounds',()=>{
+  const ids = ['ammo_m209','ammo_m209_bad','ammo_vog-25','ammo_vog-25_bad','ammo_vog-30','ammo_og-7b','ammo_og-7b_bad','ammo_5.45x39_fmj'];
+  const contexts = [
+    ...['1','2','3'].map(stash_tier => ({source_type:'stash',stash_tier})),
+    {source_type:'stash',source_key:'container'},
+    ...['1','2','3'].map(tier => ({source_type:'corpse',tier,rank:'novice'}))
+  ];
+  const source = {label:'Test',roll_count:{min:1,max:1},category_weights:{ammo:1}};
+  for (const id of ids) {
+    const entry = tables.viewer_items.ammo.find(item => item.id === id);
+    assert.ok(entry, id);
+    assert.equal(Boolean(entry.low_qty),id !== 'ammo_5.45x39_fmj');
+    const item = {...entry,weight:1,weight_kg:0.125,rarity:'common'};
+    const data = {sources:{stash:source,corpse:source},items:{ammo:[item]}};
+    for (const context of contexts) for (const [ticket, low, bulk] of [[0,1,6],[0.999999,2,20]]) {
+      const report = generateCategoryLoot(data,context,1,()=>ticket);
+      const quantity = entry.low_qty ? low : bulk;
+      assert.equal(report.items[0].quantity,quantity,`${id} ${JSON.stringify(context)}`);
+      assert.equal(report.items[0].totalWeight,quantity * item.weight_kg);
+      assert.equal(report.totalWeight,quantity * item.weight_kg);
+      assert.ok(formatLootReport('Test',report).includes(`${quantity} × ${item.name}`));
+    }
+  }
+});
+
 test('each source category follows category weights and item weight boundaries',()=>{
   const base = structuredClone(tables);
   base.items.junk = base.items.junk.filter(item => !item.id.startsWith('patch_'));
@@ -275,7 +323,7 @@ test('sheet armor retains stat columns, unknown values and source factions', () 
   assert.equal(jacket.stats['Burn Protection'],'11%');
   assert.equal(jacket.cost,'Unknown');
   assert.deepEqual(jacket.corpse_factions,['bandit']);
-  assert.equal(items.find(item => item.name === 'Exoskeleton').tier,'5');
+  assert.equal(items.find(item => item.id === 'exo_outfit').tier,'5');
 });
 
 
@@ -420,42 +468,69 @@ test('item display names preserve IDs and distinguish food and medical variants'
 test('sourced descriptions and armor icons are usable in the catalog', () => {
   const find = (category, id) => tables.viewer_items[category].find(item => item.id === id);
   assert.match(find('weapons', 'wpn_ak74').description, /AK-74/);
-  assert.match(find('armor', 'sheet_armor_95').description, /exoskeleton/i);
+  assert.match(find('armor', 'exo_outfit').description, /exoskeleton/i);
   assert.equal(find('ammo', 'ammo_magnum_300').description, 'A .300 Magnum rifle cartridge.');
   assert.match(find('artifacts', 'af_black').description, /effects have not been verified/);
-  const icon = find('armor', 'sheet_armor_95').icon;
-  assert.equal(icon, 'assets/items/generated/anomaly-exo_outfit.png');
+  const icon = find('armor', 'exo_outfit').icon;
+  assert.equal(icon, 'assets/icons/stalker2/exo_outfit.png');
   assert.ok(readFileSync(new URL(`../${icon}`, import.meta.url)).length > 0);
 });
 
-test('CS-3c reuses the CS-3a icon in source and offline catalogs', () => {
+test('unmatched CS-3c and Skat-9M keep their independent sheet entries and icons', () => {
   for (const data of [tables, bundledLoot]) {
     const armor = new Map(data.viewer_items.armor.map(item => [item.id, item]));
-    assert.equal(armor.get('sheet_armor_50').icon, 'assets/items/generated/crepis-cs_medium_outfit.png');
-    assert.equal(armor.get('sheet_armor_35').icon, armor.get('sheet_armor_50').icon);
-    assert.ok(readFileSync(new URL(`../${armor.get('sheet_armor_35').icon}`, import.meta.url)).length > 0);
+    for (const [id, icon] of [['sheet_armor_35','assets/items/generated/crepis-cs_medium_outfit.png'], ['sheet_armor_107','assets/items/generated/crepis-military_outfit.png']]) {
+      assert.equal(armor.get(id).icon, icon);
+      assert.ok(readFileSync(new URL(`../${icon}`, import.meta.url)).length > 0);
+    }
+    assert.ok(armor.has('cs_medium_outfit') && armor.has('military_outfit'));
   }
 });
 
-test('Skat-9M reuses the Skat-9 icon in source and offline catalogs', () => {
-  for (const data of [tables, bundledLoot]) {
-    const armor = new Map(data.viewer_items.armor.map(item => [item.id, item]));
-    assert.equal(armor.get('sheet_armor_96').icon, 'assets/items/generated/crepis-military_outfit.png');
-    assert.equal(armor.get('sheet_armor_107').icon, armor.get('sheet_armor_96').icon);
-    assert.ok(readFileSync(new URL(`../${armor.get('sheet_armor_107').icon}`, import.meta.url)).length > 0);
-  }
-});
-
-test('Crepis mappings cover headgear and preserve indexed source coordinates', () => {
+test('Crepis source index preserves sheet coordinates after reconciliation', () => {
   const index = JSON.parse(readFileSync(new URL('../data/crepis_armor_index.json', import.meta.url), 'utf8'));
   for (const [id, entry] of Object.entries(index)) {
-    const item = tables.viewer_items.armor.find(item => item.id === id);
-    assert.equal(item.icon, `assets/items/generated/crepis-${entry.section}.png`);
-    assert.ok(readFileSync(new URL(`../${item.icon}`, import.meta.url)).length > 0);
+    const item = tables.viewer_items.armor.find(item => item.id === id || item.sheet_armor_id === id);
+    assert.ok(item, id);
+    assert.ok(readFileSync(new URL(`../assets/items/generated/crepis-${entry.section}.png`, import.meta.url)).length > 0);
     assert.ok(entry.inv_grid_x >= 0 && entry.inv_grid_y >= 0 && entry.inv_grid_width > 0 && entry.inv_grid_height > 0);
   }
   assert.equal(index.sheet_armor_124.section, 'helm_resp');
   assert.equal(index.sheet_armor_125.section, 'helm_respirator');
+});
+
+test('reviewed armor pairs preserve outfit identities and complete sheet data', () => {
+  const matches = JSON.parse(readFileSync(new URL('../data/armor_sheet_matches.json', import.meta.url), 'utf8')).matches;
+  for (const data of [tables, bundledLoot]) {
+    const armor = data.viewer_items.armor;
+    const ids = new Set(armor.map(item => item.id));
+    for (const [row, match] of Object.entries(matches)) {
+      const id = `sheet_armor_${row}`;
+      const item = armor.find(entry => entry.id === match.outfit_id);
+      assert.ok(item, match.outfit_id);
+      assert.equal(item.sheet_armor_id, id);
+      assert.equal(item.sheet_name, match.sheet_name);
+      assert.ok(item.stats && Object.keys(item.stats).length === 9 && item.weight_class && item.tier);
+      assert.ok(!ids.has(id), id);
+    }
+    const removed = new Set(Object.keys(matches).map(row => `sheet_armor_${row}`));
+    const checkReferences = value => {
+      if (Array.isArray(value)) value.forEach(checkReferences);
+      else if (value && typeof value === 'object') for (const [key, entry] of Object.entries(value)) {
+        assert.ok(!removed.has(key), `Unredirected key ${key}`);
+        if (key !== 'sheet_armor_id') checkReferences(entry);
+      } else if (typeof value === 'string') assert.ok(!removed.has(value), `Unredirected value ${value}`);
+    };
+    checkReferences(data);
+    const wood = armor.find(item => item.id === 'exo_dolg_wood_outfit');
+    assert.equal(wood.sheet_armor_id, 'sheet_armor_105');
+    assert.equal(wood.economy_price, 654223); assert.equal(wood.stats.AC, '2');
+    assert.equal(wood.weight_kg, 7.25); assert.equal(wood.faction, 'DLG');
+    assert.ok(wood.icon && wood.description && wood.tier === '5');
+    assert.ok(ids.has('sheet_armor_6') && ids.has('sheet_armor_12'));
+    assert.equal(armor.find(item => item.id === 'merc_scout_outfit').sheet_armor_id, 'sheet_armor_18');
+    assert.equal(armor.find(item => item.id === 'novice_outfit_camo').sheet_armor_id, 'sheet_armor_7');
+  }
 });
 
 test('weapon part names and compatibility follow the conditional parts list', () => {
@@ -481,8 +556,8 @@ test('weapon blocs and armor and attachment categories cover identified catalog 
   for (const id of warsaw) assert.equal(weapons.get(`wpn_${id}`).bloc, 'Warsaw Pact', id);
   for (const id of nato) assert.equal(weapons.get(`wpn_${id}`).bloc, 'NATO', id);
   const armor = new Map(tables.viewer_items.armor.map(item => [item.id, item]));
-  assert.equal(armor.get('sheet_armor_14').armor_category, 'Light');
-  assert.equal(armor.get('sheet_armor_95').armor_category, 'Exo');
+  assert.equal(armor.get('cs_light_novice_outfit').armor_category, 'Light');
+  assert.equal(armor.get('exo_outfit').armor_category, 'Exo');
   assert.equal(armor.get('sheet_armor_121').armor_category, undefined);
   assert.equal(armor.get('bandit_novice_outfit_alt').armor_category, 'Light');
   const attachments = new Map(tables.viewer_items.weapon_attachments.map(item => [item.id, item]));
@@ -531,4 +606,14 @@ test('catalog icon references resolve to image files for affected viewer groups'
       assert.ok(png || webp, `${item.id}: invalid image ${path}`);
     }
   }
+});
+
+
+test('item prices retain overhaul precedence and include base and junk fallbacks', () => {
+  const get = id => Object.values(tables.items).flat().concat(Object.values(tables.viewer_items).flat()).find(item => item.id === id);
+  // AK-74: overhaul 87,199 versus base Anomaly 26,950.
+  assert.equal(get('wpn_ak74').economy_price, 87199);
+  assert.equal(get('device_pda_1').economy_price, 4000);
+  assert.equal(get('itm_nokia_3310').economy_price, 1000);
+  assert.equal(get('nj_book2').economy_price, 685);
 });

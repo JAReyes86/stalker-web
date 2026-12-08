@@ -67,6 +67,7 @@ export function validCategoryLoot(data) {
       ((Number.isFinite(item.weight_kg) && item.weight_kg >= 0) || (optionalStats && item.weight_kg == null)) &&
       (typeof item.rarity === 'string' || (optionalStats && item.rarity == null)) &&
       (item.amount == null || rangeOK(item.amount)) &&
+      (item.low_qty == null || typeof item.low_qty === 'boolean') &&
       validCorpseFactions(item.corpse_factions) &&
       (!['mutant_parts','mutant_meat'].includes(category) || typeof item.mutant === 'string'));
   });
@@ -224,7 +225,9 @@ export function generateCategoryLoot(data, context, searches, random = Math.rand
         }
         if (context.source_type === 'corpse' && category === 'weapons') weaponsBySearch[search].push(definition);
         const tier = context.source_type === 'stash' && context.source_key !== 'container' ? Number(context.stash_tier) : 0;
-        const quantity = definition.amount ? roll(definition.amount.min, definition.amount.max) :
+        // Cartridges are individual rounds; magazines share the Ammo category but remain single items.
+        const rounds = category === 'ammo' && /^ammo_/i.test(definition.id) && ['stash', 'corpse'].includes(context.source_type);
+        const quantity = rounds ? (definition.low_qty ? roll(1, 2) : roll(6, 20)) : definition.amount ? roll(definition.amount.min, definition.amount.max) :
           tier >= 2 && definition.rarity !== 'unique' && random() < (tier === 3 ? 0.25 : 0.12) ? roll(2, 4) : 1;
         addDrop(definition, category, quantity, search);
       }

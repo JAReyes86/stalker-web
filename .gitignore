@@ -1,6 +1,7 @@
 # Local reference material
 /STALKER RP FILES/
 /.tmp-web-check/
+/.tmp-anomaly-configs/
 /bot_config.json
 
 # Environment variables & secrets

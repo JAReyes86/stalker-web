@@ -81,6 +81,21 @@ async function copy(text) {
   catch { const area=make('textarea');area.value=text;area.style.position='fixed';area.style.top='0';document.body.append(area);area.select();let ok=false;try{ok=document.execCommand('copy');}catch{}area.remove();if(ok)toast('Copied to clipboard.');else{window.prompt('Copy this transmission:',text);} }
 }
 const configFields = {'dispatch_min_seconds':'dispatch-min','dispatch_max_seconds':'dispatch-max','reply_min_seconds':'reply-min','reply_max_seconds':'reply-max','idle_minutes':'idle-minutes'};
+const economyDefaults = () => ({buy:1.25, sell:0.75, categories:{}});
+const economyClamp = (value, fallback) => typeof value === 'number' && Number.isFinite(value) ? Math.min(3, Math.max(0, value)) : fallback;
+let economy = economyDefaults();
+try {
+  const saved = JSON.parse(localStorage.getItem('stalkerweb.economy.v1'));
+  if (saved && typeof saved === 'object' && !Array.isArray(saved)) {
+    economy.buy = economyClamp(saved.buy, economy.buy);
+    economy.sell = economyClamp(saved.sell, economy.sell);
+    if (saved.categories && typeof saved.categories === 'object' && !Array.isArray(saved.categories)) {
+      for (const [key, value] of Object.entries(saved.categories)) {
+        if (/^[a-z][a-z0-9_]*$/.test(key)) economy.categories[key] = economyClamp(value, 1);
+      }
+    }
+  }
+} catch {}
 const settingsForm = $('settings-form');
 settingsForm.addEventListener('input',()=>{for(const input of settingsForm.querySelectorAll('input'))input.setCustomValidity('');});
 function configJSON() {
@@ -89,7 +104,7 @@ function configJSON() {
     if (Number($(low).value) > Number($(high).value)) $(high).setCustomValidity('Maximum must be at least the minimum.');
   }
   if (!settingsForm.reportValidity()) return null;
-  return JSON.stringify(Object.fromEntries(Object.entries(configFields).map(([key,id])=>[key,Number($(id).value)])),null,2)+'\n';
+  return JSON.stringify({...Object.fromEntries(Object.entries(configFields).map(([key,id])=>[key,Number($(id).value)])), economy},null,2)+'\n';
 }
 $('settings-reset').addEventListener('click',()=>{settingsForm.reset();for(const input of settingsForm.querySelectorAll('input'))input.setCustomValidity('');toast('Settings reset to defaults.');});
 $('settings-copy').addEventListener('click',()=>{const json=configJSON();if(json!==null)copy(json);});
@@ -185,7 +200,42 @@ async function loadData(){
 }
 const data=await loadData();
 const itemViewer = initItemViewer(data.loot.data.items, data.icons.data, pdaFeedback,
-  data.artifacts.data, data.loot.data.viewer_items);
+  data.artifacts.data, data.loot.data.viewer_items, () => economy);
+const economySliders = $('economy-sliders');
+const economyKeys = Object.keys(itemViewer.items);
+economy.categories = Object.fromEntries(economyKeys.map(key => [key, economy.categories[key] ?? 1]));
+function saveEconomy() {
+  try { localStorage.setItem('stalkerweb.economy.v1', JSON.stringify(economy)); } catch {}
+  itemViewer.refreshPrices();
+}
+function renderEconomy() {
+  $('economy-buy').value = economy.buy;
+  $('economy-sell').value = economy.sell;
+  economySliders.replaceChildren();
+  for (const key of economyKeys) {
+    const row = make('div'); row.className = 'loot-spawn-slider';
+    const label = make('label'); label.htmlFor = `economy-category-${key}`; label.textContent = categoryLabel(key);
+    const output = make('output'); output.className = 'loot-spawn-value'; output.textContent = `${economy.categories[key].toFixed(2)}x`;
+    const slider = make('input'); slider.type = 'range'; slider.id = label.htmlFor; slider.min = '0'; slider.max = '3'; slider.step = '0.01'; slider.value = economy.categories[key];
+    slider.addEventListener('input', () => { economy.categories[key] = economyClamp(Number(slider.value), 1); output.textContent = `${economy.categories[key].toFixed(2)}x`; saveEconomy(); });
+    row.append(label, output, slider); economySliders.append(row);
+  }
+}
+for (const key of ['buy','sell']) {
+  const input = $(`economy-${key}`);
+  const commit = () => {
+    const value = input.value.trim() === '' ? NaN : Number(input.value);
+    economy[key] = economyClamp(value, economyDefaults()[key]);
+    input.value = economy[key]; saveEconomy();
+  };
+  input.addEventListener('change', commit); input.addEventListener('blur', commit);
+}
+$('economy-reset').addEventListener('click', () => {
+  economy = economyDefaults();
+  economy.categories = Object.fromEntries(economyKeys.map(key => [key, 1]));
+  renderEconomy(); saveEconomy(); toast('Economy reset to defaults.');
+});
+renderEconomy();
 const encyclopedia = initEncyclopedia(pdaFeedback, itemViewer, id => {
   const tab = $('tab-items');
   activate(tab, false);
