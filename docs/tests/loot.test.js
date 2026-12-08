@@ -300,6 +300,12 @@ test('restored armor is available with icons and retired factions remain absent'
   assert.ok(all.some(item => item.id === 'patch_monolith'));
 });
 
+test('money retains ruble denominations without redundant bracket entries', () => {
+  assert.deepEqual(tables.items.money.map(item => item.id),
+    ['rubles_coins', 'rubles_10', 'rubles_50', 'rubles_100', 'rubles_500', 'rubles_1000', 'rubles_5000']);
+  assert.ok(!(tables.viewer_items.money || []).some(item => /^money_\d+_(?:\d+|end)$/.test(item.id)));
+});
+
 test('each body yields its faction patch even with all loot categories disabled', () => {
   for (const faction of ['loner','bandit','duty','freedom','military','merc','clear_sky','ecologists','monolith']) {
     const report = generateCategoryLoot(tables, {source_type:'corpse', faction, rank:'novice', spawn_weights:{corpse:Object.fromEntries(Object.keys(lootSpawnDefaults(tables,'corpse')).map(key=>[key,0]))}}, 3, () => 0);

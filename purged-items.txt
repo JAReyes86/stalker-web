@@ -160,3 +160,16 @@ tool: itm_actor_backpack
 artifacts: af_monolith
 artifacts: monolith_shard
 artifacts: af_death_lamp_lead_box
+money: money_10_50
+money: money_100_200
+money: money_1000_5000
+money: money_200_300
+money: money_300_400
+money: money_400_500
+money: money_50_100
+money: money_500_600
+money: money_5000_end
+money: money_600_700
+money: money_700_800
+money: money_800_900
+money: money_900_1000

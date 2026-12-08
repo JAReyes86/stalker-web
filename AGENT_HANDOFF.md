@@ -38,6 +38,8 @@ Deferred by user: mutant weighting, North/South threat DCs and rare spawns; Ency
 
 ## Current update
 
+- Removed 13 redundant `money_*` bracket entries from the viewer and icon map; the seven ruble loot denominations remain. IDs are recorded in `purged-items.txt`.
+
 - Binoculars (`wpn_binoc_inv`) moved from Weapon Attachments to Tools. NATO badges were added to Remington 700, Remington 870, Mossberg 590, Protecta, USAS-12 and Browning Hi-Power; Winchester 1300 received Warsaw Pact.
 - The six indexed DeadEnvoy backpack icons are active and packaged. Crepis tool icons were already active; the prior backpack alternatives were omitted from the build because they were not referenced. The source and packaged catalogs and affected image paths were checked; before/after counts are in `ITEM_ASSET_AUDIT.md`.
 
@@ -80,7 +82,7 @@ Deferred by user: mutant weighting, North/South threat DCs and rare spawns; Ency
 
 ## Verification
 
-- `npm test` in `docs`: 64 passed.
+- `npm test` in `docs`: 65 passed.
 - `python docs/build.py`: passed; offline bundle and packaged manifest regenerated.
 - `python -m unittest discover -s tests -q` in `stalker-bot`: 90 passed.
 - `node docs/tests/browser-smoke.mjs`: passed served, file, fallback, PDA and radio checks.

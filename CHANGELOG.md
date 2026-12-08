@@ -70,6 +70,7 @@ Unreleased, then move them into a dated release or milestone when delivered.
 
 ### Removed
 
+- Removed 13 redundant bracketed Money catalog entries and their icon mappings; ruble denominations remain available.
 - The early Artefact Melting prototype is isolated on `feat/artefact-melting-prototype`.
 - Actor Backpack, Monolith, Monolith Shard and Cased Death Lamp were removed from item pools.
 - Sin, UNISG and Renegades from active faction and item pools, and 20 named or unique

@@ -1334,6 +1334,21 @@ try{
       await evaluate("document.getElementById('tab-loot').click()");
     }
     await call('Emulation.clearDeviceMetricsOverride');
+    const money=await evaluate(`(()=>{
+      document.getElementById('tab-items').click();
+      const category=document.getElementById('item-category'), search=document.getElementById('item-search');
+      category.value='money'; category.dispatchEvent(new Event('change'));
+      const cards=[...document.querySelectorAll('#item-list .item-card h3')].map(el=>el.textContent);
+      search.value='rubles'; search.dispatchEvent(new Event('input'));
+      const searched=document.querySelectorAll('#item-list .item-card').length;
+      search.value='money 10 50'; search.dispatchEvent(new Event('input'));
+      const empty=Boolean(document.querySelector('#item-list .item-empty'));
+      search.value=''; search.dispatchEvent(new Event('input'));
+      return {cards,searched,empty};
+    })()`);
+    assert.equal(money.cards.length,7);
+    assert.ok(money.searched > 0);
+    assert.ok(money.empty);
     const item=await evaluate(`(async()=>{
       document.getElementById('tab-items').click();
       const category=document.getElementById('item-category'),search=document.getElementById('item-search');
