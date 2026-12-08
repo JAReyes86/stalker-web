@@ -423,10 +423,11 @@ test('weapon blocs and armor and attachment categories cover identified catalog 
   assert.equal(attachments.get('wpn_sil_45').attachment_category, 'Muzzle Attachments');
   assert.equal(attachments.get('1p29').attachment_category, 'Optics');
   assert.equal(attachments.get('wpn_addon_grenade_launcher').attachment_category, 'Underbarrel Launchers');
-  assert.equal(attachments.get('wpn_binoc_inv').attachment_category, undefined);
+  assert.equal(attachments.has('wpn_binoc_inv'), false);
+  assert.ok(tables.viewer_items.tool.some(item => item.id === 'wpn_binoc_inv'));
 });
 
-test('new tool icons and indexed backpack alternatives preserve active icons', () => {
+test('new tool icons and indexed backpack images are active', () => {
   const index = JSON.parse(readFileSync(new URL('../data/icon_pack_index.json', import.meta.url), 'utf8'));
   const tools = new Map(tables.items.tool.map(item => [item.id, item]));
   for (const id of ['itm_gunsmith_tools', 'itm_firestarter', 'itm_quick_release']) {
@@ -437,7 +438,31 @@ test('new tool icons and indexed backpack alternatives preserve active icons', (
   assert.equal(Object.keys(index.deadenvoy_backpacks).length, 6);
   for (const [id, entry] of Object.entries(index.deadenvoy_backpacks)) {
     assert.equal(backpacks.get(id).icon, entry.active_icon);
-    assert.match(entry.active_icon, /^assets\/icons\/stalker2\//);
+    assert.equal(entry.active_icon, entry.alternate_icon);
+    assert.match(entry.active_icon, /^assets\/items\/generated\/deadenvoy-/);
     assert.ok(readFileSync(new URL(`../${entry.alternate_icon}`, import.meta.url)).length > 0);
+  }
+});
+
+test('additional weapon blocs and binocular category match the catalog', () => {
+  const weapons = new Map(tables.viewer_items.weapons.map(item => [item.id, item]));
+  for (const id of ['wpn_remington700','wpn_remington870','wpn_mossberg590','wpn_protecta','wpn_usas12','wpn_hpsa']) assert.equal(weapons.get(id).bloc, 'NATO');
+  assert.equal(weapons.get('wpn_wincheaster1300').bloc, 'Warsaw Pact');
+  for (const [category, entries] of Object.entries(tables.viewer_items)) for (const item of entries) {
+    if (/binoc/i.test(`${item.id} ${item.name}`)) assert.equal(category, 'tool');
+  }
+});
+
+test('catalog icon references resolve to image files for affected viewer groups', () => {
+  const icons = JSON.parse(readFileSync(new URL('../data/item_icons.json', import.meta.url), 'utf8'));
+  for (const pool of ['items', 'viewer_items']) for (const category of ['weapons','parts','tool','ammo','device','outfit_attachments']) {
+    for (const item of tables[pool][category] || []) {
+      const path = item.icon || icons[item.id];
+      assert.ok(path, `${item.id} has no icon`);
+      const bytes = readFileSync(new URL(`../${path}`, import.meta.url));
+      const png = bytes.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10]));
+      const webp = bytes.toString('ascii',0,4)==='RIFF' && bytes.toString('ascii',8,12)==='WEBP';
+      assert.ok(png || webp, `${item.id}: invalid image ${path}`);
+    }
   }
 });

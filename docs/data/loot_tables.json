@@ -6504,7 +6504,7 @@
       {
         "id": "itm_backpack",
         "name": "Backpack",
-        "icon": "assets/icons/stalker2/itm_backpack.png",
+        "icon": "assets/items/generated/deadenvoy-itm_backpack.png",
         "description": "A backpack made of durable material able to withstand the harshest weather conditions.\n\nPROPERTIES:\n\n•  everyday item\n\n•  item storage\n\n•  usable as stash"
       },
       {
@@ -6570,7 +6570,7 @@
       {
         "id": "kit_hunt",
         "name": "Hunting Kit",
-        "icon": "assets/icons/stalker2/kit_hunt.png",
+        "icon": "assets/items/generated/deadenvoy-kit_hunt.png",
         "description": "A whole bag full of hooks, knives and other equipment used for skinning and gutting animals and mutants. Few stalkers carry professional equipment for mutant hunting. That is probably the reason why so many Zoners suffer from indigestion after eating mutant meat. Thanks to the variety of tools, the kit can effectively improve weapon and armour maintenance.\n\nPROPERTIES:\n\n•  everyday item\n\n•  item storage\n\n•  usable as stash\n\n•  possession increases number of body parts obtained from mutants"
       },
       {
@@ -6588,7 +6588,7 @@
       {
         "id": "equ_military_pack",
         "name": "Military Pack",
-        "icon": "assets/icons/stalker2/equ_military_pack.png",
+        "icon": "assets/items/generated/deadenvoy-equ_military_pack.png",
         "description": "A combat backpack used by the military, often to store additional munitions and medical supplies.\n\nPROPERTIES:\n\n•  everyday item\n\n•  item storage\n\n•  usable as stash"
       },
       {
@@ -6606,13 +6606,13 @@
       {
         "id": "equ_small_military_pack",
         "name": "Small Military Pack",
-        "icon": "assets/icons/stalker2/equ_small_military_pack.png",
+        "icon": "assets/items/generated/deadenvoy-equ_small_military_pack.png",
         "description": "A large backpack for long journeys. Thanks to the weight distribution system, it allows the wearer to carry enough supplies and equipment for a trip lasting up to five days.\n\nPROPERTIES:\n\n•  everyday item\n\n•  item storage\n\n•  usable as stash"
       },
       {
         "id": "equ_small_pack",
         "name": "Small Pack",
-        "icon": "assets/icons/stalker2/equ_small_pack.png",
+        "icon": "assets/items/generated/deadenvoy-equ_small_pack.png",
         "description": "A backpack with considerable storage space. The inside has been modified to keep water out. Not a pretty solution, but it works. A popular choice among stalkers and rookies.\n\nPROPERTIES:\n\n•  everyday item\n\n•  item storage\n\n•  usable as stash"
       },
       {
@@ -6630,7 +6630,7 @@
       {
         "id": "equ_tourist_pack",
         "name": "Tourist Pack",
-        "icon": "assets/icons/stalker2/equ_tourist_pack.png",
+        "icon": "assets/items/generated/deadenvoy-equ_tourist_pack.png",
         "description": "A tourist's backpack with a lot of storage space. Not very popular owing to its cumbersome size.\n\nPROPERTIES:\n\n•  everyday item\n\n•  item storage\n\n•  usable as stash"
       }
     ],
@@ -7348,6 +7348,12 @@
         "name": "Bolt Bullet",
         "icon": "assets/icons/stalker2/bolt_bullet.png",
         "description": "Sometimes stalkers make use of any empty cartridges they have as an alternative to bolts to build safe pathways among anomalies.\n\nPROPERTIES:\n\n•  everyday item"
+      },
+      {
+        "id": "wpn_binoc_inv",
+        "name": "Binoculars",
+        "icon": "assets/icons/stalker2/wpn_binoc_inv.png",
+        "description": "Standard Ukrainian-issue military binoculars. Useful in the Zone in that they allow its owner to observe things from a distance. Very durable."
       }
     ],
     "weapon_attachments": [
@@ -7427,12 +7433,6 @@
         "icon": "assets/icons/stalker2/wpn_sil_atg.png",
         "description": "COMPATIBILITY:\n\n•  5.56, 7.62 calibre weapons\n\nSuppressor for the AK-102, AK-103 and AK-104.\n\n•  Sound suppression: medium",
         "attachment_category": "Muzzle Attachments"
-      },
-      {
-        "id": "wpn_binoc_inv",
-        "name": "Binoculars",
-        "icon": "assets/icons/stalker2/wpn_binoc_inv.png",
-        "description": "Standard Ukrainian-issue military binoculars. Useful in the Zone in that they allow its owner to observe things from a distance. Very durable."
       },
       {
         "id": "c-more",
@@ -8000,7 +8000,8 @@
           "prt_w_p_barrel_2",
           "prt_w_p_trigger_1",
           "prt_w_p_spring_4"
-        ]
+        ],
+        "bloc": "NATO"
       },
       {
         "id": "wpn_colt1911",
@@ -8841,7 +8842,8 @@
           "prt_w_bolt_carrier_7",
           "prt_w_bolt_1",
           "prt_w_gas_tube_2"
-        ]
+        ],
+        "bloc": "NATO"
       },
       {
         "id": "wpn_mp412",
@@ -9130,7 +9132,8 @@
           "prt_w_bolt_carrier_10",
           "prt_w_bolt_3",
           "prt_w_gas_tube_1"
-        ]
+        ],
+        "bloc": "NATO"
       },
       {
         "id": "wpn_remington700",
@@ -9147,7 +9150,8 @@
           "prt_w_bolt_carrier_6",
           "prt_w_bolt_4",
           "prt_w_gas_tube_8"
-        ]
+        ],
+        "bloc": "NATO"
       },
       {
         "id": "wpn_remington870",
@@ -9162,7 +9166,8 @@
           "prt_w_bolt_carrier_7",
           "prt_w_bolt_1",
           "prt_w_gas_tube_2"
-        ]
+        ],
+        "bloc": "NATO"
       },
       {
         "id": "wpn_rg-6",
@@ -9576,7 +9581,8 @@
           "prt_w_bolt_carrier_10",
           "prt_w_bolt_3",
           "prt_w_gas_tube_1"
-        ]
+        ],
+        "bloc": "NATO"
       },
       {
         "id": "wpn_vepr",
@@ -9737,7 +9743,8 @@
           "prt_w_bolt_carrier_7",
           "prt_w_bolt_1",
           "prt_w_gas_tube_2"
-        ]
+        ],
+        "bloc": "Warsaw Pact"
       },
       {
         "id": "wpn_xm8",

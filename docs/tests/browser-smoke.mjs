@@ -108,7 +108,7 @@ try{
     const startup=await evaluate(`(()=>{const b=document.getElementById('pda-boot'),s=document.querySelector('.screen'),r=b.getBoundingClientRect(),sr=s.getBoundingClientRect();return {visible:!b.hidden,quote:document.getElementById('boot-quote').textContent,inside:r.left>=sr.left&&r.right<=sr.right&&r.top>=sr.top&&r.bottom<=sr.bottom,scroll:document.documentElement.scrollHeight>innerHeight};})()`);
     assert.ok(startup.visible && startup.quote && startup.inside && !startup.scroll, JSON.stringify(startup));
     await waitFor("document.getElementById('pda-boot').hidden");
-    const preferences = await evaluate(`(() => {
+    const preferences = await evaluate(`(async () => {
       const get=id=>document.getElementById(id);
       get('tab-settings').click();
       get('sfx-volume-segments').children[4].click();
@@ -139,7 +139,7 @@ try{
       panel.querySelector('[data-weapon-category="Underbarrel Launchers"]').click();
       const launchers=!!document.querySelector('[data-item-id="wpn_addon_grenade_launcher"]') && !document.querySelector('[data-item-id="1p29"]');
       panel.querySelector('[data-weapon-category=""]').click();
-      const attachmentReset=!!document.querySelector('[data-item-id="1p29"]') && !!document.querySelector('[data-item-id="wpn_binoc_inv"]');
+      const attachmentReset=!!document.querySelector('[data-item-id="1p29"]') && !document.querySelector('[data-item-id="wpn_binoc_inv"]');
       category.value='documents'; category.dispatchEvent(new Event('change')); const hidden=panel.hidden;
       category.value='weapons'; category.dispatchEvent(new Event('change'));
       document.querySelector('[data-item-id="wpn_ak74"]').click();
@@ -154,7 +154,13 @@ try{
       category.value='tool'; category.dispatchEvent(new Event('change'));
       get('item-search').value='Gunsmithing tools'; get('item-search').dispatchEvent(new Event('input'));
       const toolImage=document.querySelector('[data-item-id="itm_gunsmith_tools"] img');
-      const gunsmithIcon=!!toolImage && toolImage.getAttribute('src').includes('crepis-tool-itm_ammokit.png');
+      const gunsmithIcon=!!toolImage && toolImage.getAttribute('src').includes('crepis-tool-itm_ammokit.png') && await toolImage.decode().then(()=>toolImage.naturalWidth>0,()=>false);
+      get('item-search').value='Binoculars'; get('item-search').dispatchEvent(new Event('input'));
+      const binocularInTools=!!document.querySelector('[data-item-id="wpn_binoc_inv"]');
+      get('item-search').value=''; get('item-search').dispatchEvent(new Event('input'));
+      category.value='outfit_attachments'; category.dispatchEvent(new Event('change'));
+      const backpackImage=document.querySelector('[data-item-id="itm_backpack"] img');
+      const backpackIcon=!!backpackImage && backpackImage.getAttribute('src').includes('deadenvoy-itm_backpack.png') && await backpackImage.decode().then(()=>backpackImage.naturalWidth>0,()=>false);
       get('item-search').value=''; get('item-search').dispatchEvent(new Event('input'));
       category.value=''; category.dispatchEvent(new Event('change'));
       const sort=get('item-sort-key'); sort.value='name'; sort.dispatchEvent(new Event('change'));
@@ -165,9 +171,9 @@ try{
       const saved=JSON.parse(localStorage.getItem('stalkerweb.item-sort.v1'));
       sort.value='default'; sort.dispatchEvent(new Event('change')); get('item-sort-direction').click();
       get('tab-loot').click();
-      return {volume,categories,saved,sorted,colors,visible,pistol,reset,hidden,partTiles,noParts,armorVisible,armorFilter,armorReset,attachmentVisible,optics,muzzle,launchers,attachmentReset,gunsmithIcon};
+      return {volume,categories,saved,sorted,colors,visible,pistol,reset,hidden,partTiles,noParts,armorVisible,armorFilter,armorReset,attachmentVisible,optics,muzzle,launchers,attachmentReset,gunsmithIcon,binocularInTools,backpackIcon};
     })()`);
-    assert.ok(preferences.visible && preferences.pistol && preferences.reset && preferences.hidden && preferences.partTiles && preferences.noParts && preferences.armorVisible && preferences.armorFilter && preferences.armorReset && preferences.attachmentVisible && preferences.optics && preferences.muzzle && preferences.launchers && preferences.attachmentReset && preferences.gunsmithIcon);
+    assert.ok(preferences.visible && preferences.pistol && preferences.reset && preferences.hidden && preferences.partTiles && preferences.noParts && preferences.armorVisible && preferences.armorFilter && preferences.armorReset && preferences.attachmentVisible && preferences.optics && preferences.muzzle && preferences.launchers && preferences.attachmentReset && preferences.gunsmithIcon && preferences.binocularInTools && preferences.backpackIcon);
     assert.equal(preferences.volume,'0.5'); assert.equal(preferences.categories.click,false); assert.equal(preferences.categories.tab,true);
     assert.deepEqual(preferences.saved,{key:'weight',descending:true}); assert.equal(preferences.sorted,true);
     assert.deepEqual(preferences.colors.map(value=>value[0]),['warsaw','nato']);

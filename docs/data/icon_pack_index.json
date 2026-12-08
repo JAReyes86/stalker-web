@@ -40,7 +40,7 @@
         2
       ],
       "alternate_icon": "assets/items/generated/deadenvoy-itm_backpack.png",
-      "active_icon": "assets/icons/stalker2/itm_backpack.png"
+      "active_icon": "assets/items/generated/deadenvoy-itm_backpack.png"
     },
     "equ_small_pack": {
       "grid": [
@@ -50,7 +50,7 @@
         2
       ],
       "alternate_icon": "assets/items/generated/deadenvoy-equ_small_pack.png",
-      "active_icon": "assets/icons/stalker2/equ_small_pack.png"
+      "active_icon": "assets/items/generated/deadenvoy-equ_small_pack.png"
     },
     "equ_small_military_pack": {
       "grid": [
@@ -60,7 +60,7 @@
         2
       ],
       "alternate_icon": "assets/items/generated/deadenvoy-equ_small_military_pack.png",
-      "active_icon": "assets/icons/stalker2/equ_small_military_pack.png"
+      "active_icon": "assets/items/generated/deadenvoy-equ_small_military_pack.png"
     },
     "equ_military_pack": {
       "grid": [
@@ -70,7 +70,7 @@
         2
       ],
       "alternate_icon": "assets/items/generated/deadenvoy-equ_military_pack.png",
-      "active_icon": "assets/icons/stalker2/equ_military_pack.png"
+      "active_icon": "assets/items/generated/deadenvoy-equ_military_pack.png"
     },
     "equ_tourist_pack": {
       "grid": [
@@ -80,7 +80,7 @@
         2
       ],
       "alternate_icon": "assets/items/generated/deadenvoy-equ_tourist_pack.png",
-      "active_icon": "assets/icons/stalker2/equ_tourist_pack.png"
+      "active_icon": "assets/items/generated/deadenvoy-equ_tourist_pack.png"
     },
     "kit_hunt": {
       "grid": [
@@ -90,7 +90,7 @@
         2
       ],
       "alternate_icon": "assets/items/generated/deadenvoy-kit_hunt.png",
-      "active_icon": "assets/icons/stalker2/kit_hunt.png"
+      "active_icon": "assets/items/generated/deadenvoy-kit_hunt.png"
     }
   }
 }
