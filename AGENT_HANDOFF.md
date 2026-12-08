@@ -38,7 +38,9 @@ Deferred by user: mutant weighting, North/South threat DCs and rare spawns; Ency
 
 ## Current update
 
-- Skat-9M (`sheet_armor_107`) reuses the Skat-9 Crepis icon; 14 armor records remain without a valid catalog icon.
+- CS-3c (`sheet_armor_35`) reuses the CS-3a Crepis icon; 13 armor records remain without a valid catalog icon.
+
+- Skat-9M (`sheet_armor_107`) reuses the Skat-9 Crepis icon; 13 armor records remain without a valid catalog icon.
 
 - Corrected the four detector display names in the catalog and offline bundle; their IDs remain unchanged.
 
@@ -57,7 +59,7 @@ Deferred by user: mutant weighting, North/South threat DCs and rare spawns; Ency
 
 - Imported source names for 75 weapon parts and conditional compatibility for 119 weapons, including the enabled MRAA Protecta override. Weapon details show named part icons; 17 pistol parts have only placeholder source descriptions and nine weapons have no verified mapping. Details and provenance are in `ITEM_ASSET_AUDIT.md`.
 
-- Crepis equipment atlas supplies 37 indexed armor/headgear icons, including 28 previously unmatched records; 14 armor icons remain unmatched. Added 28 descriptions, and clarified the two conflicted catalog descriptions without adopting unsupported effects. See `ITEM_ASSET_AUDIT.md` for grid coordinates and attribution.
+- Crepis equipment atlas supplies 37 indexed armor/headgear icons, including 28 previously unmatched records; 13 armor icons remain unmatched. Added 28 descriptions, and clarified the two conflicted catalog descriptions without adopting unsupported effects. See `ITEM_ASSET_AUDIT.md` for grid coordinates and attribution.
 
 - Extracted 39 armor icons from the base equipment atlas and imported 875 missing descriptions from base and loose mod English strings. Existing descriptions and valid icons were retained. See `ITEM_ASSET_AUDIT.md` for current mappings, unmatched armor icons, missing descriptions, ambiguities and sound attribution.
 - Classic SFX menu click/scroll and DA-2 beep samples use existing sound settings; direct-file previews and failed loads use synthesized fallback.
@@ -88,7 +90,7 @@ Deferred by user: mutant weighting, North/South threat DCs and rare spawns; Ency
 
 ## Verification
 
-- `npm test` in `docs`: 69 passed.
+- `npm test` in `docs`: 70 passed.
 - `python docs/build.py`: passed; offline bundle and packaged manifest regenerated.
 - `python -m unittest discover -s tests -q` in `stalker-bot`: 90 passed.
 - `node docs/tests/browser-smoke.mjs`: passed served, file, fallback, PDA and radio checks.

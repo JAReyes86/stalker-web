@@ -428,6 +428,15 @@ test('sourced descriptions and armor icons are usable in the catalog', () => {
   assert.ok(readFileSync(new URL(`../${icon}`, import.meta.url)).length > 0);
 });
 
+test('CS-3c reuses the CS-3a icon in source and offline catalogs', () => {
+  for (const data of [tables, bundledLoot]) {
+    const armor = new Map(data.viewer_items.armor.map(item => [item.id, item]));
+    assert.equal(armor.get('sheet_armor_50').icon, 'assets/items/generated/crepis-cs_medium_outfit.png');
+    assert.equal(armor.get('sheet_armor_35').icon, armor.get('sheet_armor_50').icon);
+    assert.ok(readFileSync(new URL(`../${armor.get('sheet_armor_35').icon}`, import.meta.url)).length > 0);
+  }
+});
+
 test('Skat-9M reuses the Skat-9 icon in source and offline catalogs', () => {
   for (const data of [tables, bundledLoot]) {
     const armor = new Map(data.viewer_items.armor.map(item => [item.id, item]));

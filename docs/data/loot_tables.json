@@ -12461,6 +12461,7 @@
       },
       {
         "id": "sheet_armor_35",
+        "icon": "assets/items/generated/crepis-cs_medium_outfit.png",
         "rarity": "uncommon",
         "weight": 1,
         "sheet_armor_created": true,

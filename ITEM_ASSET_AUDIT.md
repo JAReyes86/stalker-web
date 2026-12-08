@@ -52,6 +52,7 @@ CR3PIS ICONS 3.0.6, by Crepis; vanilla equipment atlas, with coordinates indexed
 - `sheet_armor_15` (CS-2a) → `cs_light_outfit`; grid 92, 24, 2 × 3
 - `sheet_armor_44` (CS-2b Body Armor) → `cs_stalker_outfit`; grid 88, 12, 2 × 3
 - `sheet_armor_50` (CS-3a Body Armor) → `cs_medium_outfit`; grid 92, 27, 2 × 3
+- `sheet_armor_35` (CS-3c Body Armor) → reused the CS-3a `cs_medium_outfit` icon; grid 92, 27, 2 × 3, as requested.
 - `sheet_armor_54` (Mercnary STS-W Suit) → `merc_wolven_outfit`; grid 90, 12, 2 × 3
 - `sheet_armor_59` (Patchwork Closed Cycle Suit) → `bandit_scientific_dark_outfit`; grid 108, 27, 2 × 3
 - `sheet_armor_61` (Monolith Patchwork Suit) → `monolith_scientific_light_outfit`; grid 108, 30, 2 × 3
@@ -90,7 +91,6 @@ CR3PIS ICONS 3.0.6, by Crepis; vanilla equipment atlas, with coordinates indexed
 ## Armor without a valid catalog icon
 
 - `sheet_armor_13` — [MLT] Leather Jacket
-- `sheet_armor_35` — CS-3c Body Armor
 - `sheet_armor_40` — PS5-NBC Enrionmental Protection
 - `sheet_armor_90` — PSZ-5M Veteran Body Armor
 - `sheet_armor_97` — PNB Heavy Hunting Armor
