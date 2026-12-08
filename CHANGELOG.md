@@ -12,6 +12,7 @@ Unreleased, then move them into a dated release or milestone when delivered.
 
 ### Changed
 
+- Filled three missing tool icons from Crepis and indexed DeadEnvoy backpack alternatives while retaining existing backpack artwork.
 - Backfilled weapon bloc badges and added Armor and Weapon Attachments category selectors in Item Viewer.
 - Item Viewer shows sourced compatible part icons in weapon details and uses Anomaly display names for numbered weapon parts.
 - Added Crepis armor and headgear icons and sourced descriptions for 28 previously unmatched armor entries; clarified the Black Slug and .300 Magnum catalog descriptions.

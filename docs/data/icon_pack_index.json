@@ -1,0 +1,96 @@
+{
+  "crepis": {
+    "itm_gunsmith_tools": {
+      "section": "itm_ammokit",
+      "grid": [
+        6,
+        54,
+        2,
+        1
+      ],
+      "icon": "assets/items/generated/crepis-tool-itm_ammokit.png"
+    },
+    "itm_firestarter": {
+      "section": "matches",
+      "grid": [
+        7,
+        32,
+        1,
+        1
+      ],
+      "icon": "assets/items/generated/crepis-tool-matches.png"
+    },
+    "itm_quick_release": {
+      "section": "itm_actor_backpack",
+      "grid": [
+        14,
+        48,
+        1,
+        1
+      ],
+      "icon": "assets/items/generated/crepis-tool-itm_actor_backpack.png"
+    }
+  },
+  "deadenvoy_backpacks": {
+    "itm_backpack": {
+      "grid": [
+        0,
+        0,
+        2,
+        2
+      ],
+      "alternate_icon": "assets/items/generated/deadenvoy-itm_backpack.png",
+      "active_icon": "assets/icons/stalker2/itm_backpack.png"
+    },
+    "equ_small_pack": {
+      "grid": [
+        2,
+        0,
+        2,
+        2
+      ],
+      "alternate_icon": "assets/items/generated/deadenvoy-equ_small_pack.png",
+      "active_icon": "assets/icons/stalker2/equ_small_pack.png"
+    },
+    "equ_small_military_pack": {
+      "grid": [
+        4,
+        0,
+        2,
+        2
+      ],
+      "alternate_icon": "assets/items/generated/deadenvoy-equ_small_military_pack.png",
+      "active_icon": "assets/icons/stalker2/equ_small_military_pack.png"
+    },
+    "equ_military_pack": {
+      "grid": [
+        6,
+        0,
+        2,
+        2
+      ],
+      "alternate_icon": "assets/items/generated/deadenvoy-equ_military_pack.png",
+      "active_icon": "assets/icons/stalker2/equ_military_pack.png"
+    },
+    "equ_tourist_pack": {
+      "grid": [
+        8,
+        0,
+        2,
+        2
+      ],
+      "alternate_icon": "assets/items/generated/deadenvoy-equ_tourist_pack.png",
+      "active_icon": "assets/icons/stalker2/equ_tourist_pack.png"
+    },
+    "kit_hunt": {
+      "grid": [
+        0,
+        2,
+        2,
+        2
+      ],
+      "alternate_icon": "assets/items/generated/deadenvoy-kit_hunt.png",
+      "active_icon": "assets/icons/stalker2/kit_hunt.png"
+    }
+  }
+}

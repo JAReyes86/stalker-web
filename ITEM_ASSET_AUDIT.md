@@ -133,6 +133,13 @@ The base `configs/items/settings/parts.ltx` `[con_parts_list]` is the source for
 - Parts with unresolved descriptions: `prt_w_p_spring_1`, `prt_w_p_spring_2`, `prt_w_p_spring_3`, `prt_w_p_spring_4`, `prt_w_p_spring_5`, `prt_w_p_spring_6`, `prt_w_p_trigger_1`, `prt_w_p_trigger_2`, `prt_w_p_trigger_3`, `prt_w_p_trigger_4`, `prt_w_p_barrel_1`, `prt_w_p_barrel_2`, `prt_w_p_barrel_3`, `prt_w_p_barrel_4`, `prt_w_p_barrel_5`, `prt_w_p_barrel_6`, `prt_w_p_barrel_7`.
 - Nine catalog weapons have no source mapping: `wpn_axe`, `wpn_gauss`, `wpn_knife`, `wpn_m79`, `wpn_p90`, `wpn_rg-6`, `wpn_rpd`, `wpn_rpg7`, `wpn_xm8`. No compatibility was inferred for them.
 
+## Additional Crepis and DeadEnvoy icon audit
+
+- Scanned weapons, weapon parts, tools, ammunition, devices and outfit attachments; after the changes, all 584 catalog icon references in those groups passed image decoding. Existing valid icons were retained.
+- Three previously missing tools now use Crepis 3.0.6 `ui_icon_equipment.dds` crops: `itm_gunsmith_tools` → `itm_ammokit` (grid 6,54,2,1), `itm_firestarter` → `matches` (7,32,1,1), and `itm_quick_release` → `itm_actor_backpack` (14,48,1,1). These matches follow exact English item names in base game string tables. The last reference is an atlas source section, not a restored catalog ID.
+- DeadEnvoy's `ico_backpacks.ltx` and `ui_backpacks.dds` match `itm_backpack`, `equ_small_pack`, `equ_small_military_pack`, `equ_military_pack`, `equ_tourist_pack`, and `kit_hunt`. All six already had valid S.T.A.L.K.E.R. 2 icons, which remain active. Alternative crops and coordinates are indexed in `docs/data/icon_pack_index.json`; they are retained as local source alternatives and are not included in the packaged site while unused. No catalog backpack was unmatched.
+- Sources: CR3PIS ICONS 3.0.6 by Crepis; DeadEnvoy's Icons (Backpacks) by DeadEnvoy. `scripts/import_extra_icons.py` reproduces the indexed crops using Pillow. The supplied DeadEnvoy pack did not include a license file; attribution alone does not establish redistribution terms.
+
 ## Audio attribution
 
 The following files were copied from `C:/ANOMALY MO2/mods/Classic SFX & Music Pack - [ Bazingarrey ]/gamedata/sounds`:

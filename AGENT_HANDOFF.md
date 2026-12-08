@@ -38,6 +38,8 @@ Deferred by user: mutant weighting, North/South threat DCs and rare spawns; Ency
 
 ## Current update
 
+- Added Crepis icons for `itm_gunsmith_tools`, `itm_firestarter`, and `itm_quick_release`; all other checked weapon, part, tool, ammo, device and backpack icons were already valid. Indexed six DeadEnvoy backpack alternatives without replacing active icons. See `ITEM_ASSET_AUDIT.md` for mappings and attribution.
+
 - Backfilled Warsaw Pact and NATO weapon badges. Requested **M72** has no catalog record. **M98** was matched to `wpn_m98b`; the WA 2000 and XM8 records have no rarity values, so their requested rarity qualifiers could not be verified and no rarity was changed.
 - Armor filters use spreadsheet `weight_class`, exact audited sheet-to-game matches, then base `kind` for restored outfits; IDs/names containing exo or nosorog are classified as Exo. Uncategorized suits: `ecolog_outfit_blue`, `ecolog_outfit_orange`, `ecolog_outfit_red`, `ecolog_outfit_white`, `ecolog_outfit_yello`, `scientific_outfit`. The 18 headgear records (`sheet_armor_121`, `sheet_armor_122`, `sheet_armor_123`, `sheet_armor_124`, `sheet_armor_125`, `sheet_armor_126`, `sheet_armor_127`, `sheet_armor_128`, `sheet_armor_129`, `sheet_armor_130`, `sheet_armor_131`, `sheet_armor_132`, `sheet_armor_133`, `sheet_armor_134`, `sheet_armor_135`, `sheet_armor_136`, `sheet_armor_137`, `sheet_armor_138`) have no requested armor subtype and remain under All.
 - Weapon Attachment filters classify suppressors/silencers, sights/scopes, and grenade-launcher attachments. Uncategorized: `wpn_binoc_inv` (Binoculars); it remains under All.
@@ -75,7 +77,7 @@ Deferred by user: mutant weighting, North/South threat DCs and rare spawns; Ency
 
 ## Verification
 
-- `npm test` in `docs`: 61 passed.
+- `npm test` in `docs`: 62 passed.
 - `python docs/build.py`: passed; offline bundle and packaged manifest regenerated.
 - `python -m unittest discover -s tests -q` in `stalker-bot`: 90 passed.
 - `node docs/tests/browser-smoke.mjs`: passed served, file, fallback, PDA and radio checks.

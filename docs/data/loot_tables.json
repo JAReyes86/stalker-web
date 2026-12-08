@@ -980,7 +980,8 @@
         "weight_kg": 1.9,
         "rarity": "rare",
         "weight": 4,
-        "note": "Allows crafting ammunition"
+        "note": "Allows crafting ammunition",
+        "icon": "assets/items/generated/crepis-tool-itm_ammokit.png"
       },
       {
         "id": "itm_drug_kit",
@@ -1030,7 +1031,8 @@
         "name": "Firestarter set",
         "weight_kg": 0.12,
         "rarity": "common",
-        "weight": 13
+        "weight": 13,
+        "icon": "assets/items/generated/crepis-tool-matches.png"
       },
       {
         "id": "itm_multitool",
@@ -1058,7 +1060,8 @@
         "name": "Quick Release System",
         "weight_kg": 0.4,
         "rarity": "rare",
-        "weight": 4
+        "weight": 4,
+        "icon": "assets/items/generated/crepis-tool-itm_actor_backpack.png"
       }
     ],
     "money": [

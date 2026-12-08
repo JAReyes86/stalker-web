@@ -425,3 +425,19 @@ test('weapon blocs and armor and attachment categories cover identified catalog 
   assert.equal(attachments.get('wpn_addon_grenade_launcher').attachment_category, 'Underbarrel Launchers');
   assert.equal(attachments.get('wpn_binoc_inv').attachment_category, undefined);
 });
+
+test('new tool icons and indexed backpack alternatives preserve active icons', () => {
+  const index = JSON.parse(readFileSync(new URL('../data/icon_pack_index.json', import.meta.url), 'utf8'));
+  const tools = new Map(tables.items.tool.map(item => [item.id, item]));
+  for (const id of ['itm_gunsmith_tools', 'itm_firestarter', 'itm_quick_release']) {
+    assert.equal(tools.get(id).icon, index.crepis[id].icon);
+    assert.ok(readFileSync(new URL(`../${tools.get(id).icon}`, import.meta.url)).length > 0);
+  }
+  const backpacks = new Map(tables.viewer_items.outfit_attachments.map(item => [item.id, item]));
+  assert.equal(Object.keys(index.deadenvoy_backpacks).length, 6);
+  for (const [id, entry] of Object.entries(index.deadenvoy_backpacks)) {
+    assert.equal(backpacks.get(id).icon, entry.active_icon);
+    assert.match(entry.active_icon, /^assets\/icons\/stalker2\//);
+    assert.ok(readFileSync(new URL(`../${entry.alternate_icon}`, import.meta.url)).length > 0);
+  }
+});
