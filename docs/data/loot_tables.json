@@ -7524,6 +7524,38 @@
           "prt_w_bolt_carrier_2",
           "prt_w_bolt_7",
           "prt_w_gas_tube_4"
+        ],
+        "compatible_ammo": [
+          {
+            "id": "ammo_9x39_pab9",
+            "name": "9×39 mm PAB9"
+          },
+          {
+            "id": "ammo_9x39_pab9_bad",
+            "name": "9×39 mm PAB9 (Worn)"
+          },
+          {
+            "id": "ammo_9x39_pab9_verybad",
+            "name": "9×39 mm PAB9 (Very worn)"
+          },
+          {
+            "id": "ammo_9x39_ap",
+            "name": "9×39 mm AP"
+          },
+          {
+            "id": "ammo_9x39_ap_bad",
+            "name": "9×39 mm AP (Worn)"
+          },
+          {
+            "id": "ammo_9x39_ap_verybad",
+            "name": "9×39 mm AP (Very worn)"
+          }
+        ],
+        "compatible_magazines": [
+          {
+            "id": "mag_vsk_9x39_default",
+            "name": "Standard 9x39 Box Magazine"
+          }
         ]
       },
       {
@@ -7542,6 +7574,66 @@
           "prt_w_bolt_carrier_1",
           "prt_w_bolt_6",
           "prt_w_gas_tube_5"
+        ],
+        "compatible_ammo": [
+          {
+            "id": "ammo_5.45x39_fmj",
+            "name": "5.45×39 mm FMJ"
+          },
+          {
+            "id": "ammo_5.45x39_fmj_bad",
+            "name": "5.45×39 mm FMJ (Worn)"
+          },
+          {
+            "id": "ammo_5.45x39_fmj_verybad",
+            "name": "5.45×39 mm FMJ (Very worn)"
+          },
+          {
+            "id": "ammo_5.45x39_ep",
+            "name": "5.45×39 mm EP"
+          },
+          {
+            "id": "ammo_5.45x39_ep_bad",
+            "name": "5.45×39 mm EP (Worn)"
+          },
+          {
+            "id": "ammo_5.45x39_ep_verybad",
+            "name": "5.45×39 mm EP (Very worn)"
+          },
+          {
+            "id": "ammo_5.45x39_ap",
+            "name": "5.45×39 mm AP"
+          },
+          {
+            "id": "ammo_5.45x39_ap_bad",
+            "name": "5.45×39 mm AP (Worn)"
+          },
+          {
+            "id": "ammo_5.45x39_ap_verybad",
+            "name": "5.45×39 mm AP (Very worn)"
+          }
+        ],
+        "compatible_magazines": [
+          {
+            "id": "mag_ak_5.45x39_default",
+            "name": "Standard 5.45x39 AK-74 Magazine"
+          },
+          {
+            "id": "mag_ak_5.45x39_extended",
+            "name": "60-round 5.45x39 AK-74 Magazine"
+          },
+          {
+            "id": "mag_ak_5.45x39_modern",
+            "name": "Standard 5.45x39 AK-74M Magazine"
+          },
+          {
+            "id": "mag_ak_5.45x39_fast",
+            "name": "Fast-loading 5.45x39 AK-74M Magazine"
+          },
+          {
+            "id": "mag_rpk_5.45x39_default",
+            "name": "Standard 5.45x39 RPK-74 Magazine"
+          }
         ]
       },
       {
@@ -7560,6 +7652,54 @@
           "prt_w_bolt_carrier_1",
           "prt_w_bolt_6",
           "prt_w_gas_tube_5"
+        ],
+        "compatible_ammo": [
+          {
+            "id": "ammo_7.62x39_fmj",
+            "name": "7.62×39 mm FMJ"
+          },
+          {
+            "id": "ammo_7.62x39_fmj_bad",
+            "name": "7.62×39 mm FMJ (Worn)"
+          },
+          {
+            "id": "ammo_7.62x39_fmj_verybad",
+            "name": "7.62×39 mm FMJ (Very worn)"
+          },
+          {
+            "id": "ammo_7.62x39_ap",
+            "name": "7.62×39 mm AP"
+          },
+          {
+            "id": "ammo_7.62x39_ap_bad",
+            "name": "7.62×39 mm AP (Worn)"
+          },
+          {
+            "id": "ammo_7.62x39_ap_verybad",
+            "name": "7.62×39 mm AP (Very worn)"
+          }
+        ],
+        "compatible_magazines": [
+          {
+            "id": "mag_ak_7.62x39_default",
+            "name": "Standard 7.62x39 AKM Magazine"
+          },
+          {
+            "id": "mag_ak_7.62x39_modern",
+            "name": "Standard 7.62x39 AK-103 Magazine"
+          },
+          {
+            "id": "mag_ak_7.62x39_fast",
+            "name": "Fast-loading 7.62x39 AK-103 Magazine"
+          },
+          {
+            "id": "mag_rpk_7.62x39_default",
+            "name": "Standard 7.62x39 RPK Magazine"
+          },
+          {
+            "id": "mag_t63_7.62x39_default",
+            "name": "Standard 7.62x39 Type 63 Magazine"
+          }
         ]
       },
       {
@@ -7578,6 +7718,58 @@
           "prt_w_bolt_carrier_1",
           "prt_w_bolt_6",
           "prt_w_gas_tube_5"
+        ],
+        "compatible_ammo": [
+          {
+            "id": "ammo_5.56x45_fmj",
+            "name": "5.56×45 mm FMJ"
+          },
+          {
+            "id": "ammo_5.56x45_fmj_bad",
+            "name": "5.56×45 mm FMJ (Worn)"
+          },
+          {
+            "id": "ammo_5.56x45_fmj_verybad",
+            "name": "5.56×45 mm FMJ (Very worn)"
+          },
+          {
+            "id": "ammo_5.56x45_ss190",
+            "name": "5.56×45 mm SS190"
+          },
+          {
+            "id": "ammo_5.56x45_ss190_bad",
+            "name": "5.56×45 mm SS190 (Worn)"
+          },
+          {
+            "id": "ammo_5.56x45_ss190_verybad",
+            "name": "5.56×45 mm SS190 (Very worn)"
+          },
+          {
+            "id": "ammo_5.56x45_ap",
+            "name": "5.56×45 mm AP"
+          },
+          {
+            "id": "ammo_5.56x45_ap_bad",
+            "name": "5.56×45 mm AP (Worn)"
+          },
+          {
+            "id": "ammo_5.56x45_ap_verybad",
+            "name": "5.56×45 mm AP (Very worn)"
+          }
+        ],
+        "compatible_magazines": [
+          {
+            "id": "mag_ak_5.56x45_default",
+            "name": "Standard 5.56x45 AK-101 Magazine"
+          },
+          {
+            "id": "mag_ak_5.56x45_modern",
+            "name": "Standard 5.56x45 AK-101 Magazine"
+          },
+          {
+            "id": "mag_rpk_5.56x45_default",
+            "name": "Modified 5.56x45 RPK-74 Magazine"
+          }
         ]
       },
       {
@@ -7596,6 +7788,58 @@
           "prt_w_bolt_carrier_1",
           "prt_w_bolt_6",
           "prt_w_gas_tube_5"
+        ],
+        "compatible_ammo": [
+          {
+            "id": "ammo_5.56x45_fmj",
+            "name": "5.56×45 mm FMJ"
+          },
+          {
+            "id": "ammo_5.56x45_fmj_bad",
+            "name": "5.56×45 mm FMJ (Worn)"
+          },
+          {
+            "id": "ammo_5.56x45_fmj_verybad",
+            "name": "5.56×45 mm FMJ (Very worn)"
+          },
+          {
+            "id": "ammo_5.56x45_ss190",
+            "name": "5.56×45 mm SS190"
+          },
+          {
+            "id": "ammo_5.56x45_ss190_bad",
+            "name": "5.56×45 mm SS190 (Worn)"
+          },
+          {
+            "id": "ammo_5.56x45_ss190_verybad",
+            "name": "5.56×45 mm SS190 (Very worn)"
+          },
+          {
+            "id": "ammo_5.56x45_ap",
+            "name": "5.56×45 mm AP"
+          },
+          {
+            "id": "ammo_5.56x45_ap_bad",
+            "name": "5.56×45 mm AP (Worn)"
+          },
+          {
+            "id": "ammo_5.56x45_ap_verybad",
+            "name": "5.56×45 mm AP (Very worn)"
+          }
+        ],
+        "compatible_magazines": [
+          {
+            "id": "mag_ak_5.56x45_default",
+            "name": "Standard 5.56x45 AK-101 Magazine"
+          },
+          {
+            "id": "mag_ak_5.56x45_modern",
+            "name": "Standard 5.56x45 AK-101 Magazine"
+          },
+          {
+            "id": "mag_rpk_5.56x45_default",
+            "name": "Modified 5.56x45 RPK-74 Magazine"
+          }
         ]
       },
       {
@@ -7614,6 +7858,54 @@
           "prt_w_bolt_carrier_1",
           "prt_w_bolt_6",
           "prt_w_gas_tube_5"
+        ],
+        "compatible_ammo": [
+          {
+            "id": "ammo_7.62x39_fmj",
+            "name": "7.62×39 mm FMJ"
+          },
+          {
+            "id": "ammo_7.62x39_fmj_bad",
+            "name": "7.62×39 mm FMJ (Worn)"
+          },
+          {
+            "id": "ammo_7.62x39_fmj_verybad",
+            "name": "7.62×39 mm FMJ (Very worn)"
+          },
+          {
+            "id": "ammo_7.62x39_ap",
+            "name": "7.62×39 mm AP"
+          },
+          {
+            "id": "ammo_7.62x39_ap_bad",
+            "name": "7.62×39 mm AP (Worn)"
+          },
+          {
+            "id": "ammo_7.62x39_ap_verybad",
+            "name": "7.62×39 mm AP (Very worn)"
+          }
+        ],
+        "compatible_magazines": [
+          {
+            "id": "mag_ak_7.62x39_default",
+            "name": "Standard 7.62x39 AKM Magazine"
+          },
+          {
+            "id": "mag_ak_7.62x39_modern",
+            "name": "Standard 7.62x39 AK-103 Magazine"
+          },
+          {
+            "id": "mag_ak_7.62x39_fast",
+            "name": "Fast-loading 7.62x39 AK-103 Magazine"
+          },
+          {
+            "id": "mag_rpk_7.62x39_default",
+            "name": "Standard 7.62x39 RPK Magazine"
+          },
+          {
+            "id": "mag_t63_7.62x39_default",
+            "name": "Standard 7.62x39 Type 63 Magazine"
+          }
         ]
       },
       {
@@ -7632,6 +7924,54 @@
           "prt_w_bolt_carrier_1",
           "prt_w_bolt_6",
           "prt_w_gas_tube_5"
+        ],
+        "compatible_ammo": [
+          {
+            "id": "ammo_7.62x39_fmj",
+            "name": "7.62×39 mm FMJ"
+          },
+          {
+            "id": "ammo_7.62x39_fmj_bad",
+            "name": "7.62×39 mm FMJ (Worn)"
+          },
+          {
+            "id": "ammo_7.62x39_fmj_verybad",
+            "name": "7.62×39 mm FMJ (Very worn)"
+          },
+          {
+            "id": "ammo_7.62x39_ap",
+            "name": "7.62×39 mm AP"
+          },
+          {
+            "id": "ammo_7.62x39_ap_bad",
+            "name": "7.62×39 mm AP (Worn)"
+          },
+          {
+            "id": "ammo_7.62x39_ap_verybad",
+            "name": "7.62×39 mm AP (Very worn)"
+          }
+        ],
+        "compatible_magazines": [
+          {
+            "id": "mag_ak_7.62x39_default",
+            "name": "Standard 7.62x39 AKM Magazine"
+          },
+          {
+            "id": "mag_ak_7.62x39_modern",
+            "name": "Standard 7.62x39 AK-103 Magazine"
+          },
+          {
+            "id": "mag_ak_7.62x39_fast",
+            "name": "Fast-loading 7.62x39 AK-103 Magazine"
+          },
+          {
+            "id": "mag_rpk_7.62x39_default",
+            "name": "Standard 7.62x39 RPK Magazine"
+          },
+          {
+            "id": "mag_t63_7.62x39_default",
+            "name": "Standard 7.62x39 Type 63 Magazine"
+          }
         ]
       },
       {
@@ -7650,6 +7990,66 @@
           "prt_w_bolt_carrier_1",
           "prt_w_bolt_6",
           "prt_w_gas_tube_5"
+        ],
+        "compatible_ammo": [
+          {
+            "id": "ammo_5.45x39_fmj",
+            "name": "5.45×39 mm FMJ"
+          },
+          {
+            "id": "ammo_5.45x39_fmj_bad",
+            "name": "5.45×39 mm FMJ (Worn)"
+          },
+          {
+            "id": "ammo_5.45x39_fmj_verybad",
+            "name": "5.45×39 mm FMJ (Very worn)"
+          },
+          {
+            "id": "ammo_5.45x39_ep",
+            "name": "5.45×39 mm EP"
+          },
+          {
+            "id": "ammo_5.45x39_ep_bad",
+            "name": "5.45×39 mm EP (Worn)"
+          },
+          {
+            "id": "ammo_5.45x39_ep_verybad",
+            "name": "5.45×39 mm EP (Very worn)"
+          },
+          {
+            "id": "ammo_5.45x39_ap",
+            "name": "5.45×39 mm AP"
+          },
+          {
+            "id": "ammo_5.45x39_ap_bad",
+            "name": "5.45×39 mm AP (Worn)"
+          },
+          {
+            "id": "ammo_5.45x39_ap_verybad",
+            "name": "5.45×39 mm AP (Very worn)"
+          }
+        ],
+        "compatible_magazines": [
+          {
+            "id": "mag_ak_5.45x39_default",
+            "name": "Standard 5.45x39 AK-74 Magazine"
+          },
+          {
+            "id": "mag_ak_5.45x39_extended",
+            "name": "60-round 5.45x39 AK-74 Magazine"
+          },
+          {
+            "id": "mag_ak_5.45x39_modern",
+            "name": "Standard 5.45x39 AK-74M Magazine"
+          },
+          {
+            "id": "mag_ak_5.45x39_fast",
+            "name": "Fast-loading 5.45x39 AK-74M Magazine"
+          },
+          {
+            "id": "mag_rpk_5.45x39_default",
+            "name": "Standard 5.45x39 RPK-74 Magazine"
+          }
         ]
       },
       {
@@ -7668,6 +8068,66 @@
           "prt_w_bolt_carrier_1",
           "prt_w_bolt_6",
           "prt_w_gas_tube_5"
+        ],
+        "compatible_ammo": [
+          {
+            "id": "ammo_5.45x39_fmj",
+            "name": "5.45×39 mm FMJ"
+          },
+          {
+            "id": "ammo_5.45x39_fmj_bad",
+            "name": "5.45×39 mm FMJ (Worn)"
+          },
+          {
+            "id": "ammo_5.45x39_fmj_verybad",
+            "name": "5.45×39 mm FMJ (Very worn)"
+          },
+          {
+            "id": "ammo_5.45x39_ep",
+            "name": "5.45×39 mm EP"
+          },
+          {
+            "id": "ammo_5.45x39_ep_bad",
+            "name": "5.45×39 mm EP (Worn)"
+          },
+          {
+            "id": "ammo_5.45x39_ep_verybad",
+            "name": "5.45×39 mm EP (Very worn)"
+          },
+          {
+            "id": "ammo_5.45x39_ap",
+            "name": "5.45×39 mm AP"
+          },
+          {
+            "id": "ammo_5.45x39_ap_bad",
+            "name": "5.45×39 mm AP (Worn)"
+          },
+          {
+            "id": "ammo_5.45x39_ap_verybad",
+            "name": "5.45×39 mm AP (Very worn)"
+          }
+        ],
+        "compatible_magazines": [
+          {
+            "id": "mag_ak_5.45x39_default",
+            "name": "Standard 5.45x39 AK-74 Magazine"
+          },
+          {
+            "id": "mag_ak_5.45x39_extended",
+            "name": "60-round 5.45x39 AK-74 Magazine"
+          },
+          {
+            "id": "mag_ak_5.45x39_modern",
+            "name": "Standard 5.45x39 AK-74M Magazine"
+          },
+          {
+            "id": "mag_ak_5.45x39_fast",
+            "name": "Fast-loading 5.45x39 AK-74M Magazine"
+          },
+          {
+            "id": "mag_rpk_5.45x39_default",
+            "name": "Standard 5.45x39 RPK-74 Magazine"
+          }
         ]
       },
       {
@@ -7686,6 +8146,66 @@
           "prt_w_bolt_carrier_1",
           "prt_w_bolt_6",
           "prt_w_gas_tube_5"
+        ],
+        "compatible_ammo": [
+          {
+            "id": "ammo_5.45x39_fmj",
+            "name": "5.45×39 mm FMJ"
+          },
+          {
+            "id": "ammo_5.45x39_fmj_bad",
+            "name": "5.45×39 mm FMJ (Worn)"
+          },
+          {
+            "id": "ammo_5.45x39_fmj_verybad",
+            "name": "5.45×39 mm FMJ (Very worn)"
+          },
+          {
+            "id": "ammo_5.45x39_ep",
+            "name": "5.45×39 mm EP"
+          },
+          {
+            "id": "ammo_5.45x39_ep_bad",
+            "name": "5.45×39 mm EP (Worn)"
+          },
+          {
+            "id": "ammo_5.45x39_ep_verybad",
+            "name": "5.45×39 mm EP (Very worn)"
+          },
+          {
+            "id": "ammo_5.45x39_ap",
+            "name": "5.45×39 mm AP"
+          },
+          {
+            "id": "ammo_5.45x39_ap_bad",
+            "name": "5.45×39 mm AP (Worn)"
+          },
+          {
+            "id": "ammo_5.45x39_ap_verybad",
+            "name": "5.45×39 mm AP (Very worn)"
+          }
+        ],
+        "compatible_magazines": [
+          {
+            "id": "mag_ak_5.45x39_default",
+            "name": "Standard 5.45x39 AK-74 Magazine"
+          },
+          {
+            "id": "mag_ak_5.45x39_extended",
+            "name": "60-round 5.45x39 AK-74 Magazine"
+          },
+          {
+            "id": "mag_ak_5.45x39_modern",
+            "name": "Standard 5.45x39 AK-74M Magazine"
+          },
+          {
+            "id": "mag_ak_5.45x39_fast",
+            "name": "Fast-loading 5.45x39 AK-74M Magazine"
+          },
+          {
+            "id": "mag_rpk_5.45x39_default",
+            "name": "Standard 5.45x39 RPK-74 Magazine"
+          }
         ]
       },
       {
@@ -7704,6 +8224,66 @@
           "prt_w_bolt_carrier_1",
           "prt_w_bolt_6",
           "prt_w_gas_tube_5"
+        ],
+        "compatible_ammo": [
+          {
+            "id": "ammo_5.45x39_fmj",
+            "name": "5.45×39 mm FMJ"
+          },
+          {
+            "id": "ammo_5.45x39_fmj_bad",
+            "name": "5.45×39 mm FMJ (Worn)"
+          },
+          {
+            "id": "ammo_5.45x39_fmj_verybad",
+            "name": "5.45×39 mm FMJ (Very worn)"
+          },
+          {
+            "id": "ammo_5.45x39_ep",
+            "name": "5.45×39 mm EP"
+          },
+          {
+            "id": "ammo_5.45x39_ep_bad",
+            "name": "5.45×39 mm EP (Worn)"
+          },
+          {
+            "id": "ammo_5.45x39_ep_verybad",
+            "name": "5.45×39 mm EP (Very worn)"
+          },
+          {
+            "id": "ammo_5.45x39_ap",
+            "name": "5.45×39 mm AP"
+          },
+          {
+            "id": "ammo_5.45x39_ap_bad",
+            "name": "5.45×39 mm AP (Worn)"
+          },
+          {
+            "id": "ammo_5.45x39_ap_verybad",
+            "name": "5.45×39 mm AP (Very worn)"
+          }
+        ],
+        "compatible_magazines": [
+          {
+            "id": "mag_ak_5.45x39_default",
+            "name": "Standard 5.45x39 AK-74 Magazine"
+          },
+          {
+            "id": "mag_ak_5.45x39_extended",
+            "name": "60-round 5.45x39 AK-74 Magazine"
+          },
+          {
+            "id": "mag_ak_5.45x39_modern",
+            "name": "Standard 5.45x39 AK-74M Magazine"
+          },
+          {
+            "id": "mag_ak_5.45x39_fast",
+            "name": "Fast-loading 5.45x39 AK-74M Magazine"
+          },
+          {
+            "id": "mag_rpk_5.45x39_default",
+            "name": "Standard 5.45x39 RPK-74 Magazine"
+          }
         ]
       },
       {
@@ -7722,6 +8302,54 @@
           "prt_w_bolt_carrier_1",
           "prt_w_bolt_6",
           "prt_w_gas_tube_5"
+        ],
+        "compatible_ammo": [
+          {
+            "id": "ammo_7.62x39_fmj",
+            "name": "7.62×39 mm FMJ"
+          },
+          {
+            "id": "ammo_7.62x39_fmj_bad",
+            "name": "7.62×39 mm FMJ (Worn)"
+          },
+          {
+            "id": "ammo_7.62x39_fmj_verybad",
+            "name": "7.62×39 mm FMJ (Very worn)"
+          },
+          {
+            "id": "ammo_7.62x39_ap",
+            "name": "7.62×39 mm AP"
+          },
+          {
+            "id": "ammo_7.62x39_ap_bad",
+            "name": "7.62×39 mm AP (Worn)"
+          },
+          {
+            "id": "ammo_7.62x39_ap_verybad",
+            "name": "7.62×39 mm AP (Very worn)"
+          }
+        ],
+        "compatible_magazines": [
+          {
+            "id": "mag_ak_7.62x39_default",
+            "name": "Standard 7.62x39 AKM Magazine"
+          },
+          {
+            "id": "mag_ak_7.62x39_modern",
+            "name": "Standard 7.62x39 AK-103 Magazine"
+          },
+          {
+            "id": "mag_ak_7.62x39_fast",
+            "name": "Fast-loading 7.62x39 AK-103 Magazine"
+          },
+          {
+            "id": "mag_rpk_7.62x39_default",
+            "name": "Standard 7.62x39 RPK Magazine"
+          },
+          {
+            "id": "mag_t63_7.62x39_default",
+            "name": "Standard 7.62x39 Type 63 Magazine"
+          }
         ]
       },
       {
@@ -7740,6 +8368,54 @@
           "prt_w_bolt_carrier_1",
           "prt_w_bolt_6",
           "prt_w_gas_tube_5"
+        ],
+        "compatible_ammo": [
+          {
+            "id": "ammo_7.62x39_fmj",
+            "name": "7.62×39 mm FMJ"
+          },
+          {
+            "id": "ammo_7.62x39_fmj_bad",
+            "name": "7.62×39 mm FMJ (Worn)"
+          },
+          {
+            "id": "ammo_7.62x39_fmj_verybad",
+            "name": "7.62×39 mm FMJ (Very worn)"
+          },
+          {
+            "id": "ammo_7.62x39_ap",
+            "name": "7.62×39 mm AP"
+          },
+          {
+            "id": "ammo_7.62x39_ap_bad",
+            "name": "7.62×39 mm AP (Worn)"
+          },
+          {
+            "id": "ammo_7.62x39_ap_verybad",
+            "name": "7.62×39 mm AP (Very worn)"
+          }
+        ],
+        "compatible_magazines": [
+          {
+            "id": "mag_ak_7.62x39_default",
+            "name": "Standard 7.62x39 AKM Magazine"
+          },
+          {
+            "id": "mag_ak_7.62x39_modern",
+            "name": "Standard 7.62x39 AK-103 Magazine"
+          },
+          {
+            "id": "mag_ak_7.62x39_fast",
+            "name": "Fast-loading 7.62x39 AK-103 Magazine"
+          },
+          {
+            "id": "mag_rpk_7.62x39_default",
+            "name": "Standard 7.62x39 RPK Magazine"
+          },
+          {
+            "id": "mag_t63_7.62x39_default",
+            "name": "Standard 7.62x39 Type 63 Magazine"
+          }
         ]
       },
       {
@@ -7758,6 +8434,54 @@
           "prt_w_bolt_carrier_1",
           "prt_w_bolt_6",
           "prt_w_gas_tube_5"
+        ],
+        "compatible_ammo": [
+          {
+            "id": "ammo_7.62x39_fmj",
+            "name": "7.62×39 mm FMJ"
+          },
+          {
+            "id": "ammo_7.62x39_fmj_bad",
+            "name": "7.62×39 mm FMJ (Worn)"
+          },
+          {
+            "id": "ammo_7.62x39_fmj_verybad",
+            "name": "7.62×39 mm FMJ (Very worn)"
+          },
+          {
+            "id": "ammo_7.62x39_ap",
+            "name": "7.62×39 mm AP"
+          },
+          {
+            "id": "ammo_7.62x39_ap_bad",
+            "name": "7.62×39 mm AP (Worn)"
+          },
+          {
+            "id": "ammo_7.62x39_ap_verybad",
+            "name": "7.62×39 mm AP (Very worn)"
+          }
+        ],
+        "compatible_magazines": [
+          {
+            "id": "mag_ak_7.62x39_default",
+            "name": "Standard 7.62x39 AKM Magazine"
+          },
+          {
+            "id": "mag_ak_7.62x39_modern",
+            "name": "Standard 7.62x39 AK-103 Magazine"
+          },
+          {
+            "id": "mag_ak_7.62x39_fast",
+            "name": "Fast-loading 7.62x39 AK-103 Magazine"
+          },
+          {
+            "id": "mag_rpk_7.62x39_default",
+            "name": "Standard 7.62x39 RPK Magazine"
+          },
+          {
+            "id": "mag_t63_7.62x39_default",
+            "name": "Standard 7.62x39 Type 63 Magazine"
+          }
         ]
       },
       {
@@ -7776,6 +8500,66 @@
           "prt_w_bolt_carrier_1",
           "prt_w_bolt_6",
           "prt_w_gas_tube_5"
+        ],
+        "compatible_ammo": [
+          {
+            "id": "ammo_5.45x39_fmj",
+            "name": "5.45×39 mm FMJ"
+          },
+          {
+            "id": "ammo_5.45x39_fmj_bad",
+            "name": "5.45×39 mm FMJ (Worn)"
+          },
+          {
+            "id": "ammo_5.45x39_fmj_verybad",
+            "name": "5.45×39 mm FMJ (Very worn)"
+          },
+          {
+            "id": "ammo_5.45x39_ep",
+            "name": "5.45×39 mm EP"
+          },
+          {
+            "id": "ammo_5.45x39_ep_bad",
+            "name": "5.45×39 mm EP (Worn)"
+          },
+          {
+            "id": "ammo_5.45x39_ep_verybad",
+            "name": "5.45×39 mm EP (Very worn)"
+          },
+          {
+            "id": "ammo_5.45x39_ap",
+            "name": "5.45×39 mm AP"
+          },
+          {
+            "id": "ammo_5.45x39_ap_bad",
+            "name": "5.45×39 mm AP (Worn)"
+          },
+          {
+            "id": "ammo_5.45x39_ap_verybad",
+            "name": "5.45×39 mm AP (Very worn)"
+          }
+        ],
+        "compatible_magazines": [
+          {
+            "id": "mag_ak_5.45x39_default",
+            "name": "Standard 5.45x39 AK-74 Magazine"
+          },
+          {
+            "id": "mag_ak_5.45x39_extended",
+            "name": "60-round 5.45x39 AK-74 Magazine"
+          },
+          {
+            "id": "mag_ak_5.45x39_modern",
+            "name": "Standard 5.45x39 AK-74M Magazine"
+          },
+          {
+            "id": "mag_ak_5.45x39_fast",
+            "name": "Fast-loading 5.45x39 AK-74M Magazine"
+          },
+          {
+            "id": "mag_rpk_5.45x39_default",
+            "name": "Standard 5.45x39 RPK-74 Magazine"
+          }
         ]
       },
       {
@@ -7794,6 +8578,66 @@
           "prt_w_bolt_carrier_1",
           "prt_w_bolt_6",
           "prt_w_gas_tube_5"
+        ],
+        "compatible_ammo": [
+          {
+            "id": "ammo_5.45x39_fmj",
+            "name": "5.45×39 mm FMJ"
+          },
+          {
+            "id": "ammo_5.45x39_fmj_bad",
+            "name": "5.45×39 mm FMJ (Worn)"
+          },
+          {
+            "id": "ammo_5.45x39_fmj_verybad",
+            "name": "5.45×39 mm FMJ (Very worn)"
+          },
+          {
+            "id": "ammo_5.45x39_ep",
+            "name": "5.45×39 mm EP"
+          },
+          {
+            "id": "ammo_5.45x39_ep_bad",
+            "name": "5.45×39 mm EP (Worn)"
+          },
+          {
+            "id": "ammo_5.45x39_ep_verybad",
+            "name": "5.45×39 mm EP (Very worn)"
+          },
+          {
+            "id": "ammo_5.45x39_ap",
+            "name": "5.45×39 mm AP"
+          },
+          {
+            "id": "ammo_5.45x39_ap_bad",
+            "name": "5.45×39 mm AP (Worn)"
+          },
+          {
+            "id": "ammo_5.45x39_ap_verybad",
+            "name": "5.45×39 mm AP (Very worn)"
+          }
+        ],
+        "compatible_magazines": [
+          {
+            "id": "mag_ak_5.45x39_default",
+            "name": "Standard 5.45x39 AK-74 Magazine"
+          },
+          {
+            "id": "mag_ak_5.45x39_extended",
+            "name": "60-round 5.45x39 AK-74 Magazine"
+          },
+          {
+            "id": "mag_ak_5.45x39_modern",
+            "name": "Standard 5.45x39 AK-74M Magazine"
+          },
+          {
+            "id": "mag_ak_5.45x39_fast",
+            "name": "Fast-loading 5.45x39 AK-74M Magazine"
+          },
+          {
+            "id": "mag_rpk_5.45x39_default",
+            "name": "Standard 5.45x39 RPK-74 Magazine"
+          }
         ]
       },
       {
@@ -7812,6 +8656,66 @@
           "prt_w_bolt_carrier_1",
           "prt_w_bolt_6",
           "prt_w_gas_tube_5"
+        ],
+        "compatible_ammo": [
+          {
+            "id": "ammo_5.45x39_fmj",
+            "name": "5.45×39 mm FMJ"
+          },
+          {
+            "id": "ammo_5.45x39_fmj_bad",
+            "name": "5.45×39 mm FMJ (Worn)"
+          },
+          {
+            "id": "ammo_5.45x39_fmj_verybad",
+            "name": "5.45×39 mm FMJ (Very worn)"
+          },
+          {
+            "id": "ammo_5.45x39_ep",
+            "name": "5.45×39 mm EP"
+          },
+          {
+            "id": "ammo_5.45x39_ep_bad",
+            "name": "5.45×39 mm EP (Worn)"
+          },
+          {
+            "id": "ammo_5.45x39_ep_verybad",
+            "name": "5.45×39 mm EP (Very worn)"
+          },
+          {
+            "id": "ammo_5.45x39_ap",
+            "name": "5.45×39 mm AP"
+          },
+          {
+            "id": "ammo_5.45x39_ap_bad",
+            "name": "5.45×39 mm AP (Worn)"
+          },
+          {
+            "id": "ammo_5.45x39_ap_verybad",
+            "name": "5.45×39 mm AP (Very worn)"
+          }
+        ],
+        "compatible_magazines": [
+          {
+            "id": "mag_ak_5.45x39_default",
+            "name": "Standard 5.45x39 AK-74 Magazine"
+          },
+          {
+            "id": "mag_ak_5.45x39_extended",
+            "name": "60-round 5.45x39 AK-74 Magazine"
+          },
+          {
+            "id": "mag_ak_5.45x39_modern",
+            "name": "Standard 5.45x39 AK-74M Magazine"
+          },
+          {
+            "id": "mag_ak_5.45x39_fast",
+            "name": "Fast-loading 5.45x39 AK-74M Magazine"
+          },
+          {
+            "id": "mag_rpk_5.45x39_default",
+            "name": "Standard 5.45x39 RPK-74 Magazine"
+          }
         ]
       },
       {
@@ -7829,6 +8733,50 @@
           "prt_w_p_barrel_1",
           "prt_w_p_trigger_3",
           "prt_w_p_spring_1"
+        ],
+        "compatible_ammo": [
+          {
+            "id": "ammo_9x18_fmj",
+            "name": "9×18 mm FMJ"
+          },
+          {
+            "id": "ammo_9x18_fmj_bad",
+            "name": "9×18 mm FMJ (Worn)"
+          },
+          {
+            "id": "ammo_9x18_fmj_verybad",
+            "name": "9×18 mm FMJ (Very worn)"
+          },
+          {
+            "id": "ammo_9x18_pmm",
+            "name": "9×18 mm PMM"
+          },
+          {
+            "id": "ammo_9x18_pmm_bad",
+            "name": "9×18 mm PMM (Worn)"
+          },
+          {
+            "id": "ammo_9x18_pmm_verybad",
+            "name": "9×18 mm PMM (Very worn)"
+          },
+          {
+            "id": "ammo_9x18_ap",
+            "name": "9×18 mm AP"
+          },
+          {
+            "id": "ammo_9x18_ap_bad",
+            "name": "9×18 mm AP (Worn)"
+          },
+          {
+            "id": "ammo_9x18_ap_verybad",
+            "name": "9×18 mm AP (Very worn)"
+          }
+        ],
+        "compatible_magazines": [
+          {
+            "id": "mag_aps_9x18_default",
+            "name": "Standard 9x18 APS Magazine"
+          }
         ]
       },
       {
@@ -7847,6 +8795,46 @@
           "prt_w_bolt_carrier_2",
           "prt_w_bolt_8",
           "prt_w_gas_tube_4"
+        ],
+        "compatible_ammo": [
+          {
+            "id": "ammo_9x39_pab9",
+            "name": "9×39 mm PAB9"
+          },
+          {
+            "id": "ammo_9x39_pab9_bad",
+            "name": "9×39 mm PAB9 (Worn)"
+          },
+          {
+            "id": "ammo_9x39_pab9_verybad",
+            "name": "9×39 mm PAB9 (Very worn)"
+          },
+          {
+            "id": "ammo_9x39_ap",
+            "name": "9×39 mm AP"
+          },
+          {
+            "id": "ammo_9x39_ap_bad",
+            "name": "9×39 mm AP (Worn)"
+          },
+          {
+            "id": "ammo_9x39_ap_verybad",
+            "name": "9×39 mm AP (Very worn)"
+          }
+        ],
+        "compatible_magazines": [
+          {
+            "id": "mag_vss_9x39_default",
+            "name": "10-round 9x39 VSS Magazine"
+          },
+          {
+            "id": "mag_val_9x39_default",
+            "name": "20-round 9x39 AS VAL Magazine"
+          },
+          {
+            "id": "mag_vihr_9x39_default",
+            "name": "30-round 9x39 SR-3M Magazine"
+          }
         ]
       },
       {
@@ -7865,7 +8853,43 @@
           "prt_w_bolt_4",
           "prt_w_gas_tube_3"
         ],
-        "bloc": "Warsaw Pact"
+        "bloc": "Warsaw Pact",
+        "compatible_ammo": [
+          {
+            "id": "ammo_12.7x55_fmj",
+            "name": "12.7×55 mm FMJ"
+          },
+          {
+            "id": "ammo_12.7x55_fmj_bad",
+            "name": "12.7×55 mm FMJ (Worn)"
+          },
+          {
+            "id": "ammo_12.7x55_fmj_verybad",
+            "name": "12.7×55 mm FMJ (Very worn)"
+          },
+          {
+            "id": "ammo_12.7x55_ap",
+            "name": "12.7×55 mm AP"
+          },
+          {
+            "id": "ammo_12.7x55_ap_bad",
+            "name": "12.7×55 mm AP (Worn)"
+          },
+          {
+            "id": "ammo_12.7x55_ap_verybad",
+            "name": "12.7×55 mm AP (Very worn)"
+          }
+        ],
+        "compatible_magazines": [
+          {
+            "id": "mag_ash_12.7x55_default",
+            "name": "Standard 12.7x55 ASh-12 Magazine"
+          },
+          {
+            "id": "mag_ash_12.7x55_extended",
+            "name": "Extended 12.7x55 ASh-12 Magazine"
+          }
+        ]
       },
       {
         "id": "wpn_axe",
@@ -7873,7 +8897,14 @@
         "icon": "assets/icons/stalker2/wpn_axe.png",
         "summary": "Melee weapon",
         "weapon_category": "Melee",
-        "description": "An axe (or ax) is an implement that has been used for millennia to shape, split and cut wood, to harvest timber, as a weapon, and as a ceremonial or heraldic symbol. The axe has many forms but generally consists of an axe head with a handle, or helve. In the Zone, the axe can ensure your survival thanks to its versatility.\n\n\r\nPROPERTIES:\n\r\n•  melee weapon\n\r\n•  has greater reach compared to knives\n\r\n•  everyday item"
+        "description": "An axe (or ax) is an implement that has been used for millennia to shape, split and cut wood, to harvest timber, as a weapon, and as a ceremonial or heraldic symbol. The axe has many forms but generally consists of an axe head with a handle, or helve. In the Zone, the axe can ensure your survival thanks to its versatility.\n\n\r\nPROPERTIES:\n\r\n•  melee weapon\n\r\n•  has greater reach compared to knives\n\r\n•  everyday item",
+        "compatible_ammo": [
+          {
+            "id": "ammo_knife",
+            "name": "KNIFE"
+          }
+        ],
+        "compatible_magazines": []
       },
       {
         "id": "wpn_beretta",
@@ -7890,6 +8921,50 @@
           "prt_w_p_barrel_2",
           "prt_w_p_trigger_3",
           "prt_w_p_spring_4"
+        ],
+        "compatible_ammo": [
+          {
+            "id": "ammo_9x19_fmj",
+            "name": "9×19 mm FMJ"
+          },
+          {
+            "id": "ammo_9x19_fmj_bad",
+            "name": "9×19 mm FMJ (Worn)"
+          },
+          {
+            "id": "ammo_9x19_fmj_verybad",
+            "name": "9×19 mm FMJ (Very worn)"
+          },
+          {
+            "id": "ammo_9x19_pbp",
+            "name": "9×19 mm PBP"
+          },
+          {
+            "id": "ammo_9x19_pbp_bad",
+            "name": "9×19 mm PBP (Worn)"
+          },
+          {
+            "id": "ammo_9x19_pbp_verybad",
+            "name": "9×19 mm PBP (Very worn)"
+          },
+          {
+            "id": "ammo_9x19_ap",
+            "name": "9×19 mm AP"
+          },
+          {
+            "id": "ammo_9x19_ap_bad",
+            "name": "9×19 mm AP (Worn)"
+          },
+          {
+            "id": "ammo_9x19_ap_verybad",
+            "name": "9×19 mm AP (Very worn)"
+          }
+        ],
+        "compatible_magazines": [
+          {
+            "id": "mag_beretta_9x19_default",
+            "name": "Standard 9x19 Beretta 92F Magazine"
+          }
         ]
       },
       {
@@ -7905,7 +8980,50 @@
           "prt_w_bolt_carrier_9",
           "prt_w_bolt_12",
           "prt_w_gas_tube_10"
-        ]
+        ],
+        "compatible_ammo": [
+          {
+            "id": "ammo_12x70_buck",
+            "name": "12×70 Buckshot"
+          },
+          {
+            "id": "ammo_12x70_buck_bad",
+            "name": "12×70 Buckshot (Worn)"
+          },
+          {
+            "id": "ammo_12x70_buck_verybad",
+            "name": "12×70 Buckshot (Very worn)"
+          },
+          {
+            "id": "ammo_12x76_zhekan",
+            "name": "12×76 Zhekan Slug"
+          },
+          {
+            "id": "ammo_12x76_zhekan_bad",
+            "name": "12×76 Zhekan Slug (Worn)"
+          },
+          {
+            "id": "ammo_12x76_zhekan_verybad",
+            "name": "12×76 Zhekan Slug (Very worn)"
+          },
+          {
+            "id": "ammo_12x76_dart",
+            "name": "12×76 Dart"
+          },
+          {
+            "id": "ammo_12x76_dart_bad",
+            "name": "12×76 Dart (Worn)"
+          },
+          {
+            "id": "ammo_12x76_dart_verybad",
+            "name": "12×76 Dart (Very worn)"
+          },
+          {
+            "id": "ammo_12x70_buck_self",
+            "name": "12×70 Hand-loaded Buckshot"
+          }
+        ],
+        "compatible_magazines": []
       },
       {
         "id": "wpn_hpsa",
@@ -7922,7 +9040,51 @@
           "prt_w_p_trigger_1",
           "prt_w_p_spring_4"
         ],
-        "bloc": "NATO"
+        "bloc": "NATO",
+        "compatible_ammo": [
+          {
+            "id": "ammo_9x19_fmj",
+            "name": "9×19 mm FMJ"
+          },
+          {
+            "id": "ammo_9x19_fmj_bad",
+            "name": "9×19 mm FMJ (Worn)"
+          },
+          {
+            "id": "ammo_9x19_fmj_verybad",
+            "name": "9×19 mm FMJ (Very worn)"
+          },
+          {
+            "id": "ammo_9x19_pbp",
+            "name": "9×19 mm PBP"
+          },
+          {
+            "id": "ammo_9x19_pbp_bad",
+            "name": "9×19 mm PBP (Worn)"
+          },
+          {
+            "id": "ammo_9x19_pbp_verybad",
+            "name": "9×19 mm PBP (Very worn)"
+          },
+          {
+            "id": "ammo_9x19_ap",
+            "name": "9×19 mm AP"
+          },
+          {
+            "id": "ammo_9x19_ap_bad",
+            "name": "9×19 mm AP (Worn)"
+          },
+          {
+            "id": "ammo_9x19_ap_verybad",
+            "name": "9×19 mm AP (Very worn)"
+          }
+        ],
+        "compatible_magazines": [
+          {
+            "id": "mag_hpsa_9x19_default",
+            "name": "Standard 9x19 Browning Hi-Power Magazine"
+          }
+        ]
       },
       {
         "id": "wpn_colt1911",
@@ -7939,6 +9101,38 @@
           "prt_w_p_barrel_3",
           "prt_w_p_trigger_1",
           "prt_w_p_spring_3"
+        ],
+        "compatible_ammo": [
+          {
+            "id": "ammo_11.43x23_fmj",
+            "name": ".45 ACP FMJ"
+          },
+          {
+            "id": "ammo_11.43x23_fmj_bad",
+            "name": ".45 ACP FMJ (Worn)"
+          },
+          {
+            "id": "ammo_11.43x23_fmj_verybad",
+            "name": ".45 ACP FMJ (Very worn)"
+          },
+          {
+            "id": "ammo_11.43x23_hydro",
+            "name": ".45 ACP Hydro"
+          },
+          {
+            "id": "ammo_11.43x23_hydro_bad",
+            "name": ".45 ACP Hydro (Worn)"
+          },
+          {
+            "id": "ammo_11.43x23_hydro_verybad",
+            "name": ".45 ACP Hydro (Very worn)"
+          }
+        ],
+        "compatible_magazines": [
+          {
+            "id": "mag_colt1911_default",
+            "name": "Standard .45 ACP Colt 1911 Magazine"
+          }
         ]
       },
       {
@@ -7956,7 +9150,39 @@
           "prt_w_p_trigger_1",
           "prt_w_p_spring_1"
         ],
-        "bloc": "Warsaw Pact"
+        "bloc": "Warsaw Pact",
+        "compatible_ammo": [
+          {
+            "id": "ammo_7.62x25_p",
+            "name": "7.62×25 mm P"
+          },
+          {
+            "id": "ammo_7.62x25_p_bad",
+            "name": "7.62×25 mm P (Worn)"
+          },
+          {
+            "id": "ammo_7.62x25_p_verybad",
+            "name": "7.62×25 mm P (Very worn)"
+          },
+          {
+            "id": "ammo_7.62x25_ps",
+            "name": "7.62×25 mm PS"
+          },
+          {
+            "id": "ammo_7.62x25_ps_bad",
+            "name": "7.62×25 mm PS (Worn)"
+          },
+          {
+            "id": "ammo_7.62x25_ps_verybad",
+            "name": "7.62×25 mm PS (Very worn)"
+          }
+        ],
+        "compatible_magazines": [
+          {
+            "id": "mag_cz52_default",
+            "name": "Standard 7.62x25 CZ-52 Magazine"
+          }
+        ]
       },
       {
         "id": "wpn_cz75",
@@ -7973,7 +9199,51 @@
           "prt_w_p_trigger_1",
           "prt_w_p_spring_4"
         ],
-        "bloc": "NATO"
+        "bloc": "NATO",
+        "compatible_ammo": [
+          {
+            "id": "ammo_9x19_fmj",
+            "name": "9×19 mm FMJ"
+          },
+          {
+            "id": "ammo_9x19_fmj_bad",
+            "name": "9×19 mm FMJ (Worn)"
+          },
+          {
+            "id": "ammo_9x19_fmj_verybad",
+            "name": "9×19 mm FMJ (Very worn)"
+          },
+          {
+            "id": "ammo_9x19_pbp",
+            "name": "9×19 mm PBP"
+          },
+          {
+            "id": "ammo_9x19_pbp_bad",
+            "name": "9×19 mm PBP (Worn)"
+          },
+          {
+            "id": "ammo_9x19_pbp_verybad",
+            "name": "9×19 mm PBP (Very worn)"
+          },
+          {
+            "id": "ammo_9x19_ap",
+            "name": "9×19 mm AP"
+          },
+          {
+            "id": "ammo_9x19_ap_bad",
+            "name": "9×19 mm AP (Worn)"
+          },
+          {
+            "id": "ammo_9x19_ap_verybad",
+            "name": "9×19 mm AP (Very worn)"
+          }
+        ],
+        "compatible_magazines": [
+          {
+            "id": "mag_cz75_9x19_default",
+            "name": "Standard 9x19 CZ-75 Magazine"
+          }
+        ]
       },
       {
         "id": "wpn_desert_eagle",
@@ -7990,7 +9260,27 @@
           "prt_w_p_trigger_1",
           "prt_w_p_spring_6"
         ],
-        "bloc": "NATO"
+        "bloc": "NATO",
+        "compatible_ammo": [
+          {
+            "id": "ammo_357_hp_mag",
+            "name": ".357 Magnum HP"
+          },
+          {
+            "id": "ammo_357_hp_mag_bad",
+            "name": ".357 Magnum HP (Worn)"
+          },
+          {
+            "id": "ammo_357_hp_mag_verybad",
+            "name": ".357 Magnum HP (Very worn)"
+          }
+        ],
+        "compatible_magazines": [
+          {
+            "id": "mag_deserteagal_default",
+            "name": "Standard .357 Desert Eagle Magazine"
+          }
+        ]
       },
       {
         "id": "wpn_fal",
@@ -8008,6 +9298,42 @@
           "prt_w_bolt_carrier_4",
           "prt_w_bolt_4",
           "prt_w_gas_tube_6"
+        ],
+        "compatible_ammo": [
+          {
+            "id": "ammo_7.62x51_fmj",
+            "name": "7.62×51 mm FMJ"
+          },
+          {
+            "id": "ammo_7.62x51_fmj_bad",
+            "name": "7.62×51 mm FMJ (Worn)"
+          },
+          {
+            "id": "ammo_7.62x51_fmj_verybad",
+            "name": "7.62×51 mm FMJ (Very worn)"
+          },
+          {
+            "id": "ammo_7.62x51_ap",
+            "name": "7.62×51 mm AP"
+          },
+          {
+            "id": "ammo_7.62x51_ap_bad",
+            "name": "7.62×51 mm AP (Worn)"
+          },
+          {
+            "id": "ammo_7.62x51_ap_verybad",
+            "name": "7.62×51 mm AP (Very worn)"
+          }
+        ],
+        "compatible_magazines": [
+          {
+            "id": "mag_hinge_7.62x51_default",
+            "name": "Standard 7.62x51 Magazine"
+          },
+          {
+            "id": "mag_hinge_7.62x51_extended",
+            "name": "Extended 7.62x51 Magazine"
+          }
         ]
       },
       {
@@ -8026,6 +9352,62 @@
           "prt_w_bolt_carrier_3",
           "prt_w_bolt_9",
           "prt_w_gas_tube_6"
+        ],
+        "compatible_ammo": [
+          {
+            "id": "ammo_5.56x45_fmj",
+            "name": "5.56×45 mm FMJ"
+          },
+          {
+            "id": "ammo_5.56x45_fmj_bad",
+            "name": "5.56×45 mm FMJ (Worn)"
+          },
+          {
+            "id": "ammo_5.56x45_fmj_verybad",
+            "name": "5.56×45 mm FMJ (Very worn)"
+          },
+          {
+            "id": "ammo_5.56x45_ss190",
+            "name": "5.56×45 mm SS190"
+          },
+          {
+            "id": "ammo_5.56x45_ss190_bad",
+            "name": "5.56×45 mm SS190 (Worn)"
+          },
+          {
+            "id": "ammo_5.56x45_ss190_verybad",
+            "name": "5.56×45 mm SS190 (Very worn)"
+          },
+          {
+            "id": "ammo_5.56x45_ap",
+            "name": "5.56×45 mm AP"
+          },
+          {
+            "id": "ammo_5.56x45_ap_bad",
+            "name": "5.56×45 mm AP (Worn)"
+          },
+          {
+            "id": "ammo_5.56x45_ap_verybad",
+            "name": "5.56×45 mm AP (Very worn)"
+          }
+        ],
+        "compatible_magazines": [
+          {
+            "id": "mag_nato_5.56x45_default",
+            "name": "Standard 5.56x45 STANAG magazine"
+          },
+          {
+            "id": "mag_nato_5.56x45_fast",
+            "name": "Fast-loading 5.56x45 STANAG magazine"
+          },
+          {
+            "id": "mag_nato_5.56x45_extended",
+            "name": "Extended 5.56x45 STANAG Magazine"
+          },
+          {
+            "id": "mag_nato_5.56x45_casket",
+            "name": "60-round 5.56x45 STANAG Magazine"
+          }
         ]
       },
       {
@@ -8044,6 +9426,62 @@
           "prt_w_bolt_carrier_3",
           "prt_w_bolt_9",
           "prt_w_gas_tube_6"
+        ],
+        "compatible_ammo": [
+          {
+            "id": "ammo_5.56x45_fmj",
+            "name": "5.56×45 mm FMJ"
+          },
+          {
+            "id": "ammo_5.56x45_fmj_bad",
+            "name": "5.56×45 mm FMJ (Worn)"
+          },
+          {
+            "id": "ammo_5.56x45_fmj_verybad",
+            "name": "5.56×45 mm FMJ (Very worn)"
+          },
+          {
+            "id": "ammo_5.56x45_ss190",
+            "name": "5.56×45 mm SS190"
+          },
+          {
+            "id": "ammo_5.56x45_ss190_bad",
+            "name": "5.56×45 mm SS190 (Worn)"
+          },
+          {
+            "id": "ammo_5.56x45_ss190_verybad",
+            "name": "5.56×45 mm SS190 (Very worn)"
+          },
+          {
+            "id": "ammo_5.56x45_ap",
+            "name": "5.56×45 mm AP"
+          },
+          {
+            "id": "ammo_5.56x45_ap_bad",
+            "name": "5.56×45 mm AP (Worn)"
+          },
+          {
+            "id": "ammo_5.56x45_ap_verybad",
+            "name": "5.56×45 mm AP (Very worn)"
+          }
+        ],
+        "compatible_magazines": [
+          {
+            "id": "mag_nato_5.56x45_default",
+            "name": "Standard 5.56x45 STANAG magazine"
+          },
+          {
+            "id": "mag_nato_5.56x45_fast",
+            "name": "Fast-loading 5.56x45 STANAG magazine"
+          },
+          {
+            "id": "mag_nato_5.56x45_extended",
+            "name": "Extended 5.56x45 STANAG Magazine"
+          },
+          {
+            "id": "mag_nato_5.56x45_casket",
+            "name": "60-round 5.56x45 STANAG Magazine"
+          }
         ]
       },
       {
@@ -8060,7 +9498,39 @@
           "prt_w_p_barrel_4",
           "prt_w_p_trigger_1"
         ],
-        "bloc": "NATO"
+        "bloc": "NATO",
+        "compatible_ammo": [
+          {
+            "id": "ammo_5.7x28_ss190",
+            "name": "5.7×28 mm SS190"
+          },
+          {
+            "id": "ammo_5.7x28_ss190_bad",
+            "name": "5.7×28 mm SS190 (Worn)"
+          },
+          {
+            "id": "ammo_5.7x28_ss190_verybad",
+            "name": "5.7×28 mm SS190 (Very worn)"
+          },
+          {
+            "id": "ammo_5.7x28_ss195",
+            "name": "5.7×28 mm SS195"
+          },
+          {
+            "id": "ammo_5.7x28_ss195_bad",
+            "name": "5.7×28 mm SS195 (Worn)"
+          },
+          {
+            "id": "ammo_5.7x28_ss195_verybad",
+            "name": "5.7×28 mm SS195 (Very worn)"
+          }
+        ],
+        "compatible_magazines": [
+          {
+            "id": "mag_fn57_default",
+            "name": "Standard 5.7x28 Five-seveN Magazine"
+          }
+        ]
       },
       {
         "id": "wpn_fnp45",
@@ -8077,7 +9547,43 @@
           "prt_w_p_trigger_3",
           "prt_w_p_spring_3"
         ],
-        "bloc": "NATO"
+        "bloc": "NATO",
+        "compatible_ammo": [
+          {
+            "id": "ammo_11.43x23_fmj",
+            "name": ".45 ACP FMJ"
+          },
+          {
+            "id": "ammo_11.43x23_fmj_bad",
+            "name": ".45 ACP FMJ (Worn)"
+          },
+          {
+            "id": "ammo_11.43x23_fmj_verybad",
+            "name": ".45 ACP FMJ (Very worn)"
+          },
+          {
+            "id": "ammo_11.43x23_hydro",
+            "name": ".45 ACP Hydro"
+          },
+          {
+            "id": "ammo_11.43x23_hydro_bad",
+            "name": ".45 ACP Hydro (Worn)"
+          },
+          {
+            "id": "ammo_11.43x23_hydro_verybad",
+            "name": ".45 ACP Hydro (Very worn)"
+          }
+        ],
+        "compatible_magazines": [
+          {
+            "id": "mag_fnp45_default",
+            "name": "Standard .45 ACP FNP-45 Magazine"
+          },
+          {
+            "id": "mag_fnx45_default",
+            "name": "Standard .45 ACP FNX-45 Magazine"
+          }
+        ]
       },
       {
         "id": "wpn_fnx45",
@@ -8094,7 +9600,46 @@
           "prt_w_p_trigger_3",
           "prt_w_p_spring_3"
         ],
-        "bloc": "NATO"
+        "bloc": "NATO",
+        "compatible_ammo": [
+          {
+            "id": "ammo_9x19_fmj",
+            "name": "9×19 mm FMJ"
+          },
+          {
+            "id": "ammo_9x19_fmj_bad",
+            "name": "9×19 mm FMJ (Worn)"
+          },
+          {
+            "id": "ammo_9x19_fmj_verybad",
+            "name": "9×19 mm FMJ (Very worn)"
+          },
+          {
+            "id": "ammo_9x19_pbp",
+            "name": "9×19 mm PBP"
+          },
+          {
+            "id": "ammo_9x19_pbp_bad",
+            "name": "9×19 mm PBP (Worn)"
+          },
+          {
+            "id": "ammo_9x19_pbp_verybad",
+            "name": "9×19 mm PBP (Very worn)"
+          },
+          {
+            "id": "ammo_9x19_ap",
+            "name": "9×19 mm AP"
+          },
+          {
+            "id": "ammo_9x19_ap_bad",
+            "name": "9×19 mm AP (Worn)"
+          },
+          {
+            "id": "ammo_9x19_ap_verybad",
+            "name": "9×19 mm AP (Very worn)"
+          }
+        ],
+        "compatible_magazines": []
       },
       {
         "id": "wpn_scar",
@@ -8112,6 +9657,50 @@
           "prt_w_bolt_carrier_3",
           "prt_w_bolt_8",
           "prt_w_gas_tube_6"
+        ],
+        "compatible_ammo": [
+          {
+            "id": "ammo_7.62x51_fmj",
+            "name": "7.62×51 mm FMJ"
+          },
+          {
+            "id": "ammo_7.62x51_fmj_bad",
+            "name": "7.62×51 mm FMJ (Worn)"
+          },
+          {
+            "id": "ammo_7.62x51_fmj_verybad",
+            "name": "7.62×51 mm FMJ (Very worn)"
+          },
+          {
+            "id": "ammo_7.62x51_ap",
+            "name": "7.62×51 mm AP"
+          },
+          {
+            "id": "ammo_7.62x51_ap_bad",
+            "name": "7.62×51 mm AP (Worn)"
+          },
+          {
+            "id": "ammo_7.62x51_ap_verybad",
+            "name": "7.62×51 mm AP (Very worn)"
+          }
+        ],
+        "compatible_magazines": [
+          {
+            "id": "mag_stanag_7.62x51_short",
+            "name": "10-round 7.62x51 STANAG Magazine"
+          },
+          {
+            "id": "mag_stanag_7.62x51_default",
+            "name": "Standard 7.62x51 STANAG Magazine"
+          },
+          {
+            "id": "mag_stanag_7.62x51_extended",
+            "name": "Extended 7.62x51 STANAG Magazine"
+          },
+          {
+            "id": "mag_stanag_7.62x51_fast",
+            "name": "Fast-loading 7.62x51 STANAG Magazine"
+          }
         ]
       },
       {
@@ -8130,6 +9719,62 @@
           "prt_w_bolt_carrier_3",
           "prt_w_bolt_9",
           "prt_w_gas_tube_6"
+        ],
+        "compatible_ammo": [
+          {
+            "id": "ammo_5.56x45_fmj",
+            "name": "5.56×45 mm FMJ"
+          },
+          {
+            "id": "ammo_5.56x45_fmj_bad",
+            "name": "5.56×45 mm FMJ (Worn)"
+          },
+          {
+            "id": "ammo_5.56x45_fmj_verybad",
+            "name": "5.56×45 mm FMJ (Very worn)"
+          },
+          {
+            "id": "ammo_5.56x45_ss190",
+            "name": "5.56×45 mm SS190"
+          },
+          {
+            "id": "ammo_5.56x45_ss190_bad",
+            "name": "5.56×45 mm SS190 (Worn)"
+          },
+          {
+            "id": "ammo_5.56x45_ss190_verybad",
+            "name": "5.56×45 mm SS190 (Very worn)"
+          },
+          {
+            "id": "ammo_5.56x45_ap",
+            "name": "5.56×45 mm AP"
+          },
+          {
+            "id": "ammo_5.56x45_ap_bad",
+            "name": "5.56×45 mm AP (Worn)"
+          },
+          {
+            "id": "ammo_5.56x45_ap_verybad",
+            "name": "5.56×45 mm AP (Very worn)"
+          }
+        ],
+        "compatible_magazines": [
+          {
+            "id": "mag_nato_5.56x45_default",
+            "name": "Standard 5.56x45 STANAG magazine"
+          },
+          {
+            "id": "mag_nato_5.56x45_fast",
+            "name": "Fast-loading 5.56x45 STANAG magazine"
+          },
+          {
+            "id": "mag_nato_5.56x45_extended",
+            "name": "Extended 5.56x45 STANAG Magazine"
+          },
+          {
+            "id": "mag_nato_5.56x45_casket",
+            "name": "60-round 5.56x45 STANAG Magazine"
+          }
         ]
       },
       {
@@ -8147,7 +9792,51 @@
           "prt_w_p_trigger_2",
           "prt_w_p_spring_2"
         ],
-        "bloc": "Warsaw Pact"
+        "bloc": "Warsaw Pact",
+        "compatible_ammo": [
+          {
+            "id": "ammo_9x18_fmj",
+            "name": "9×18 mm FMJ"
+          },
+          {
+            "id": "ammo_9x18_fmj_bad",
+            "name": "9×18 mm FMJ (Worn)"
+          },
+          {
+            "id": "ammo_9x18_fmj_verybad",
+            "name": "9×18 mm FMJ (Very worn)"
+          },
+          {
+            "id": "ammo_9x18_pmm",
+            "name": "9×18 mm PMM"
+          },
+          {
+            "id": "ammo_9x18_pmm_bad",
+            "name": "9×18 mm PMM (Worn)"
+          },
+          {
+            "id": "ammo_9x18_pmm_verybad",
+            "name": "9×18 mm PMM (Very worn)"
+          },
+          {
+            "id": "ammo_9x18_ap",
+            "name": "9×18 mm AP"
+          },
+          {
+            "id": "ammo_9x18_ap_bad",
+            "name": "9×18 mm AP (Worn)"
+          },
+          {
+            "id": "ammo_9x18_ap_verybad",
+            "name": "9×18 mm AP (Very worn)"
+          }
+        ],
+        "compatible_magazines": [
+          {
+            "id": "mag_fort_9x18_default",
+            "name": "Standard 9x18 Fort-17 Magazine"
+          }
+        ]
       },
       {
         "id": "wpn_fort500",
@@ -8163,7 +9852,50 @@
           "prt_w_bolt_1",
           "prt_w_gas_tube_2"
         ],
-        "bloc": "Warsaw Pact"
+        "bloc": "Warsaw Pact",
+        "compatible_ammo": [
+          {
+            "id": "ammo_12x70_buck",
+            "name": "12×70 Buckshot"
+          },
+          {
+            "id": "ammo_12x70_buck_bad",
+            "name": "12×70 Buckshot (Worn)"
+          },
+          {
+            "id": "ammo_12x70_buck_verybad",
+            "name": "12×70 Buckshot (Very worn)"
+          },
+          {
+            "id": "ammo_12x76_zhekan",
+            "name": "12×76 Zhekan Slug"
+          },
+          {
+            "id": "ammo_12x76_zhekan_bad",
+            "name": "12×76 Zhekan Slug (Worn)"
+          },
+          {
+            "id": "ammo_12x76_zhekan_verybad",
+            "name": "12×76 Zhekan Slug (Very worn)"
+          },
+          {
+            "id": "ammo_12x76_dart",
+            "name": "12×76 Dart"
+          },
+          {
+            "id": "ammo_12x76_dart_bad",
+            "name": "12×76 Dart (Worn)"
+          },
+          {
+            "id": "ammo_12x76_dart_verybad",
+            "name": "12×76 Dart (Very worn)"
+          },
+          {
+            "id": "ammo_12x70_buck_self",
+            "name": "12×70 Hand-loaded Buckshot"
+          }
+        ],
+        "compatible_magazines": []
       },
       {
         "id": "wpn_g3",
@@ -8181,7 +9913,43 @@
           "prt_w_bolt_14",
           "prt_w_gas_tube_6"
         ],
-        "bloc": "NATO"
+        "bloc": "NATO",
+        "compatible_ammo": [
+          {
+            "id": "ammo_7.62x51_fmj",
+            "name": "7.62×51 mm FMJ"
+          },
+          {
+            "id": "ammo_7.62x51_fmj_bad",
+            "name": "7.62×51 mm FMJ (Worn)"
+          },
+          {
+            "id": "ammo_7.62x51_fmj_verybad",
+            "name": "7.62×51 mm FMJ (Very worn)"
+          },
+          {
+            "id": "ammo_7.62x51_ap",
+            "name": "7.62×51 mm AP"
+          },
+          {
+            "id": "ammo_7.62x51_ap_bad",
+            "name": "7.62×51 mm AP (Worn)"
+          },
+          {
+            "id": "ammo_7.62x51_ap_verybad",
+            "name": "7.62×51 mm AP (Very worn)"
+          }
+        ],
+        "compatible_magazines": [
+          {
+            "id": "mag_hinge_7.62x51_default",
+            "name": "Standard 7.62x51 Magazine"
+          },
+          {
+            "id": "mag_hinge_7.62x51_extended",
+            "name": "Extended 7.62x51 Magazine"
+          }
+        ]
       },
       {
         "id": "wpn_g36",
@@ -8199,6 +9967,50 @@
           "prt_w_bolt_carrier_3",
           "prt_w_bolt_9",
           "prt_w_gas_tube_6"
+        ],
+        "compatible_ammo": [
+          {
+            "id": "ammo_5.56x45_fmj",
+            "name": "5.56×45 mm FMJ"
+          },
+          {
+            "id": "ammo_5.56x45_fmj_bad",
+            "name": "5.56×45 mm FMJ (Worn)"
+          },
+          {
+            "id": "ammo_5.56x45_fmj_verybad",
+            "name": "5.56×45 mm FMJ (Very worn)"
+          },
+          {
+            "id": "ammo_5.56x45_ss190",
+            "name": "5.56×45 mm SS190"
+          },
+          {
+            "id": "ammo_5.56x45_ss190_bad",
+            "name": "5.56×45 mm SS190 (Worn)"
+          },
+          {
+            "id": "ammo_5.56x45_ss190_verybad",
+            "name": "5.56×45 mm SS190 (Very worn)"
+          },
+          {
+            "id": "ammo_5.56x45_ap",
+            "name": "5.56×45 mm AP"
+          },
+          {
+            "id": "ammo_5.56x45_ap_bad",
+            "name": "5.56×45 mm AP (Worn)"
+          },
+          {
+            "id": "ammo_5.56x45_ap_verybad",
+            "name": "5.56×45 mm AP (Very worn)"
+          }
+        ],
+        "compatible_magazines": [
+          {
+            "id": "mag_g36_5.56x45_default",
+            "name": "Standard 5.56x45 G36 Magazine"
+          }
         ]
       },
       {
@@ -8217,6 +10029,50 @@
           "prt_w_bolt_carrier_3",
           "prt_w_bolt_9",
           "prt_w_gas_tube_6"
+        ],
+        "compatible_ammo": [
+          {
+            "id": "ammo_5.56x45_fmj",
+            "name": "5.56×45 mm FMJ"
+          },
+          {
+            "id": "ammo_5.56x45_fmj_bad",
+            "name": "5.56×45 mm FMJ (Worn)"
+          },
+          {
+            "id": "ammo_5.56x45_fmj_verybad",
+            "name": "5.56×45 mm FMJ (Very worn)"
+          },
+          {
+            "id": "ammo_5.56x45_ss190",
+            "name": "5.56×45 mm SS190"
+          },
+          {
+            "id": "ammo_5.56x45_ss190_bad",
+            "name": "5.56×45 mm SS190 (Worn)"
+          },
+          {
+            "id": "ammo_5.56x45_ss190_verybad",
+            "name": "5.56×45 mm SS190 (Very worn)"
+          },
+          {
+            "id": "ammo_5.56x45_ap",
+            "name": "5.56×45 mm AP"
+          },
+          {
+            "id": "ammo_5.56x45_ap_bad",
+            "name": "5.56×45 mm AP (Worn)"
+          },
+          {
+            "id": "ammo_5.56x45_ap_verybad",
+            "name": "5.56×45 mm AP (Very worn)"
+          }
+        ],
+        "compatible_magazines": [
+          {
+            "id": "mag_g36_5.56x45_default",
+            "name": "Standard 5.56x45 G36 Magazine"
+          }
         ]
       },
       {
@@ -8235,7 +10091,43 @@
           "prt_w_bolt_14",
           "prt_w_gas_tube_6"
         ],
-        "bloc": "NATO"
+        "bloc": "NATO",
+        "compatible_ammo": [
+          {
+            "id": "ammo_7.62x51_fmj",
+            "name": "7.62×51 mm FMJ"
+          },
+          {
+            "id": "ammo_7.62x51_fmj_bad",
+            "name": "7.62×51 mm FMJ (Worn)"
+          },
+          {
+            "id": "ammo_7.62x51_fmj_verybad",
+            "name": "7.62×51 mm FMJ (Very worn)"
+          },
+          {
+            "id": "ammo_7.62x51_ap",
+            "name": "7.62×51 mm AP"
+          },
+          {
+            "id": "ammo_7.62x51_ap_bad",
+            "name": "7.62×51 mm AP (Worn)"
+          },
+          {
+            "id": "ammo_7.62x51_ap_verybad",
+            "name": "7.62×51 mm AP (Very worn)"
+          }
+        ],
+        "compatible_magazines": [
+          {
+            "id": "mag_hinge_7.62x51_default",
+            "name": "Standard 7.62x51 Magazine"
+          },
+          {
+            "id": "mag_hinge_7.62x51_extended",
+            "name": "Extended 7.62x51 Magazine"
+          }
+        ]
       },
       {
         "id": "wpn_g43",
@@ -8252,6 +10144,38 @@
           "prt_w_bolt_carrier_6",
           "prt_w_bolt_4",
           "prt_w_gas_tube_8"
+        ],
+        "compatible_ammo": [
+          {
+            "id": "ammo_7.92x33_fmj",
+            "name": "7.92×33 mm FMJ"
+          },
+          {
+            "id": "ammo_7.92x33_fmj_bad",
+            "name": "7.92×33 mm FMJ (Worn)"
+          },
+          {
+            "id": "ammo_7.92x33_fmj_verybad",
+            "name": "7.92×33 mm FMJ (Very worn)"
+          },
+          {
+            "id": "ammo_7.92x33_ap",
+            "name": "7.92×33 mm AP"
+          },
+          {
+            "id": "ammo_7.92x33_ap_bad",
+            "name": "7.92×33 mm AP (Worn)"
+          },
+          {
+            "id": "ammo_7.92x33_ap_verybad",
+            "name": "7.92×33 mm AP (Very worn)"
+          }
+        ],
+        "compatible_magazines": [
+          {
+            "id": "mag_g43_7.92x33_default",
+            "name": "Standard 7.92x57 G43 Magazine"
+          }
         ]
       },
       {
@@ -8270,7 +10194,39 @@
           "prt_w_bolt_13",
           "prt_w_gas_tube_6"
         ],
-        "bloc": "NATO"
+        "bloc": "NATO",
+        "compatible_ammo": [
+          {
+            "id": "ammo_7.62x51_fmj",
+            "name": "7.62×51 mm FMJ"
+          },
+          {
+            "id": "ammo_7.62x51_fmj_bad",
+            "name": "7.62×51 mm FMJ (Worn)"
+          },
+          {
+            "id": "ammo_7.62x51_fmj_verybad",
+            "name": "7.62×51 mm FMJ (Very worn)"
+          },
+          {
+            "id": "ammo_7.62x51_ap",
+            "name": "7.62×51 mm AP"
+          },
+          {
+            "id": "ammo_7.62x51_ap_bad",
+            "name": "7.62×51 mm AP (Worn)"
+          },
+          {
+            "id": "ammo_7.62x51_ap_verybad",
+            "name": "7.62×51 mm AP (Very worn)"
+          }
+        ],
+        "compatible_magazines": [
+          {
+            "id": "mag_galil_7.62x51_default",
+            "name": "Standard 7.62x51 Galil Magazine"
+          }
+        ]
       },
       {
         "id": "wpn_ace21",
@@ -8288,14 +10244,73 @@
           "prt_w_bolt_13",
           "prt_w_gas_tube_6"
         ],
-        "bloc": "NATO"
+        "bloc": "NATO",
+        "compatible_ammo": [
+          {
+            "id": "ammo_5.56x45_fmj",
+            "name": "5.56×45 mm FMJ"
+          },
+          {
+            "id": "ammo_5.56x45_fmj_bad",
+            "name": "5.56×45 mm FMJ (Worn)"
+          },
+          {
+            "id": "ammo_5.56x45_fmj_verybad",
+            "name": "5.56×45 mm FMJ (Very worn)"
+          },
+          {
+            "id": "ammo_5.56x45_ss190",
+            "name": "5.56×45 mm SS190"
+          },
+          {
+            "id": "ammo_5.56x45_ss190_bad",
+            "name": "5.56×45 mm SS190 (Worn)"
+          },
+          {
+            "id": "ammo_5.56x45_ss190_verybad",
+            "name": "5.56×45 mm SS190 (Very worn)"
+          },
+          {
+            "id": "ammo_5.56x45_ap",
+            "name": "5.56×45 mm AP"
+          },
+          {
+            "id": "ammo_5.56x45_ap_bad",
+            "name": "5.56×45 mm AP (Worn)"
+          },
+          {
+            "id": "ammo_5.56x45_ap_verybad",
+            "name": "5.56×45 mm AP (Very worn)"
+          }
+        ],
+        "compatible_magazines": [
+          {
+            "id": "mag_ace21_5.56x45_default",
+            "name": "Standard 5.56x45 Galil ACE-21 Magazine"
+          }
+        ]
       },
       {
         "id": "wpn_gauss",
         "name": "Gauss",
         "icon": "assets/icons/stalker2/wpn_gauss.png",
         "weapon_category": "Sniper Rifle",
-        "description": "A highly experimental, artefact-powered, super-accurate weapon made by an unknown party in the Zone. Its gunshot is nearly inaudible, because instead of gunpowder, it uses magnets to accelerate its bullet to incredible speeds. Despite the gauss rifle's tremendous firepower, the recoil is insignificant. The accuracy and power of this gun exceeds those of all other small arms.\n\n\r\nATTACHMENTS:\n\r\n•  Enhanced 4x scope (integrated)"
+        "description": "A highly experimental, artefact-powered, super-accurate weapon made by an unknown party in the Zone. Its gunshot is nearly inaudible, because instead of gunpowder, it uses magnets to accelerate its bullet to incredible speeds. Despite the gauss rifle's tremendous firepower, the recoil is insignificant. The accuracy and power of this gun exceeds those of all other small arms.\n\n\r\nATTACHMENTS:\n\r\n•  Enhanced 4x scope (integrated)",
+        "compatible_ammo": [
+          {
+            "id": "ammo_gauss",
+            "name": "Gauss Cell"
+          },
+          {
+            "id": "ammo_gauss_bad",
+            "name": "Gauss Cell (Worn)"
+          },
+          {
+            "id": "ammo_gauss_verybad",
+            "name": "Gauss Cell (Very worn)"
+          }
+        ],
+        "compatible_magazines": []
       },
       {
         "id": "wpn_glock",
@@ -8312,6 +10327,50 @@
           "prt_w_p_barrel_2",
           "prt_w_p_trigger_3",
           "prt_w_p_spring_4"
+        ],
+        "compatible_ammo": [
+          {
+            "id": "ammo_9x19_fmj",
+            "name": "9×19 mm FMJ"
+          },
+          {
+            "id": "ammo_9x19_fmj_bad",
+            "name": "9×19 mm FMJ (Worn)"
+          },
+          {
+            "id": "ammo_9x19_fmj_verybad",
+            "name": "9×19 mm FMJ (Very worn)"
+          },
+          {
+            "id": "ammo_9x19_pbp",
+            "name": "9×19 mm PBP"
+          },
+          {
+            "id": "ammo_9x19_pbp_bad",
+            "name": "9×19 mm PBP (Worn)"
+          },
+          {
+            "id": "ammo_9x19_pbp_verybad",
+            "name": "9×19 mm PBP (Very worn)"
+          },
+          {
+            "id": "ammo_9x19_ap",
+            "name": "9×19 mm AP"
+          },
+          {
+            "id": "ammo_9x19_ap_bad",
+            "name": "9×19 mm AP (Worn)"
+          },
+          {
+            "id": "ammo_9x19_ap_verybad",
+            "name": "9×19 mm AP (Very worn)"
+          }
+        ],
+        "compatible_magazines": [
+          {
+            "id": "mag_glock_9x19_default",
+            "name": "Standard 9x19 Glock Magazine"
+          }
         ]
       },
       {
@@ -8330,6 +10389,38 @@
           "prt_w_bolt_carrier_2",
           "prt_w_bolt_8",
           "prt_w_gas_tube_4"
+        ],
+        "compatible_ammo": [
+          {
+            "id": "ammo_9x39_pab9",
+            "name": "9×39 mm PAB9"
+          },
+          {
+            "id": "ammo_9x39_pab9_bad",
+            "name": "9×39 mm PAB9 (Worn)"
+          },
+          {
+            "id": "ammo_9x39_pab9_verybad",
+            "name": "9×39 mm PAB9 (Very worn)"
+          },
+          {
+            "id": "ammo_9x39_ap",
+            "name": "9×39 mm AP"
+          },
+          {
+            "id": "ammo_9x39_ap_bad",
+            "name": "9×39 mm AP (Worn)"
+          },
+          {
+            "id": "ammo_9x39_ap_verybad",
+            "name": "9×39 mm AP (Very worn)"
+          }
+        ],
+        "compatible_magazines": [
+          {
+            "id": "mag_ots_9x39_default",
+            "name": "20 round 9x39 Groza Magazine"
+          }
         ]
       },
       {
@@ -8347,7 +10438,51 @@
           "prt_w_p_trigger_2",
           "prt_w_p_spring_2"
         ],
-        "bloc": "Warsaw Pact"
+        "bloc": "Warsaw Pact",
+        "compatible_ammo": [
+          {
+            "id": "ammo_9x19_fmj",
+            "name": "9×19 mm FMJ"
+          },
+          {
+            "id": "ammo_9x19_fmj_bad",
+            "name": "9×19 mm FMJ (Worn)"
+          },
+          {
+            "id": "ammo_9x19_fmj_verybad",
+            "name": "9×19 mm FMJ (Very worn)"
+          },
+          {
+            "id": "ammo_9x19_pbp",
+            "name": "9×19 mm PBP"
+          },
+          {
+            "id": "ammo_9x19_pbp_bad",
+            "name": "9×19 mm PBP (Worn)"
+          },
+          {
+            "id": "ammo_9x19_pbp_verybad",
+            "name": "9×19 mm PBP (Very worn)"
+          },
+          {
+            "id": "ammo_9x19_ap",
+            "name": "9×19 mm AP"
+          },
+          {
+            "id": "ammo_9x19_ap_bad",
+            "name": "9×19 mm AP (Worn)"
+          },
+          {
+            "id": "ammo_9x19_ap_verybad",
+            "name": "9×19 mm AP (Very worn)"
+          }
+        ],
+        "compatible_magazines": [
+          {
+            "id": "mag_gsh18_9x19_default",
+            "name": "Standard 9x19 Gsh-18 Magazine"
+          }
+        ]
       },
       {
         "id": "wpn_usp",
@@ -8364,7 +10499,39 @@
           "prt_w_p_trigger_3",
           "prt_w_p_spring_3"
         ],
-        "bloc": "NATO"
+        "bloc": "NATO",
+        "compatible_ammo": [
+          {
+            "id": "ammo_11.43x23_fmj",
+            "name": ".45 ACP FMJ"
+          },
+          {
+            "id": "ammo_11.43x23_fmj_bad",
+            "name": ".45 ACP FMJ (Worn)"
+          },
+          {
+            "id": "ammo_11.43x23_fmj_verybad",
+            "name": ".45 ACP FMJ (Very worn)"
+          },
+          {
+            "id": "ammo_11.43x23_hydro",
+            "name": ".45 ACP Hydro"
+          },
+          {
+            "id": "ammo_11.43x23_hydro_bad",
+            "name": ".45 ACP Hydro (Worn)"
+          },
+          {
+            "id": "ammo_11.43x23_hydro_verybad",
+            "name": ".45 ACP Hydro (Very worn)"
+          }
+        ],
+        "compatible_magazines": [
+          {
+            "id": "mag_usp_11.43x23_default",
+            "name": "Standard .45 ACP USP Magazine"
+          }
+        ]
       },
       {
         "id": "wpn_hk416",
@@ -8382,7 +10549,63 @@
           "prt_w_bolt_9",
           "prt_w_gas_tube_6"
         ],
-        "bloc": "NATO"
+        "bloc": "NATO",
+        "compatible_ammo": [
+          {
+            "id": "ammo_5.56x45_fmj",
+            "name": "5.56×45 mm FMJ"
+          },
+          {
+            "id": "ammo_5.56x45_fmj_bad",
+            "name": "5.56×45 mm FMJ (Worn)"
+          },
+          {
+            "id": "ammo_5.56x45_fmj_verybad",
+            "name": "5.56×45 mm FMJ (Very worn)"
+          },
+          {
+            "id": "ammo_5.56x45_ss190",
+            "name": "5.56×45 mm SS190"
+          },
+          {
+            "id": "ammo_5.56x45_ss190_bad",
+            "name": "5.56×45 mm SS190 (Worn)"
+          },
+          {
+            "id": "ammo_5.56x45_ss190_verybad",
+            "name": "5.56×45 mm SS190 (Very worn)"
+          },
+          {
+            "id": "ammo_5.56x45_ap",
+            "name": "5.56×45 mm AP"
+          },
+          {
+            "id": "ammo_5.56x45_ap_bad",
+            "name": "5.56×45 mm AP (Worn)"
+          },
+          {
+            "id": "ammo_5.56x45_ap_verybad",
+            "name": "5.56×45 mm AP (Very worn)"
+          }
+        ],
+        "compatible_magazines": [
+          {
+            "id": "mag_nato_5.56x45_default",
+            "name": "Standard 5.56x45 STANAG magazine"
+          },
+          {
+            "id": "mag_nato_5.56x45_fast",
+            "name": "Fast-loading 5.56x45 STANAG magazine"
+          },
+          {
+            "id": "mag_nato_5.56x45_extended",
+            "name": "Extended 5.56x45 STANAG Magazine"
+          },
+          {
+            "id": "mag_nato_5.56x45_casket",
+            "name": "60-round 5.56x45 STANAG Magazine"
+          }
+        ]
       },
       {
         "id": "wpn_hk417",
@@ -8400,7 +10623,51 @@
           "prt_w_bolt_9",
           "prt_w_gas_tube_6"
         ],
-        "bloc": "NATO"
+        "bloc": "NATO",
+        "compatible_ammo": [
+          {
+            "id": "ammo_7.62x51_fmj",
+            "name": "7.62×51 mm FMJ"
+          },
+          {
+            "id": "ammo_7.62x51_fmj_bad",
+            "name": "7.62×51 mm FMJ (Worn)"
+          },
+          {
+            "id": "ammo_7.62x51_fmj_verybad",
+            "name": "7.62×51 mm FMJ (Very worn)"
+          },
+          {
+            "id": "ammo_7.62x51_ap",
+            "name": "7.62×51 mm AP"
+          },
+          {
+            "id": "ammo_7.62x51_ap_bad",
+            "name": "7.62×51 mm AP (Worn)"
+          },
+          {
+            "id": "ammo_7.62x51_ap_verybad",
+            "name": "7.62×51 mm AP (Very worn)"
+          }
+        ],
+        "compatible_magazines": [
+          {
+            "id": "mag_stanag_7.62x51_short",
+            "name": "10-round 7.62x51 STANAG Magazine"
+          },
+          {
+            "id": "mag_stanag_7.62x51_default",
+            "name": "Standard 7.62x51 STANAG Magazine"
+          },
+          {
+            "id": "mag_stanag_7.62x51_extended",
+            "name": "Extended 7.62x51 STANAG Magazine"
+          },
+          {
+            "id": "mag_stanag_7.62x51_fast",
+            "name": "Fast-loading 7.62x51 STANAG Magazine"
+          }
+        ]
       },
       {
         "id": "wpn_k98",
@@ -8414,7 +10681,34 @@
           "prt_w_bolt_carrier_6",
           "prt_w_bolt_4",
           "prt_w_gas_tube_8"
-        ]
+        ],
+        "compatible_ammo": [
+          {
+            "id": "ammo_7.92x33_fmj",
+            "name": "7.92×33 mm FMJ"
+          },
+          {
+            "id": "ammo_7.92x33_fmj_bad",
+            "name": "7.92×33 mm FMJ (Worn)"
+          },
+          {
+            "id": "ammo_7.92x33_fmj_verybad",
+            "name": "7.92×33 mm FMJ (Very worn)"
+          },
+          {
+            "id": "ammo_7.92x33_ap",
+            "name": "7.92×33 mm AP"
+          },
+          {
+            "id": "ammo_7.92x33_ap_bad",
+            "name": "7.92×33 mm AP (Worn)"
+          },
+          {
+            "id": "ammo_7.92x33_ap_verybad",
+            "name": "7.92×33 mm AP (Very worn)"
+          }
+        ],
+        "compatible_magazines": []
       },
       {
         "id": "wpn_kiparis",
@@ -8433,7 +10727,51 @@
           "prt_w_bolt_15",
           "prt_w_gas_tube_4"
         ],
-        "bloc": "Warsaw Pact"
+        "bloc": "Warsaw Pact",
+        "compatible_ammo": [
+          {
+            "id": "ammo_9x18_fmj",
+            "name": "9×18 mm FMJ"
+          },
+          {
+            "id": "ammo_9x18_fmj_bad",
+            "name": "9×18 mm FMJ (Worn)"
+          },
+          {
+            "id": "ammo_9x18_fmj_verybad",
+            "name": "9×18 mm FMJ (Very worn)"
+          },
+          {
+            "id": "ammo_9x18_pmm",
+            "name": "9×18 mm PMM"
+          },
+          {
+            "id": "ammo_9x18_pmm_bad",
+            "name": "9×18 mm PMM (Worn)"
+          },
+          {
+            "id": "ammo_9x18_pmm_verybad",
+            "name": "9×18 mm PMM (Very worn)"
+          },
+          {
+            "id": "ammo_9x18_ap",
+            "name": "9×18 mm AP"
+          },
+          {
+            "id": "ammo_9x18_ap_bad",
+            "name": "9×18 mm AP (Worn)"
+          },
+          {
+            "id": "ammo_9x18_ap_verybad",
+            "name": "9×18 mm AP (Very worn)"
+          }
+        ],
+        "compatible_magazines": [
+          {
+            "id": "mag_kiparis_9x18_default",
+            "name": "Standard 9x18 Kiparis Magazine"
+          }
+        ]
       },
       {
         "id": "wpn_knife",
@@ -8441,7 +10779,14 @@
         "icon": "assets/icons/stalker2/wpn_knife.png",
         "summary": "Melee weapon",
         "weapon_category": "Melee",
-        "description": "Soviet-Polish bayonet first adopted in 1972 for use with AK rifles. Although highly durable, it is much better at thrusting than it is at chopping or slashing.\n\n\r\n•  unsuitable for chopping thick-skinned mutants"
+        "description": "Soviet-Polish bayonet first adopted in 1972 for use with AK rifles. Although highly durable, it is much better at thrusting than it is at chopping or slashing.\n\n\r\n•  unsuitable for chopping thick-skinned mutants",
+        "compatible_ammo": [
+          {
+            "id": "ammo_knife",
+            "name": "KNIFE"
+          }
+        ],
+        "compatible_magazines": []
       },
       {
         "id": "wpn_l85",
@@ -8459,6 +10804,62 @@
           "prt_w_bolt_carrier_3",
           "prt_w_bolt_9",
           "prt_w_gas_tube_6"
+        ],
+        "compatible_ammo": [
+          {
+            "id": "ammo_5.56x45_fmj",
+            "name": "5.56×45 mm FMJ"
+          },
+          {
+            "id": "ammo_5.56x45_fmj_bad",
+            "name": "5.56×45 mm FMJ (Worn)"
+          },
+          {
+            "id": "ammo_5.56x45_fmj_verybad",
+            "name": "5.56×45 mm FMJ (Very worn)"
+          },
+          {
+            "id": "ammo_5.56x45_ss190",
+            "name": "5.56×45 mm SS190"
+          },
+          {
+            "id": "ammo_5.56x45_ss190_bad",
+            "name": "5.56×45 mm SS190 (Worn)"
+          },
+          {
+            "id": "ammo_5.56x45_ss190_verybad",
+            "name": "5.56×45 mm SS190 (Very worn)"
+          },
+          {
+            "id": "ammo_5.56x45_ap",
+            "name": "5.56×45 mm AP"
+          },
+          {
+            "id": "ammo_5.56x45_ap_bad",
+            "name": "5.56×45 mm AP (Worn)"
+          },
+          {
+            "id": "ammo_5.56x45_ap_verybad",
+            "name": "5.56×45 mm AP (Very worn)"
+          }
+        ],
+        "compatible_magazines": [
+          {
+            "id": "mag_nato_5.56x45_default",
+            "name": "Standard 5.56x45 STANAG magazine"
+          },
+          {
+            "id": "mag_nato_5.56x45_fast",
+            "name": "Fast-loading 5.56x45 STANAG magazine"
+          },
+          {
+            "id": "mag_nato_5.56x45_extended",
+            "name": "Extended 5.56x45 STANAG Magazine"
+          },
+          {
+            "id": "mag_nato_5.56x45_casket",
+            "name": "60-round 5.56x45 STANAG Magazine"
+          }
         ]
       },
       {
@@ -8477,6 +10878,62 @@
           "prt_w_bolt_carrier_3",
           "prt_w_bolt_9",
           "prt_w_gas_tube_6"
+        ],
+        "compatible_ammo": [
+          {
+            "id": "ammo_5.56x45_fmj",
+            "name": "5.56×45 mm FMJ"
+          },
+          {
+            "id": "ammo_5.56x45_fmj_bad",
+            "name": "5.56×45 mm FMJ (Worn)"
+          },
+          {
+            "id": "ammo_5.56x45_fmj_verybad",
+            "name": "5.56×45 mm FMJ (Very worn)"
+          },
+          {
+            "id": "ammo_5.56x45_ss190",
+            "name": "5.56×45 mm SS190"
+          },
+          {
+            "id": "ammo_5.56x45_ss190_bad",
+            "name": "5.56×45 mm SS190 (Worn)"
+          },
+          {
+            "id": "ammo_5.56x45_ss190_verybad",
+            "name": "5.56×45 mm SS190 (Very worn)"
+          },
+          {
+            "id": "ammo_5.56x45_ap",
+            "name": "5.56×45 mm AP"
+          },
+          {
+            "id": "ammo_5.56x45_ap_bad",
+            "name": "5.56×45 mm AP (Worn)"
+          },
+          {
+            "id": "ammo_5.56x45_ap_verybad",
+            "name": "5.56×45 mm AP (Very worn)"
+          }
+        ],
+        "compatible_magazines": [
+          {
+            "id": "mag_nato_5.56x45_default",
+            "name": "Standard 5.56x45 STANAG magazine"
+          },
+          {
+            "id": "mag_nato_5.56x45_fast",
+            "name": "Fast-loading 5.56x45 STANAG magazine"
+          },
+          {
+            "id": "mag_nato_5.56x45_extended",
+            "name": "Extended 5.56x45 STANAG Magazine"
+          },
+          {
+            "id": "mag_nato_5.56x45_casket",
+            "name": "60-round 5.56x45 STANAG Magazine"
+          }
         ]
       },
       {
@@ -8495,7 +10952,39 @@
           "prt_w_bolt_4",
           "prt_w_gas_tube_8"
         ],
-        "bloc": "NATO"
+        "bloc": "NATO",
+        "compatible_ammo": [
+          {
+            "id": "ammo_7.62x51_fmj",
+            "name": "7.62×51 mm FMJ"
+          },
+          {
+            "id": "ammo_7.62x51_fmj_bad",
+            "name": "7.62×51 mm FMJ (Worn)"
+          },
+          {
+            "id": "ammo_7.62x51_fmj_verybad",
+            "name": "7.62×51 mm FMJ (Very worn)"
+          },
+          {
+            "id": "ammo_7.62x51_ap",
+            "name": "7.62×51 mm AP"
+          },
+          {
+            "id": "ammo_7.62x51_ap_bad",
+            "name": "7.62×51 mm AP (Worn)"
+          },
+          {
+            "id": "ammo_7.62x51_ap_verybad",
+            "name": "7.62×51 mm AP (Very worn)"
+          }
+        ],
+        "compatible_magazines": [
+          {
+            "id": "mag_l96a1_7.62x51_default",
+            "name": "10-round 7.62x51 L96A1 Magazine"
+          }
+        ]
       },
       {
         "id": "wpn_l96a1m",
@@ -8513,7 +11002,27 @@
           "prt_w_bolt_4",
           "prt_w_gas_tube_8"
         ],
-        "bloc": "NATO"
+        "bloc": "NATO",
+        "compatible_ammo": [
+          {
+            "id": "ammo_magnum_300",
+            "name": ".300 Magnum"
+          },
+          {
+            "id": "ammo_magnum_300_bad",
+            "name": ".300 Magnum (Worn)"
+          },
+          {
+            "id": "ammo_magnum_300_verybad",
+            "name": ".300 Magnum (Very worn)"
+          }
+        ],
+        "compatible_magazines": [
+          {
+            "id": "mag_bolt_300_default",
+            "name": "Standard .338 LM Magazine"
+          }
+        ]
       },
       {
         "id": "wpn_lr300",
@@ -8531,6 +11040,62 @@
           "prt_w_bolt_carrier_3",
           "prt_w_bolt_9",
           "prt_w_gas_tube_6"
+        ],
+        "compatible_ammo": [
+          {
+            "id": "ammo_5.56x45_fmj",
+            "name": "5.56×45 mm FMJ"
+          },
+          {
+            "id": "ammo_5.56x45_fmj_bad",
+            "name": "5.56×45 mm FMJ (Worn)"
+          },
+          {
+            "id": "ammo_5.56x45_fmj_verybad",
+            "name": "5.56×45 mm FMJ (Very worn)"
+          },
+          {
+            "id": "ammo_5.56x45_ss190",
+            "name": "5.56×45 mm SS190"
+          },
+          {
+            "id": "ammo_5.56x45_ss190_bad",
+            "name": "5.56×45 mm SS190 (Worn)"
+          },
+          {
+            "id": "ammo_5.56x45_ss190_verybad",
+            "name": "5.56×45 mm SS190 (Very worn)"
+          },
+          {
+            "id": "ammo_5.56x45_ap",
+            "name": "5.56×45 mm AP"
+          },
+          {
+            "id": "ammo_5.56x45_ap_bad",
+            "name": "5.56×45 mm AP (Worn)"
+          },
+          {
+            "id": "ammo_5.56x45_ap_verybad",
+            "name": "5.56×45 mm AP (Very worn)"
+          }
+        ],
+        "compatible_magazines": [
+          {
+            "id": "mag_nato_5.56x45_default",
+            "name": "Standard 5.56x45 STANAG magazine"
+          },
+          {
+            "id": "mag_nato_5.56x45_fast",
+            "name": "Fast-loading 5.56x45 STANAG magazine"
+          },
+          {
+            "id": "mag_nato_5.56x45_extended",
+            "name": "Extended 5.56x45 STANAG Magazine"
+          },
+          {
+            "id": "mag_nato_5.56x45_casket",
+            "name": "60-round 5.56x45 STANAG Magazine"
+          }
         ]
       },
       {
@@ -8549,6 +11114,62 @@
           "prt_w_bolt_carrier_3",
           "prt_w_bolt_9",
           "prt_w_gas_tube_6"
+        ],
+        "compatible_ammo": [
+          {
+            "id": "ammo_5.56x45_fmj",
+            "name": "5.56×45 mm FMJ"
+          },
+          {
+            "id": "ammo_5.56x45_fmj_bad",
+            "name": "5.56×45 mm FMJ (Worn)"
+          },
+          {
+            "id": "ammo_5.56x45_fmj_verybad",
+            "name": "5.56×45 mm FMJ (Very worn)"
+          },
+          {
+            "id": "ammo_5.56x45_ss190",
+            "name": "5.56×45 mm SS190"
+          },
+          {
+            "id": "ammo_5.56x45_ss190_bad",
+            "name": "5.56×45 mm SS190 (Worn)"
+          },
+          {
+            "id": "ammo_5.56x45_ss190_verybad",
+            "name": "5.56×45 mm SS190 (Very worn)"
+          },
+          {
+            "id": "ammo_5.56x45_ap",
+            "name": "5.56×45 mm AP"
+          },
+          {
+            "id": "ammo_5.56x45_ap_bad",
+            "name": "5.56×45 mm AP (Worn)"
+          },
+          {
+            "id": "ammo_5.56x45_ap_verybad",
+            "name": "5.56×45 mm AP (Very worn)"
+          }
+        ],
+        "compatible_magazines": [
+          {
+            "id": "mag_nato_5.56x45_default",
+            "name": "Standard 5.56x45 STANAG magazine"
+          },
+          {
+            "id": "mag_nato_5.56x45_fast",
+            "name": "Fast-loading 5.56x45 STANAG magazine"
+          },
+          {
+            "id": "mag_nato_5.56x45_extended",
+            "name": "Extended 5.56x45 STANAG Magazine"
+          },
+          {
+            "id": "mag_nato_5.56x45_casket",
+            "name": "60-round 5.56x45 STANAG Magazine"
+          }
         ]
       },
       {
@@ -8567,6 +11188,62 @@
           "prt_w_bolt_carrier_3",
           "prt_w_bolt_9",
           "prt_w_gas_tube_6"
+        ],
+        "compatible_ammo": [
+          {
+            "id": "ammo_5.56x45_fmj",
+            "name": "5.56×45 mm FMJ"
+          },
+          {
+            "id": "ammo_5.56x45_fmj_bad",
+            "name": "5.56×45 mm FMJ (Worn)"
+          },
+          {
+            "id": "ammo_5.56x45_fmj_verybad",
+            "name": "5.56×45 mm FMJ (Very worn)"
+          },
+          {
+            "id": "ammo_5.56x45_ss190",
+            "name": "5.56×45 mm SS190"
+          },
+          {
+            "id": "ammo_5.56x45_ss190_bad",
+            "name": "5.56×45 mm SS190 (Worn)"
+          },
+          {
+            "id": "ammo_5.56x45_ss190_verybad",
+            "name": "5.56×45 mm SS190 (Very worn)"
+          },
+          {
+            "id": "ammo_5.56x45_ap",
+            "name": "5.56×45 mm AP"
+          },
+          {
+            "id": "ammo_5.56x45_ap_bad",
+            "name": "5.56×45 mm AP (Worn)"
+          },
+          {
+            "id": "ammo_5.56x45_ap_verybad",
+            "name": "5.56×45 mm AP (Very worn)"
+          }
+        ],
+        "compatible_magazines": [
+          {
+            "id": "mag_nato_5.56x45_default",
+            "name": "Standard 5.56x45 STANAG magazine"
+          },
+          {
+            "id": "mag_nato_5.56x45_fast",
+            "name": "Fast-loading 5.56x45 STANAG magazine"
+          },
+          {
+            "id": "mag_nato_5.56x45_extended",
+            "name": "Extended 5.56x45 STANAG Magazine"
+          },
+          {
+            "id": "mag_nato_5.56x45_casket",
+            "name": "60-round 5.56x45 STANAG Magazine"
+          }
         ]
       },
       {
@@ -8585,7 +11262,27 @@
           "prt_w_bolt_4",
           "prt_w_gas_tube_8"
         ],
-        "bloc": "NATO"
+        "bloc": "NATO",
+        "compatible_ammo": [
+          {
+            "id": "ammo_magnum_300",
+            "name": ".300 Magnum"
+          },
+          {
+            "id": "ammo_magnum_300_bad",
+            "name": ".300 Magnum (Worn)"
+          },
+          {
+            "id": "ammo_magnum_300_verybad",
+            "name": ".300 Magnum (Very worn)"
+          }
+        ],
+        "compatible_magazines": [
+          {
+            "id": "mag_bolt_300_default",
+            "name": "Standard .338 LM Magazine"
+          }
+        ]
       },
       {
         "id": "wpn_m249",
@@ -8603,6 +11300,50 @@
           "prt_w_bolt_carrier_3",
           "prt_w_bolt_2",
           "prt_w_gas_tube_7"
+        ],
+        "compatible_ammo": [
+          {
+            "id": "ammo_5.56x45_fmj",
+            "name": "5.56×45 mm FMJ"
+          },
+          {
+            "id": "ammo_5.56x45_fmj_bad",
+            "name": "5.56×45 mm FMJ (Worn)"
+          },
+          {
+            "id": "ammo_5.56x45_fmj_verybad",
+            "name": "5.56×45 mm FMJ (Very worn)"
+          },
+          {
+            "id": "ammo_5.56x45_ss190",
+            "name": "5.56×45 mm SS190"
+          },
+          {
+            "id": "ammo_5.56x45_ss190_bad",
+            "name": "5.56×45 mm SS190 (Worn)"
+          },
+          {
+            "id": "ammo_5.56x45_ss190_verybad",
+            "name": "5.56×45 mm SS190 (Very worn)"
+          },
+          {
+            "id": "ammo_5.56x45_ap",
+            "name": "5.56×45 mm AP"
+          },
+          {
+            "id": "ammo_5.56x45_ap_bad",
+            "name": "5.56×45 mm AP (Worn)"
+          },
+          {
+            "id": "ammo_5.56x45_ap_verybad",
+            "name": "5.56×45 mm AP (Very worn)"
+          }
+        ],
+        "compatible_magazines": [
+          {
+            "id": "mag_m249_5.56x45_default",
+            "name": "Standard 5.56x45 M249 Box"
+          }
         ]
       },
       {
@@ -8621,6 +11362,62 @@
           "prt_w_bolt_carrier_3",
           "prt_w_bolt_9",
           "prt_w_gas_tube_6"
+        ],
+        "compatible_ammo": [
+          {
+            "id": "ammo_5.56x45_fmj",
+            "name": "5.56×45 mm FMJ"
+          },
+          {
+            "id": "ammo_5.56x45_fmj_bad",
+            "name": "5.56×45 mm FMJ (Worn)"
+          },
+          {
+            "id": "ammo_5.56x45_fmj_verybad",
+            "name": "5.56×45 mm FMJ (Very worn)"
+          },
+          {
+            "id": "ammo_5.56x45_ss190",
+            "name": "5.56×45 mm SS190"
+          },
+          {
+            "id": "ammo_5.56x45_ss190_bad",
+            "name": "5.56×45 mm SS190 (Worn)"
+          },
+          {
+            "id": "ammo_5.56x45_ss190_verybad",
+            "name": "5.56×45 mm SS190 (Very worn)"
+          },
+          {
+            "id": "ammo_5.56x45_ap",
+            "name": "5.56×45 mm AP"
+          },
+          {
+            "id": "ammo_5.56x45_ap_bad",
+            "name": "5.56×45 mm AP (Worn)"
+          },
+          {
+            "id": "ammo_5.56x45_ap_verybad",
+            "name": "5.56×45 mm AP (Very worn)"
+          }
+        ],
+        "compatible_magazines": [
+          {
+            "id": "mag_nato_5.56x45_default",
+            "name": "Standard 5.56x45 STANAG magazine"
+          },
+          {
+            "id": "mag_nato_5.56x45_fast",
+            "name": "Fast-loading 5.56x45 STANAG magazine"
+          },
+          {
+            "id": "mag_nato_5.56x45_extended",
+            "name": "Extended 5.56x45 STANAG Magazine"
+          },
+          {
+            "id": "mag_nato_5.56x45_casket",
+            "name": "60-round 5.56x45 STANAG Magazine"
+          }
         ]
       },
       {
@@ -8639,6 +11436,62 @@
           "prt_w_bolt_carrier_3",
           "prt_w_bolt_9",
           "prt_w_gas_tube_6"
+        ],
+        "compatible_ammo": [
+          {
+            "id": "ammo_5.56x45_fmj",
+            "name": "5.56×45 mm FMJ"
+          },
+          {
+            "id": "ammo_5.56x45_fmj_bad",
+            "name": "5.56×45 mm FMJ (Worn)"
+          },
+          {
+            "id": "ammo_5.56x45_fmj_verybad",
+            "name": "5.56×45 mm FMJ (Very worn)"
+          },
+          {
+            "id": "ammo_5.56x45_ss190",
+            "name": "5.56×45 mm SS190"
+          },
+          {
+            "id": "ammo_5.56x45_ss190_bad",
+            "name": "5.56×45 mm SS190 (Worn)"
+          },
+          {
+            "id": "ammo_5.56x45_ss190_verybad",
+            "name": "5.56×45 mm SS190 (Very worn)"
+          },
+          {
+            "id": "ammo_5.56x45_ap",
+            "name": "5.56×45 mm AP"
+          },
+          {
+            "id": "ammo_5.56x45_ap_bad",
+            "name": "5.56×45 mm AP (Worn)"
+          },
+          {
+            "id": "ammo_5.56x45_ap_verybad",
+            "name": "5.56×45 mm AP (Very worn)"
+          }
+        ],
+        "compatible_magazines": [
+          {
+            "id": "mag_nato_5.56x45_default",
+            "name": "Standard 5.56x45 STANAG magazine"
+          },
+          {
+            "id": "mag_nato_5.56x45_fast",
+            "name": "Fast-loading 5.56x45 STANAG magazine"
+          },
+          {
+            "id": "mag_nato_5.56x45_extended",
+            "name": "Extended 5.56x45 STANAG Magazine"
+          },
+          {
+            "id": "mag_nato_5.56x45_casket",
+            "name": "60-round 5.56x45 STANAG Magazine"
+          }
         ]
       },
       {
@@ -8654,7 +11507,34 @@
           "prt_w_bolt_14",
           "prt_w_gas_tube_6"
         ],
-        "bloc": "NATO"
+        "bloc": "NATO",
+        "compatible_ammo": [
+          {
+            "id": "ammo_7.62x51_fmj",
+            "name": "7.62×51 mm FMJ"
+          },
+          {
+            "id": "ammo_7.62x51_fmj_bad",
+            "name": "7.62×51 mm FMJ (Worn)"
+          },
+          {
+            "id": "ammo_7.62x51_fmj_verybad",
+            "name": "7.62×51 mm FMJ (Very worn)"
+          },
+          {
+            "id": "ammo_7.62x51_ap",
+            "name": "7.62×51 mm AP"
+          },
+          {
+            "id": "ammo_7.62x51_ap_bad",
+            "name": "7.62×51 mm AP (Worn)"
+          },
+          {
+            "id": "ammo_7.62x51_ap_verybad",
+            "name": "7.62×51 mm AP (Very worn)"
+          }
+        ],
+        "compatible_magazines": []
       },
       {
         "id": "wpn_m79",
@@ -8662,7 +11542,22 @@
         "icon": "assets/icons/stalker2/wpn_m79.png",
         "summary": "Launcher",
         "weapon_category": "Launcher",
-        "description": "The M79 grenade launcher is a single shot, shoulder-fired, break-action grenade launcher that fires a 40x46mm grenade, which uses what the US Army calls the High-Low Propulsion System to keep recoil low. First appeared during the Vietnam War."
+        "description": "The M79 grenade launcher is a single shot, shoulder-fired, break-action grenade launcher that fires a 40x46mm grenade, which uses what the US Army calls the High-Low Propulsion System to keep recoil low. First appeared during the Vietnam War.",
+        "compatible_ammo": [
+          {
+            "id": "ammo_m209",
+            "name": "M209 Grenade"
+          },
+          {
+            "id": "ammo_m209_bad",
+            "name": "M209 Grenade (Worn)"
+          },
+          {
+            "id": "ammo_m209_verybad",
+            "name": "M209 Grenade (Very worn)"
+          }
+        ],
+        "compatible_magazines": []
       },
       {
         "id": "wpn_m82",
@@ -8680,7 +11575,39 @@
           "prt_w_bolt_4",
           "prt_w_gas_tube_5"
         ],
-        "bloc": "NATO"
+        "bloc": "NATO",
+        "compatible_ammo": [
+          {
+            "id": "ammo_12.7x55_fmj",
+            "name": "12.7×55 mm FMJ"
+          },
+          {
+            "id": "ammo_12.7x55_fmj_bad",
+            "name": "12.7×55 mm FMJ (Worn)"
+          },
+          {
+            "id": "ammo_12.7x55_fmj_verybad",
+            "name": "12.7×55 mm FMJ (Very worn)"
+          },
+          {
+            "id": "ammo_12.7x55_ap",
+            "name": "12.7×55 mm AP"
+          },
+          {
+            "id": "ammo_12.7x55_ap_bad",
+            "name": "12.7×55 mm AP (Worn)"
+          },
+          {
+            "id": "ammo_12.7x55_ap_verybad",
+            "name": "12.7×55 mm AP (Very worn)"
+          }
+        ],
+        "compatible_magazines": [
+          {
+            "id": "mag_m82_12.7x55_default",
+            "name": "10-round 12.7x55 M82 Magazine"
+          }
+        ]
       },
       {
         "id": "wpn_m98b",
@@ -8698,7 +11625,27 @@
           "prt_w_bolt_5",
           "prt_w_gas_tube_3"
         ],
-        "bloc": "NATO"
+        "bloc": "NATO",
+        "compatible_ammo": [
+          {
+            "id": "ammo_magnum_300",
+            "name": ".300 Magnum"
+          },
+          {
+            "id": "ammo_magnum_300_bad",
+            "name": ".300 Magnum (Worn)"
+          },
+          {
+            "id": "ammo_magnum_300_verybad",
+            "name": ".300 Magnum (Very worn)"
+          }
+        ],
+        "compatible_magazines": [
+          {
+            "id": "mag_m98b_300_default",
+            "name": "Standard .338 LM M98B Magazine"
+          }
+        ]
       },
       {
         "id": "wpn_pm",
@@ -8715,6 +11662,54 @@
           "prt_w_p_barrel_1",
           "prt_w_p_trigger_3",
           "prt_w_p_spring_1"
+        ],
+        "compatible_ammo": [
+          {
+            "id": "ammo_9x18_fmj",
+            "name": "9×18 mm FMJ"
+          },
+          {
+            "id": "ammo_9x18_fmj_bad",
+            "name": "9×18 mm FMJ (Worn)"
+          },
+          {
+            "id": "ammo_9x18_fmj_verybad",
+            "name": "9×18 mm FMJ (Very worn)"
+          },
+          {
+            "id": "ammo_9x18_pmm",
+            "name": "9×18 mm PMM"
+          },
+          {
+            "id": "ammo_9x18_pmm_bad",
+            "name": "9×18 mm PMM (Worn)"
+          },
+          {
+            "id": "ammo_9x18_pmm_verybad",
+            "name": "9×18 mm PMM (Very worn)"
+          },
+          {
+            "id": "ammo_9x18_ap",
+            "name": "9×18 mm AP"
+          },
+          {
+            "id": "ammo_9x18_ap_bad",
+            "name": "9×18 mm AP (Worn)"
+          },
+          {
+            "id": "ammo_9x18_ap_verybad",
+            "name": "9×18 mm AP (Very worn)"
+          }
+        ],
+        "compatible_magazines": [
+          {
+            "id": "mag_pm_9x18_default",
+            "name": "Standard 9x18 PM Magazine"
+          },
+          {
+            "id": "mag_pmm_9x18_default",
+            "name": "Standard 9x18 PMM magazine"
+          }
         ]
       },
       {
@@ -8733,7 +11728,43 @@
           "prt_w_bolt_8",
           "prt_w_gas_tube_6"
         ],
-        "bloc": "NATO"
+        "bloc": "NATO",
+        "compatible_ammo": [
+          {
+            "id": "ammo_7.62x51_fmj",
+            "name": "7.62×51 mm FMJ"
+          },
+          {
+            "id": "ammo_7.62x51_fmj_bad",
+            "name": "7.62×51 mm FMJ (Worn)"
+          },
+          {
+            "id": "ammo_7.62x51_fmj_verybad",
+            "name": "7.62×51 mm FMJ (Very worn)"
+          },
+          {
+            "id": "ammo_7.62x51_ap",
+            "name": "7.62×51 mm AP"
+          },
+          {
+            "id": "ammo_7.62x51_ap_bad",
+            "name": "7.62×51 mm AP (Worn)"
+          },
+          {
+            "id": "ammo_7.62x51_ap_verybad",
+            "name": "7.62×51 mm AP (Very worn)"
+          }
+        ],
+        "compatible_magazines": [
+          {
+            "id": "mag_hinge_7.62x51_default",
+            "name": "Standard 7.62x51 Magazine"
+          },
+          {
+            "id": "mag_hinge_7.62x51_extended",
+            "name": "Extended 7.62x51 Magazine"
+          }
+        ]
       },
       {
         "id": "wpn_mosin",
@@ -8748,7 +11779,46 @@
           "prt_w_bolt_carrier_6",
           "prt_w_bolt_4",
           "prt_w_gas_tube_8"
-        ]
+        ],
+        "compatible_ammo": [
+          {
+            "id": "ammo_7.62x54_7h1",
+            "name": "7.62×54 mm 7H1"
+          },
+          {
+            "id": "ammo_7.62x54_7h1_bad",
+            "name": "7.62×54 mm 7H1 (Worn)"
+          },
+          {
+            "id": "ammo_7.62x54_7h1_verybad",
+            "name": "7.62×54 mm 7H1 (Very worn)"
+          },
+          {
+            "id": "ammo_7.62x54_ap",
+            "name": "7.62×54 mm AP"
+          },
+          {
+            "id": "ammo_7.62x54_ap_bad",
+            "name": "7.62×54 mm AP (Worn)"
+          },
+          {
+            "id": "ammo_7.62x54_ap_verybad",
+            "name": "7.62×54 mm AP (Very worn)"
+          },
+          {
+            "id": "ammo_7.62x54_7h14",
+            "name": "7.62×54 mm 7H14"
+          },
+          {
+            "id": "ammo_7.62x54_7h14_bad",
+            "name": "7.62×54 mm 7H14 (Worn)"
+          },
+          {
+            "id": "ammo_7.62x54_7h14_verybad",
+            "name": "7.62×54 mm 7H14 (Very worn)"
+          }
+        ],
+        "compatible_magazines": []
       },
       {
         "id": "wpn_mossberg590",
@@ -8764,7 +11834,50 @@
           "prt_w_bolt_1",
           "prt_w_gas_tube_2"
         ],
-        "bloc": "NATO"
+        "bloc": "NATO",
+        "compatible_ammo": [
+          {
+            "id": "ammo_12x70_buck",
+            "name": "12×70 Buckshot"
+          },
+          {
+            "id": "ammo_12x70_buck_bad",
+            "name": "12×70 Buckshot (Worn)"
+          },
+          {
+            "id": "ammo_12x70_buck_verybad",
+            "name": "12×70 Buckshot (Very worn)"
+          },
+          {
+            "id": "ammo_12x76_zhekan",
+            "name": "12×76 Zhekan Slug"
+          },
+          {
+            "id": "ammo_12x76_zhekan_bad",
+            "name": "12×76 Zhekan Slug (Worn)"
+          },
+          {
+            "id": "ammo_12x76_zhekan_verybad",
+            "name": "12×76 Zhekan Slug (Very worn)"
+          },
+          {
+            "id": "ammo_12x76_dart",
+            "name": "12×76 Dart"
+          },
+          {
+            "id": "ammo_12x76_dart_bad",
+            "name": "12×76 Dart (Worn)"
+          },
+          {
+            "id": "ammo_12x76_dart_verybad",
+            "name": "12×76 Dart (Very worn)"
+          },
+          {
+            "id": "ammo_12x70_buck_self",
+            "name": "12×70 Hand-loaded Buckshot"
+          }
+        ],
+        "compatible_magazines": []
       },
       {
         "id": "wpn_mp412",
@@ -8777,7 +11890,22 @@
           "prt_w_p_barrel_7",
           "prt_w_p_trigger_4"
         ],
-        "bloc": "Warsaw Pact"
+        "bloc": "Warsaw Pact",
+        "compatible_ammo": [
+          {
+            "id": "ammo_357_hp_mag",
+            "name": ".357 Magnum HP"
+          },
+          {
+            "id": "ammo_357_hp_mag_bad",
+            "name": ".357 Magnum HP (Worn)"
+          },
+          {
+            "id": "ammo_357_hp_mag_verybad",
+            "name": ".357 Magnum HP (Very worn)"
+          }
+        ],
+        "compatible_magazines": []
       },
       {
         "id": "wpn_mp443",
@@ -8794,7 +11922,51 @@
           "prt_w_p_trigger_2",
           "prt_w_p_spring_2"
         ],
-        "bloc": "Warsaw Pact"
+        "bloc": "Warsaw Pact",
+        "compatible_ammo": [
+          {
+            "id": "ammo_9x19_fmj",
+            "name": "9×19 mm FMJ"
+          },
+          {
+            "id": "ammo_9x19_fmj_bad",
+            "name": "9×19 mm FMJ (Worn)"
+          },
+          {
+            "id": "ammo_9x19_fmj_verybad",
+            "name": "9×19 mm FMJ (Very worn)"
+          },
+          {
+            "id": "ammo_9x19_pbp",
+            "name": "9×19 mm PBP"
+          },
+          {
+            "id": "ammo_9x19_pbp_bad",
+            "name": "9×19 mm PBP (Worn)"
+          },
+          {
+            "id": "ammo_9x19_pbp_verybad",
+            "name": "9×19 mm PBP (Very worn)"
+          },
+          {
+            "id": "ammo_9x19_ap",
+            "name": "9×19 mm AP"
+          },
+          {
+            "id": "ammo_9x19_ap_bad",
+            "name": "9×19 mm AP (Worn)"
+          },
+          {
+            "id": "ammo_9x19_ap_verybad",
+            "name": "9×19 mm AP (Very worn)"
+          }
+        ],
+        "compatible_magazines": [
+          {
+            "id": "mag_mp443_9x19_default",
+            "name": "Standard 9x19 MP-443 Magazine"
+          }
+        ]
       },
       {
         "id": "wpn_mp133",
@@ -8810,7 +11982,50 @@
           "prt_w_bolt_1",
           "prt_w_gas_tube_2"
         ],
-        "bloc": "Warsaw Pact"
+        "bloc": "Warsaw Pact",
+        "compatible_ammo": [
+          {
+            "id": "ammo_12x70_buck",
+            "name": "12×70 Buckshot"
+          },
+          {
+            "id": "ammo_12x70_buck_bad",
+            "name": "12×70 Buckshot (Worn)"
+          },
+          {
+            "id": "ammo_12x70_buck_verybad",
+            "name": "12×70 Buckshot (Very worn)"
+          },
+          {
+            "id": "ammo_12x76_zhekan",
+            "name": "12×76 Zhekan Slug"
+          },
+          {
+            "id": "ammo_12x76_zhekan_bad",
+            "name": "12×76 Zhekan Slug (Worn)"
+          },
+          {
+            "id": "ammo_12x76_zhekan_verybad",
+            "name": "12×76 Zhekan Slug (Very worn)"
+          },
+          {
+            "id": "ammo_12x76_dart",
+            "name": "12×76 Dart"
+          },
+          {
+            "id": "ammo_12x76_dart_bad",
+            "name": "12×76 Dart (Worn)"
+          },
+          {
+            "id": "ammo_12x76_dart_verybad",
+            "name": "12×76 Dart (Very worn)"
+          },
+          {
+            "id": "ammo_12x70_buck_self",
+            "name": "12×70 Hand-loaded Buckshot"
+          }
+        ],
+        "compatible_magazines": []
       },
       {
         "id": "wpn_mp153",
@@ -8826,7 +12041,50 @@
           "prt_w_bolt_1",
           "prt_w_gas_tube_1"
         ],
-        "bloc": "Warsaw Pact"
+        "bloc": "Warsaw Pact",
+        "compatible_ammo": [
+          {
+            "id": "ammo_12x70_buck",
+            "name": "12×70 Buckshot"
+          },
+          {
+            "id": "ammo_12x70_buck_bad",
+            "name": "12×70 Buckshot (Worn)"
+          },
+          {
+            "id": "ammo_12x70_buck_verybad",
+            "name": "12×70 Buckshot (Very worn)"
+          },
+          {
+            "id": "ammo_12x76_zhekan",
+            "name": "12×76 Zhekan Slug"
+          },
+          {
+            "id": "ammo_12x76_zhekan_bad",
+            "name": "12×76 Zhekan Slug (Worn)"
+          },
+          {
+            "id": "ammo_12x76_zhekan_verybad",
+            "name": "12×76 Zhekan Slug (Very worn)"
+          },
+          {
+            "id": "ammo_12x76_dart",
+            "name": "12×76 Dart"
+          },
+          {
+            "id": "ammo_12x76_dart_bad",
+            "name": "12×76 Dart (Worn)"
+          },
+          {
+            "id": "ammo_12x76_dart_verybad",
+            "name": "12×76 Dart (Very worn)"
+          },
+          {
+            "id": "ammo_12x70_buck_self",
+            "name": "12×70 Hand-loaded Buckshot"
+          }
+        ],
+        "compatible_magazines": []
       },
       {
         "id": "wpn_mp5",
@@ -8845,6 +12103,50 @@
           "prt_w_bolt_carrier_5",
           "prt_w_bolt_14",
           "prt_w_gas_tube_11"
+        ],
+        "compatible_ammo": [
+          {
+            "id": "ammo_9x19_fmj",
+            "name": "9×19 mm FMJ"
+          },
+          {
+            "id": "ammo_9x19_fmj_bad",
+            "name": "9×19 mm FMJ (Worn)"
+          },
+          {
+            "id": "ammo_9x19_fmj_verybad",
+            "name": "9×19 mm FMJ (Very worn)"
+          },
+          {
+            "id": "ammo_9x19_pbp",
+            "name": "9×19 mm PBP"
+          },
+          {
+            "id": "ammo_9x19_pbp_bad",
+            "name": "9×19 mm PBP (Worn)"
+          },
+          {
+            "id": "ammo_9x19_pbp_verybad",
+            "name": "9×19 mm PBP (Very worn)"
+          },
+          {
+            "id": "ammo_9x19_ap",
+            "name": "9×19 mm AP"
+          },
+          {
+            "id": "ammo_9x19_ap_bad",
+            "name": "9×19 mm AP (Worn)"
+          },
+          {
+            "id": "ammo_9x19_ap_verybad",
+            "name": "9×19 mm AP (Very worn)"
+          }
+        ],
+        "compatible_magazines": [
+          {
+            "id": "mag_mp5_9x19_default",
+            "name": "Standard 9x19 MP5 Magazine"
+          }
         ]
       },
       {
@@ -8864,6 +12166,50 @@
           "prt_w_bolt_carrier_5",
           "prt_w_bolt_14",
           "prt_w_gas_tube_11"
+        ],
+        "compatible_ammo": [
+          {
+            "id": "ammo_9x18_fmj",
+            "name": "9×18 mm FMJ"
+          },
+          {
+            "id": "ammo_9x18_fmj_bad",
+            "name": "9×18 mm FMJ (Worn)"
+          },
+          {
+            "id": "ammo_9x18_fmj_verybad",
+            "name": "9×18 mm FMJ (Very worn)"
+          },
+          {
+            "id": "ammo_9x18_pmm",
+            "name": "9×18 mm PMM"
+          },
+          {
+            "id": "ammo_9x18_pmm_bad",
+            "name": "9×18 mm PMM (Worn)"
+          },
+          {
+            "id": "ammo_9x18_pmm_verybad",
+            "name": "9×18 mm PMM (Very worn)"
+          },
+          {
+            "id": "ammo_9x18_ap",
+            "name": "9×18 mm AP"
+          },
+          {
+            "id": "ammo_9x18_ap_bad",
+            "name": "9×18 mm AP (Worn)"
+          },
+          {
+            "id": "ammo_9x18_ap_verybad",
+            "name": "9×18 mm AP (Very worn)"
+          }
+        ],
+        "compatible_magazines": [
+          {
+            "id": "mag_mp5_9x18_alt",
+            "name": "Modified 9x18 MP5 Magazine"
+          }
         ]
       },
       {
@@ -8883,7 +12229,51 @@
           "prt_w_bolt_14",
           "prt_w_gas_tube_4"
         ],
-        "bloc": "NATO"
+        "bloc": "NATO",
+        "compatible_ammo": [
+          {
+            "id": "ammo_9x19_fmj",
+            "name": "9×19 mm FMJ"
+          },
+          {
+            "id": "ammo_9x19_fmj_bad",
+            "name": "9×19 mm FMJ (Worn)"
+          },
+          {
+            "id": "ammo_9x19_fmj_verybad",
+            "name": "9×19 mm FMJ (Very worn)"
+          },
+          {
+            "id": "ammo_9x19_pbp",
+            "name": "9×19 mm PBP"
+          },
+          {
+            "id": "ammo_9x19_pbp_bad",
+            "name": "9×19 mm PBP (Worn)"
+          },
+          {
+            "id": "ammo_9x19_pbp_verybad",
+            "name": "9×19 mm PBP (Very worn)"
+          },
+          {
+            "id": "ammo_9x19_ap",
+            "name": "9×19 mm AP"
+          },
+          {
+            "id": "ammo_9x19_ap_bad",
+            "name": "9×19 mm AP (Worn)"
+          },
+          {
+            "id": "ammo_9x19_ap_verybad",
+            "name": "9×19 mm AP (Very worn)"
+          }
+        ],
+        "compatible_magazines": [
+          {
+            "id": "mag_mp7_9x19_default",
+            "name": "Modified 9x19 MP7 Magazine"
+          }
+        ]
       },
       {
         "id": "wpn_oc33",
@@ -8900,7 +12290,51 @@
           "prt_w_p_trigger_2",
           "prt_w_p_spring_2"
         ],
-        "bloc": "Warsaw Pact"
+        "bloc": "Warsaw Pact",
+        "compatible_ammo": [
+          {
+            "id": "ammo_9x18_fmj",
+            "name": "9×18 mm FMJ"
+          },
+          {
+            "id": "ammo_9x18_fmj_bad",
+            "name": "9×18 mm FMJ (Worn)"
+          },
+          {
+            "id": "ammo_9x18_fmj_verybad",
+            "name": "9×18 mm FMJ (Very worn)"
+          },
+          {
+            "id": "ammo_9x18_pmm",
+            "name": "9×18 mm PMM"
+          },
+          {
+            "id": "ammo_9x18_pmm_bad",
+            "name": "9×18 mm PMM (Worn)"
+          },
+          {
+            "id": "ammo_9x18_pmm_verybad",
+            "name": "9×18 mm PMM (Very worn)"
+          },
+          {
+            "id": "ammo_9x18_ap",
+            "name": "9×18 mm AP"
+          },
+          {
+            "id": "ammo_9x18_ap_bad",
+            "name": "9×18 mm AP (Worn)"
+          },
+          {
+            "id": "ammo_9x18_ap_verybad",
+            "name": "9×18 mm AP (Very worn)"
+          }
+        ],
+        "compatible_magazines": [
+          {
+            "id": "mag_oc_9x18_default",
+            "name": "Standard 9x18 OTs-33 Pernach Magazine"
+          }
+        ]
       },
       {
         "id": "wpn_p90",
@@ -8912,7 +12346,39 @@
         ],
         "weapon_category": "SMG",
         "description": "The FN P90 submachine gun was developed in the late 1980s as a personal defence weapon for troops whose primary activities does not include small arms, such as vehicle and tank crew members, artillery crews etc. Standard pistols and submachine guns were proven ineffective against enemies wearing body armour. FN designers developed a new round, initially designated as SS90, to achieve high penetration while keeping recoil low FN used a small-bore approach, creating a round that looked like the scaled down 5.56 NATO round. The result was FN P90 personal defence weapon, introduced in 1990 along with improved 5.7x28 SS190 ammunition which replaced polymer cored bullets with heavier dual core, steel and aluminium, bullets for better penetration against body armour.\n\n\r\nATTACHMENTS:\n\r\n•  ACOG, Barska ES AC10632, EOTech scopes\n\r\n•  5.7x28 compatible suppressor",
-        "bloc": "NATO"
+        "bloc": "NATO",
+        "compatible_ammo": [
+          {
+            "id": "ammo_5.7x28_ss190",
+            "name": "5.7×28 mm SS190"
+          },
+          {
+            "id": "ammo_5.7x28_ss190_bad",
+            "name": "5.7×28 mm SS190 (Worn)"
+          },
+          {
+            "id": "ammo_5.7x28_ss190_verybad",
+            "name": "5.7×28 mm SS190 (Very worn)"
+          },
+          {
+            "id": "ammo_5.7x28_ss195",
+            "name": "5.7×28 mm SS195"
+          },
+          {
+            "id": "ammo_5.7x28_ss195_bad",
+            "name": "5.7×28 mm SS195 (Worn)"
+          },
+          {
+            "id": "ammo_5.7x28_ss195_verybad",
+            "name": "5.7×28 mm SS195 (Very worn)"
+          }
+        ],
+        "compatible_magazines": [
+          {
+            "id": "mag_p90_5.7x28_default",
+            "name": "Standard 5.7x28 P90 Magazine"
+          }
+        ]
       },
       {
         "id": "wpn_pb",
@@ -8929,7 +12395,55 @@
           "prt_w_p_trigger_3",
           "prt_w_p_spring_1"
         ],
-        "bloc": "Warsaw Pact"
+        "bloc": "Warsaw Pact",
+        "compatible_ammo": [
+          {
+            "id": "ammo_9x18_fmj",
+            "name": "9×18 mm FMJ"
+          },
+          {
+            "id": "ammo_9x18_fmj_bad",
+            "name": "9×18 mm FMJ (Worn)"
+          },
+          {
+            "id": "ammo_9x18_fmj_verybad",
+            "name": "9×18 mm FMJ (Very worn)"
+          },
+          {
+            "id": "ammo_9x18_pmm",
+            "name": "9×18 mm PMM"
+          },
+          {
+            "id": "ammo_9x18_pmm_bad",
+            "name": "9×18 mm PMM (Worn)"
+          },
+          {
+            "id": "ammo_9x18_pmm_verybad",
+            "name": "9×18 mm PMM (Very worn)"
+          },
+          {
+            "id": "ammo_9x18_ap",
+            "name": "9×18 mm AP"
+          },
+          {
+            "id": "ammo_9x18_ap_bad",
+            "name": "9×18 mm AP (Worn)"
+          },
+          {
+            "id": "ammo_9x18_ap_verybad",
+            "name": "9×18 mm AP (Very worn)"
+          }
+        ],
+        "compatible_magazines": [
+          {
+            "id": "mag_pm_9x18_default",
+            "name": "Standard 9x18 PM Magazine"
+          },
+          {
+            "id": "mag_pmm_9x18_default",
+            "name": "Standard 9x18 PMM magazine"
+          }
+        ]
       },
       {
         "id": "wpn_pkm",
@@ -8947,6 +12461,38 @@
           "prt_w_bolt_carrier_1",
           "prt_w_bolt_2",
           "prt_w_gas_tube_7"
+        ],
+        "compatible_ammo": [
+          {
+            "id": "ammo_pkm_100",
+            "name": "PKM Ammo Belt"
+          },
+          {
+            "id": "ammo_pkm_100_bad",
+            "name": "PKM Ammo Belt (Worn)"
+          },
+          {
+            "id": "ammo_pkm_100_verybad",
+            "name": "PKM Ammo Belt (Very worn)"
+          },
+          {
+            "id": "ammo_7.62x54_ap",
+            "name": "7.62×54 mm AP"
+          },
+          {
+            "id": "ammo_7.62x54_ap_bad",
+            "name": "7.62×54 mm AP (Worn)"
+          },
+          {
+            "id": "ammo_7.62x54_ap_verybad",
+            "name": "7.62×54 mm AP (Very worn)"
+          }
+        ],
+        "compatible_magazines": [
+          {
+            "id": "mag_pkp_pkm_default",
+            "name": "100-round 7.62x54 PKM Box"
+          }
         ]
       },
       {
@@ -8965,7 +12511,34 @@
           "prt_w_bolt_2",
           "prt_w_gas_tube_7"
         ],
-        "bloc": "Warsaw Pact"
+        "bloc": "Warsaw Pact",
+        "compatible_ammo": [
+          {
+            "id": "ammo_7.62x39_fmj",
+            "name": "7.62×39 mm FMJ"
+          },
+          {
+            "id": "ammo_7.62x39_fmj_bad",
+            "name": "7.62×39 mm FMJ (Worn)"
+          },
+          {
+            "id": "ammo_7.62x39_fmj_verybad",
+            "name": "7.62×39 mm FMJ (Very worn)"
+          },
+          {
+            "id": "ammo_7.62x39_ap",
+            "name": "7.62×39 mm AP"
+          },
+          {
+            "id": "ammo_7.62x39_ap_bad",
+            "name": "7.62×39 mm AP (Worn)"
+          },
+          {
+            "id": "ammo_7.62x39_ap_verybad",
+            "name": "7.62×39 mm AP (Very worn)"
+          }
+        ],
+        "compatible_magazines": []
       },
       {
         "id": "wpn_pmm",
@@ -8982,7 +12555,55 @@
           "prt_w_p_trigger_3",
           "prt_w_p_spring_1"
         ],
-        "bloc": "Warsaw Pact"
+        "bloc": "Warsaw Pact",
+        "compatible_ammo": [
+          {
+            "id": "ammo_9x18_fmj",
+            "name": "9×18 mm FMJ"
+          },
+          {
+            "id": "ammo_9x18_fmj_bad",
+            "name": "9×18 mm FMJ (Worn)"
+          },
+          {
+            "id": "ammo_9x18_fmj_verybad",
+            "name": "9×18 mm FMJ (Very worn)"
+          },
+          {
+            "id": "ammo_9x18_pmm",
+            "name": "9×18 mm PMM"
+          },
+          {
+            "id": "ammo_9x18_pmm_bad",
+            "name": "9×18 mm PMM (Worn)"
+          },
+          {
+            "id": "ammo_9x18_pmm_verybad",
+            "name": "9×18 mm PMM (Very worn)"
+          },
+          {
+            "id": "ammo_9x18_ap",
+            "name": "9×18 mm AP"
+          },
+          {
+            "id": "ammo_9x18_ap_bad",
+            "name": "9×18 mm AP (Worn)"
+          },
+          {
+            "id": "ammo_9x18_ap_verybad",
+            "name": "9×18 mm AP (Very worn)"
+          }
+        ],
+        "compatible_magazines": [
+          {
+            "id": "mag_pm_9x18_default",
+            "name": "Standard 9x18 PM Magazine"
+          },
+          {
+            "id": "mag_pmm_9x18_default",
+            "name": "Standard 9x18 PMM magazine"
+          }
+        ]
       },
       {
         "id": "wpn_bizon",
@@ -9001,7 +12622,51 @@
           "prt_w_bolt_15",
           "prt_w_gas_tube_4"
         ],
-        "bloc": "Warsaw Pact"
+        "bloc": "Warsaw Pact",
+        "compatible_ammo": [
+          {
+            "id": "ammo_9x18_fmj",
+            "name": "9×18 mm FMJ"
+          },
+          {
+            "id": "ammo_9x18_fmj_bad",
+            "name": "9×18 mm FMJ (Worn)"
+          },
+          {
+            "id": "ammo_9x18_fmj_verybad",
+            "name": "9×18 mm FMJ (Very worn)"
+          },
+          {
+            "id": "ammo_9x18_pmm",
+            "name": "9×18 mm PMM"
+          },
+          {
+            "id": "ammo_9x18_pmm_bad",
+            "name": "9×18 mm PMM (Worn)"
+          },
+          {
+            "id": "ammo_9x18_pmm_verybad",
+            "name": "9×18 mm PMM (Very worn)"
+          },
+          {
+            "id": "ammo_9x18_ap",
+            "name": "9×18 mm AP"
+          },
+          {
+            "id": "ammo_9x18_ap_bad",
+            "name": "9×18 mm AP (Worn)"
+          },
+          {
+            "id": "ammo_9x18_ap_verybad",
+            "name": "9×18 mm AP (Very worn)"
+          }
+        ],
+        "compatible_magazines": [
+          {
+            "id": "mag_bizon_9x18_defalt",
+            "name": "Standard 9x18 PP-19 Magazine"
+          }
+        ]
       },
       {
         "id": "wpn_pp2000",
@@ -9020,7 +12685,51 @@
           "prt_w_bolt_15",
           "prt_w_gas_tube_4"
         ],
-        "bloc": "Warsaw Pact"
+        "bloc": "Warsaw Pact",
+        "compatible_ammo": [
+          {
+            "id": "ammo_9x19_fmj",
+            "name": "9×19 mm FMJ"
+          },
+          {
+            "id": "ammo_9x19_fmj_bad",
+            "name": "9×19 mm FMJ (Worn)"
+          },
+          {
+            "id": "ammo_9x19_fmj_verybad",
+            "name": "9×19 mm FMJ (Very worn)"
+          },
+          {
+            "id": "ammo_9x19_pbp",
+            "name": "9×19 mm PBP"
+          },
+          {
+            "id": "ammo_9x19_pbp_bad",
+            "name": "9×19 mm PBP (Worn)"
+          },
+          {
+            "id": "ammo_9x19_pbp_verybad",
+            "name": "9×19 mm PBP (Very worn)"
+          },
+          {
+            "id": "ammo_9x19_ap",
+            "name": "9×19 mm AP"
+          },
+          {
+            "id": "ammo_9x19_ap_bad",
+            "name": "9×19 mm AP (Worn)"
+          },
+          {
+            "id": "ammo_9x19_ap_verybad",
+            "name": "9×19 mm AP (Very worn)"
+          }
+        ],
+        "compatible_magazines": [
+          {
+            "id": "mag_pp2000_9x19_default",
+            "name": "Standard 9x19 PP-2000 Magazine"
+          }
+        ]
       },
       {
         "id": "wpn_ppsh41",
@@ -9038,7 +12747,39 @@
           "prt_w_bolt_17",
           "prt_w_gas_tube_4"
         ],
-        "bloc": "Warsaw Pact"
+        "bloc": "Warsaw Pact",
+        "compatible_ammo": [
+          {
+            "id": "ammo_7.62x25_p",
+            "name": "7.62×25 mm P"
+          },
+          {
+            "id": "ammo_7.62x25_p_bad",
+            "name": "7.62×25 mm P (Worn)"
+          },
+          {
+            "id": "ammo_7.62x25_p_verybad",
+            "name": "7.62×25 mm P (Very worn)"
+          },
+          {
+            "id": "ammo_7.62x25_ps",
+            "name": "7.62×25 mm PS"
+          },
+          {
+            "id": "ammo_7.62x25_ps_bad",
+            "name": "7.62×25 mm PS (Worn)"
+          },
+          {
+            "id": "ammo_7.62x25_ps_verybad",
+            "name": "7.62×25 mm PS (Very worn)"
+          }
+        ],
+        "compatible_magazines": [
+          {
+            "id": "mag_ppsh_7.62x25_default",
+            "name": "Standard PPSh41 Drum calibre 7.62x25"
+          }
+        ]
       },
       {
         "id": "wpn_protecta",
@@ -9054,7 +12795,50 @@
           "prt_w_bolt_3",
           "prt_w_gas_tube_1"
         ],
-        "bloc": "NATO"
+        "bloc": "NATO",
+        "compatible_ammo": [
+          {
+            "id": "ammo_12x70_buck",
+            "name": "12×70 Buckshot"
+          },
+          {
+            "id": "ammo_12x70_buck_bad",
+            "name": "12×70 Buckshot (Worn)"
+          },
+          {
+            "id": "ammo_12x70_buck_verybad",
+            "name": "12×70 Buckshot (Very worn)"
+          },
+          {
+            "id": "ammo_12x76_zhekan",
+            "name": "12×76 Zhekan Slug"
+          },
+          {
+            "id": "ammo_12x76_zhekan_bad",
+            "name": "12×76 Zhekan Slug (Worn)"
+          },
+          {
+            "id": "ammo_12x76_zhekan_verybad",
+            "name": "12×76 Zhekan Slug (Very worn)"
+          },
+          {
+            "id": "ammo_12x76_dart",
+            "name": "12×76 Dart"
+          },
+          {
+            "id": "ammo_12x76_dart_bad",
+            "name": "12×76 Dart (Worn)"
+          },
+          {
+            "id": "ammo_12x76_dart_verybad",
+            "name": "12×76 Dart (Very worn)"
+          },
+          {
+            "id": "ammo_12x70_buck_self",
+            "name": "12×70 Hand-loaded Buckshot"
+          }
+        ],
+        "compatible_magazines": []
       },
       {
         "id": "wpn_remington700",
@@ -9072,7 +12856,39 @@
           "prt_w_bolt_4",
           "prt_w_gas_tube_8"
         ],
-        "bloc": "NATO"
+        "bloc": "NATO",
+        "compatible_ammo": [
+          {
+            "id": "ammo_7.62x51_fmj",
+            "name": "7.62×51 mm FMJ"
+          },
+          {
+            "id": "ammo_7.62x51_fmj_bad",
+            "name": "7.62×51 mm FMJ (Worn)"
+          },
+          {
+            "id": "ammo_7.62x51_fmj_verybad",
+            "name": "7.62×51 mm FMJ (Very worn)"
+          },
+          {
+            "id": "ammo_7.62x51_ap",
+            "name": "7.62×51 mm AP"
+          },
+          {
+            "id": "ammo_7.62x51_ap_bad",
+            "name": "7.62×51 mm AP (Worn)"
+          },
+          {
+            "id": "ammo_7.62x51_ap_verybad",
+            "name": "7.62×51 mm AP (Very worn)"
+          }
+        ],
+        "compatible_magazines": [
+          {
+            "id": "mag_rem_7.62x51_default",
+            "name": "Standard 7.62x51 Remington 700 Magazine"
+          }
+        ]
       },
       {
         "id": "wpn_remington870",
@@ -9088,7 +12904,50 @@
           "prt_w_bolt_1",
           "prt_w_gas_tube_2"
         ],
-        "bloc": "NATO"
+        "bloc": "NATO",
+        "compatible_ammo": [
+          {
+            "id": "ammo_12x70_buck",
+            "name": "12×70 Buckshot"
+          },
+          {
+            "id": "ammo_12x70_buck_bad",
+            "name": "12×70 Buckshot (Worn)"
+          },
+          {
+            "id": "ammo_12x70_buck_verybad",
+            "name": "12×70 Buckshot (Very worn)"
+          },
+          {
+            "id": "ammo_12x76_zhekan",
+            "name": "12×76 Zhekan Slug"
+          },
+          {
+            "id": "ammo_12x76_zhekan_bad",
+            "name": "12×76 Zhekan Slug (Worn)"
+          },
+          {
+            "id": "ammo_12x76_zhekan_verybad",
+            "name": "12×76 Zhekan Slug (Very worn)"
+          },
+          {
+            "id": "ammo_12x76_dart",
+            "name": "12×76 Dart"
+          },
+          {
+            "id": "ammo_12x76_dart_bad",
+            "name": "12×76 Dart (Worn)"
+          },
+          {
+            "id": "ammo_12x76_dart_verybad",
+            "name": "12×76 Dart (Very worn)"
+          },
+          {
+            "id": "ammo_12x70_buck_self",
+            "name": "12×70 Hand-loaded Buckshot"
+          }
+        ],
+        "compatible_magazines": []
       },
       {
         "id": "wpn_rg-6",
@@ -9097,7 +12956,22 @@
         "summary": "Launcher",
         "weapon_category": "Launcher",
         "description": "The RG-6 (index 6G30) was in development between 1993 and 1994 by the TSKIB SOO. The new stand-alone, rapid-firing multi-shot launcher was required to increase the firepower of the infantry during the urban combat, due to recent small scale conflicts, such as the Chechen Wars. The RG-6 entered limited production by mid-1990s and is now in use by various elements of the Russian Army and special forces, as well as by special forces in MVD (Internal Affairs Ministry). The RG-6 is designed to fire all standard 40mm caseless grenades, available for general issue underbarrel launchers, such as GP-25 and GP-30. These rounds include VOG-25 fragmentation grenade, VOG-25P bouncing fragmentation grenade and \"Gvozd\" (Nail) nonlethal tear gas grenade for riot control. The drum is also front-loaded. Widely used for rapid suppression of enemy firing positions and, when in the open, attacking defended fixed targets or fighting particularly tough mutants.",
-        "bloc": "Warsaw Pact"
+        "bloc": "Warsaw Pact",
+        "compatible_ammo": [
+          {
+            "id": "ammo_vog-25",
+            "name": "VOG-25 Grenade"
+          },
+          {
+            "id": "ammo_vog-25_bad",
+            "name": "VOG-25 Grenade (Worn)"
+          },
+          {
+            "id": "ammo_vog-25_verybad",
+            "name": "VOG-25 Grenade (Very worn)"
+          }
+        ],
+        "compatible_magazines": []
       },
       {
         "id": "wpn_rpd",
@@ -9108,7 +12982,39 @@
         ],
         "weapon_category": "Machine Gun",
         "description": "The RPD (Degtyaryov hand-held machine gun) is a light machine gun developed in the Soviet Union by Vasily Degtyaryov for the intermediate 7.62x39mm M43 cartridge.",
-        "bloc": "Warsaw Pact"
+        "bloc": "Warsaw Pact",
+        "compatible_ammo": [
+          {
+            "id": "ammo_7.62x39_fmj",
+            "name": "7.62×39 mm FMJ"
+          },
+          {
+            "id": "ammo_7.62x39_fmj_bad",
+            "name": "7.62×39 mm FMJ (Worn)"
+          },
+          {
+            "id": "ammo_7.62x39_fmj_verybad",
+            "name": "7.62×39 mm FMJ (Very worn)"
+          },
+          {
+            "id": "ammo_7.62x39_ap",
+            "name": "7.62×39 mm AP"
+          },
+          {
+            "id": "ammo_7.62x39_ap_bad",
+            "name": "7.62×39 mm AP (Worn)"
+          },
+          {
+            "id": "ammo_7.62x39_ap_verybad",
+            "name": "7.62×39 mm AP (Very worn)"
+          }
+        ],
+        "compatible_magazines": [
+          {
+            "id": "mag_rpd_7.62x39_default",
+            "name": "Standard 7.62x39 RPD Drum"
+          }
+        ]
       },
       {
         "id": "wpn_rpg7",
@@ -9117,7 +13023,22 @@
         "summary": "Launcher",
         "weapon_category": "Launcher",
         "description": "The RPG-7 is a further development of the previous RPG-2 anti-tank grenade launcher. The RPG-7, in its first version, known as RPG-7V, has been adopted by the Soviet army in 1961, and is still fielded in Russia and at least 50 more countries. By far, RPG-7 can be considered as one of the most successful anti-tank grenade launchers ever made. Initially thought of as an anti-armour weapon, it was later adopted for other fire support missions with the introduction of other types of grenades, such as anti-infantry HE-FRAG and multi-purpose Thermobaric/FAE. The RPG-7 is a shoulder fired, single shot, smoothbore recoilless launcher, grenades are loaded from the front, and the rear of the barrel is fitted with venturi nozzle. Due to the recoilless design, the backblast is dangerous. The RPG-7 is usually issued with 2.7X fixed magnification optical sight, designated PGO-7. It is a simple and inexpensive, but possess a high threat to modern tanks and can also serve in a number of other roles, making it a flexible weapon.",
-        "bloc": "Warsaw Pact"
+        "bloc": "Warsaw Pact",
+        "compatible_ammo": [
+          {
+            "id": "ammo_og-7b",
+            "name": "OG-7B Round"
+          },
+          {
+            "id": "ammo_og-7b_bad",
+            "name": "OG-7B Round (Worn)"
+          },
+          {
+            "id": "ammo_og-7b_verybad",
+            "name": "OG-7B Round (Very worn)"
+          }
+        ],
+        "compatible_magazines": []
       },
       {
         "id": "wpn_rpk",
@@ -9135,7 +13056,55 @@
           "prt_w_bolt_6",
           "prt_w_gas_tube_5"
         ],
-        "bloc": "Warsaw Pact"
+        "bloc": "Warsaw Pact",
+        "compatible_ammo": [
+          {
+            "id": "ammo_7.62x39_fmj",
+            "name": "7.62×39 mm FMJ"
+          },
+          {
+            "id": "ammo_7.62x39_fmj_bad",
+            "name": "7.62×39 mm FMJ (Worn)"
+          },
+          {
+            "id": "ammo_7.62x39_fmj_verybad",
+            "name": "7.62×39 mm FMJ (Very worn)"
+          },
+          {
+            "id": "ammo_7.62x39_ap",
+            "name": "7.62×39 mm AP"
+          },
+          {
+            "id": "ammo_7.62x39_ap_bad",
+            "name": "7.62×39 mm AP (Worn)"
+          },
+          {
+            "id": "ammo_7.62x39_ap_verybad",
+            "name": "7.62×39 mm AP (Very worn)"
+          }
+        ],
+        "compatible_magazines": [
+          {
+            "id": "mag_ak_7.62x39_default",
+            "name": "Standard 7.62x39 AKM Magazine"
+          },
+          {
+            "id": "mag_ak_7.62x39_modern",
+            "name": "Standard 7.62x39 AK-103 Magazine"
+          },
+          {
+            "id": "mag_ak_7.62x39_fast",
+            "name": "Fast-loading 7.62x39 AK-103 Magazine"
+          },
+          {
+            "id": "mag_rpk_7.62x39_default",
+            "name": "Standard 7.62x39 RPK Magazine"
+          },
+          {
+            "id": "mag_t63_7.62x39_default",
+            "name": "Standard 7.62x39 Type 63 Magazine"
+          }
+        ]
       },
       {
         "id": "wpn_rpk74",
@@ -9153,7 +13122,67 @@
           "prt_w_bolt_6",
           "prt_w_gas_tube_5"
         ],
-        "bloc": "Warsaw Pact"
+        "bloc": "Warsaw Pact",
+        "compatible_ammo": [
+          {
+            "id": "ammo_5.45x39_fmj",
+            "name": "5.45×39 mm FMJ"
+          },
+          {
+            "id": "ammo_5.45x39_fmj_bad",
+            "name": "5.45×39 mm FMJ (Worn)"
+          },
+          {
+            "id": "ammo_5.45x39_fmj_verybad",
+            "name": "5.45×39 mm FMJ (Very worn)"
+          },
+          {
+            "id": "ammo_5.45x39_ep",
+            "name": "5.45×39 mm EP"
+          },
+          {
+            "id": "ammo_5.45x39_ep_bad",
+            "name": "5.45×39 mm EP (Worn)"
+          },
+          {
+            "id": "ammo_5.45x39_ep_verybad",
+            "name": "5.45×39 mm EP (Very worn)"
+          },
+          {
+            "id": "ammo_5.45x39_ap",
+            "name": "5.45×39 mm AP"
+          },
+          {
+            "id": "ammo_5.45x39_ap_bad",
+            "name": "5.45×39 mm AP (Worn)"
+          },
+          {
+            "id": "ammo_5.45x39_ap_verybad",
+            "name": "5.45×39 mm AP (Very worn)"
+          }
+        ],
+        "compatible_magazines": [
+          {
+            "id": "mag_ak_5.45x39_default",
+            "name": "Standard 5.45x39 AK-74 Magazine"
+          },
+          {
+            "id": "mag_ak_5.45x39_extended",
+            "name": "60-round 5.45x39 AK-74 Magazine"
+          },
+          {
+            "id": "mag_ak_5.45x39_modern",
+            "name": "Standard 5.45x39 AK-74M Magazine"
+          },
+          {
+            "id": "mag_ak_5.45x39_fast",
+            "name": "Fast-loading 5.45x39 AK-74M Magazine"
+          },
+          {
+            "id": "mag_rpk_5.45x39_default",
+            "name": "Standard 5.45x39 RPK-74 Magazine"
+          }
+        ]
       },
       {
         "id": "wpn_saiga12s",
@@ -9172,7 +13201,59 @@
           "prt_w_bolt_3",
           "prt_w_gas_tube_1"
         ],
-        "bloc": "Warsaw Pact"
+        "bloc": "Warsaw Pact",
+        "compatible_ammo": [
+          {
+            "id": "ammo_12x70_buck",
+            "name": "12×70 Buckshot"
+          },
+          {
+            "id": "ammo_12x70_buck_bad",
+            "name": "12×70 Buckshot (Worn)"
+          },
+          {
+            "id": "ammo_12x70_buck_verybad",
+            "name": "12×70 Buckshot (Very worn)"
+          },
+          {
+            "id": "ammo_12x76_zhekan",
+            "name": "12×76 Zhekan Slug"
+          },
+          {
+            "id": "ammo_12x76_zhekan_bad",
+            "name": "12×76 Zhekan Slug (Worn)"
+          },
+          {
+            "id": "ammo_12x76_zhekan_verybad",
+            "name": "12×76 Zhekan Slug (Very worn)"
+          },
+          {
+            "id": "ammo_12x76_dart",
+            "name": "12×76 Dart"
+          },
+          {
+            "id": "ammo_12x76_dart_bad",
+            "name": "12×76 Dart (Worn)"
+          },
+          {
+            "id": "ammo_12x76_dart_verybad",
+            "name": "12×76 Dart (Very worn)"
+          },
+          {
+            "id": "ammo_12x70_buck_self",
+            "name": "12×70 Hand-loaded Buckshot"
+          }
+        ],
+        "compatible_magazines": [
+          {
+            "id": "mag_saiga12s_12x70_default",
+            "name": "Standard 12x70 Saiga-12S Magazine"
+          },
+          {
+            "id": "mag_saiga12s_12x70_extended",
+            "name": "Extended 12x70 Saiga-12S Magazine"
+          }
+        ]
       },
       {
         "id": "wpn_sig220",
@@ -9189,7 +13270,39 @@
           "prt_w_p_trigger_3",
           "prt_w_p_spring_3"
         ],
-        "bloc": "NATO"
+        "bloc": "NATO",
+        "compatible_ammo": [
+          {
+            "id": "ammo_11.43x23_fmj",
+            "name": ".45 ACP FMJ"
+          },
+          {
+            "id": "ammo_11.43x23_fmj_bad",
+            "name": ".45 ACP FMJ (Worn)"
+          },
+          {
+            "id": "ammo_11.43x23_fmj_verybad",
+            "name": ".45 ACP FMJ (Very worn)"
+          },
+          {
+            "id": "ammo_11.43x23_hydro",
+            "name": ".45 ACP Hydro"
+          },
+          {
+            "id": "ammo_11.43x23_hydro_bad",
+            "name": ".45 ACP Hydro (Worn)"
+          },
+          {
+            "id": "ammo_11.43x23_hydro_verybad",
+            "name": ".45 ACP Hydro (Very worn)"
+          }
+        ],
+        "compatible_magazines": [
+          {
+            "id": "mag_sig_11.43x23_default",
+            "name": "Standard .45 ACP SIG Sauer P220 Magazine"
+          }
+        ]
       },
       {
         "id": "wpn_sig550",
@@ -9207,7 +13320,55 @@
           "prt_w_bolt_9",
           "prt_w_gas_tube_6"
         ],
-        "bloc": "NATO"
+        "bloc": "NATO",
+        "compatible_ammo": [
+          {
+            "id": "ammo_5.56x45_fmj",
+            "name": "5.56×45 mm FMJ"
+          },
+          {
+            "id": "ammo_5.56x45_fmj_bad",
+            "name": "5.56×45 mm FMJ (Worn)"
+          },
+          {
+            "id": "ammo_5.56x45_fmj_verybad",
+            "name": "5.56×45 mm FMJ (Very worn)"
+          },
+          {
+            "id": "ammo_5.56x45_ss190",
+            "name": "5.56×45 mm SS190"
+          },
+          {
+            "id": "ammo_5.56x45_ss190_bad",
+            "name": "5.56×45 mm SS190 (Worn)"
+          },
+          {
+            "id": "ammo_5.56x45_ss190_verybad",
+            "name": "5.56×45 mm SS190 (Very worn)"
+          },
+          {
+            "id": "ammo_5.56x45_ap",
+            "name": "5.56×45 mm AP"
+          },
+          {
+            "id": "ammo_5.56x45_ap_bad",
+            "name": "5.56×45 mm AP (Worn)"
+          },
+          {
+            "id": "ammo_5.56x45_ap_verybad",
+            "name": "5.56×45 mm AP (Very worn)"
+          }
+        ],
+        "compatible_magazines": [
+          {
+            "id": "mag_sig_5.56x45_default",
+            "name": "Standard 5.56x45 SG550 Magazine"
+          },
+          {
+            "id": "mag_sig_5.56x45_sniper",
+            "name": "20-round 5.56x45 SG550-1 Magazine"
+          }
+        ]
       },
       {
         "id": "wpn_sig552",
@@ -9225,7 +13386,55 @@
           "prt_w_bolt_9",
           "prt_w_gas_tube_6"
         ],
-        "bloc": "NATO"
+        "bloc": "NATO",
+        "compatible_ammo": [
+          {
+            "id": "ammo_5.56x45_fmj",
+            "name": "5.56×45 mm FMJ"
+          },
+          {
+            "id": "ammo_5.56x45_fmj_bad",
+            "name": "5.56×45 mm FMJ (Worn)"
+          },
+          {
+            "id": "ammo_5.56x45_fmj_verybad",
+            "name": "5.56×45 mm FMJ (Very worn)"
+          },
+          {
+            "id": "ammo_5.56x45_ss190",
+            "name": "5.56×45 mm SS190"
+          },
+          {
+            "id": "ammo_5.56x45_ss190_bad",
+            "name": "5.56×45 mm SS190 (Worn)"
+          },
+          {
+            "id": "ammo_5.56x45_ss190_verybad",
+            "name": "5.56×45 mm SS190 (Very worn)"
+          },
+          {
+            "id": "ammo_5.56x45_ap",
+            "name": "5.56×45 mm AP"
+          },
+          {
+            "id": "ammo_5.56x45_ap_bad",
+            "name": "5.56×45 mm AP (Worn)"
+          },
+          {
+            "id": "ammo_5.56x45_ap_verybad",
+            "name": "5.56×45 mm AP (Very worn)"
+          }
+        ],
+        "compatible_magazines": [
+          {
+            "id": "mag_sig_5.56x45_default",
+            "name": "Standard 5.56x45 SG550 Magazine"
+          },
+          {
+            "id": "mag_sig_5.56x45_sniper",
+            "name": "20-round 5.56x45 SG550-1 Magazine"
+          }
+        ]
       },
       {
         "id": "wpn_sks",
@@ -9240,7 +13449,34 @@
           "prt_w_bolt_carrier_4",
           "prt_w_bolt_4",
           "prt_w_gas_tube_3"
-        ]
+        ],
+        "compatible_ammo": [
+          {
+            "id": "ammo_7.62x39_fmj",
+            "name": "7.62×39 mm FMJ"
+          },
+          {
+            "id": "ammo_7.62x39_fmj_bad",
+            "name": "7.62×39 mm FMJ (Worn)"
+          },
+          {
+            "id": "ammo_7.62x39_fmj_verybad",
+            "name": "7.62×39 mm FMJ (Very worn)"
+          },
+          {
+            "id": "ammo_7.62x39_ap",
+            "name": "7.62×39 mm AP"
+          },
+          {
+            "id": "ammo_7.62x39_ap_bad",
+            "name": "7.62×39 mm AP (Worn)"
+          },
+          {
+            "id": "ammo_7.62x39_ap_verybad",
+            "name": "7.62×39 mm AP (Very worn)"
+          }
+        ],
+        "compatible_magazines": []
       },
       {
         "id": "wpn_spas12",
@@ -9256,7 +13492,50 @@
           "prt_w_bolt_1",
           "prt_w_gas_tube_1"
         ],
-        "bloc": "NATO"
+        "bloc": "NATO",
+        "compatible_ammo": [
+          {
+            "id": "ammo_12x70_buck",
+            "name": "12×70 Buckshot"
+          },
+          {
+            "id": "ammo_12x70_buck_bad",
+            "name": "12×70 Buckshot (Worn)"
+          },
+          {
+            "id": "ammo_12x70_buck_verybad",
+            "name": "12×70 Buckshot (Very worn)"
+          },
+          {
+            "id": "ammo_12x76_zhekan",
+            "name": "12×76 Zhekan Slug"
+          },
+          {
+            "id": "ammo_12x76_zhekan_bad",
+            "name": "12×76 Zhekan Slug (Worn)"
+          },
+          {
+            "id": "ammo_12x76_zhekan_verybad",
+            "name": "12×76 Zhekan Slug (Very worn)"
+          },
+          {
+            "id": "ammo_12x76_dart",
+            "name": "12×76 Dart"
+          },
+          {
+            "id": "ammo_12x76_dart_bad",
+            "name": "12×76 Dart (Worn)"
+          },
+          {
+            "id": "ammo_12x76_dart_verybad",
+            "name": "12×76 Dart (Very worn)"
+          },
+          {
+            "id": "ammo_12x70_buck_self",
+            "name": "12×70 Hand-loaded Buckshot"
+          }
+        ],
+        "compatible_magazines": []
       },
       {
         "id": "wpn_sr25",
@@ -9274,7 +13553,51 @@
           "prt_w_bolt_9",
           "prt_w_gas_tube_3"
         ],
-        "bloc": "NATO"
+        "bloc": "NATO",
+        "compatible_ammo": [
+          {
+            "id": "ammo_7.62x51_fmj",
+            "name": "7.62×51 mm FMJ"
+          },
+          {
+            "id": "ammo_7.62x51_fmj_bad",
+            "name": "7.62×51 mm FMJ (Worn)"
+          },
+          {
+            "id": "ammo_7.62x51_fmj_verybad",
+            "name": "7.62×51 mm FMJ (Very worn)"
+          },
+          {
+            "id": "ammo_7.62x51_ap",
+            "name": "7.62×51 mm AP"
+          },
+          {
+            "id": "ammo_7.62x51_ap_bad",
+            "name": "7.62×51 mm AP (Worn)"
+          },
+          {
+            "id": "ammo_7.62x51_ap_verybad",
+            "name": "7.62×51 mm AP (Very worn)"
+          }
+        ],
+        "compatible_magazines": [
+          {
+            "id": "mag_stanag_7.62x51_short",
+            "name": "10-round 7.62x51 STANAG Magazine"
+          },
+          {
+            "id": "mag_stanag_7.62x51_default",
+            "name": "Standard 7.62x51 STANAG Magazine"
+          },
+          {
+            "id": "mag_stanag_7.62x51_extended",
+            "name": "Extended 7.62x51 STANAG Magazine"
+          },
+          {
+            "id": "mag_stanag_7.62x51_fast",
+            "name": "Fast-loading 7.62x51 STANAG Magazine"
+          }
+        ]
       },
       {
         "id": "wpn_vihr",
@@ -9292,7 +13615,47 @@
           "prt_w_bolt_8",
           "prt_w_gas_tube_4"
         ],
-        "bloc": "Warsaw Pact"
+        "bloc": "Warsaw Pact",
+        "compatible_ammo": [
+          {
+            "id": "ammo_9x39_pab9",
+            "name": "9×39 mm PAB9"
+          },
+          {
+            "id": "ammo_9x39_pab9_bad",
+            "name": "9×39 mm PAB9 (Worn)"
+          },
+          {
+            "id": "ammo_9x39_pab9_verybad",
+            "name": "9×39 mm PAB9 (Very worn)"
+          },
+          {
+            "id": "ammo_9x39_ap",
+            "name": "9×39 mm AP"
+          },
+          {
+            "id": "ammo_9x39_ap_bad",
+            "name": "9×39 mm AP (Worn)"
+          },
+          {
+            "id": "ammo_9x39_ap_verybad",
+            "name": "9×39 mm AP (Very worn)"
+          }
+        ],
+        "compatible_magazines": [
+          {
+            "id": "mag_vss_9x39_default",
+            "name": "10-round 9x39 VSS Magazine"
+          },
+          {
+            "id": "mag_val_9x39_default",
+            "name": "20-round 9x39 AS VAL Magazine"
+          },
+          {
+            "id": "mag_vihr_9x39_default",
+            "name": "30-round 9x39 SR-3M Magazine"
+          }
+        ]
       },
       {
         "id": "wpn_aug",
@@ -9310,7 +13673,51 @@
           "prt_w_bolt_10",
           "prt_w_gas_tube_6"
         ],
-        "bloc": "NATO"
+        "bloc": "NATO",
+        "compatible_ammo": [
+          {
+            "id": "ammo_5.56x45_fmj",
+            "name": "5.56×45 mm FMJ"
+          },
+          {
+            "id": "ammo_5.56x45_fmj_bad",
+            "name": "5.56×45 mm FMJ (Worn)"
+          },
+          {
+            "id": "ammo_5.56x45_fmj_verybad",
+            "name": "5.56×45 mm FMJ (Very worn)"
+          },
+          {
+            "id": "ammo_5.56x45_ss190",
+            "name": "5.56×45 mm SS190"
+          },
+          {
+            "id": "ammo_5.56x45_ss190_bad",
+            "name": "5.56×45 mm SS190 (Worn)"
+          },
+          {
+            "id": "ammo_5.56x45_ss190_verybad",
+            "name": "5.56×45 mm SS190 (Very worn)"
+          },
+          {
+            "id": "ammo_5.56x45_ap",
+            "name": "5.56×45 mm AP"
+          },
+          {
+            "id": "ammo_5.56x45_ap_bad",
+            "name": "5.56×45 mm AP (Worn)"
+          },
+          {
+            "id": "ammo_5.56x45_ap_verybad",
+            "name": "5.56×45 mm AP (Very worn)"
+          }
+        ],
+        "compatible_magazines": [
+          {
+            "id": "mag_aug_5.56x45_default",
+            "name": "Standard 5.56x45 AUG Magazine"
+          }
+        ]
       },
       {
         "id": "wpn_sv98",
@@ -9328,7 +13735,51 @@
           "prt_w_bolt_4",
           "prt_w_gas_tube_8"
         ],
-        "bloc": "Warsaw Pact"
+        "bloc": "Warsaw Pact",
+        "compatible_ammo": [
+          {
+            "id": "ammo_7.62x54_7h1",
+            "name": "7.62×54 mm 7H1"
+          },
+          {
+            "id": "ammo_7.62x54_7h1_bad",
+            "name": "7.62×54 mm 7H1 (Worn)"
+          },
+          {
+            "id": "ammo_7.62x54_7h1_verybad",
+            "name": "7.62×54 mm 7H1 (Very worn)"
+          },
+          {
+            "id": "ammo_7.62x54_ap",
+            "name": "7.62×54 mm AP"
+          },
+          {
+            "id": "ammo_7.62x54_ap_bad",
+            "name": "7.62×54 mm AP (Worn)"
+          },
+          {
+            "id": "ammo_7.62x54_ap_verybad",
+            "name": "7.62×54 mm AP (Very worn)"
+          },
+          {
+            "id": "ammo_7.62x54_7h14",
+            "name": "7.62×54 mm 7H14"
+          },
+          {
+            "id": "ammo_7.62x54_7h14_bad",
+            "name": "7.62×54 mm 7H14 (Worn)"
+          },
+          {
+            "id": "ammo_7.62x54_7h14_verybad",
+            "name": "7.62×54 mm 7H14 (Very worn)"
+          }
+        ],
+        "compatible_magazines": [
+          {
+            "id": "mag_sv98_7.62x54_default",
+            "name": "Standard 7.62x54 SV98 Magazine"
+          }
+        ]
       },
       {
         "id": "wpn_svd",
@@ -9346,6 +13797,54 @@
           "prt_w_bolt_carrier_1",
           "prt_w_bolt_5",
           "prt_w_gas_tube_5"
+        ],
+        "compatible_ammo": [
+          {
+            "id": "ammo_7.62x54_7h1",
+            "name": "7.62×54 mm 7H1"
+          },
+          {
+            "id": "ammo_7.62x54_7h1_bad",
+            "name": "7.62×54 mm 7H1 (Worn)"
+          },
+          {
+            "id": "ammo_7.62x54_7h1_verybad",
+            "name": "7.62×54 mm 7H1 (Very worn)"
+          },
+          {
+            "id": "ammo_7.62x54_ap",
+            "name": "7.62×54 mm AP"
+          },
+          {
+            "id": "ammo_7.62x54_ap_bad",
+            "name": "7.62×54 mm AP (Worn)"
+          },
+          {
+            "id": "ammo_7.62x54_ap_verybad",
+            "name": "7.62×54 mm AP (Very worn)"
+          },
+          {
+            "id": "ammo_7.62x54_7h14",
+            "name": "7.62×54 mm 7H14"
+          },
+          {
+            "id": "ammo_7.62x54_7h14_bad",
+            "name": "7.62×54 mm 7H14 (Worn)"
+          },
+          {
+            "id": "ammo_7.62x54_7h14_verybad",
+            "name": "7.62×54 mm 7H14 (Very worn)"
+          }
+        ],
+        "compatible_magazines": [
+          {
+            "id": "mag_svd_7.62x54_default",
+            "name": "Standard 7.62x54 SVD Magazine"
+          },
+          {
+            "id": "mag_svd_7.62x54_extended",
+            "name": "20-round 7.62x54 SVD Magazine"
+          }
         ]
       },
       {
@@ -9364,7 +13863,51 @@
           "prt_w_bolt_4",
           "prt_w_gas_tube_3"
         ],
-        "bloc": "Warsaw Pact"
+        "bloc": "Warsaw Pact",
+        "compatible_ammo": [
+          {
+            "id": "ammo_7.62x54_7h1",
+            "name": "7.62×54 mm 7H1"
+          },
+          {
+            "id": "ammo_7.62x54_7h1_bad",
+            "name": "7.62×54 mm 7H1 (Worn)"
+          },
+          {
+            "id": "ammo_7.62x54_7h1_verybad",
+            "name": "7.62×54 mm 7H1 (Very worn)"
+          },
+          {
+            "id": "ammo_7.62x54_ap",
+            "name": "7.62×54 mm AP"
+          },
+          {
+            "id": "ammo_7.62x54_ap_bad",
+            "name": "7.62×54 mm AP (Worn)"
+          },
+          {
+            "id": "ammo_7.62x54_ap_verybad",
+            "name": "7.62×54 mm AP (Very worn)"
+          },
+          {
+            "id": "ammo_7.62x54_7h14",
+            "name": "7.62×54 mm 7H14"
+          },
+          {
+            "id": "ammo_7.62x54_7h14_bad",
+            "name": "7.62×54 mm 7H14 (Worn)"
+          },
+          {
+            "id": "ammo_7.62x54_7h14_verybad",
+            "name": "7.62×54 mm 7H14 (Very worn)"
+          }
+        ],
+        "compatible_magazines": [
+          {
+            "id": "mag_svt_7.62x54_default",
+            "name": "Standard 7.62x54 SVT-40 Magazine"
+          }
+        ]
       },
       {
         "id": "wpn_svu",
@@ -9382,6 +13925,54 @@
           "prt_w_bolt_carrier_1",
           "prt_w_bolt_5",
           "prt_w_gas_tube_5"
+        ],
+        "compatible_ammo": [
+          {
+            "id": "ammo_7.62x54_7h1",
+            "name": "7.62×54 mm 7H1"
+          },
+          {
+            "id": "ammo_7.62x54_7h1_bad",
+            "name": "7.62×54 mm 7H1 (Worn)"
+          },
+          {
+            "id": "ammo_7.62x54_7h1_verybad",
+            "name": "7.62×54 mm 7H1 (Very worn)"
+          },
+          {
+            "id": "ammo_7.62x54_ap",
+            "name": "7.62×54 mm AP"
+          },
+          {
+            "id": "ammo_7.62x54_ap_bad",
+            "name": "7.62×54 mm AP (Worn)"
+          },
+          {
+            "id": "ammo_7.62x54_ap_verybad",
+            "name": "7.62×54 mm AP (Very worn)"
+          },
+          {
+            "id": "ammo_7.62x54_7h14",
+            "name": "7.62×54 mm 7H14"
+          },
+          {
+            "id": "ammo_7.62x54_7h14_bad",
+            "name": "7.62×54 mm 7H14 (Worn)"
+          },
+          {
+            "id": "ammo_7.62x54_7h14_verybad",
+            "name": "7.62×54 mm 7H14 (Very worn)"
+          }
+        ],
+        "compatible_magazines": [
+          {
+            "id": "mag_svd_7.62x54_default",
+            "name": "Standard 7.62x54 SVD Magazine"
+          },
+          {
+            "id": "mag_svd_7.62x54_extended",
+            "name": "20-round 7.62x54 SVD Magazine"
+          }
         ]
       },
       {
@@ -9397,7 +13988,50 @@
           "prt_w_bolt_carrier_8",
           "prt_w_bolt_11",
           "prt_w_gas_tube_9"
-        ]
+        ],
+        "compatible_ammo": [
+          {
+            "id": "ammo_12x70_buck",
+            "name": "12×70 Buckshot"
+          },
+          {
+            "id": "ammo_12x70_buck_bad",
+            "name": "12×70 Buckshot (Worn)"
+          },
+          {
+            "id": "ammo_12x70_buck_verybad",
+            "name": "12×70 Buckshot (Very worn)"
+          },
+          {
+            "id": "ammo_12x76_zhekan",
+            "name": "12×76 Zhekan Slug"
+          },
+          {
+            "id": "ammo_12x76_zhekan_bad",
+            "name": "12×76 Zhekan Slug (Worn)"
+          },
+          {
+            "id": "ammo_12x76_zhekan_verybad",
+            "name": "12×76 Zhekan Slug (Very worn)"
+          },
+          {
+            "id": "ammo_12x76_dart",
+            "name": "12×76 Dart"
+          },
+          {
+            "id": "ammo_12x76_dart_bad",
+            "name": "12×76 Dart (Worn)"
+          },
+          {
+            "id": "ammo_12x76_dart_verybad",
+            "name": "12×76 Dart (Very worn)"
+          },
+          {
+            "id": "ammo_12x70_buck_self",
+            "name": "12×70 Hand-loaded Buckshot"
+          }
+        ],
+        "compatible_magazines": []
       },
       {
         "id": "wpn_toz34_obrez",
@@ -9412,7 +14046,50 @@
           "prt_w_bolt_carrier_8",
           "prt_w_bolt_11",
           "prt_w_gas_tube_9"
-        ]
+        ],
+        "compatible_ammo": [
+          {
+            "id": "ammo_12x70_buck",
+            "name": "12×70 Buckshot"
+          },
+          {
+            "id": "ammo_12x70_buck_bad",
+            "name": "12×70 Buckshot (Worn)"
+          },
+          {
+            "id": "ammo_12x70_buck_verybad",
+            "name": "12×70 Buckshot (Very worn)"
+          },
+          {
+            "id": "ammo_12x76_zhekan",
+            "name": "12×76 Zhekan Slug"
+          },
+          {
+            "id": "ammo_12x76_zhekan_bad",
+            "name": "12×76 Zhekan Slug (Worn)"
+          },
+          {
+            "id": "ammo_12x76_zhekan_verybad",
+            "name": "12×76 Zhekan Slug (Very worn)"
+          },
+          {
+            "id": "ammo_12x76_dart",
+            "name": "12×76 Dart"
+          },
+          {
+            "id": "ammo_12x76_dart_bad",
+            "name": "12×76 Dart (Worn)"
+          },
+          {
+            "id": "ammo_12x76_dart_verybad",
+            "name": "12×76 Dart (Very worn)"
+          },
+          {
+            "id": "ammo_12x70_buck_self",
+            "name": "12×70 Hand-loaded Buckshot"
+          }
+        ],
+        "compatible_magazines": []
       },
       {
         "id": "wpn_trg",
@@ -9430,7 +14107,27 @@
           "prt_w_bolt_5",
           "prt_w_gas_tube_3"
         ],
-        "bloc": "NATO"
+        "bloc": "NATO",
+        "compatible_ammo": [
+          {
+            "id": "ammo_magnum_300",
+            "name": ".300 Magnum"
+          },
+          {
+            "id": "ammo_magnum_300_bad",
+            "name": ".300 Magnum (Worn)"
+          },
+          {
+            "id": "ammo_magnum_300_verybad",
+            "name": ".300 Magnum (Very worn)"
+          }
+        ],
+        "compatible_magazines": [
+          {
+            "id": "mag_bolt_300_default",
+            "name": "Standard .338 LM Magazine"
+          }
+        ]
       },
       {
         "id": "wpn_tt33",
@@ -9447,6 +14144,38 @@
           "prt_w_p_barrel_5",
           "prt_w_p_trigger_1",
           "prt_w_p_spring_5"
+        ],
+        "compatible_ammo": [
+          {
+            "id": "ammo_7.62x25_p",
+            "name": "7.62×25 mm P"
+          },
+          {
+            "id": "ammo_7.62x25_p_bad",
+            "name": "7.62×25 mm P (Worn)"
+          },
+          {
+            "id": "ammo_7.62x25_p_verybad",
+            "name": "7.62×25 mm P (Very worn)"
+          },
+          {
+            "id": "ammo_7.62x25_ps",
+            "name": "7.62×25 mm PS"
+          },
+          {
+            "id": "ammo_7.62x25_ps_bad",
+            "name": "7.62×25 mm PS (Worn)"
+          },
+          {
+            "id": "ammo_7.62x25_ps_verybad",
+            "name": "7.62×25 mm PS (Very worn)"
+          }
+        ],
+        "compatible_magazines": [
+          {
+            "id": "mag_tt33_7.62x25_default",
+            "name": "Standard 7.62x25 TT-33 Magazine"
+          }
         ]
       },
       {
@@ -9465,7 +14194,55 @@
           "prt_w_bolt_4",
           "prt_w_gas_tube_3"
         ],
-        "bloc": "Warsaw Pact"
+        "bloc": "Warsaw Pact",
+        "compatible_ammo": [
+          {
+            "id": "ammo_7.62x39_fmj",
+            "name": "7.62×39 mm FMJ"
+          },
+          {
+            "id": "ammo_7.62x39_fmj_bad",
+            "name": "7.62×39 mm FMJ (Worn)"
+          },
+          {
+            "id": "ammo_7.62x39_fmj_verybad",
+            "name": "7.62×39 mm FMJ (Very worn)"
+          },
+          {
+            "id": "ammo_7.62x39_ap",
+            "name": "7.62×39 mm AP"
+          },
+          {
+            "id": "ammo_7.62x39_ap_bad",
+            "name": "7.62×39 mm AP (Worn)"
+          },
+          {
+            "id": "ammo_7.62x39_ap_verybad",
+            "name": "7.62×39 mm AP (Very worn)"
+          }
+        ],
+        "compatible_magazines": [
+          {
+            "id": "mag_ak_7.62x39_default",
+            "name": "Standard 7.62x39 AKM Magazine"
+          },
+          {
+            "id": "mag_ak_7.62x39_modern",
+            "name": "Standard 7.62x39 AK-103 Magazine"
+          },
+          {
+            "id": "mag_ak_7.62x39_fast",
+            "name": "Fast-loading 7.62x39 AK-103 Magazine"
+          },
+          {
+            "id": "mag_rpk_7.62x39_default",
+            "name": "Standard 7.62x39 RPK Magazine"
+          },
+          {
+            "id": "mag_t63_7.62x39_default",
+            "name": "Standard 7.62x39 Type 63 Magazine"
+          }
+        ]
       },
       {
         "id": "wpn_ump45",
@@ -9484,6 +14261,38 @@
           "prt_w_bolt_carrier_11",
           "prt_w_bolt_16",
           "prt_w_gas_tube_4"
+        ],
+        "compatible_ammo": [
+          {
+            "id": "ammo_11.43x23_fmj",
+            "name": ".45 ACP FMJ"
+          },
+          {
+            "id": "ammo_11.43x23_fmj_bad",
+            "name": ".45 ACP FMJ (Worn)"
+          },
+          {
+            "id": "ammo_11.43x23_fmj_verybad",
+            "name": ".45 ACP FMJ (Very worn)"
+          },
+          {
+            "id": "ammo_11.43x23_hydro",
+            "name": ".45 ACP Hydro"
+          },
+          {
+            "id": "ammo_11.43x23_hydro_bad",
+            "name": ".45 ACP Hydro (Worn)"
+          },
+          {
+            "id": "ammo_11.43x23_hydro_verybad",
+            "name": ".45 ACP Hydro (Very worn)"
+          }
+        ],
+        "compatible_magazines": [
+          {
+            "id": "mag_ump45_11.43x23_default",
+            "name": "Standard .45 ACP UMP Magazine"
+          }
         ]
       },
       {
@@ -9503,7 +14312,55 @@
           "prt_w_bolt_3",
           "prt_w_gas_tube_1"
         ],
-        "bloc": "NATO"
+        "bloc": "NATO",
+        "compatible_ammo": [
+          {
+            "id": "ammo_12x70_buck",
+            "name": "12×70 Buckshot"
+          },
+          {
+            "id": "ammo_12x70_buck_bad",
+            "name": "12×70 Buckshot (Worn)"
+          },
+          {
+            "id": "ammo_12x70_buck_verybad",
+            "name": "12×70 Buckshot (Very worn)"
+          },
+          {
+            "id": "ammo_12x76_zhekan",
+            "name": "12×76 Zhekan Slug"
+          },
+          {
+            "id": "ammo_12x76_zhekan_bad",
+            "name": "12×76 Zhekan Slug (Worn)"
+          },
+          {
+            "id": "ammo_12x76_zhekan_verybad",
+            "name": "12×76 Zhekan Slug (Very worn)"
+          },
+          {
+            "id": "ammo_12x76_dart",
+            "name": "12×76 Dart"
+          },
+          {
+            "id": "ammo_12x76_dart_bad",
+            "name": "12×76 Dart (Worn)"
+          },
+          {
+            "id": "ammo_12x76_dart_verybad",
+            "name": "12×76 Dart (Very worn)"
+          },
+          {
+            "id": "ammo_12x70_buck_self",
+            "name": "12×70 Hand-loaded Buckshot"
+          }
+        ],
+        "compatible_magazines": [
+          {
+            "id": "mag_usas12_12x70_default",
+            "name": "Standard 12x70 USAS-12 Drum"
+          }
+        ]
       },
       {
         "id": "wpn_vepr",
@@ -9522,7 +14379,59 @@
           "prt_w_bolt_3",
           "prt_w_gas_tube_1"
         ],
-        "bloc": "Warsaw Pact"
+        "bloc": "Warsaw Pact",
+        "compatible_ammo": [
+          {
+            "id": "ammo_12x70_buck",
+            "name": "12×70 Buckshot"
+          },
+          {
+            "id": "ammo_12x70_buck_bad",
+            "name": "12×70 Buckshot (Worn)"
+          },
+          {
+            "id": "ammo_12x70_buck_verybad",
+            "name": "12×70 Buckshot (Very worn)"
+          },
+          {
+            "id": "ammo_12x76_zhekan",
+            "name": "12×76 Zhekan Slug"
+          },
+          {
+            "id": "ammo_12x76_zhekan_bad",
+            "name": "12×76 Zhekan Slug (Worn)"
+          },
+          {
+            "id": "ammo_12x76_zhekan_verybad",
+            "name": "12×76 Zhekan Slug (Very worn)"
+          },
+          {
+            "id": "ammo_12x76_dart",
+            "name": "12×76 Dart"
+          },
+          {
+            "id": "ammo_12x76_dart_bad",
+            "name": "12×76 Dart (Worn)"
+          },
+          {
+            "id": "ammo_12x76_dart_verybad",
+            "name": "12×76 Dart (Very worn)"
+          },
+          {
+            "id": "ammo_12x70_buck_self",
+            "name": "12×70 Hand-loaded Buckshot"
+          }
+        ],
+        "compatible_magazines": [
+          {
+            "id": "mag_vepr_12x70_default",
+            "name": "Standard 12x70 Vepr-12 Magazine"
+          },
+          {
+            "id": "mag_vepr_12x70_compact",
+            "name": "Compact 12x70 Vepr-12 Magazine"
+          }
+        ]
       },
       {
         "id": "wpn_vityaz",
@@ -9541,7 +14450,51 @@
           "prt_w_bolt_15",
           "prt_w_gas_tube_4"
         ],
-        "bloc": "Warsaw Pact"
+        "bloc": "Warsaw Pact",
+        "compatible_ammo": [
+          {
+            "id": "ammo_9x19_fmj",
+            "name": "9×19 mm FMJ"
+          },
+          {
+            "id": "ammo_9x19_fmj_bad",
+            "name": "9×19 mm FMJ (Worn)"
+          },
+          {
+            "id": "ammo_9x19_fmj_verybad",
+            "name": "9×19 mm FMJ (Very worn)"
+          },
+          {
+            "id": "ammo_9x19_pbp",
+            "name": "9×19 mm PBP"
+          },
+          {
+            "id": "ammo_9x19_pbp_bad",
+            "name": "9×19 mm PBP (Worn)"
+          },
+          {
+            "id": "ammo_9x19_pbp_verybad",
+            "name": "9×19 mm PBP (Very worn)"
+          },
+          {
+            "id": "ammo_9x19_ap",
+            "name": "9×19 mm AP"
+          },
+          {
+            "id": "ammo_9x19_ap_bad",
+            "name": "9×19 mm AP (Worn)"
+          },
+          {
+            "id": "ammo_9x19_ap_verybad",
+            "name": "9×19 mm AP (Very worn)"
+          }
+        ],
+        "compatible_magazines": [
+          {
+            "id": "mag_vityaz_9x19_default",
+            "name": "Standard 9x19 Vityaz-SN Magazine"
+          }
+        ]
       },
       {
         "id": "wpn_vsk94",
@@ -9559,7 +14512,39 @@
           "prt_w_bolt_8",
           "prt_w_gas_tube_4"
         ],
-        "bloc": "Warsaw Pact"
+        "bloc": "Warsaw Pact",
+        "compatible_ammo": [
+          {
+            "id": "ammo_9x39_pab9",
+            "name": "9×39 mm PAB9"
+          },
+          {
+            "id": "ammo_9x39_pab9_bad",
+            "name": "9×39 mm PAB9 (Worn)"
+          },
+          {
+            "id": "ammo_9x39_pab9_verybad",
+            "name": "9×39 mm PAB9 (Very worn)"
+          },
+          {
+            "id": "ammo_9x39_ap",
+            "name": "9×39 mm AP"
+          },
+          {
+            "id": "ammo_9x39_ap_bad",
+            "name": "9×39 mm AP (Worn)"
+          },
+          {
+            "id": "ammo_9x39_ap_verybad",
+            "name": "9×39 mm AP (Very worn)"
+          }
+        ],
+        "compatible_magazines": [
+          {
+            "id": "mag_vsk_9x39_default",
+            "name": "Standard 9x39 Box Magazine"
+          }
+        ]
       },
       {
         "id": "wpn_vintorez",
@@ -9577,6 +14562,46 @@
           "prt_w_bolt_carrier_2",
           "prt_w_bolt_8",
           "prt_w_gas_tube_4"
+        ],
+        "compatible_ammo": [
+          {
+            "id": "ammo_9x39_pab9",
+            "name": "9×39 mm PAB9"
+          },
+          {
+            "id": "ammo_9x39_pab9_bad",
+            "name": "9×39 mm PAB9 (Worn)"
+          },
+          {
+            "id": "ammo_9x39_pab9_verybad",
+            "name": "9×39 mm PAB9 (Very worn)"
+          },
+          {
+            "id": "ammo_9x39_ap",
+            "name": "9×39 mm AP"
+          },
+          {
+            "id": "ammo_9x39_ap_bad",
+            "name": "9×39 mm AP (Worn)"
+          },
+          {
+            "id": "ammo_9x39_ap_verybad",
+            "name": "9×39 mm AP (Very worn)"
+          }
+        ],
+        "compatible_magazines": [
+          {
+            "id": "mag_vss_9x39_default",
+            "name": "10-round 9x39 VSS Magazine"
+          },
+          {
+            "id": "mag_val_9x39_default",
+            "name": "20-round 9x39 AS VAL Magazine"
+          },
+          {
+            "id": "mag_vihr_9x39_default",
+            "name": "30-round 9x39 SR-3M Magazine"
+          }
         ]
       },
       {
@@ -9595,6 +14620,38 @@
           "prt_w_bolt_carrier_6",
           "prt_w_bolt_4",
           "prt_w_gas_tube_3"
+        ],
+        "compatible_ammo": [
+          {
+            "id": "ammo_12.7x55_fmj",
+            "name": "12.7×55 mm FMJ"
+          },
+          {
+            "id": "ammo_12.7x55_fmj_bad",
+            "name": "12.7×55 mm FMJ (Worn)"
+          },
+          {
+            "id": "ammo_12.7x55_fmj_verybad",
+            "name": "12.7×55 mm FMJ (Very worn)"
+          },
+          {
+            "id": "ammo_12.7x55_ap",
+            "name": "12.7×55 mm AP"
+          },
+          {
+            "id": "ammo_12.7x55_ap_bad",
+            "name": "12.7×55 mm AP (Worn)"
+          },
+          {
+            "id": "ammo_12.7x55_ap_verybad",
+            "name": "12.7×55 mm AP (Very worn)"
+          }
+        ],
+        "compatible_magazines": [
+          {
+            "id": "mag_vsk_12.7x55_default",
+            "name": "Standard 12.7x55 VSSK Magazine"
+          }
         ]
       },
       {
@@ -9614,7 +14671,51 @@
           "prt_w_bolt_15",
           "prt_w_gas_tube_4"
         ],
-        "bloc": "Warsaw Pact"
+        "bloc": "Warsaw Pact",
+        "compatible_ammo": [
+          {
+            "id": "ammo_9x19_fmj",
+            "name": "9×19 mm FMJ"
+          },
+          {
+            "id": "ammo_9x19_fmj_bad",
+            "name": "9×19 mm FMJ (Worn)"
+          },
+          {
+            "id": "ammo_9x19_fmj_verybad",
+            "name": "9×19 mm FMJ (Very worn)"
+          },
+          {
+            "id": "ammo_9x19_pbp",
+            "name": "9×19 mm PBP"
+          },
+          {
+            "id": "ammo_9x19_pbp_bad",
+            "name": "9×19 mm PBP (Worn)"
+          },
+          {
+            "id": "ammo_9x19_pbp_verybad",
+            "name": "9×19 mm PBP (Very worn)"
+          },
+          {
+            "id": "ammo_9x19_ap",
+            "name": "9×19 mm AP"
+          },
+          {
+            "id": "ammo_9x19_ap_bad",
+            "name": "9×19 mm AP (Worn)"
+          },
+          {
+            "id": "ammo_9x19_ap_verybad",
+            "name": "9×19 mm AP (Very worn)"
+          }
+        ],
+        "compatible_magazines": [
+          {
+            "id": "mag_vz61_9x19_default",
+            "name": "Standard 9x19 vz.61 Magazine"
+          }
+        ]
       },
       {
         "id": "wpn_walther",
@@ -9631,7 +14732,51 @@
           "prt_w_p_trigger_3",
           "prt_w_p_spring_4"
         ],
-        "bloc": "NATO"
+        "bloc": "NATO",
+        "compatible_ammo": [
+          {
+            "id": "ammo_9x19_fmj",
+            "name": "9×19 mm FMJ"
+          },
+          {
+            "id": "ammo_9x19_fmj_bad",
+            "name": "9×19 mm FMJ (Worn)"
+          },
+          {
+            "id": "ammo_9x19_fmj_verybad",
+            "name": "9×19 mm FMJ (Very worn)"
+          },
+          {
+            "id": "ammo_9x19_pbp",
+            "name": "9×19 mm PBP"
+          },
+          {
+            "id": "ammo_9x19_pbp_bad",
+            "name": "9×19 mm PBP (Worn)"
+          },
+          {
+            "id": "ammo_9x19_pbp_verybad",
+            "name": "9×19 mm PBP (Very worn)"
+          },
+          {
+            "id": "ammo_9x19_ap",
+            "name": "9×19 mm AP"
+          },
+          {
+            "id": "ammo_9x19_ap_bad",
+            "name": "9×19 mm AP (Worn)"
+          },
+          {
+            "id": "ammo_9x19_ap_verybad",
+            "name": "9×19 mm AP (Very worn)"
+          }
+        ],
+        "compatible_magazines": [
+          {
+            "id": "mag_walther_9x19_default",
+            "name": "Standard 9x19 Walther P99 Magazine"
+          }
+        ]
       },
       {
         "id": "wpn_wa2000",
@@ -9649,7 +14794,39 @@
           "prt_w_bolt_5",
           "prt_w_gas_tube_3"
         ],
-        "bloc": "NATO"
+        "bloc": "NATO",
+        "compatible_ammo": [
+          {
+            "id": "ammo_7.62x51_fmj",
+            "name": "7.62×51 mm FMJ"
+          },
+          {
+            "id": "ammo_7.62x51_fmj_bad",
+            "name": "7.62×51 mm FMJ (Worn)"
+          },
+          {
+            "id": "ammo_7.62x51_fmj_verybad",
+            "name": "7.62×51 mm FMJ (Very worn)"
+          },
+          {
+            "id": "ammo_7.62x51_ap",
+            "name": "7.62×51 mm AP"
+          },
+          {
+            "id": "ammo_7.62x51_ap_bad",
+            "name": "7.62×51 mm AP (Worn)"
+          },
+          {
+            "id": "ammo_7.62x51_ap_verybad",
+            "name": "7.62×51 mm AP (Very worn)"
+          }
+        ],
+        "compatible_magazines": [
+          {
+            "id": "mag_wa_7.62x51_default",
+            "name": "Standard Walther WA 2000 Magazine calibre 7.62x51"
+          }
+        ]
       },
       {
         "id": "wpn_wincheaster1300",
@@ -9665,7 +14842,50 @@
           "prt_w_bolt_1",
           "prt_w_gas_tube_2"
         ],
-        "bloc": "Warsaw Pact"
+        "bloc": "Warsaw Pact",
+        "compatible_ammo": [
+          {
+            "id": "ammo_12x70_buck",
+            "name": "12×70 Buckshot"
+          },
+          {
+            "id": "ammo_12x70_buck_bad",
+            "name": "12×70 Buckshot (Worn)"
+          },
+          {
+            "id": "ammo_12x70_buck_verybad",
+            "name": "12×70 Buckshot (Very worn)"
+          },
+          {
+            "id": "ammo_12x76_zhekan",
+            "name": "12×76 Zhekan Slug"
+          },
+          {
+            "id": "ammo_12x76_zhekan_bad",
+            "name": "12×76 Zhekan Slug (Worn)"
+          },
+          {
+            "id": "ammo_12x76_zhekan_verybad",
+            "name": "12×76 Zhekan Slug (Very worn)"
+          },
+          {
+            "id": "ammo_12x76_dart",
+            "name": "12×76 Dart"
+          },
+          {
+            "id": "ammo_12x76_dart_bad",
+            "name": "12×76 Dart (Worn)"
+          },
+          {
+            "id": "ammo_12x76_dart_verybad",
+            "name": "12×76 Dart (Very worn)"
+          },
+          {
+            "id": "ammo_12x70_buck_self",
+            "name": "12×70 Hand-loaded Buckshot"
+          }
+        ],
+        "compatible_magazines": []
       },
       {
         "id": "wpn_xm8",
@@ -9676,7 +14896,51 @@
         ],
         "weapon_category": "Rifle",
         "description": "The XM8 is a lightweight assault rifle system from the late 1990s to early 2000s. The rifle was designed by German small arms manufacturer Heckler & Koch (H&K), and shares design and engineering with their G36 rifle.\n\r\nThe XM8 design was originally part of the Objective Individual Combat Weapon program (OICW), which was developing a \"smart\" grenade launcher system with an underslung carbine rifle. The system was unable to meet performance and weight requirements and was eventually cancelled. In the aftermath, the two portions of the OICW were separated, resulting in the XM8 and XM25 projects.\n\n\r\nATTACHMENTS:\n\r\n•  5.56x45 compatible suppressor\n\r\n•  ACOG, Barska ES AC10632, C-more Railway Tactical, EOTech scopes",
-        "bloc": "NATO"
+        "bloc": "NATO",
+        "compatible_ammo": [
+          {
+            "id": "ammo_5.56x45_fmj",
+            "name": "5.56×45 mm FMJ"
+          },
+          {
+            "id": "ammo_5.56x45_fmj_bad",
+            "name": "5.56×45 mm FMJ (Worn)"
+          },
+          {
+            "id": "ammo_5.56x45_fmj_verybad",
+            "name": "5.56×45 mm FMJ (Very worn)"
+          },
+          {
+            "id": "ammo_5.56x45_ss190",
+            "name": "5.56×45 mm SS190"
+          },
+          {
+            "id": "ammo_5.56x45_ss190_bad",
+            "name": "5.56×45 mm SS190 (Worn)"
+          },
+          {
+            "id": "ammo_5.56x45_ss190_verybad",
+            "name": "5.56×45 mm SS190 (Very worn)"
+          },
+          {
+            "id": "ammo_5.56x45_ap",
+            "name": "5.56×45 mm AP"
+          },
+          {
+            "id": "ammo_5.56x45_ap_bad",
+            "name": "5.56×45 mm AP (Worn)"
+          },
+          {
+            "id": "ammo_5.56x45_ap_verybad",
+            "name": "5.56×45 mm AP (Very worn)"
+          }
+        ],
+        "compatible_magazines": [
+          {
+            "id": "mag_g36_5.56x45_default",
+            "name": "Standard 5.56x45 G36 Magazine"
+          }
+        ]
       }
     ],
     "armor": [
