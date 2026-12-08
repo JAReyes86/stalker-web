@@ -3345,7 +3345,8 @@
       {
         "id": "ammo_magnum_300",
         "name": ".300 Magnum",
-        "icon": "assets/icons/stalker2/ammo_magnum_300.png"
+        "icon": "assets/icons/stalker2/ammo_magnum_300.png",
+        "description": "A .300 Magnum rifle cartridge."
       },
       {
         "id": "ammo_magnum_300_bad",
@@ -5100,7 +5101,8 @@
       {
         "id": "af_black",
         "name": "Black Slug",
-        "icon": "assets/icons/stalker2/af_black.png"
+        "icon": "assets/icons/stalker2/af_black.png",
+        "description": "Black Slug is a Zone artefact. Its effects have not been verified in the available catalog sources."
       },
       {
         "id": "af_kogot",
@@ -11253,7 +11255,9 @@
         "armor_tier": 1,
         "corpse_factions": [
           "clear_sky"
-        ]
+        ],
+        "icon": "assets/items/generated/crepis-cs_light_novice_outfit.png",
+        "description": "A light suit worn by Clear Sky's novice researchers. It provides more than adequate protection from the anomalous phenomena in the Swamps, but does little to protect from physical threats or radiological phenomena."
       },
       {
         "id": "sheet_armor_15",
@@ -11281,7 +11285,9 @@
         "armor_tier": 1,
         "corpse_factions": [
           "clear_sky"
-        ]
+        ],
+        "icon": "assets/items/generated/crepis-cs_light_outfit.png",
+        "description": "A blue bodysuit intended for conducting rapid search operations in areas of low risk - anomalous or otherwise. Not intended for pitched battle or intense firefights, although it'd likely still fare better than the CS-1 in such scenarios."
       },
       {
         "id": "sheet_armor_18",
@@ -11666,7 +11672,9 @@
         "armor_tier": 3,
         "corpse_factions": [
           "clear_sky"
-        ]
+        ],
+        "icon": "assets/items/generated/crepis-cs_stalker_outfit.png",
+        "description": "Unlike other suits in the CS-1, 2 and 3 series, this body armour was only created after the faction's massive losses at the Chernobyl NPP. It is widely considered to be the first proper successor to the CS-1 suit as it focuses on keeping the wearer safe from anomalous environments over armouring them for battle. Provides adequate physical protection and good environmental resistances."
       },
       {
         "id": "sheet_armor_46",
@@ -11754,7 +11762,9 @@
         "armor_tier": 2,
         "corpse_factions": [
           "clear_sky"
-        ]
+        ],
+        "icon": "assets/items/generated/crepis-cs_medium_outfit.png",
+        "description": "A heavier but still comfortable outfit worn by members of Clear Sky that provides more than adequate general protection, especially in combat. However, the armour is also highly conductive and susceptible to corrosion."
       },
       {
         "id": "sheet_armor_51",
@@ -11872,7 +11882,9 @@
         "armor_tier": 3,
         "corpse_factions": [
           "merc"
-        ]
+        ],
+        "icon": "assets/items/generated/crepis-merc_wolven_outfit.png",
+        "description": "Sometimes nicknamed the \"Wolven\", this outfit is a comfortable special tactical suit, used by Mercenaries in both exploratory expeditions and stealth operations. This suit possesses good anomaly protection for its class, allowing the wearer to move through - or hide in - dangerous anomalous fields in relative safety. Naturally useful for artefact hunting, this protection also allows large teams of Mercenaries to set up ambushes in unexpected locations, allowing them to take down targets considered too tough for more orthodox methods."
       },
       {
         "id": "sheet_armor_55",
@@ -12020,7 +12032,9 @@
         "armor_tier": 3,
         "corpse_factions": [
           "bandit"
-        ]
+        ],
+        "icon": "assets/items/generated/crepis-bandit_scientific_dark_outfit.png",
+        "description": "A SEVA-like suit made virtually from scratch by one of the Bandits' gifted craftsmen. Compared to the looted SEVAs that are brought in and restored, this patchwork outfit boasts excellent protection against thermal, chemical, radiological and psychic threats, but is otherwise pretty poor for a suit of its class. Still, it's stylish and comfy as all hell, allowing it to become something of a hit among the smooth criminals who can afford it."
       },
       {
         "id": "sheet_armor_60",
@@ -12078,7 +12092,9 @@
         "armor_tier": 3,
         "corpse_factions": [
           "monolith"
-        ]
+        ],
+        "icon": "assets/items/generated/crepis-monolith_scientific_light_outfit.png",
+        "description": "A SEVA-like suit made virtually from scratch by an unknown craftsman. Compared to an ordinary Monolith scientific suit, this outfit is lighter and provides better protection from both thermal and chemical burns. Other than that, however, it's outright worse. It is unknown what role this suit fills within the Monolith faction as a whole, although it's been speculated that it's purpose is largely ceremonial."
       },
       {
         "id": "sheet_armor_62",
@@ -12136,7 +12152,9 @@
         "armor_tier": 3,
         "corpse_factions": [
           "merc"
-        ]
+        ],
+        "icon": "assets/items/generated/crepis-merc_jackal_outfit.png",
+        "description": "A light tactical suit, nicknamed \"Jackal\" after the now dead Merc leader who was assigned to crack open a laboratory named X-8 over six years ago. This outfit provides more-or-less adequate protection from the Zone's dangers, but what sets it apart is how marvellously comfortable it is on top of possessing a fairly sophisticated weight distribution system. This, on top of a relatively affordable price, makes it a favourite among slightly more experienced Mercenaries."
       },
       {
         "id": "sheet_armor_64",
@@ -12164,7 +12182,9 @@
         "armor_tier": 3,
         "corpse_factions": [
           "merc"
-        ]
+        ],
+        "icon": "assets/items/generated/crepis-merc_coyote_outfit.png",
+        "description": "A medium tactical suit, nicknamed the \"Coyote\". Widely considered the successor of the LTS-J body suit, this outfit boasts better physical protection on top of an even better weight distribution system. Naturally, its price is higher than that of its predecessor, but this won't stop most Mercs from springing for it when they are able."
       },
       {
         "id": "sheet_armor_65",
@@ -12192,7 +12212,9 @@
         "armor_tier": 3,
         "corpse_factions": [
           "bandit"
-        ]
+        ],
+        "icon": "assets/items/generated/crepis-bandit_ps5_outfit.png",
+        "description": "Armour like this first entered circulation among Bandits thanks to Quartermaster Morgan, a corrupt supplier who formerly belonged to the Duty faction. Gives up some of its physical protection for greater comfort and defence against anomalies. These suits are a major sore point for the Duty faction, and getting them out of the hands of anarchists, criminals and murderers is an unspoken priority."
       },
       {
         "id": "sheet_armor_66",
@@ -12310,7 +12332,9 @@
         "armor_tier": 3,
         "corpse_factions": [
           "bandit"
-        ]
+        ],
+        "icon": "assets/items/generated/crepis-specops_bandit_outfit.png",
+        "description": "A set of PS5 series body armour with beryllium sputter, acquired through shady means by the Zone's Bandits. Although the suit shows visible signs of irreparable wear and tear, it's still an excellent choice for battle when both protection and mobility is needed. Not really recommended for use near anomalies, however."
       },
       {
         "id": "sheet_armor_71",
@@ -12429,7 +12453,9 @@
         "armor_tier": 3,
         "corpse_factions": [
           "merc"
-        ]
+        ],
+        "icon": "assets/items/generated/crepis-merc_scientific_armored_outfit.png",
+        "description": "A variant of the SEVA bodysuit that was commissioned by Mercenaries. Some of its environmental protection systems were stripped down to make room for armoured plates that wouldn't impede mobility. Used by veteran Mercs who are expected to guide researchers and artefact hunters in the more dangerous parts of the Zone. Has good physical, thermal and chemical protection for a SEVA, but there definitely are better choices when diving into other anomaly types."
       },
       {
         "id": "sheet_armor_76",
@@ -12456,7 +12482,9 @@
         "armor_tier": 3,
         "corpse_factions": [
           "duty"
-        ]
+        ],
+        "icon": "assets/items/generated/crepis-dolg_scientific_outfit.png",
+        "description": "A wonderful protective suit for the Zone, mostly appreciated because it combines excellent anomaly protection with more than adequate bullet-proofing qualities. It includes the PS5-M suit, a closed cycle breathing system and an integrated system of anomalous field suppression. Provides greater insulation and protection from blunt trauma than a standard SEVA suit with negligible resulting downsides."
       },
       {
         "id": "sheet_armor_77",
@@ -12542,7 +12570,9 @@
         "armor_tier": 4,
         "corpse_factions": [
           "military"
-        ]
+        ],
+        "icon": "assets/items/generated/crepis-specops_outfit.png",
+        "description": "This item comprises military PS5 series body armour with beryllium sputter modified for use in the Zone. Designed for intense rapid-insertion assault operations, this outfit is standard issue for most Spetsnaz operators in the Zone, but requires a high quality respirator to counteract its weaknesses against radiation and anomalies. Occasionally, this suit will be sold to ordinary stalkers in exchange for various \"favours\"."
       },
       {
         "id": "sheet_armor_80",
@@ -12570,7 +12600,9 @@
         "armor_tier": 4,
         "corpse_factions": [
           "merc"
-        ]
+        ],
+        "icon": "assets/items/generated/crepis-specops_merc_outfit.png",
+        "description": "Spetsnaz body armour \"acquired\" and repurposed by the Zone's Mercenaries. Provides good physical protection while also being remarkably comfortable to wear, although its weaknesses against environmental hazards demand it be used alongside a high quality gas mask and helmet. Often worn by Mercenaries who used to work for the SSU."
       },
       {
         "id": "sheet_armor_81",
@@ -12628,7 +12660,9 @@
         "armor_tier": 4,
         "corpse_factions": [
           "duty"
-        ]
+        ],
+        "icon": "assets/items/generated/crepis-specops_dolg_outfit.png",
+        "description": "This item comprises military PS5 series body armour with beryllium sputter modified for use in the Zone. Compared to a standard PS5-M universal protection suit, this outfit is more ergonomic and protective overall, but is slightly less insulated and provides much less defence against heavy impacts, like a poltergeist's telekinetic attack."
       },
       {
         "id": "sheet_armor_83",
@@ -12686,7 +12720,9 @@
         "armor_tier": 4,
         "corpse_factions": [
           "loner"
-        ]
+        ],
+        "icon": "assets/items/generated/crepis-light_loner_outfit.png",
+        "description": "An old IBA suit imported from the West and modified for the Zone's conditions. It's a little heavy, but provides fair anomaly protection along with good anti-ballistic characteristics. Sometimes worn by stalkers hired as auxiliaries to help fight wars between factions, this suit significantly improves one's chance of surviving a skirmish compared to regular stalker gear."
       },
       {
         "id": "sheet_armor_87",
@@ -12889,7 +12925,9 @@
         "armor_tier": 4,
         "corpse_factions": [
           "merc"
-        ]
+        ],
+        "icon": "assets/items/generated/crepis-merc_nighthunter_outfit.png",
+        "description": "Sometimes nicknamed the \"Nighthunter\", this outfit is a slightly heavy special tactical suit, used by Mercenaries in both nocturnal and urban combat scenarios. In terms of design and performance, it strikes a good balance between typical Spetsnaz armour and a common stalker suit. It possesses more than adequate protection for skirmishes, but is generally considered mediocre by those who prefer artefact hunting contracts over fulfilling hit jobs."
       },
       {
         "id": "sheet_armor_95",
@@ -12944,7 +12982,9 @@
         "armor_tier": 5,
         "corpse_factions": [
           "military"
-        ]
+        ],
+        "icon": "assets/items/generated/crepis-military_outfit.png",
+        "description": "An excellent protective suit for the Zone. This heavy military-grade armour is designed for major battle operations in anomalous areas. Comprises a PSZ-12p heavy military armoured suit, built-in compensation suit, and an anomalous protection bodysuit. The armour provides excellent protection against bullet and fragmentation damage, without greatly reducing the wearer’s mobility. Although originally intended for the sole use of Military stalkers and experienced Spetsnaz operators, this armour occasionally finds its way into factions outside of the Military through unknown means."
       },
       {
         "id": "sheet_armor_97",
@@ -13112,7 +13152,9 @@
         "armor_tier": 5,
         "corpse_factions": [
           "freedom"
-        ]
+        ],
+        "icon": "assets/items/generated/crepis-svoboda_exolight_outfit.png",
+        "description": "The \"underwear\" of an exoskeleton, sometimes mistakenly known as the \"Radsuit\". This outfit provides almost all the protection one can expect from a full exoskeleton, but due to being stripped of its servos and batteries, it provides none of the strength enhancement. On the positive side, this means the suit is now easier to maintain and, unlike a full exoskeleton, does not prevent the wearer from sprinting. Only the most respected members of Freedom will ever be found wearing a suit like this, and even then only in the most dire of need."
       },
       {
         "id": "sheet_armor_107",
@@ -13278,7 +13320,7 @@
         "sheet_armor": true,
         "weight_kg": 0.01,
         "armor_tier": 1,
-        "icon": "assets/items/generated/anomaly-helm_bandana.png",
+        "icon": "assets/items/generated/crepis-helm_bandana.png",
         "description": "An ordinary fabric bandana worn by conscripts, support corps and rear-echelon troops in the Military. Normally worn on the head, soldiers will often drape it around their mouth and nose instead to avoid breathing in toxic or radioactive particles. While better than nothing, this obviously isn't very effective, and bandanas used this way need frequent replacement."
       },
       {
@@ -13305,7 +13347,7 @@
         "sheet_armor": true,
         "weight_kg": 0.09,
         "armor_tier": 1,
-        "icon": "assets/items/generated/anomaly-helm_cloth_mask.png",
+        "icon": "assets/items/generated/crepis-helm_cloth_mask.png",
         "description": "A simple piece of cloth, folded into a mask. It is often used by stalkers to prevent dangerous particles from entering the body, as a precautionary measure. However, with prolonged use, it can accumulate toxins, so it is always desirable to have a spare for a quick replacement."
       },
       {
@@ -13332,7 +13374,7 @@
         "sheet_armor": true,
         "weight_kg": 0.09,
         "armor_tier": 1,
-        "icon": "assets/items/generated/anomaly-helm_rp_bala.png",
+        "icon": "assets/items/generated/crepis-helm_rp_bala.png",
         "description": "A regular black fabric balaclava. It'll help keep your face warm in Eastern Europe's frigid winters, if nothing else. While the cloth of the mask does help filter some toxic and radioactive particles from the air you breathe, this protection is unreliable at best, and balaclavas used this way will soon need to be replaced."
       },
       {
@@ -13358,7 +13400,9 @@
         "cost": "Unknown",
         "sheet_armor": true,
         "weight_kg": 0.49,
-        "armor_tier": 1
+        "armor_tier": 1,
+        "icon": "assets/items/generated/crepis-helm_resp.png",
+        "description": "A basic plastic and rubber respirator, used to protect the wearer from inhaling harmful dusts, fumes, vapours or gases. Widely used by rookies and even some veterans from all factions due to its light weight and economical environmental protection. However, it provides negligible physical protection and is practically guaranteed to fail in more heavily irradiated areas."
       },
       {
         "id": "sheet_armor_125",
@@ -13383,7 +13427,9 @@
         "cost": "Unknown",
         "sheet_armor": true,
         "weight_kg": 0.5,
-        "armor_tier": 1
+        "armor_tier": 1,
+        "icon": "assets/items/generated/crepis-helm_respirator.png",
+        "description": "A ShMB gas mask refitted with external 40mm filters for greater functionality. Because the process of conversion from the old internal \"porkchop\" filters was never standardized, however, there is some slight variance in weight and radiological protection between individual masks. As a general rule, masks like this offer respectable protection in areas of increased radioactive activity, but suffer from a high failure rate in toxic environments and have negligible protection against physical impacts, rapidly breaking when placed under such conditions."
       },
       {
         "id": "sheet_armor_126",
@@ -13408,7 +13454,9 @@
         "cost": "Unknown",
         "sheet_armor": true,
         "weight_kg": 0.6,
-        "armor_tier": 1
+        "armor_tier": 1,
+        "icon": "assets/items/generated/crepis-helm_respirator_gp5.png",
+        "description": "Originally manufactured from 1962 to 1989, the GP-5 gas mask was built with the intention to protect the Soviet people from radioactive fallout. It is a helmet-mask made of white and black rubber, with the lenses held in place by a crimping rim. The filters, however, have been restored or replaced with a great deal of care. Compared to gas mask kits of similar price and availability, such as the PBF, this reconditioned respiratory device boasts greater protection against radiation, but an even greater failure rate in toxic environments."
       },
       {
         "id": "sheet_armor_127",
@@ -13434,7 +13482,7 @@
         "sheet_armor": true,
         "weight_kg": 1.31,
         "armor_tier": 1,
-        "icon": "assets/items/generated/anomaly-helm_m40.png",
+        "icon": "assets/items/generated/crepis-helm_m40.png",
         "description": "This M40 is equipped with a multilayered 40-millimetre breathing filter placed on the left. This mask provides respectable radiation and chemical protection for extended periods, even after suffering damage. This gas mask is mass-produced for the US Armed Forces, and finds great use among Mercenaries."
       },
       {
@@ -13461,7 +13509,7 @@
         "sheet_armor": true,
         "weight_kg": 0.98,
         "armor_tier": 1,
-        "icon": "assets/items/generated/anomaly-helm_m50.png",
+        "icon": "assets/items/generated/crepis-helm_m50.png",
         "description": "An M50 gas mask tweaked for better functionality in the Zone. Although some of its protective characteristics are actually slightly worse as a result, it makes up for this in a much-needed boost to protection from both psychic and radioactive phenomena. Overall, this mask is considered an improvement over the M40. Unlike the M40, however, this mask is bought directly by private military companies for the express purpose of supplying the Zone's Mercenaries."
       },
       {
@@ -13489,7 +13537,7 @@
         "weight_kg": 2.72,
         "armor_tier": 1,
         "description": "An uncomfortable but high quality curtain helmet made by the same Defense Research Institute as the SEVA bodysuit. Has a hermetic design, and allows for complete isolation from the conditions of an anomalous environment. It is intended to be used in tandem with military suits for the purpose of operations in highly anomalous areas.",
-        "icon": "assets/items/generated/anomaly-helm_protective.png"
+        "icon": "assets/items/generated/crepis-helm_protective.png"
       },
       {
         "id": "sheet_armor_130",
@@ -13514,7 +13562,9 @@
         "cost": "Unknown",
         "sheet_armor": true,
         "weight_kg": 1.21,
-        "armor_tier": 1
+        "armor_tier": 1,
+        "icon": "assets/items/generated/crepis-helm_hardhat.png",
+        "description": "A desperately outdated steel army helmet with a retractable visor for the eyes and not much else. Provides negligible protection against anomalies or radiation, but can deflect bullets. This helmet was never particularly popular in the Zone, except for use in brief armed conflicts between factions."
       },
       {
         "id": "sheet_armor_131",
@@ -13539,7 +13589,9 @@
         "cost": "Unknown",
         "sheet_armor": true,
         "weight_kg": 1.0,
-        "armor_tier": 1
+        "armor_tier": 1,
+        "icon": "assets/items/generated/crepis-helm_ppm88.png",
+        "description": "A Russian gas mask well suited for CBRN ecological hazards. In the Zone, it can be considered a functional and spiritual successor to the GP-5, possessing comparable overall characteristics alongside significant improvements in protection versus chemical and radiological threats. A good option that most stalkers can use throughout their careers, provided they don't see too much combat or do anything similarly foolish."
       },
       {
         "id": "sheet_armor_132",
@@ -13564,7 +13616,9 @@
         "cost": "Unknown",
         "sheet_armor": true,
         "weight_kg": 1.09,
-        "armor_tier": 1
+        "armor_tier": 1,
+        "icon": "assets/items/generated/crepis-helm_ranger.png",
+        "description": "Using the GP-10 as its model, this gas mask was designed primarily to protect the wearer from controllers and poltergeists. The success rate is somewhat mixed, but this model remains an excellent option for those who need protection from psychic, thermal, and shrapnel attacks."
       },
       {
         "id": "sheet_armor_133",
@@ -13614,7 +13668,9 @@
         "cost": "Unknown",
         "sheet_armor": true,
         "weight_kg": 1.48,
-        "armor_tier": 1
+        "armor_tier": 1,
+        "icon": "assets/items/generated/crepis-helm_ach7.png",
+        "description": "The ACH-7 (Advanced Compound Headgear, 7 Parts) is a more modern version of the surplus steel helmet. It is marginally better at stopping shrapnel. Its main draw, however, is its surprising resistance to psychic attacks, along with its unexpectedly low cost. That said, its lack of a respiratory device makes it an extremely poor choice for the Zone's conditions overall, and is typically only purchased by rookies brave enough to investigate psy-anomalies so early in their stalking careers."
       },
       {
         "id": "sheet_armor_135",
@@ -13639,7 +13695,9 @@
         "cost": "Unknown",
         "sheet_armor": true,
         "weight_kg": 1.76,
-        "armor_tier": 1
+        "armor_tier": 1,
+        "icon": "assets/items/generated/crepis-helm_ach7ex.png",
+        "description": "The ACH-7EX is an \"Extended\" version of the original ACH-7 headgear set. The inclusion of a respiratory system alone makes this model a major improvement over its predecessor. Boasting chemical and radiological protection somewhere between that of a GP-5 and a PBF kit, along with respectable physical protection makes this headgear an appealing choice for many stalkers who are looking for a good but economical balance between anomalous and combat protection."
       },
       {
         "id": "sheet_armor_136",
@@ -13666,7 +13724,7 @@
         "weight_kg": 2.2,
         "armor_tier": 1,
         "description": "An aluminium/titanium helmet with a cloth exterior for camouflage. Comes with pockets that can be filled with additional armour pieces.  This helmet is in common use among Military Stalkers and Spetsnaz, who typically use it in tandem with PSZ-series body armour. Overall, the M12 Sphere Helmet provides some of the best combat-oriented protection in the Zone, and is in demand among any wealthy stalker who expects to get caught in a serious battle.",
-        "icon": "assets/items/generated/anomaly-helm_battle.png"
+        "icon": "assets/items/generated/crepis-helm_battle.png"
       },
       {
         "id": "sheet_armor_137",
@@ -13693,7 +13751,7 @@
         "weight_kg": 1.89,
         "armor_tier": 1,
         "description": "A modern, high quality helmet with a built-in air filtration system, with features based on Western models. The design consists of several layers of Kevlar to protect the wearer from severe physical harm. The helmet is also made of composite dielectric materials, thereby granting the wearer greater insulation from shock than most similar models. Most commonly used by the Zone's Spetsnaz operators, especially in conjunction with the PS5 body armour series.",
-        "icon": "assets/items/generated/anomaly-helm_tactic.png"
+        "icon": "assets/items/generated/crepis-helm_tactic.png"
       },
       {
         "id": "sheet_armor_138",
@@ -13720,7 +13778,7 @@
         "weight_kg": 2.43,
         "armor_tier": 1,
         "description": "This helmet resembles that of an ordinary exoskeleton, but differs slightly from its standard counterpart and has differing protective characteristics. Good protection from gunfire and high calibre rounds in combination with anomaly protection make this helmet one of the best in its category.",
-        "icon": "assets/items/generated/anomaly-helm_exo.png"
+        "icon": "assets/items/generated/crepis-helm_exo.png"
       }
     ]
   }

@@ -249,7 +249,7 @@ test('progression profiles and rank quality respond to settings', () => {
 
 test('armor defaults, rank, faction and scientific settings govern armor drops', () => {
   const armor = tables.viewer_items.armor;
-  assert.ok(armor.length > 100 && armor.every(item => ['common', 'uncommon', 'rare', 'very_rare', 'legendary'].includes(item.rarity) && (!item.icon || /^(?:assets\/icons\/(?:armor|stalker2)\/|assets\/items\/generated\/anomaly-)/.test(item.icon))));
+  assert.ok(armor.length > 100 && armor.every(item => ['common', 'uncommon', 'rare', 'very_rare', 'legendary'].includes(item.rarity) && (!item.icon || /^(?:assets\/icons\/(?:armor|stalker2)\/|assets\/items\/generated\/(?:anomaly|crepis)-)/.test(item.icon))));
   const data = {sources:{corpse:{label:'Body',roll_count:{min:1,max:1},category_weights:{armor:1}}, stash:{label:'Stash',roll_count:{min:1,max:1},category_weights:{armor:1}}}, items:{armor}};
   assert.equal(lootSpawnDefaults(data,'stash-1').armor,0);
   assert.ok(lootSpawnDefaults(data,'stash-2').armor < lootSpawnDefaults(data,'stash-3').armor);
@@ -373,8 +373,21 @@ test('sourced descriptions and armor icons are usable in the catalog', () => {
   const find = (category, id) => tables.viewer_items[category].find(item => item.id === id);
   assert.match(find('weapons', 'wpn_ak74').description, /AK-74/);
   assert.match(find('armor', 'sheet_armor_95').description, /exoskeleton/i);
-  assert.equal(find('ammo', 'ammo_magnum_300').description, undefined);
+  assert.equal(find('ammo', 'ammo_magnum_300').description, 'A .300 Magnum rifle cartridge.');
+  assert.match(find('artifacts', 'af_black').description, /effects have not been verified/);
   const icon = find('armor', 'sheet_armor_95').icon;
   assert.equal(icon, 'assets/items/generated/anomaly-exo_outfit.png');
   assert.ok(readFileSync(new URL(`../${icon}`, import.meta.url)).length > 0);
+});
+
+test('Crepis mappings cover headgear and preserve indexed source coordinates', () => {
+  const index = JSON.parse(readFileSync(new URL('../data/crepis_armor_index.json', import.meta.url), 'utf8'));
+  for (const [id, entry] of Object.entries(index)) {
+    const item = tables.viewer_items.armor.find(item => item.id === id);
+    assert.equal(item.icon, `assets/items/generated/crepis-${entry.section}.png`);
+    assert.ok(readFileSync(new URL(`../${item.icon}`, import.meta.url)).length > 0);
+    assert.ok(entry.inv_grid_x >= 0 && entry.inv_grid_y >= 0 && entry.inv_grid_width > 0 && entry.inv_grid_height > 0);
+  }
+  assert.equal(index.sheet_armor_124.section, 'helm_resp');
+  assert.equal(index.sheet_armor_125.section, 'helm_respirator');
 });

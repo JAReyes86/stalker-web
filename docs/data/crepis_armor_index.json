@@ -1,0 +1,261 @@
+{
+  "sheet_armor_14": {
+    "section": "cs_light_novice_outfit",
+    "inv_grid_x": 116,
+    "inv_grid_y": 0,
+    "inv_grid_width": 2,
+    "inv_grid_height": 3
+  },
+  "sheet_armor_15": {
+    "section": "cs_light_outfit",
+    "inv_grid_x": 92,
+    "inv_grid_y": 24,
+    "inv_grid_width": 2,
+    "inv_grid_height": 3
+  },
+  "sheet_armor_44": {
+    "section": "cs_stalker_outfit",
+    "inv_grid_x": 88,
+    "inv_grid_y": 12,
+    "inv_grid_width": 2,
+    "inv_grid_height": 3
+  },
+  "sheet_armor_50": {
+    "section": "cs_medium_outfit",
+    "inv_grid_x": 92,
+    "inv_grid_y": 27,
+    "inv_grid_width": 2,
+    "inv_grid_height": 3
+  },
+  "sheet_armor_54": {
+    "section": "merc_wolven_outfit",
+    "inv_grid_x": 90,
+    "inv_grid_y": 12,
+    "inv_grid_width": 2,
+    "inv_grid_height": 3
+  },
+  "sheet_armor_59": {
+    "section": "bandit_scientific_dark_outfit",
+    "inv_grid_x": 108,
+    "inv_grid_y": 27,
+    "inv_grid_width": 2,
+    "inv_grid_height": 3
+  },
+  "sheet_armor_61": {
+    "section": "monolith_scientific_light_outfit",
+    "inv_grid_x": 108,
+    "inv_grid_y": 30,
+    "inv_grid_width": 2,
+    "inv_grid_height": 3
+  },
+  "sheet_armor_63": {
+    "section": "merc_jackal_outfit",
+    "inv_grid_x": 92,
+    "inv_grid_y": 6,
+    "inv_grid_width": 2,
+    "inv_grid_height": 3
+  },
+  "sheet_armor_64": {
+    "section": "merc_coyote_outfit",
+    "inv_grid_x": 92,
+    "inv_grid_y": 9,
+    "inv_grid_width": 2,
+    "inv_grid_height": 3
+  },
+  "sheet_armor_65": {
+    "section": "bandit_ps5_outfit",
+    "inv_grid_x": 94,
+    "inv_grid_y": 12,
+    "inv_grid_width": 2,
+    "inv_grid_height": 3
+  },
+  "sheet_armor_69": {
+    "section": "specops_bandit_outfit",
+    "inv_grid_x": 96,
+    "inv_grid_y": 11,
+    "inv_grid_width": 2,
+    "inv_grid_height": 3
+  },
+  "sheet_armor_74": {
+    "section": "merc_scientific_armored_outfit",
+    "inv_grid_x": 108,
+    "inv_grid_y": 39,
+    "inv_grid_width": 2,
+    "inv_grid_height": 3
+  },
+  "sheet_armor_76": {
+    "section": "dolg_scientific_outfit",
+    "inv_grid_x": 108,
+    "inv_grid_y": 6,
+    "inv_grid_width": 2,
+    "inv_grid_height": 3
+  },
+  "sheet_armor_79": {
+    "section": "specops_outfit",
+    "inv_grid_x": 96,
+    "inv_grid_y": 2,
+    "inv_grid_width": 2,
+    "inv_grid_height": 3
+  },
+  "sheet_armor_80": {
+    "section": "specops_merc_outfit",
+    "inv_grid_x": 96,
+    "inv_grid_y": 14,
+    "inv_grid_width": 2,
+    "inv_grid_height": 3
+  },
+  "sheet_armor_82": {
+    "section": "specops_dolg_outfit",
+    "inv_grid_x": 96,
+    "inv_grid_y": 5,
+    "inv_grid_width": 2,
+    "inv_grid_height": 3
+  },
+  "sheet_armor_86": {
+    "section": "light_loner_outfit",
+    "inv_grid_x": 98,
+    "inv_grid_y": 9,
+    "inv_grid_width": 2,
+    "inv_grid_height": 3
+  },
+  "sheet_armor_93": {
+    "section": "merc_nighthunter_outfit",
+    "inv_grid_x": 90,
+    "inv_grid_y": 15,
+    "inv_grid_width": 2,
+    "inv_grid_height": 3
+  },
+  "sheet_armor_96": {
+    "section": "military_outfit",
+    "inv_grid_x": 102,
+    "inv_grid_y": 0,
+    "inv_grid_width": 2,
+    "inv_grid_height": 3
+  },
+  "sheet_armor_106": {
+    "section": "svoboda_exolight_outfit",
+    "inv_grid_x": 110,
+    "inv_grid_y": 3,
+    "inv_grid_width": 2,
+    "inv_grid_height": 3
+  },
+  "sheet_armor_121": {
+    "section": "helm_bandana",
+    "inv_grid_x": 80,
+    "inv_grid_y": 4,
+    "inv_grid_width": 2,
+    "inv_grid_height": 2
+  },
+  "sheet_armor_122": {
+    "section": "helm_cloth_mask",
+    "inv_grid_x": 80,
+    "inv_grid_y": 0,
+    "inv_grid_width": 2,
+    "inv_grid_height": 2
+  },
+  "sheet_armor_123": {
+    "section": "helm_rp_bala",
+    "inv_grid_x": 80,
+    "inv_grid_y": 2,
+    "inv_grid_width": 2,
+    "inv_grid_height": 2
+  },
+  "sheet_armor_124": {
+    "section": "helm_resp",
+    "inv_grid_x": 78,
+    "inv_grid_y": 0,
+    "inv_grid_width": 2,
+    "inv_grid_height": 2
+  },
+  "sheet_armor_125": {
+    "section": "helm_respirator",
+    "inv_grid_x": 78,
+    "inv_grid_y": 2,
+    "inv_grid_width": 2,
+    "inv_grid_height": 2
+  },
+  "sheet_armor_126": {
+    "section": "helm_respirator_gp5",
+    "inv_grid_x": 78,
+    "inv_grid_y": 6,
+    "inv_grid_width": 2,
+    "inv_grid_height": 2
+  },
+  "sheet_armor_127": {
+    "section": "helm_m40",
+    "inv_grid_x": 78,
+    "inv_grid_y": 8,
+    "inv_grid_width": 2,
+    "inv_grid_height": 2
+  },
+  "sheet_armor_128": {
+    "section": "helm_m50",
+    "inv_grid_x": 78,
+    "inv_grid_y": 14,
+    "inv_grid_width": 2,
+    "inv_grid_height": 2
+  },
+  "sheet_armor_129": {
+    "section": "helm_protective",
+    "inv_grid_x": 78,
+    "inv_grid_y": 10,
+    "inv_grid_width": 2,
+    "inv_grid_height": 2
+  },
+  "sheet_armor_130": {
+    "section": "helm_hardhat",
+    "inv_grid_x": 80,
+    "inv_grid_y": 8,
+    "inv_grid_width": 2,
+    "inv_grid_height": 2
+  },
+  "sheet_armor_131": {
+    "section": "helm_ppm88",
+    "inv_grid_x": 78,
+    "inv_grid_y": 12,
+    "inv_grid_width": 2,
+    "inv_grid_height": 2
+  },
+  "sheet_armor_132": {
+    "section": "helm_ranger",
+    "inv_grid_x": 78,
+    "inv_grid_y": 16,
+    "inv_grid_width": 2,
+    "inv_grid_height": 2
+  },
+  "sheet_armor_134": {
+    "section": "helm_ach7",
+    "inv_grid_x": 80,
+    "inv_grid_y": 6,
+    "inv_grid_width": 2,
+    "inv_grid_height": 2
+  },
+  "sheet_armor_135": {
+    "section": "helm_ach7ex",
+    "inv_grid_x": 80,
+    "inv_grid_y": 16,
+    "inv_grid_width": 2,
+    "inv_grid_height": 2
+  },
+  "sheet_armor_136": {
+    "section": "helm_battle",
+    "inv_grid_x": 80,
+    "inv_grid_y": 12,
+    "inv_grid_width": 2,
+    "inv_grid_height": 2
+  },
+  "sheet_armor_137": {
+    "section": "helm_tactic",
+    "inv_grid_x": 80,
+    "inv_grid_y": 10,
+    "inv_grid_width": 2,
+    "inv_grid_height": 2
+  },
+  "sheet_armor_138": {
+    "section": "helm_exo",
+    "inv_grid_x": 80,
+    "inv_grid_y": 18,
+    "inv_grid_width": 2,
+    "inv_grid_height": 2
+  }
+}
