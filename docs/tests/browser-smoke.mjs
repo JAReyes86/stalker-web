@@ -152,6 +152,16 @@ try{
       const inferredDuty=document.querySelector('[data-item-id="dolg_outfit"] .armor-faction-badge')?.textContent==='Duty';
       factionButton('ECO').click();
       const inferredEcologist=document.querySelector('[data-item-id="ecolog_outfit_blue"] .armor-faction-badge')?.textContent==='Ecologists' && !document.querySelector('[data-item-id="dolg_outfit"]');
+      const sspNames={blue:"SSP-99M 'Sapphire'",green:'SSP-99M',orange:"SSP-99 'Ecologist'",red:"SSP-99M 'Ruby'",white:"SSP-99 'Diamond'",yello:"SSP-99 'Topaz'"};
+      const search=get('item-search'); panel.querySelector('[data-weapon-category="Medium"]').click();
+      let sspDisplay=true;
+      for(const [suffix,name] of Object.entries(sspNames)) {
+        search.value=name; search.dispatchEvent(new Event('input'));
+        const card=document.querySelector('[data-item-id="ecolog_outfit_'+suffix+'"]');
+        sspDisplay &&= !!card && card.querySelector('h3')?.textContent===name && card.querySelector('.armor-faction-badge')?.textContent==='Ecologists';
+        if(card) { card.click(); sspDisplay &&= get('item-dialog-title').textContent===name && get('item-dialog-content').textContent.includes('RU'); get('item-dialog-close').click(); }
+      }
+      search.value=''; search.dispatchEvent(new Event('input')); panel.querySelector('[data-weapon-category=""]').click();
       factionButton('MRC').click();
       const inferredMercenary=document.querySelector('[data-item-id="merc_exolight_outfit"] .armor-faction-badge')?.textContent==='Mercenary' && !document.querySelector('[data-item-id="banditmerc_outfit"]');
       factionButton('').click();
@@ -241,7 +251,7 @@ try{
       const saved=JSON.parse(localStorage.getItem('stalkerweb.item-sort.v1'));
       sort.value='default'; sort.dispatchEvent(new Event('change')); get('item-sort-direction').click();
       get('tab-loot').click();
-      return {volume,categories,saved,sorted,colors,visible,pistol,reset,hidden,partTiles,noVeryWorn,wornPresent,tooltipWorks,attachmentRows,attachmentTooltip,attachmentOpens,natoRows,noParts,armorVisible,armorFilter,armorReset,factionsVisible,combined,factionModal,factionColors,factionReset,inferredDuty,inferredEcologist,inferredMercenary,factionLocked,attachmentVisible,optics,muzzle,launchers,attachmentReset,gunsmithIcon,binocularInTools,backpackIcon,cardPrice,modalPrice,unpriced,unpricedDetails,defaultPrices,clamped,invalidReset,savedEconomy,adjustedCard,adjustedModal,resetEconomy};
+      return {volume,categories,saved,sorted,colors,visible,pistol,reset,hidden,partTiles,noVeryWorn,wornPresent,tooltipWorks,attachmentRows,attachmentTooltip,attachmentOpens,natoRows,noParts,armorVisible,armorFilter,armorReset,factionsVisible,combined,factionModal,factionColors,factionReset,inferredDuty,inferredEcologist,sspDisplay,inferredMercenary,factionLocked,attachmentVisible,optics,muzzle,launchers,attachmentReset,gunsmithIcon,binocularInTools,backpackIcon,cardPrice,modalPrice,unpriced,unpricedDetails,defaultPrices,clamped,invalidReset,savedEconomy,adjustedCard,adjustedModal,resetEconomy};
     })()`);
     assert.equal(preferences.cardPrice, '87,199 RU');
     assert.ok(preferences.modalPrice && preferences.unpriced && preferences.unpricedDetails);
@@ -282,7 +292,7 @@ try{
       assert.match(text, /2,500 RU/); assert.match(text, /1,500 RU/); assert.doesNotMatch(text, /(?:NaN|undefined) RU/);
     }
     assert.ok(junkPrices.locked);
-    assert.ok(preferences.visible && preferences.pistol && preferences.reset && preferences.hidden && preferences.partTiles && preferences.noVeryWorn && preferences.wornPresent && preferences.tooltipWorks && preferences.attachmentRows && preferences.attachmentTooltip && preferences.attachmentOpens && preferences.natoRows && preferences.noParts && preferences.armorVisible && preferences.armorFilter && preferences.armorReset && preferences.factionsVisible && preferences.combined && preferences.factionModal && preferences.factionColors && preferences.factionReset && preferences.inferredDuty && preferences.inferredEcologist && preferences.inferredMercenary && preferences.factionLocked && preferences.attachmentVisible && preferences.optics && preferences.muzzle && preferences.launchers && preferences.attachmentReset && preferences.gunsmithIcon && preferences.binocularInTools && preferences.backpackIcon, JSON.stringify(preferences));
+    assert.ok(preferences.visible && preferences.pistol && preferences.reset && preferences.hidden && preferences.partTiles && preferences.noVeryWorn && preferences.wornPresent && preferences.tooltipWorks && preferences.attachmentRows && preferences.attachmentTooltip && preferences.attachmentOpens && preferences.natoRows && preferences.noParts && preferences.armorVisible && preferences.armorFilter && preferences.armorReset && preferences.factionsVisible && preferences.combined && preferences.factionModal && preferences.factionColors && preferences.factionReset && preferences.inferredDuty && preferences.inferredEcologist && preferences.sspDisplay && preferences.inferredMercenary && preferences.factionLocked && preferences.attachmentVisible && preferences.optics && preferences.muzzle && preferences.launchers && preferences.attachmentReset && preferences.gunsmithIcon && preferences.binocularInTools && preferences.backpackIcon, JSON.stringify(preferences));
     const layoutBefore=await evaluate("document.querySelector('.device').getBoundingClientRect().toJSON()");
     for (const [width, height] of [[1240, 820], [360, 640], [320, 568], [640, 360]]) {
       await call('Emulation.setDeviceMetricsOverride', {width, height, deviceScaleFactor:1, mobile:false});
@@ -1485,6 +1495,48 @@ try{
       return {cardOk,modalOk};
     })()`);
     assert.ok(mergedArmor.cardOk && mergedArmor.modalOk, JSON.stringify(mergedArmor));
+    const armorUpdates=await evaluate(`(()=>{
+      const get=id=>document.getElementById(id), category=get('item-category'), search=get('item-search');
+      category.value='armor'; category.dispatchEvent(new Event('change'));
+      document.querySelector('[data-weapon-category="Headgear"]').click();
+      const headgear=!!document.querySelector('[data-item-id="sheet_armor_121"]') && !!document.querySelector('[data-item-id="good_psy_helmet"]') && !document.querySelector('[data-item-id="cs_heavy_outfit"]');
+      document.querySelector('[data-weapon-category=""]').click();
+      const cs=document.querySelector('[data-item-id="cs_heavy_outfit"]');
+      const badge=cs?.querySelector('.armor-faction-badge')?.textContent;
+      cs.click(); const detail=get('item-dialog-content').textContent;
+      const stats=detail.includes('Clear Sky') && detail.includes('3.17 kg') && detail.includes('2.4');
+      get('item-dialog-close').click();
+      search.value='Warden of Freedom'; search.dispatchEvent(new Event('input'));
+      const warden=[...document.querySelectorAll('#item-list .item-card')].map(card=>card.dataset.itemId);
+      search.value=''; search.dispatchEvent(new Event('input'));
+      return {headgear,badge,stats,warden};
+    })()`);
+    assert.deepEqual(armorUpdates,{headgear:true,badge:'Clear Sky',stats:true,warden:['svoboda_exo_outfit']});
+    const mergedArtifacts=await evaluate(`(async()=>{
+      const get=id=>document.getElementById(id), category=get('item-category'), search=get('item-search');
+      category.value='artifacts'; category.dispatchEvent(new Event('change'));
+      const result=[];
+      for (const [query,id,badge,detailText] of [
+        ['Sandstone','XT-C2-CH2','Functional Artifact','Zone Infusion'],
+        ['Cocoon','af_cocoon','Functional Artifact','Stone Skin'],
+        ['Black Slug','af_black','Junk Artifact','Artifact classification']
+      ]) {
+        search.value=query; search.dispatchEvent(new Event('input'));
+        const cards=[...document.querySelectorAll('#item-list .item-card')].filter(card=>card.querySelector('h3').textContent.toLowerCase()===query.toLowerCase());
+        const card=cards[0], img=card?.querySelector('img');
+        if (img) { img.loading='eager'; await img.decode(); }
+        card?.click(); const detail=get('item-dialog-content').textContent;
+        result.push({count:cards.length,id:card?.dataset.itemId,badge:card?.textContent.includes(badge),price:card?.textContent.includes(' RU'),icon:img?.naturalWidth>0,detail:detail.includes(detailText),clean:!detail.includes('%c[')});
+        get('item-dialog-close').click();
+      }
+      search.value='af_sandstone'; search.dispatchEvent(new Event('input'));
+      result.push({alias:document.querySelector('#item-list .item-card')?.dataset.itemId});
+      search.value=''; search.dispatchEvent(new Event('input')); return result;
+    })()`);
+    for (const [index,id] of ['XT-C2-CH2','af_cocoon','af_black'].entries()) {
+      assert.deepEqual(mergedArtifacts[index], {count:1,id,badge:true,price:true,icon:true,detail:true,clean:true});
+    }
+    assert.equal(mergedArtifacts[3].alias,'XT-C2-CH2');
     const csIcons=await evaluate(`(async()=>{
       document.getElementById('tab-items').click();
       const category=document.getElementById('item-category'), search=document.getElementById('item-search');

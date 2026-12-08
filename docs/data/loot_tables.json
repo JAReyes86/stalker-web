@@ -5502,64 +5502,81 @@
         "id": "af_ball",
         "name": "Ball",
         "icon": "assets/icons/stalker2/af_ball.png",
-        "description": "There is no data on the conditions under which this round artefact is formed, hence the name, but practice shows that it is most often found in places of increased electrical activity. Very agile and bouncy artefact. Has no useful properties. Not radioactive.\n\nPROPERTIES:\n\n•  junk\n\n•  can not be placed in a container",
-        "economy_price": 9800
+        "description": "Despite appearing as a mottled ball of dirt and rock, this artefact is unusually light and bouncy, hence its name. It is believed to be a product of electrical anomalies. When worn on the belt the artefact generates a force that can be activated to repel living creatures, for some reason excluding humans. To release said force a fast and strong movement needs to happen between the user and the target, hence why most stalkers using it resort to simply kicking various mutants. Obviously, the practice of getting this close to a Zone inhabitant is not advised. But is that going to stop you?",
+        "economy_price": 9800,
+        "artifact_class": "functional",
+        "perks": "PERK: The Nutcracker\n\n• Amplifies player's mighty foot and allows him to kick more mutants, resulting in instant death.\n\n• Each artefact on the belt allows kicking more monsters.\n\n• Has a cooldown of 2 seconds with 1 artefact, increases with more artefacts on belt by 1 second with each artefact.\n\n• Press USE key when near a mutant and in line of sight to perform a kick\n\n\nMutant tiers:\n\n- 1 artefact: Cats, Dogs, Tushkano, Zombies, Fractures.\n\n- 2 artefacts: Boars, Flesh, Pseudodogs, Bloodsuckers, Snorks, Lurkers.\n\n- 3 artefacts: Burers, Controllers, Poltergeists.\n\n- 4 artefacts: Chimeras, Pseudogiants."
       },
       {
         "id": "af_black",
         "name": "Black Slug",
         "icon": "assets/icons/stalker2/af_black.png",
         "description": "Black Slug is a Zone artefact. Its effects have not been verified in the available catalog sources.",
-        "economy_price": 21600
+        "economy_price": 21600,
+        "artifact_class": "junk"
       },
       {
         "id": "af_kogot",
         "name": "Claw",
         "icon": "assets/icons/stalker2/af_kogot.png",
-        "description": "A beautiful glass-like formation from electrostatic anomalies. Has no useful properties. Not radioactive. Has no value beyond the perimeter.\n\nPROPERTIES:\n\n•  junk\n\n•  can not be placed in a container",
-        "economy_price": 7400
+        "description": "A beautiful glass-like artefact occasionally fished out of electrostatic anomalies. When used, it seems to fill its user with a weird combination of rage and desire to attack enemies directly, reinvigorating them for doing so. There's a pretty common story associated with this artefact - of a rookie that found a Claw together with his friend, only for them both to get chased by a pack of hungry dogs moments after. The 'friend' shot the rookie and took off, leaving him to certain death. To everyone's surprise the betrayed stalker came back to his camp, perfectly healthy, despite his clothes being completely torn from dog bites, with only a knife to his side and the artefact hanging by his belt. What happened to the backstabber is better off not being mentioned though.",
+        "economy_price": 7400,
+        "artifact_class": "functional",
+        "perks": "PERK: Bloodlust\n\n• 30% increase of melee damage.\n\n• 50% increase of melee attack speed.\n\n• Vampire effect: 5% of new melee damage is converted to player's health.\n\n• Adds 5 seconds boost to player's speed after every hit.\n\n• Upon killing certain mutants spawns raw chunk of meat near them.\n\n• Stacks with multiple artefacts."
       },
       {
         "id": "af_cocoon",
         "name": "Cocoon",
         "icon": "assets/icons/stalker2/af_cocoon.png",
-        "description": "A formation of gravitational nature. A useless trinket, yet is highly valued by collectors and jewellers. Not radioactive.\n\nPROPERTIES:\n\n•  junk\n\n•  can not be placed in a container",
-        "economy_price": 17400
+        "description": "A small, irregularly-shaped artefact formed in gravitational anomalies. It owes its name to two different factors. For one, the exterior structure of the artefact resembles caterpillar silk. But the more interesting part lies within its utility. When close to the body, the artefact reacts every time the owner is being hit by blunt or cutting trauma, spreading a cocoon-like substance over them that protects from further damage. The protection comes at a price however, limiting the movement of the user each time Cocoon activates and the protective layer thickens.",
+        "economy_price": 17400,
+        "artifact_class": "functional",
+        "perks": "PERK: Stone Skin\n\n• You get 25% melee damage protection upon equipping the artefact.\n\n• Receiving melee damage grants you Stone skin stack.\n\n• With receiving stack you get additional 15% melee damage protection but receive 10% speed penalty.\n\n• Each stack grows protection with diminishing returns and penalize speed more.\n\n• Maximum 10 stacks is possible, at which you receive 85% reduction of melee damage but become completely immobilized.\n\n• Effect lasts for 10 seconds, after which all stacks are burned.\n\n• Multiple artefacts increase the rate of gaining stacks."
       },
       {
         "id": "af_dragon_eye",
         "name": "Dragon Eye",
         "icon": "assets/icons/stalker2/af_dragon_eye.png",
-        "description": "The artefact is mostly formed in fiery anomalies and has the appearance of a reptile's eye. Has no useful properties. Not radioactive.\n\nPROPERTIES:\n\n•  junk\n\n•  can not be placed in a container",
-        "economy_price": 15600
+        "description": "This artefact is sometimes formed in thermal anomalies and has the appearance of a reptile's eye. It has a very dangerous and volatile property associated with it. In some peculiar way, when the user of this artefact secures a kill, there's a small chance for a violent explosion to happen within the victim's body, killing or hurting anyone and anything nearby. The more superstitious say that it's the Zone ripping out violently the souls of fallen beings. Most just prefer to avoid using the artefact altogether because of the stories of people getting caught in such explosion at an unfortunate distance.",
+        "economy_price": 15600,
+        "artifact_class": "functional",
+        "perks": "PERK: Good ol' Ultra-Violence\n\n• Your gun receives the possibility to trigger explosion shot.\n\n• The first shot that hits the enemy will make it violently explode.\n\n• Explosion spawn meaty gibs and hurts everyone in the radius.\n\n• User's discretion is advised.\n\n• If you are lucky, you can hit helicopter's pilot and engage the artefact.\n\n• Has 3 minutes cooldown.\n\n• Each additional artefact decrease the cooldown by 3 times.\n\n\nSPECIAL ABILITY: Exploderball\n\n• Right Click-Engage on the artefact to drop it and roll to the cursor position.\n\n• While rolling, press Right Click to perform small jump.\n\n• Press Left Click to blow up the artefact.\n\n• The artefact is consumed upon use.\n\n• Press Escape to cancel."
       },
       {
         "id": "af_fire_loop",
         "name": "Fire Loop",
         "icon": "assets/icons/stalker2/af_fire_loop.png",
-        "description": "A necessary condition for the generation of this artefact is the close impact of a thermal anomaly. It has a bizarre appearance and is therefore appreciated by collectors. Not radioactive, Has no useful properties.\n\nPROPERTIES:\n\n•  junk\n\n•  can not be placed in a container",
-        "economy_price": 17800
+        "description": "This artefact is occasionally formed in the extreme heat of thermal anomalies. Various legends surround it, most of them scary enough to make some stalkers avoid ever picking it up. It is known however that whoever had dared to activate a Knot was never able to get rid of it, as the artefact would always come back to them. Other, less reliable sources talk about superhuman abilities, hearing of voices, reckless behaviour and weird disappearances.",
+        "economy_price": 17800,
+        "artifact_class": "functional",
+        "perks": "PERK: Deal with the Devil\n\n• Gamechanger Artefact.\n\n• Moving the artefact to belt will sign the Pact with the Zone.\n\n• The Zone empowers your Knot and it becomes the mysterious artefact also known as Lucifer.\n\n\nSaving the game is highly recommended before activation"
       },
       {
         "id": "af_grapes",
         "name": "Grapes",
         "icon": "assets/icons/stalker2/af_grapes.png",
-        "description": "Amber-like substance of a slight greenish hue. As a result of powerful anomalies it is very heavy. Very valued by collectors. Has no useful properties. Not radioactive.\n\nPROPERTIES:\n\n•  junk\n\n•  can not be placed in a container",
-        "economy_price": 18700
+        "description": "A heavy artefact sometimes found in gravitational anomalies, it resembles drops of green-tinted amber twisted together. Very recently scientists were able to confirm what was previously considered to be just another one of the Zone's hearsays - when Grapes find themselves nearby an ongoing digestion process of a living organism, they activate, stimulating one's metabolism to heal more effectively.",
+        "economy_price": 18700,
+        "artifact_class": "functional",
+        "perks": "PERK: Necessary Gluttony\n\n• Upon consuming food, greatly increases health recovery.\n\n• Each second, 10% of consumed calories are restored as health.\n\n• Effect lasts for 5 seconds.\n\n• Stacks with multiple artefacts."
       },
       {
         "id": "af_chelust",
         "name": "Jaw",
         "icon": "assets/icons/stalker2/af_chelust.png",
-        "description": "A very strange artefact. Generates a strong gravitational field while nothing touches it. Has no useful properties, very heavy. Valuable to collectors outside of the Zone.\n\nPROPERTIES:\n\n•  junk\n\n•  can not be placed in a container",
-        "economy_price": 22400
+        "description": "An unusual circular artefact, not to be confused with a Ring. Generates a strong gravitational field while nothing touches it. At first glance its weight doesn't justify the minor tiredness and pain alleviation. But those ones who devoted their lives to Vyraj and The Masters can truly realise the potential of the artefact.",
+        "economy_price": 22400,
+        "artifact_class": "functional",
+        "perks": "PERK: The Weight Of Devotion\n\n• Provides small health and stamina regen.\n\n• Members of Sin quadruple the effect of the artefact and add psy regen.\n\n• Sin companions receive health regen one by one, starting from the one with the lowest health.\n\n• Does not stack."
       },
       {
         "id": "af_lighthouse",
         "name": "Lighthouse",
         "icon": "assets/icons/stalker2/af_lighthouse.png",
-        "description": "A clot of superdense substance. Contains valuable materials that are used in production, so there is a huge demand for it in the area unaffected by the Zone. Not radioactive, Has no useful properties.\n\nPROPERTIES:\n\n•  junk\n\n•  can not be placed in a container",
-        "economy_price": 24500
+        "description": "A clotted mass of superdense ferrous metals. It is one of the most mysterious artefacts in the Zone as its inner workings still baffle the greatest minds in modern science. Beacon in its active state is able to detect whenever one living thing kills another, no matter the distance between the two, as long as the intent on murder and causality are very clear. The resulting reaction is no less mysterious - the murderer is almost instantly 'teleported' towards the place where the victim drew their last breath.",
+        "economy_price": 24500,
+        "artifact_class": "functional",
+        "perks": "PERK: The Unorthodox Way Of Travelling\n\n• Killing anyone will teleport you to the place of your victim's death.\n\n• The time is briefly slowed down upon the teleportation.\n\n• Stuns NPCs in the small vicinity of the teleportation destination.\n\n• Don't try this on crows.\n\n• Has a cooldown of 30 seconds.\n\n• Does not stack.\n\n\nSPECIAL ABILITY: Custom Teleport\n\n• Right Click-Engage on the artefact to choose the custom point to teleport.\n\n• Due to Pauli Exclusion Principle, no two entities can be at the same place at the same time.\n\n• The artefact is consumed upon use.\n\n• Press Escape to cancel the teleportation."
       },
       {
         "id": "af_mincer_meat",
@@ -5572,15 +5589,19 @@
         "id": "af_moh",
         "name": "Moss",
         "icon": "assets/icons/stalker2/af_moh.png",
-        "description": "An electric artefact. Has no useful properties. Not radioactive. Has no value.\n\nPROPERTIES:\n\n•  junk\n\n•  can not be placed in a container",
-        "economy_price": 6300
+        "description": "An artefact formed in electric anomalies. It has a sharp, jagged appearance but is actually quite soft and pleasing to the touch. Attached to the belt it is able to detect contents of the user's stomach. Once it recognizes any raw meat of the Zone origin within the digestive system, it will activate, using the flesh's energetic value to fuel all sorts of stimulating effects, depending on the type of creature consumed.",
+        "economy_price": 6300,
+        "artifact_class": "functional",
+        "perks": "PERK: Culinary Hyperversity\n\n• Convert energy of raw mutant meat to special effects.\n\n• Effect lasts for 90 seconds, eating different mutant meat overrides previous effect.\n\n• Does not stack.\n\n\nEffects:\n\n- Flesh meat: 3%/sec health regen, 33% bullet damage penalty.\n\n- Boar meat: 50% bullet and wound damage reduction.\n\n- Dog meat: strong bleeding cure, 1%/sec psy regen.\n\n- Pseudodog: 3%/sec psy regen, 50% psy damage reduction.\n\n- Bloodsucker: become invisible until shooting or hitting enemy, very strong bleeding cure.\n\n- Psysucker: become invisible until shooting or hitting enemy, 8%/sec psy regen.\n\n- Snork: 50% radiation damage reduction, 10%/sec stamina regen, 50msv/sec radiation cure, big satiety decrease and moderate thirst decrease.\n\n- Chimera: 8%/sec health regen, 15%/sec stamina regen, 33% raditation damage reduction.\n\n- Lurker: 66% chem/fire/electric anomaly damage reduction.\n\n- Tushkano: 30% speed increase, 20% melee damage penalty."
       },
       {
         "id": "af_skull_miser",
         "name": "Skull Miser",
         "icon": "assets/icons/stalker2/af_skull_miser.png",
-        "description": "Very light and fragile artefact. Has absolutely no useful properties. Not radioactive.\n\nPROPERTIES:\n\n•  junk\n\n•  can not be placed in a container",
-        "economy_price": 7800
+        "description": "A light and fragile artefact consisting of interlinked strands of anomalous plant fibers. The artefact is a favourite among various scum that took residence in the Zone and is sometimes referred to as a \"small Wish Granter\" by them. When the user of this artefact kills someone by damaging their brain, the Zone rewards them by dropping currency around the victim. Some say it's the Zone wanting stalkers to murder each other so it gets left in peace. Others say that it wouldn't be full of riches like that if it didn't want people around.",
+        "economy_price": 7800,
+        "artifact_class": "functional",
+        "perks": "PERK: Crack the Jackpot\n\n• Upon killing an NPC in the head the fountain of money emerges from it.\n\n• Stacks with multiple artefacts."
       },
       {
         "id": "af_soul",
@@ -5588,6 +5609,24 @@
         "icon": "assets/icons/stalker2/af_soul.png",
         "description": "Soul is a unique organic artefact with properties just as unique: it secretes slimy goo that dramatically increases recovery rate of wounds. Thanks to its reasonable price and attractive appearance, this artefact is a valuable collector's item.\n\nApplying its gooey substance to wounds will soothes the pain and speeds up healing process.\n\\It also reduces the effects of psy-waves and their damage to one's brain. But it should be known that Soul drains power from its user. The artefact does not have high density and thus is not very heavy.\n\nRadiation output is low on the artefact radiation scale.",
         "economy_price": 26200
+      },
+      {
+        "id": "af_vaselisk",
+        "name": "Basilisk",
+        "artifact_class": "junk",
+        "description": "One of the few artifacts in the Zone which copes well with all kinds of physical influences on its owner.\n\n\nPROPERTIES:\n\n• inert artifact\n\n• valuable"
+      },
+      {
+        "id": "af_geliy",
+        "name": "Helium",
+        "artifact_class": "junk",
+        "description": "A bright (literally) representative of the family of electrostatic artefacts. It gives off a gaseous substance that has a beneficial effect on the body. Due to its high efficiency, it is in large demand.\n\n\nPROPERTIES:\n\n• inert artifact\n\n• valuable"
+      },
+      {
+        "id": "af_gimlet",
+        "name": "Gimlet",
+        "artifact_class": "junk",
+        "description": "The bowl-shaped petals of this artifact can release a powerful stimulant vapor which can alter the balance of human hormones. Of little use to stalkers, it is very much sought after for medical research.\n\n\nPROPERTIES:\n\n• inert artifact\n\n• valuable"
       }
     ],
     "device": [
@@ -7223,13 +7262,6 @@
         "economy_price": 0
       },
       {
-        "id": "bad_psy_helmet",
-        "name": "Bad Psy Helmet",
-        "icon": "assets/items/generated/maid-bad_psy_helmet.png",
-        "description": "An uncalibrated psy-helmet designed to fit under regular headgear. It was developed under the leadership of Sakharov at the research station near Yantar. The unique layout of the helmet, consisting of electrical artefacts together with the device’s mounted antennas operate on the principle of the shield. When activated, the helmet projects an invisible dome near the carrier, acting on the energised particles released by the Shell artefact, thanks to which most of the radiation is extinguished, then the remnants are reflected by the protection system built directly into the helmet’s body. The uniqueness of this Psy-helmet lies in its ability to withstand the unusual mind-altering psy-frequencies of the various DUGA emitters within the Chernobyl Exclusion Zone.",
-        "economy_price": 44380
-      },
-      {
         "id": "blackbox_mlr",
         "name": "Blackbox Mlr",
         "icon": "assets/items/generated/maid-blackbox_mlr.png",
@@ -7366,13 +7398,6 @@
         "icon": "assets/items/generated/maid-drx_x8_documents.png",
         "description": "The document refers to what seems to be a massive radar installation. Most likely Brain Scorcher structure and operating system.",
         "economy_price": 0
-      },
-      {
-        "id": "good_psy_helmet",
-        "name": "Good Psy Helmet",
-        "icon": "assets/items/generated/maid-good_psy_helmet.png",
-        "description": "A psy-helmet designed to fit under regular headgear. It was developed under the leadership of Sakharov at the research station near Yantar. The unique layout of the helmet, consisting of electrical artefacts together with the device’s mounted antennas operate on the principle of the shield. When activated, the helmet projects an invisible dome near the carrier, acting on the energised particles released by the Shell artefact, thanks to which most of the radiation is extinguished, then the remnants are reflected by the protection system built directly into the helmet’s body. The uniqueness of this Psy-helmet lies in its ability to withstand the unusual mind-altering psy-frequencies of the various DUGA emitters within the Chernobyl Exclusion Zone.",
-        "economy_price": 64380
       },
       {
         "id": "item_pda_map_mlr",
@@ -7621,6 +7646,24 @@
         "icon": "assets/items/generated/maid-x8_documents.png",
         "description": "These documents briefly touch on the results of extensive experiments in psy-research conducted by an unknown group. Most notably, the results seem to confirm the existence of a non-contact field of psychic energy which envelops the Earth.\n\nAlso contained is the brief description of sophisticated machinery that could potentially influence said field in a controlled fashion.\n\nThe bulk of these documents, however, are simply a long list of human test subjects who were exposed to psy-emissions of various frequencies and intensities. Many were noted to have seemingly developed superhuman endurance, intellect or telepathic abilities during the testing. Some are recorded to have later died, others were transferred, and many were left completely unaccounted for, as if they disappeared or escaped.\n\nScribbled along one of the margins is a cryptic note: \"Already we have perverted the human form far beyond recognition for the sake of our vision! How much longer will it be before our hubris and sin catches up to us?\". Strelok will definitely be interested in this.",
         "economy_price": 0
+      },
+      {
+        "id": "bad_psy_helmet",
+        "name": "Bad Psy Helmet",
+        "icon": "assets/items/generated/maid-bad_psy_helmet.png",
+        "description": "An uncalibrated psy-helmet designed to fit under regular headgear. It was developed under the leadership of Sakharov at the research station near Yantar. The unique layout of the helmet, consisting of electrical artefacts together with the device’s mounted antennas operate on the principle of the shield. When activated, the helmet projects an invisible dome near the carrier, acting on the energised particles released by the Shell artefact, thanks to which most of the radiation is extinguished, then the remnants are reflected by the protection system built directly into the helmet’s body. The uniqueness of this Psy-helmet lies in its ability to withstand the unusual mind-altering psy-frequencies of the various DUGA emitters within the Chernobyl Exclusion Zone.",
+        "economy_price": 44380,
+        "armor_category": "Headgear",
+        "viewer_category": "armor"
+      },
+      {
+        "id": "good_psy_helmet",
+        "name": "Good Psy Helmet",
+        "icon": "assets/items/generated/maid-good_psy_helmet.png",
+        "description": "A psy-helmet designed to fit under regular headgear. It was developed under the leadership of Sakharov at the research station near Yantar. The unique layout of the helmet, consisting of electrical artefacts together with the device’s mounted antennas operate on the principle of the shield. When activated, the helmet projects an invisible dome near the carrier, acting on the energised particles released by the Shell artefact, thanks to which most of the radiation is extinguished, then the remnants are reflected by the protection system built directly into the helmet’s body. The uniqueness of this Psy-helmet lies in its ability to withstand the unusual mind-altering psy-frequencies of the various DUGA emitters within the Chernobyl Exclusion Zone.",
+        "economy_price": 64380,
+        "armor_category": "Headgear",
+        "viewer_category": "armor"
       }
     ],
     "tool": [
@@ -15899,7 +15942,7 @@
       },
       {
         "id": "bandit_novice_outfit_alt",
-        "name": "Bandit Novice Alt Suit",
+        "name": "Bandit Novice Suit",
         "icon": "assets/icons/stalker2/bandit_novice_outfit_alt.png",
         "rarity": "common",
         "weight": 1,
@@ -15909,7 +15952,8 @@
         ],
         "description": "Jackets like this first entered circulation among Bandits thanks to Quartermaster Morgan, a corrupt supplier who formerly belonged to the Duty faction. Offers protection comparable to a standard Military service outfit. Still not great protection in the Zone, especially not when fighting against enraged or vengeful Dutyers.",
         "armor_category": "Light",
-        "economy_price": 7812
+        "economy_price": 7812,
+        "faction": "BND"
       },
       {
         "id": "banditmerc_outfit",
@@ -16241,7 +16285,8 @@
         "armor_tier": 1,
         "description": "A snazzy bright red leather anorak worn over a cosy turtleneck sweater, tucked into sturdy jeans and hiking boots. The colour alone should be reason enough to avoid use in the Zone.",
         "armor_category": "Light",
-        "economy_price": 8230
+        "economy_price": 8230,
+        "faction": "BND"
       },
       {
         "id": "stalker_predator_outfit",
@@ -16508,7 +16553,7 @@
       },
       {
         "id": "cs_medium_outfit",
-        "name": "Cs Medium Suit",
+        "name": "CS-3a Body Armor",
         "icon": "assets/icons/stalker2/cs_medium_outfit.png",
         "rarity": "uncommon",
         "weight": 1,
@@ -16868,7 +16913,7 @@
       },
       {
         "id": "ecolog_guard_outfit",
-        "name": "Ecolog Guard Suit",
+        "name": "ISRIT Guard Jumpsuit",
         "icon": "assets/icons/stalker2/ecolog_guard_outfit.png",
         "rarity": "uncommon",
         "weight": 1,
@@ -16902,7 +16947,7 @@
       },
       {
         "id": "ecolog_outfit_blue",
-        "name": "Ecolog Blue Suit",
+        "name": "SSP-99M 'Sapphire'",
         "icon": "assets/icons/stalker2/ecolog_outfit_blue.png",
         "rarity": "uncommon",
         "weight": 1,
@@ -16936,7 +16981,7 @@
       },
       {
         "id": "ecolog_outfit_green",
-        "name": "Ecolog Green Suit",
+        "name": "SSP-99M",
         "icon": "assets/icons/stalker2/ecolog_outfit_green.png",
         "rarity": "uncommon",
         "weight": 1,
@@ -16970,7 +17015,7 @@
       },
       {
         "id": "ecolog_outfit_orange",
-        "name": "Ecolog Orange Suit",
+        "name": "SSP-99 'Ecologist'",
         "icon": "assets/icons/stalker2/ecolog_outfit_orange.png",
         "rarity": "uncommon",
         "weight": 1,
@@ -17004,7 +17049,7 @@
       },
       {
         "id": "ecolog_outfit_red",
-        "name": "Ecolog Red Suit",
+        "name": "SSP-99M 'Ruby'",
         "icon": "assets/icons/stalker2/ecolog_outfit_red.png",
         "rarity": "uncommon",
         "weight": 1,
@@ -17038,7 +17083,7 @@
       },
       {
         "id": "ecolog_outfit_white",
-        "name": "Ecolog White Suit",
+        "name": "SSP-99 'Diamond'",
         "icon": "assets/icons/stalker2/ecolog_outfit_white.png",
         "rarity": "uncommon",
         "weight": 1,
@@ -17072,7 +17117,7 @@
       },
       {
         "id": "ecolog_outfit_yello",
-        "name": "Ecolog Yello Suit",
+        "name": "SSP-99 'Topaz'",
         "icon": "assets/icons/stalker2/ecolog_outfit_yello.png",
         "rarity": "uncommon",
         "weight": 1,
@@ -17499,7 +17544,7 @@
       },
       {
         "id": "monolith_nbc_outfit",
-        "name": "Monolith Nbc Suit",
+        "name": "Monolith NBC Suit",
         "icon": "assets/icons/stalker2/monolith_nbc_outfit.png",
         "rarity": "uncommon",
         "weight": 1,
@@ -17509,7 +17554,8 @@
         ],
         "description": "An old CBRN suit with a kevlar vest, most commonly associated with the fanatical zealots who defend the centre of the Zone from other stalkers. These suits were first used by military personnel after the 1986 accident in order to aid in the cleanup process. Shows obvious signs of immense age and irreparable wear. How so many of these suits were left behind, and how they eventually found their way into the hands of the Monolith, is a mystery. Comes with a refurbished integrated GP-5 gas mask.",
         "armor_category": "Medium",
-        "economy_price": 102187
+        "economy_price": 102187,
+        "faction": "MLT"
       },
       {
         "id": "monolith_outfit",
@@ -18524,7 +18570,8 @@
         ],
         "description": "The \"underwear\" of an exoskeleton, sometimes mistakenly known as the \"Radsuit\". This outfit provides almost all the protection one can expect from a full exoskeleton, but due to being stripped of its servos and batteries, it provides none of the strength enhancement. On the positive side, this means the suit is now easier to maintain and, unlike a full exoskeleton, does not prevent the wearer from sprinting. Both imposing and highly intimidating in appearance, this outfit is a favourite among the Zone's most powerful and pitiless outlaws.",
         "armor_category": "Exo",
-        "economy_price": 490981
+        "economy_price": 490981,
+        "faction": "BND"
       },
       {
         "id": "cs_exo_outfit",
@@ -18571,7 +18618,8 @@
         ],
         "description": "The \"underwear\" of an exoskeleton, sometimes mistakenly known as the \"Radsuit\". This outfit provides almost all the protection one can expect from a full exoskeleton, but due to being stripped of its servos and batteries, it provides none of the strength enhancement. On the positive side, this means the suit is now easier to maintain and, unlike a full exoskeleton, does not prevent the wearer from sprinting. These outfits are smuggled in from Ukrainian factories before being refurbished by the faction's head technician.",
         "armor_category": "Exo",
-        "economy_price": 490001
+        "economy_price": 490001,
+        "faction": "CLS"
       },
       {
         "id": "cs_heavy_outfit",
@@ -18579,17 +18627,32 @@
         "icon": "assets/icons/armor/cs_heavy_outfit.png",
         "rarity": "rare",
         "weight": 1,
-        "armor_tier": 3,
+        "armor_tier": 2,
         "corpse_factions": [
           "clear_sky"
         ],
         "description": "Formerly the standard outfit issued to Clear Sky assault squads, after the faction’s infamous failure against the NPP in 2011 this armour serves as a reminder that even an excellent protective bodysuit cannot guarantee safety on the wrong side of the perimeter. The armour is capable of stopping a pistol bullet, while the wearer is also reasonably protected from anomalies.",
-        "armor_category": "Heavy",
-        "economy_price": 212401
+        "armor_category": "Medium",
+        "economy_price": 212401,
+        "faction": "CLS",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "2.4",
+          "Radiation Protection": "13%",
+          "Rupture Protection": "10%",
+          "Impact Protection": "22%",
+          "Burn Protection": "27%",
+          "Electrical Protection": "23%",
+          "Chemical Protection": "28%",
+          "Psi Protection": "0%"
+        },
+        "weight_class": "Medium Armor",
+        "tier": "2",
+        "weight_kg": 3.17
       },
       {
         "id": "cs_stalker_proto_exo_outfit",
-        "name": "Cs Stalker Proto Exo Suit",
+        "name": "CS-2b Proto-Exoskeleton",
         "icon": "assets/icons/stalker2/cs_stalker_proto_exo_outfit.png",
         "rarity": "rare",
         "weight": 1,
@@ -18599,7 +18662,8 @@
         ],
         "description": "A set of CS-2b body armour that has been specially modified to fit with the servos and batteries of an exoskeleton, allowing the wearer to carry significantly more equipment than they could under any other circumstances, but lacking the armour of a proper exosuit. Compared to a full exoskeleton, it provides less protection and has less efficient servos, but is also considerably cheaper to maintain.",
         "armor_category": "Exo",
-        "economy_price": 120157
+        "economy_price": 120157,
+        "faction": "CLS"
       },
       {
         "id": "dolg_exo_outfit",
@@ -19521,7 +19585,7 @@
       },
       {
         "id": "military_proto_exo_outfit",
-        "name": "Military Proto Exo Suit",
+        "name": "Skat-9 Proto-Exoskeleton Suit",
         "icon": "assets/icons/stalker2/military_proto_exo_outfit.png",
         "rarity": "rare",
         "weight": 1,
@@ -19531,7 +19595,8 @@
         ],
         "description": "A Skat-9 armoured suit that has been specially modified to fit with the servos and batteries of an exoskeleton, allowing the wearer to carry significantly more equipment than they could under any other circumstances. Compared to a full exoskeleton, it is similarly, if not more, protective in addition to being significantly more versatile on account of being able to change its headgear. That said, its servos are of an older mark, and thus are notably less efficient.",
         "armor_category": "Exo",
-        "economy_price": 388766
+        "economy_price": 388766,
+        "faction": "MIL"
       },
       {
         "id": "military_sky_outfit",
@@ -19549,7 +19614,7 @@
       },
       {
         "id": "monolith_exo_outfit",
-        "name": "Monolith Exo Suit",
+        "name": "Monolith Exoskeleton",
         "icon": "assets/icons/stalker2/monolith_exo_outfit.png",
         "rarity": "rare",
         "weight": 1,
@@ -19559,7 +19624,8 @@
         ],
         "description": "High-tech armour, made on the basis of a military exoskeleton. However, study samples have revealed that its servos are made of alloys and materials unknown to any field of science in any other part of the world. Consists of a three-part exosuit (tactical helmet, tactical vest and an anti-ballistic environmental jumpsuit) fitted with modern, if somewhat alien, powered servos. Wearing this suit feels like being buried under the concrete of the Sarcophagus itself - terrifyingly claustrophobic for most stalkers, but eerily comforting for true servants of the Monolith.",
         "armor_category": "Exo",
-        "economy_price": 795647
+        "economy_price": 795647,
+        "faction": "MLT"
       },
       {
         "id": "monolith_exolight_outfit",
@@ -19573,11 +19639,12 @@
         ],
         "description": "The \"underwear\" of an exoskeleton, sometimes mistakenly known as the \"Radsuit\". This outfit provides almost all the protection one can expect from a full exoskeleton, but due to being stripped of its servos and batteries, it provides none of the strength enhancement. On the positive side, this means the suit is now easier to maintain and, unlike a full exoskeleton, does not prevent the wearer from sprinting. A favourite among the Monolith's battle preachers and tactical masters, who claim the confines of the suit to be as comforting as the Sarcophagus itself.",
         "armor_category": "Exo",
-        "economy_price": 556806
+        "economy_price": 556806,
+        "faction": "MLT"
       },
       {
         "id": "monolith_nosorog_outfit",
-        "name": "Monolith Nosorog Suit",
+        "name": "Monolith Nosorog",
         "icon": "assets/icons/stalker2/monolith_nosorog_outfit.png",
         "rarity": "rare",
         "weight": 1,
@@ -19587,11 +19654,12 @@
         ],
         "description": "A next generation exoskeleton, consisting of a doubly reinforced exosuit and an armoured Czech-M10 gas mask. This suit is rumoured to have been the brainchild of a now deceased stalker named \"Fang\", whose designs were later claimed by all sorts of powerful factions across the Zone. If regular exoskeletons allow stalkers to feel like a light vehicle, the Nosorog almost makes them believe they're a main battle tank, able to withstand incredible punishment while carrying tremendous ordnance. Typically only available to a faction's most valuable members, and even then only during exceptionally dangerous missions.",
         "armor_category": "Exo",
-        "economy_price": 962871
+        "economy_price": 962871,
+        "faction": "MLT"
       },
       {
         "id": "monolith_proto_exo_outfit",
-        "name": "Monolith Proto Exo Suit",
+        "name": "Monolith Proto-Exoskeleton Suit",
         "icon": "assets/icons/stalker2/monolith_proto_exo_outfit.png",
         "rarity": "rare",
         "weight": 1,
@@ -19601,32 +19669,52 @@
         ],
         "description": "An armour made by either Monolithians or an unknown manufacturer. It has been specially modified to fit with the servos and batteries of an exoskeleton, allowing the wearer to carry significantly more equipment than they could under any other circumstances, but lacking the armour of a proper exosuit. Compared to a full exoskeleton, it provides less protection and has less efficient servos, but is also considerably cheaper to maintain.",
         "armor_category": "Exo",
-        "economy_price": 100078
+        "economy_price": 100078,
+        "faction": "MLT"
       },
       {
         "id": "stalker_proto_exo_outfit",
-        "name": "Stalker Proto Exo Suit",
+        "name": "Sunrise Proto-Exoskeleton Suit",
         "icon": "assets/icons/stalker2/stalker_proto_exo_outfit.png",
         "rarity": "rare",
         "weight": 1,
         "armor_tier": 3,
         "description": "A stalker bodysuit, specially designed to be fitted with the servos and batteries of an exoskeleton, allowing the wearer to carry significantly more equipment than they could under any other circumstances, but lacking the armour of a proper exosuit. Compared to a full exoskeleton, it provides less protection and has less efficient servos, but is also considerably cheaper to maintain.",
         "armor_category": "Exo",
-        "economy_price": 113831
+        "economy_price": 113831,
+        "faction": "LNR"
       },
       {
         "id": "svoboda_exo_outfit",
-        "name": "Svoboda Exo Suit",
+        "name": "Warden of Freedom [Exo]",
         "icon": "assets/icons/stalker2/svoboda_exo_outfit.png",
         "rarity": "rare",
         "weight": 1,
-        "armor_tier": 3,
+        "armor_tier": 5,
         "corpse_factions": [
           "freedom"
         ],
         "description": "Produced by Freedom’s finest artisans. Experimenting with different modifications, after numerous attempts they managed to create a really successful design. While not always the most practical suit to maintain, it is undeniably powerful, and as such is entrusted only to Freedom's finest warriors and guardsmen. Consists of a three-part exosuit (tactical helmet, tactical vest and a kevlar environmental jumpsuit) fitted with modern powered servos.",
         "armor_category": "Exo",
-        "economy_price": 689651
+        "economy_price": 689651,
+        "faction": "FRE",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "5.8",
+          "Radiation Protection": "54%",
+          "Rupture Protection": "40%",
+          "Impact Protection": "85%",
+          "Burn Protection": "9%",
+          "Electrical Protection": "26%",
+          "Chemical Protection": "40%",
+          "Psi Protection": "25%"
+        },
+        "weight_class": "Heavy Armor",
+        "tier": "5A",
+        "weight_kg": 21.7,
+        "sheet_armor": true,
+        "sheet_armor_id": "sheet_armor_114",
+        "sheet_name": "Warden of Freedom [ Exo]"
       },
       {
         "id": "svoboda_exolight_outfit",
@@ -19663,7 +19751,7 @@
       },
       {
         "id": "svoboda_light_proto_exo_outfit",
-        "name": "Svoboda Light Proto Exo Suit",
+        "name": "Wind of Freedom Proto-Exoskeleton Suit",
         "icon": "assets/icons/stalker2/svoboda_light_proto_exo_outfit.png",
         "rarity": "rare",
         "weight": 1,
@@ -19673,38 +19761,8 @@
         ],
         "description": "A Wind of Freedom suit that has been specially modified to fit with the servos and batteries of an exoskeleton, allowing the wearer to carry significantly more equipment than they could under any other circumstances, but lacking the armour of a proper exosuit. Compared to a full exoskeleton, it provides less protection and has less efficient servos, but is also considerably cheaper to maintain.",
         "armor_category": "Exo",
-        "economy_price": 140040
-      },
-      {
-        "id": "sheet_armor_13",
-        "rarity": "common",
-        "weight": 1,
-        "sheet_armor_created": true,
-        "name": "[MLT] Leather Jacket",
-        "weight_class": "Light Armor",
-        "faction": "MLT",
-        "tier": "1A",
-        "stats": {
-          "AC": "0",
-          "Ballistic / Armor Rating": "1.2",
-          "Radiation Protection": "0%",
-          "Rupture Protection": "10%",
-          "Impact Protection": "5%",
-          "Burn Protection": "10%",
-          "Electrical Protection": "8%",
-          "Chemical Protection": "12%",
-          "Psi Protection": "0%"
-        },
-        "cost": "Unknown",
-        "sheet_armor": true,
-        "weight_kg": 2.5,
-        "armor_tier": 1,
-        "corpse_factions": [
-          "monolith"
-        ],
-        "armor_category": "Light",
-        "sheet_armor_id": "sheet_armor_13",
-        "sheet_name": "[MLT] Leather Jacket"
+        "economy_price": 140040,
+        "faction": "FRE"
       },
       {
         "id": "sheet_armor_35",
@@ -19957,37 +20015,6 @@
         "sheet_name": "PNB Exoskeleton"
       },
       {
-        "id": "sheet_armor_114",
-        "rarity": "very_rare",
-        "weight": 1,
-        "sheet_armor_created": true,
-        "name": "Warden of Freedom [ Exo]",
-        "weight_class": "Heavy Armor",
-        "faction": "FRE",
-        "tier": "5A",
-        "stats": {
-          "AC": "0",
-          "Ballistic / Armor Rating": "5.8",
-          "Radiation Protection": "54%",
-          "Rupture Protection": "40%",
-          "Impact Protection": "85%",
-          "Burn Protection": "9%",
-          "Electrical Protection": "26%",
-          "Chemical Protection": "40%",
-          "Psi Protection": "25%"
-        },
-        "cost": "Unknown",
-        "sheet_armor": true,
-        "weight_kg": 21.7,
-        "armor_tier": 5,
-        "corpse_factions": [
-          "freedom"
-        ],
-        "armor_category": "Exo",
-        "sheet_armor_id": "sheet_armor_114",
-        "sheet_name": "Warden of Freedom [ Exo]"
-      },
-      {
         "id": "sheet_armor_121",
         "rarity": "common",
         "weight": 1,
@@ -20015,7 +20042,8 @@
         "description": "An ordinary fabric bandana worn by conscripts, support corps and rear-echelon troops in the Military. Normally worn on the head, soldiers will often drape it around their mouth and nose instead to avoid breathing in toxic or radioactive particles. While better than nothing, this obviously isn't very effective, and bandanas used this way need frequent replacement.",
         "economy_price": 1625,
         "sheet_armor_id": "sheet_armor_121",
-        "sheet_name": "Bandana"
+        "sheet_name": "Bandana",
+        "armor_category": "Headgear"
       },
       {
         "id": "sheet_armor_122",
@@ -20045,7 +20073,8 @@
         "description": "A simple piece of cloth, folded into a mask. It is often used by stalkers to prevent dangerous particles from entering the body, as a precautionary measure. However, with prolonged use, it can accumulate toxins, so it is always desirable to have a spare for a quick replacement.",
         "economy_price": 1553,
         "sheet_armor_id": "sheet_armor_122",
-        "sheet_name": "Cloth Mask"
+        "sheet_name": "Cloth Mask",
+        "armor_category": "Headgear"
       },
       {
         "id": "sheet_armor_123",
@@ -20075,7 +20104,8 @@
         "description": "A regular black fabric balaclava. It'll help keep your face warm in Eastern Europe's frigid winters, if nothing else. While the cloth of the mask does help filter some toxic and radioactive particles from the air you breathe, this protection is unreliable at best, and balaclavas used this way will soon need to be replaced.",
         "economy_price": 1625,
         "sheet_armor_id": "sheet_armor_123",
-        "sheet_name": "Balaclava"
+        "sheet_name": "Balaclava",
+        "armor_category": "Headgear"
       },
       {
         "id": "sheet_armor_124",
@@ -20104,7 +20134,8 @@
         "icon": "assets/items/generated/crepis-helm_resp.png",
         "description": "A basic plastic and rubber respirator, used to protect the wearer from inhaling harmful dusts, fumes, vapours or gases. Widely used by rookies and even some veterans from all factions due to its light weight and economical environmental protection. However, it provides negligible physical protection and is practically guaranteed to fail in more heavily irradiated areas.",
         "sheet_armor_id": "sheet_armor_124",
-        "sheet_name": "Respirator Half Mask"
+        "sheet_name": "Respirator Half Mask",
+        "armor_category": "Headgear"
       },
       {
         "id": "sheet_armor_125",
@@ -20133,7 +20164,8 @@
         "icon": "assets/items/generated/crepis-helm_respirator.png",
         "description": "A ShMB gas mask refitted with external 40mm filters for greater functionality. Because the process of conversion from the old internal \"porkchop\" filters was never standardized, however, there is some slight variance in weight and radiological protection between individual masks. As a general rule, masks like this offer respectable protection in areas of increased radioactive activity, but suffer from a high failure rate in toxic environments and have negligible protection against physical impacts, rapidly breaking when placed under such conditions.",
         "sheet_armor_id": "sheet_armor_125",
-        "sheet_name": "RPBF Gas Mask Kit"
+        "sheet_name": "RPBF Gas Mask Kit",
+        "armor_category": "Headgear"
       },
       {
         "id": "sheet_armor_126",
@@ -20162,7 +20194,8 @@
         "icon": "assets/items/generated/crepis-helm_respirator_gp5.png",
         "description": "Originally manufactured from 1962 to 1989, the GP-5 gas mask was built with the intention to protect the Soviet people from radioactive fallout. It is a helmet-mask made of white and black rubber, with the lenses held in place by a crimping rim. The filters, however, have been restored or replaced with a great deal of care. Compared to gas mask kits of similar price and availability, such as the PBF, this reconditioned respiratory device boasts greater protection against radiation, but an even greater failure rate in toxic environments.",
         "sheet_armor_id": "sheet_armor_126",
-        "sheet_name": "GP-5 Gas Mas"
+        "sheet_name": "GP-5 Gas Mas",
+        "armor_category": "Headgear"
       },
       {
         "id": "sheet_armor_127",
@@ -20192,7 +20225,8 @@
         "description": "This M40 is equipped with a multilayered 40-millimetre breathing filter placed on the left. This mask provides respectable radiation and chemical protection for extended periods, even after suffering damage. This gas mask is mass-produced for the US Armed Forces, and finds great use among Mercenaries.",
         "economy_price": 25290,
         "sheet_armor_id": "sheet_armor_127",
-        "sheet_name": "M40 Gas Mask"
+        "sheet_name": "M40 Gas Mask",
+        "armor_category": "Headgear"
       },
       {
         "id": "sheet_armor_128",
@@ -20222,7 +20256,8 @@
         "description": "An M50 gas mask tweaked for better functionality in the Zone. Although some of its protective characteristics are actually slightly worse as a result, it makes up for this in a much-needed boost to protection from both psychic and radioactive phenomena. Overall, this mask is considered an improvement over the M40. Unlike the M40, however, this mask is bought directly by private military companies for the express purpose of supplying the Zone's Mercenaries.",
         "economy_price": 23901,
         "sheet_armor_id": "sheet_armor_128",
-        "sheet_name": "M50z Gas Mask"
+        "sheet_name": "M50z Gas Mask",
+        "armor_category": "Headgear"
       },
       {
         "id": "sheet_armor_129",
@@ -20252,7 +20287,8 @@
         "icon": "assets/items/generated/crepis-helm_protective.png",
         "economy_price": 35884,
         "sheet_armor_id": "sheet_armor_129",
-        "sheet_name": "SSP-99 Screen Helmet"
+        "sheet_name": "SSP-99 Screen Helmet",
+        "armor_category": "Headgear"
       },
       {
         "id": "sheet_armor_130",
@@ -20281,7 +20317,8 @@
         "icon": "assets/items/generated/crepis-helm_hardhat.png",
         "description": "A desperately outdated steel army helmet with a retractable visor for the eyes and not much else. Provides negligible protection against anomalies or radiation, but can deflect bullets. This helmet was never particularly popular in the Zone, except for use in brief armed conflicts between factions.",
         "sheet_armor_id": "sheet_armor_130",
-        "sheet_name": "Surplus Steel Helmets"
+        "sheet_name": "Surplus Steel Helmets",
+        "armor_category": "Headgear"
       },
       {
         "id": "sheet_armor_131",
@@ -20310,7 +20347,8 @@
         "icon": "assets/items/generated/crepis-helm_ppm88.png",
         "description": "A Russian gas mask well suited for CBRN ecological hazards. In the Zone, it can be considered a functional and spiritual successor to the GP-5, possessing comparable overall characteristics alongside significant improvements in protection versus chemical and radiological threats. A good option that most stalkers can use throughout their careers, provided they don't see too much combat or do anything similarly foolish.",
         "sheet_armor_id": "sheet_armor_131",
-        "sheet_name": "Gasmask PPM-88"
+        "sheet_name": "Gasmask PPM-88",
+        "armor_category": "Headgear"
       },
       {
         "id": "sheet_armor_132",
@@ -20339,34 +20377,8 @@
         "icon": "assets/items/generated/crepis-helm_ranger.png",
         "description": "Using the GP-10 as its model, this gas mask was designed primarily to protect the wearer from controllers and poltergeists. The success rate is somewhat mixed, but this model remains an excellent option for those who need protection from psychic, thermal, and shrapnel attacks.",
         "sheet_armor_id": "sheet_armor_132",
-        "sheet_name": "GP-10z Mental Fortification Mask"
-      },
-      {
-        "id": "sheet_armor_133",
-        "rarity": "common",
-        "weight": 1,
-        "sheet_armor_created": true,
-        "name": "Modern Ballistic Helmet",
-        "weight_class": "Helmets",
-        "faction": "N/A",
-        "tier": "1",
-        "stats": {
-          "AC": "0",
-          "Ballistic / Armor Rating": "0.5",
-          "Radiation Protection": "0%",
-          "Rupture Protection": "10%",
-          "Impact Protection": "10%",
-          "Burn Protection": "0%",
-          "Electrical Protection": "0%",
-          "Chemical Protection": "0%",
-          "Psi Protection": "0%"
-        },
-        "cost": "Unknown",
-        "sheet_armor": true,
-        "weight_kg": 1.09,
-        "armor_tier": 1,
-        "sheet_armor_id": "sheet_armor_133",
-        "sheet_name": "Modern Ballistic Helmet"
+        "sheet_name": "GP-10z Mental Fortification Mask",
+        "armor_category": "Headgear"
       },
       {
         "id": "sheet_armor_134",
@@ -20395,7 +20407,8 @@
         "icon": "assets/items/generated/crepis-helm_ach7.png",
         "description": "The ACH-7 (Advanced Compound Headgear, 7 Parts) is a more modern version of the surplus steel helmet. It is marginally better at stopping shrapnel. Its main draw, however, is its surprising resistance to psychic attacks, along with its unexpectedly low cost. That said, its lack of a respiratory device makes it an extremely poor choice for the Zone's conditions overall, and is typically only purchased by rookies brave enough to investigate psy-anomalies so early in their stalking careers.",
         "sheet_armor_id": "sheet_armor_134",
-        "sheet_name": "ACH-7 Headgear"
+        "sheet_name": "ACH-7 Headgear",
+        "armor_category": "Headgear"
       },
       {
         "id": "sheet_armor_135",
@@ -20424,7 +20437,8 @@
         "icon": "assets/items/generated/crepis-helm_ach7ex.png",
         "description": "The ACH-7EX is an \"Extended\" version of the original ACH-7 headgear set. The inclusion of a respiratory system alone makes this model a major improvement over its predecessor. Boasting chemical and radiological protection somewhere between that of a GP-5 and a PBF kit, along with respectable physical protection makes this headgear an appealing choice for many stalkers who are looking for a good but economical balance between anomalous and combat protection.",
         "sheet_armor_id": "sheet_armor_135",
-        "sheet_name": "ACH-7EX Headgear"
+        "sheet_name": "ACH-7EX Headgear",
+        "armor_category": "Headgear"
       },
       {
         "id": "sheet_armor_136",
@@ -20454,7 +20468,8 @@
         "icon": "assets/items/generated/crepis-helm_battle.png",
         "economy_price": 85426,
         "sheet_armor_id": "sheet_armor_136",
-        "sheet_name": "Sphere M12 Helmet"
+        "sheet_name": "Sphere M12 Helmet",
+        "armor_category": "Headgear"
       },
       {
         "id": "sheet_armor_137",
@@ -20484,7 +20499,8 @@
         "icon": "assets/items/generated/crepis-helm_tactic.png",
         "economy_price": 57410,
         "sheet_armor_id": "sheet_armor_137",
-        "sheet_name": "Sphere-08 Helmet"
+        "sheet_name": "Sphere-08 Helmet",
+        "armor_category": "Headgear"
       },
       {
         "id": "sheet_armor_138",
@@ -20514,35 +20530,8 @@
         "icon": "assets/items/generated/crepis-helm_exo.png",
         "economy_price": 95965,
         "sheet_armor_id": "sheet_armor_138",
-        "sheet_name": "Exohelm"
-      },
-      {
-        "rarity": "common",
-        "weight": 1,
-        "weight_class": "Light Armor",
-        "faction": "N/A",
-        "tier": "1",
-        "stats": {
-          "AC": "0",
-          "Ballistic / Armor Rating": "0.5",
-          "Radiation Protection": "0%",
-          "Rupture Protection": "10%",
-          "Impact Protection": "14%",
-          "Burn Protection": "18%",
-          "Electrical Protection": "9%",
-          "Chemical Protection": "14%",
-          "Psi Protection": "0%"
-        },
-        "cost": "4,000₽",
-        "weight_kg": 2.4,
-        "armor_tier": 1,
-        "armor_category": "Light",
-        "id": "sheet_armor_6",
-        "name": "Camo Tourist's Jacket",
-        "sheet_armor": true,
-        "sheet_armor_created": true,
-        "sheet_armor_id": "sheet_armor_6",
-        "sheet_name": "Camo Tourist's Jacket"
+        "sheet_name": "Exohelm",
+        "armor_category": "Headgear"
       },
       {
         "rarity": "common",

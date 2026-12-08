@@ -318,7 +318,7 @@ test('armor defaults, rank, faction and scientific settings govern armor drops',
 test('sheet armor retains stat columns, unknown values and source factions', () => {
   const items = tables.viewer_items.armor;
   const jacket = items.find(item => item.name === 'Armored Leather Jacket');
-  assert.equal(items.filter(item => item.sheet_armor).length,130);
+  assert.equal(items.filter(item => item.sheet_armor).length,127);
   assert.equal(jacket.weight_class,'Light Armor');
   assert.equal(jacket.stats['Burn Protection'],'11%');
   assert.equal(jacket.cost,'Unknown');
@@ -527,7 +527,7 @@ test('reviewed armor pairs preserve outfit identities and complete sheet data', 
     assert.equal(wood.economy_price, 654223); assert.equal(wood.stats.AC, '2');
     assert.equal(wood.weight_kg, 7.25); assert.equal(wood.faction, 'DLG');
     assert.ok(wood.icon && wood.description && wood.tier === '5');
-    assert.ok(ids.has('sheet_armor_6') && ids.has('sheet_armor_12'));
+    assert.ok(!ids.has('sheet_armor_6') && ids.has('sheet_armor_12'));
     assert.equal(armor.find(item => item.id === 'merc_scout_outfit').sheet_armor_id, 'sheet_armor_18');
     assert.equal(armor.find(item => item.id === 'novice_outfit_camo').sheet_armor_id, 'sheet_armor_7');
   }
@@ -558,7 +558,7 @@ test('weapon blocs and armor and attachment categories cover identified catalog 
   const armor = new Map(tables.viewer_items.armor.map(item => [item.id, item]));
   assert.equal(armor.get('cs_light_novice_outfit').armor_category, 'Light');
   assert.equal(armor.get('exo_outfit').armor_category, 'Exo');
-  assert.equal(armor.get('sheet_armor_121').armor_category, undefined);
+  assert.equal(armor.get('sheet_armor_121').armor_category, 'Headgear');
   assert.equal(armor.get('bandit_novice_outfit_alt').armor_category, 'Light');
   const attachments = new Map(tables.viewer_items.weapon_attachments.map(item => [item.id, item]));
   assert.equal(attachments.get('wpn_sil_45').attachment_category, 'Muzzle Attachments');
@@ -616,4 +616,13 @@ test('item prices retain overhaul precedence and include base and junk fallbacks
   assert.equal(get('device_pda_1').economy_price, 4000);
   assert.equal(get('itm_nokia_3310').economy_price, 1000);
   assert.equal(get('nj_book2').economy_price, 685);
+});
+
+
+test('Ecologist SSP names match Anomaly localization in online and offline catalogs', () => {
+  const names = {blue: "SSP-99M 'Sapphire'", green: 'SSP-99M', orange: "SSP-99 'Ecologist'", red: "SSP-99M 'Ruby'", white: "SSP-99 'Diamond'", yello: "SSP-99 'Topaz'"};
+  for (const data of [tables, bundledLoot]) {
+    const armor = new Map(data.viewer_items.armor.map(item => [item.id, item]));
+    for (const [suffix, name] of Object.entries(names)) assert.equal(armor.get(`ecolog_outfit_${suffix}`).name, name);
+  }
 });

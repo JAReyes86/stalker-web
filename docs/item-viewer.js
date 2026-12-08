@@ -2,6 +2,9 @@ import {categoryLabel, isArtifactCategory, rarityLabel, kg, validCorpseFactions}
 
 const gmFields = {description:'Description', stats:'Stats', buffs:'Buffs', debuffs:'Debuffs'};
 
+export const cleanItemText = value => typeof value === 'string'
+  ? value.replace(/%c\[[^\]]*\]/gi, '').replace(/\\n/g, '\n').trim() : value;
+
 function numericItemPrice(value) {
   if (typeof value !== 'number' && typeof value !== 'string') return '';
   const match = /^(\d[\d,]*(?:\.\d+)?)\s*(?:₽|RU|RUB)?$/i.exec(String(value).trim());
@@ -82,7 +85,7 @@ function itemValue(value) {
       return text ? `${rarityLabel(key)}: ${text}` : '';
     }).filter(Boolean).join('\n');
   }
-  return String(value).trim();
+  return cleanItemText(String(value));
 }
 
 export function itemVisual(category, icon, inDialog = false) {
@@ -172,6 +175,7 @@ function itemCard(item, category, icon, open, economy) {
   const info = itemElement('div', 'item-info');
   const badges = itemElement('div', 'item-badges');
   badges.append(itemElement('span', 'category-badge', categoryLabel(category)));
+  if (item.artifact_class) badges.append(itemElement('span', 'category-badge', item.artifact_class === 'junk' ? 'Junk Artifact' : 'Functional Artifact'));
   if (item.rarity) {
     const rarity = itemElement('span', 'rarity-badge', rarityLabel(item.rarity));
     rarity.dataset.rarity = item.rarity;
@@ -205,7 +209,7 @@ function itemCard(item, category, icon, open, economy) {
   }
 
   const summary = item.summary || item.note || item.description?.split(/[.!?]/)[0] || item.tag || categoryLabel(category);
-  info.append(itemElement('p', 'item-summary', summary));
+  info.append(itemElement('p', 'item-summary', cleanItemText(summary)));
   if (Number.isFinite(item.weight_kg)) info.append(itemElement('small', '', kg(item.weight_kg)));
   card.append(itemVisual(category, icon), info);
   return card;
@@ -290,6 +294,7 @@ export function initItemViewer(items, icons, feedback, artifacts = [], additions
     const attachmentInfo = category === 'weapons' ? parseWeaponAttachments(item.description) : null;
     const fields = [
       ['Base price', formatItemPrice(item.economy_price ?? item.cost)], ['Buy', prices?.buy], ['Sell', prices?.sell], ['ID', item.id], ['Category', categoryLabel(category)], ['Rarity', item.rarity && rarityLabel(item.rarity)],
+      ['Artifact classification', item.artifact_class === 'junk' ? 'Junk artifact' : item.artifact_class === 'functional' ? 'Functional artifact' : ''],
       ['Cost', !formatItemPrice(item.cost) ? item.cost : ''],
       ['Armor sheet name', category === 'armor' && item.sheet_name !== item.name ? item.sheet_name : ''], ['Anomaly type', item.anomaly_type], ['Weight class', item.weight_class], ['Faction', category === 'armor' ? armorFaction(item) : item.faction], ['Bloc', item.bloc], ['Tier', item.tier], ['Series', item.series],
       ['Weight', Number.isFinite(item.weight_kg) ? kg(item.weight_kg) : ''],
@@ -298,6 +303,7 @@ export function initItemViewer(items, icons, feedback, artifacts = [], additions
       ['Tags', [item.tag, item.tags]], ['Notes', [item.note, item.notes]],
       ...Object.entries(gmFields).map(([key, label]) => [label,
         isArtifactCategory(category) && key === 'stats' && Array.isArray(item.stats) ? item.stats.join('\n') : key === 'description' && attachmentInfo ? attachmentInfo.description : item[key]]),
+      ['Perks and abilities', item.perks],
       ['Field applications', item.applications]
     ];
     const details = itemDetails(fields);
@@ -359,8 +365,12 @@ export function initItemViewer(items, icons, feedback, artifacts = [], additions
       if (destination !== 'ammo' || !isVeryWornAmmo(item)) groups.get(destination).push(item);
     }
   }
+  for (const key of Object.keys(additions)) if (!groups.has(key)) groups.set(key, []);
   for (const [key, entries] of Object.entries(additions)) {
-    groups.set(key, [...(groups.get(key) || []), ...entries.filter(item => key !== 'ammo' || !isVeryWornAmmo(item))]);
+    for (const item of entries) {
+      const destination = groups.has(item.viewer_category) ? item.viewer_category : key;
+      if (destination !== 'ammo' || !isVeryWornAmmo(item)) groups.get(destination).push(item);
+    }
   }
   if (artifacts.length) {
     const key = [...groups.keys()].find(isArtifactCategory) || 'artifacts';
@@ -369,8 +379,9 @@ export function initItemViewer(items, icons, feedback, artifacts = [], additions
   }
   const itemIndex = new Map([...groups].flatMap(([key, entries]) => entries.map(item => [item.id, {item, key}])));
   for (const target of [...itemIndex.values()]) {
-    const alias = target.item.sheet_armor_id;
-    if (alias && !itemIndex.has(alias)) itemIndex.set(alias, target);
+    for (const alias of [target.item.sheet_armor_id, ...(target.item.section_aliases || [])]) {
+      if (alias && !itemIndex.has(alias)) itemIndex.set(alias, target);
+    }
   }
   const iconFor = item => item.icon || (Object.hasOwn(icons, item.id) ? icons[item.id] : null);
   const category = document.getElementById('item-category');
@@ -390,7 +401,7 @@ export function initItemViewer(items, icons, feedback, artifacts = [], additions
     .sort((a, b) => (armorFactionNames[a] || (a === 'unknown' ? 'Unspecified' : a)).localeCompare(armorFactionNames[b] || (b === 'unknown' ? 'Unspecified' : b)));
   const categoryPanels = {
     weapons: {title:'Weapon categories', field:'weapon_category', labels:['Pistol', 'SMG', 'Rifle', 'Shotgun', 'Sniper Rifle', 'Machine Gun', 'Launcher', 'Melee']},
-    armor: {title:'Armor categories', field:'armor_category', labels:['Light', 'Medium', 'Heavy', 'Exo']},
+    armor: {title:'Armor categories', field:'armor_category', labels:['Light', 'Medium', 'Heavy', 'Exo', 'Headgear']},
     weapon_attachments: {title:'Weapon attachment categories', field:'attachment_category', labels:['Muzzle Attachments', 'Optics', 'Underbarrel Launchers']}
   };
   function updateCategoryPanel() {
@@ -435,7 +446,7 @@ export function initItemViewer(items, icons, feedback, artifacts = [], additions
       if (category.value && key !== category.value) continue;
       const matches = entries.filter(item => (!selectedSubcategory || !categoryPanels[key] || item[categoryPanels[key].field] === selectedSubcategory) &&
         (key !== 'armor' || !selectedArmorFaction || armorFactionKey(item) === selectedArmorFaction) && [item.name, item.id, item.sheet_name, item.sheet_armor_id, item.summary, item.anomaly_type,
-        item.rarity && rarityLabel(item.rarity), item.tier]
+        item.rarity && rarityLabel(item.rarity), item.tier, ...(item.section_aliases || [])]
         .some(value => typeof value === 'string' && value.toLowerCase().includes(query)));
       if (!matches.length) continue;
       const group = itemElement('section', 'item-group');

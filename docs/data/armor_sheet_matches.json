@@ -600,6 +600,12 @@
       "method": "Previously imported sheet association",
       "sheet_name": "PNG-4UZ Nosorog",
       "anomaly_name": "PSZ-10d Nosorog"
+    },
+    "114": {
+      "outfit_id": "svoboda_exo_outfit",
+      "method": "User requested Warden of Freedom mapping",
+      "sheet_name": "Warden of Freedom [ Exo]",
+      "anomaly_name": "Svoboda Exo Suit"
     }
   },
   "notes": [

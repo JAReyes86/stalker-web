@@ -158,7 +158,7 @@
     "series": "M4",
     "tier": "Miscellaneous",
     "name": "Sun",
-    "description": "A rare artifact that is very appreciated by collectors, its exterior shell is unremarkable, but if cracked like geode, reveals a swirling luminous core that emits a constant source of yellow light.",
+    "description": "A rare artefact that is very much appreciated by collectors. Its exterior shell is unremarkable, but if cracked like a geode, reveals a swirling luminous core that emits a constant source of warm yellow light. Suns enjoy the company of actual sunrays, giving users of this artefact a source of energy when exposed to them. In the same way, when kept away from a direct source of natural light, they grab energy from nearby living things, draining them down slowly.",
     "stats": [
       "Thermal protection: 18% During Day time/5% During Night time.",
       "Ballistic protection: 7% During Day time/2% During Night time.",
@@ -168,7 +168,12 @@
     "rarity": "rare",
     "weight_kg": 0.5,
     "cost": 12000,
-    "icon": "assets/icons/artifacts/maid-sun.png"
+    "icon": "assets/icons/artifacts/maid-sun.png",
+    "section_aliases": [
+      "af_sun"
+    ],
+    "artifact_class": "functional",
+    "perks": "PERK: Solar Powered\n\n• Gives health and stamina boost at clear weather and little stamina boost at partly clear from 5 to 21 o'clock.\n\n• At other time or weather conditions gives stamina penalty.\n\n• Stacks with multiple artefacts."
   },
   {
     "id": "XT-T11-M5",
@@ -176,7 +181,7 @@
     "series": "M5",
     "tier": "Miscellaneous",
     "name": "Heart",
-    "description": "A bizarrely shaped artifact, whose crystalline core resembles a miniature human circulatory system. Due to its shape, it is known that artifact collectors pay a good sum of price for them.",
+    "description": "A bizarrely-shaped artefact, whose crystalline core resembles a miniature human circulatory system. Ever since the rumours spread that the artefact is able to heal dying creatures and people, the interest in obtaining these skyrocketed, both for sale to the outside world and for ensuring your own survival inside the Zone.",
     "stats": [
       "Radiation absorption: 1800 mSv",
       "Healing speed: 20x",
@@ -186,7 +191,12 @@
     "rarity": "uncommon",
     "weight_kg": 0.5,
     "cost": 8100,
-    "icon": "assets/icons/artifacts/maid-ear.png"
+    "icon": "assets/icons/artifacts/maid-ear.png",
+    "section_aliases": [
+      "af_ear"
+    ],
+    "artifact_class": "functional",
+    "perks": "PERK: Will to Live\n\n• Gives stronger health regen the less health you have, beginning with 30%.\n\n• If the health is below 30%, you receive up to 50% less damage depending on how low health you are.\n\n• More artefacts increase the regen, upper health threshold for effect to start by 3% and max damage protection by 10%."
   },
   {
     "id": "XT-T12-M6",
@@ -194,7 +204,7 @@
     "series": "M6",
     "tier": "Miscellaneous",
     "name": "Signet",
-    "description": "An artefact that appears to be a warped metal nut, occasionally also called an “amulet”. The latter comes from the fact that a lot of stalkers tend to keep their signets, as they say it helps them relax from the fights they endure after a raid in the zone.",
+    "description": "An artefact that appears to be a warped metal nut. Occasionally also called an \"Amulet\". The latter comes from the fact that some stalkers tend to keep their Signets instead of selling them, saying that its presence helps them relax and regenerate after a dangerous raid into the Zone.",
     "stats": [
       "Healing speed: 300x",
       "Radiation output: 7500 mSv"
@@ -203,7 +213,12 @@
     "rarity": "rare",
     "weight_kg": 0.5,
     "cost": 12300,
-    "icon": "assets/icons/artifacts/maid-signet.png"
+    "icon": "assets/icons/artifacts/maid-signet.png",
+    "section_aliases": [
+      "af_signet"
+    ],
+    "artifact_class": "functional",
+    "perks": "PERK: Light of Tranquility\n\n• Greatly restores health and psy while being near campfire.\n\n• Amplifies psy recovery artefacts near campfire.\n\n• Gives up to 5 minutes of passive health and psy regeneration after sitting near campfire.\n\n• Stacks with multiple artefacts."
   },
   {
     "id": "XT-T13-M7",
@@ -211,7 +226,7 @@
     "series": "M7",
     "tier": "Miscellaneous",
     "name": "Scar",
-    "description": "“The Scar is almost invincible to the naked eye, the image that you are seeing is a drawing next to the artefact, bet you can’t see it.”\n\nThe artefact resembles a scar left by a knife in the skin, although is hard to see, as it is almost transparent and requires concentration to see the artefact.",
+    "description": "Everyone knows the saying \"a sound mind in a sound body\". The Zone made it take an artefact form. Back in the day stalkers used to take advantage of Scars to heal their wounds and explore mind-altering anomalies. Unfortunately, over time the artefact showed its more sinister side. People using Scars would behave weirdly and erratically, even more so when recovering from serious damage done to their bodies. Nowadays there are very few brave enough to attach one of these to their belt, as Zone veterans enjoy telling chilling stories about Scar users to rookies gathered around campfires.",
     "stats": [
       "Psy protection: 4%",
       "Radiation output: 1000 mSv"
@@ -220,7 +235,12 @@
     "rarity": "common",
     "weight_kg": 0.5,
     "cost": 5000,
-    "icon": "assets/icons/artifacts/maid-zhelch.png"
+    "icon": "assets/icons/artifacts/maid-zhelch.png",
+    "section_aliases": [
+      "af_zhelch"
+    ],
+    "artifact_class": "functional",
+    "perks": "PERK: That Insane Stalker from the Freedom faction\n\n• Provides major psy resistance.\n\n• Drains psy health to restore health.\n\n• When health is full, restores psy health.\n\n• There is a chance that you perform one of crazy uncontrollable actions.\n\n• The lower the psy health, the higher the chance and severity of action.\n\n• Does not stack."
   },
   {
     "id": "XT-E1-ESR1",
@@ -315,7 +335,7 @@
     "series": "PS3",
     "tier": "Tier 1",
     "name": "Seraphim",
-    "description": "This artifact didn’t had any valuable at first, until after one emission back in 2020, affected it, and the stalkers that had it, suddenly were falling ill of radiation..and one more thing, Scientist found out that it had powerful protection against psy fields and psy attacks, although its “awaken” took the life of some stalkers, it also saved the lives of more.",
+    "description": "Seraphim was for the longest time considered to be nothing but a pretty bauble to be sold. That was until one veteran group of stalkers came back from a deep excursion and shared their story. According to them, at some point during their trip they got ambushed by a sniper. Their leader was taken out instantly and dropped dead with his skull split in half. While sending suppressive fire they noticed his belt lighting up as he stood up with no sign of scratch on him, with his helmet still having obvious entry and exit holes from the sniper's bullet. They managed to retreat and find out that the Seraphim artefact the leader kept as his lucky charm was gone and left behind only some glowing dust. Ever since then people that heard of this story hold their Seraphims dear, believing that the artefact will bring them back from the dead, should the worst happen. Of course, no one so far was brave enough to test if any of it was indeed true.",
     "stats": [
       "Psy Protection: 25%",
       "Radiation output: 9000 mSv"
@@ -323,7 +343,12 @@
     "rarity": "very_rare",
     "weight_kg": 0.5,
     "cost": 18600,
-    "icon": "assets/icons/artifacts/maid-serofim.png"
+    "icon": "assets/icons/artifacts/maid-serofim.png",
+    "section_aliases": [
+      "af_serofim"
+    ],
+    "artifact_class": "functional",
+    "perks": "PERK: Rain of Revival.\n\n• Upon receiving a fatal blow, the artefact is destroyed and player is revived.\n\n• 50% of health is restored, all debuffs are healed and 5 seconds of immunity are granted.\n\n• The current weapon is dropped and the vision is screwed up.\n\n• Does not stack."
   },
   {
     "id": "XT-E7-M1",
@@ -331,7 +356,7 @@
     "series": "M1",
     "tier": "Miscellaneous",
     "name": "Tapeworm",
-    "description": "This artefact is pure silicon dioxide, twisted into an unusual shape and colour due to the electro anomalies. It has one peculiar “skill”, when the bearer of the artifact gets hit, it will send a powerful shock towards the attacker, this artifact is heavily valuable in mutant hunters, rumor has it, even Duty uses this one..",
+    "description": "This artefact is pure silicon dioxide, twisted into an unusual shape and color by gravitational anomalies. It would be otherwise unremarkable, except for one fact. When activated, it will send strong electric shock towards any living creature that attacks the user via direct contact, effectively stunning them for a short duration of time. And as most things in the Zone, it doesn't distinguish between who attacks the wielder of the artefact, including himself. Very valued by stalkers that hunt mutants for a living.",
     "stats": [
       "Stamina endurance and Recovery: 25%",
       "Electro protection: 4%",
@@ -342,7 +367,12 @@
     "rarity": "rare",
     "weight_kg": 0.5,
     "cost": 13000,
-    "icon": "assets/icons/artifacts/maid-tapeworm.png"
+    "icon": "assets/icons/artifacts/maid-tapeworm.png",
+    "section_aliases": [
+      "af_tapeworm"
+    ],
+    "artifact_class": "functional",
+    "perks": "PERK: Stunner\n\n• Stuns nearest monster inside 3 meters radius.\n\n• Also, getting melee hit by monsters or stalkers will make them stunned.\n\n• Affected enemy will be stunned for 3 seconds.\n\n• While being stunned the enemy is disabled in fight and won't attack.\n\n• Has a cooldown of 6 seconds between uses.\n\n• Getting hurt by yourself (for example, falling down from a height) will result in artefact discharge. Don't hurt yourself and stay safe.\n\n• Stacks with multiple artefacts."
   },
   {
     "id": "XT-E8-M2",
@@ -350,7 +380,7 @@
     "series": "M2",
     "tier": "Miscellaneous",
     "name": "Medal",
-    "description": "An artefact consisting of a small hoop embedded with four triangular shapes, with a small central sphere embedded in the middle. “The medal” provides minimal help with stamina recovery, but in exchange, it doesn’t produce any radiation to its bearer.",
+    "description": "A hoop embedded with four triangular shapes, with a small central sphere suspended in the middle. Over the years Medals have shown to possess a set of intriguing properties, all of them discovered individually by overly bored stalkers. For one, the innate movement of the outer ring can be freely manipulated by an outside force. Boosting it strengthens the gravitational force that the artefact generates, allowing it to suspend itself high in the air and accelerate greatly. Another, much more mysterious trait, is the Medal’s ability to remember its owner and seek them out, while at the same time harming other living creatures it finds along its path. During this phase the artefact’s outer elements briefly turn into immensely resilient, sharp blades, causing severe lacerations in the victims. Separately, these peculiarities haven’t found much use outside some scientific experiments. Things changed, however, once some crafty stalker put two and two together, spun his Medal and sent it towards a small bandit camp.",
     "stats": [
       "Stamina endurance and recovery: 30%"
     ],
@@ -358,7 +388,12 @@
     "rarity": "common",
     "weight_kg": 0.5,
     "cost": 5000,
-    "icon": "assets/icons/artifacts/maid-medallion.png"
+    "icon": "assets/icons/artifacts/maid-medallion.png",
+    "section_aliases": [
+      "af_medallion"
+    ],
+    "artifact_class": "functional",
+    "perks": "PERK: Chakram\n\n• The artefact is a powerful throwing weapon.\n\n• It will seek nearby foes and deal laceration damage upon contact.\n\n• Has the ability to ricochet of the walls and the objects.\n\n• After some time or if its too far away, it will return to the wielder.\n\n• Each use will decrease the condition of the artefact.\n\n• Move the artefact to grenade slot manually or Right Click-Engage on it and then throw it like a grenade."
   },
   {
     "id": "XT-E9-M3",
@@ -384,7 +419,7 @@
     "series": "M4",
     "tier": "Miscellaneous",
     "name": "Bat",
-    "description": "A beautiful and rare artefact, consisting of two irregularly shaped “wings” protecting a lustrous spherical core. It doesn’t emit any radiation and is surprisingly one of the few artefacts that is quite heavy.",
+    "description": "A rare and beautiful artefact, consisting of two irregularly-shaped \"wings\" protecting a lustrous spherical core. Does not emit radiation and is quite heavy. Experienced artefact hunters learned how to use its special ability to their advantage. Once activated and placed near another artefact, Bat will extend its \"wings\", grab it with them, force it into its core and then close up. Soon after that the shell will turn into dust, revealing an artefact with much stronger properties or, sometimes, a completely different one altogether.",
     "stats": [
       "Electro Protection: 18%",
       "Radiation output: 6000 mSv"
@@ -393,7 +428,12 @@
     "rarity": "rare",
     "weight_kg": 2.5,
     "cost": 18000,
-    "icon": "assets/icons/artifacts/maid-bat.png"
+    "icon": "assets/icons/artifacts/maid-bat.png",
+    "section_aliases": [
+      "af_bat"
+    ],
+    "artifact_class": "functional",
+    "perks": "PERK: Zone Alchemy\n\n• Allows to transmutate artefacts.\n\n• Artefacts can be \"upgraded\" i.e. changed to a better tier (Night Star -> Gravi -> Gold Fish), or can be \"mutated\" i.e. changed to different type retaining same tier (Night Star -> Stone Blood -> Jellyfish)\n\n• Top tier artefacts can only be mutated.\n\n• Perk artefacts can only be mutated.\n\n• Unique artefacts, including Bat itself, can't be transmutated.\n\n• Each transmutation will cost you one Bat artefact.\n\n• Right click-Transmutate on an artefact to perform transmutation."
   },
   {
     "id": "XT-E11-M5",
@@ -401,7 +441,7 @@
     "series": "M5",
     "tier": "Miscellaneous",
     "name": "Generator",
-    "description": "The anomalous disk same to the medal does not have any radiation output, some theorize that they are somewhat related, although no experiment with the two has shown any results.",
+    "description": "This anomalous disk is not radioactive, but generates a strong, small electromagnetic field. It can easily be made to 'spin' perpetually on its axis, especially when the user is moving fast. When that happens, the energy from the artefact connects itself to nearby drained batteries and devices and, provided they still had some electric charge left in them, restores their power slowly.",
     "stats": [
       "Electro Protection: 5%",
       "It regenerates passively the battery of all the electronic devices within a 4 meter radius."
@@ -410,7 +450,12 @@
     "rarity": "uncommon",
     "weight_kg": 0.5,
     "cost": 8200,
-    "icon": "assets/icons/artifacts/maid-generator.png"
+    "icon": "assets/icons/artifacts/maid-generator.png",
+    "section_aliases": [
+      "af_generator"
+    ],
+    "artifact_class": "functional",
+    "perks": "PERK: Godzilla is Approaching\n\n• Restores batteries charge of items while sprinting.\n\n• Won't revive completely dead batteries or devices with no batteries.\n\n• More than 1 artefact increase sprinting speed.\n\n• Stacks with multiple artefacts."
   },
   {
     "id": "XT-E12-M6",
@@ -418,7 +463,7 @@
     "series": "M6",
     "tier": "Miscellaneous",
     "name": "Electron",
-    "description": "“The artefact is the one on top, yeah, little bastard uh.”\n\nThe artefact is the product of electrical anomalies, despite its small size, it is rather heavy, and because of that most stalkers tend to ignore it when they go hunting, it provides a small protection against electro anomalies.",
+    "description": "This artefact is a product of electrical anomalies. It is extremely heavy despite its small size. It has one interesting property. It is able to combine the common electro anomalies with other electric charges it finds nearby, using the anomaly as a power source. The most fascinating part of it is that the artefact considers human body to be a battery too, converting the energy into one that can be used by human cells during physical activity. As such, despite being a painful experience, one can enjoy being tireless for a short period of time. Side effects? Well, someone has yet to report them...",
     "stats": [
       "Electro protection: 6%",
       "Radiation output: 1500 mSv"
@@ -427,7 +472,12 @@
     "rarity": "common",
     "weight_kg": 1.75,
     "cost": 5000,
-    "icon": "assets/icons/artifacts/maid-elektron.png"
+    "icon": "assets/icons/artifacts/maid-elektron.png",
+    "section_aliases": [
+      "af_elektron"
+    ],
+    "artifact_class": "functional",
+    "perks": "PERK: Crank High Voltage\n\n• 50% protection against electric anomalies.\n\n• Stepping on Electra will fully recharge player's batteries of active devices.\n\n• Recharges random amount of devices and batteries combined in the inventory.\n\n• Empowers the artefact and activates special ability for 10 minutes.\n\n• Sometimes the pleasure of fresh charge is too big to handle, making you scream a bit more excited than usual and doubling the duration of special ability.\n\n• Does not stack.\n\n\nSPECIAL ABILITY: Power-Up Massacre\n\n• Grants infinite sprint and bonus to speed movement.\n\n• Upon shooting the weapon, the artefact increases its charge, resulting in increasing fire rate and additional movement speed.\n\n• Slower to shoot guns provide stronger charge.\n\n• When not shooting, artefact will gradually lose it charge."
   },
   {
     "id": "XT-E13-M7",
@@ -452,7 +502,7 @@
     "series": "M8",
     "tier": "Miscellaneous",
     "name": "Moon",
-    "description": "An artefact shaped like a lunar crescent, the exterior shell generates a dim light that seems to help the user recover. It also provides some ballistic protection.",
+    "description": "An artefact shaped like a lunar crescent. The exterior shell continuously generates a very dim light that seems to be stimulating the user. At night, it will make you feel rested and energetic, but reverse effect will happen during daylight.",
     "stats": [
       "Stamina recovery and endurance: 70% Night time/25% Day time",
       "Ballistic protection: 16% Night time/ 4% Day time",
@@ -462,7 +512,12 @@
     "rarity": "rare",
     "weight_kg": 0.5,
     "cost": 12500,
-    "icon": "assets/icons/artifacts/maid-peas.png"
+    "icon": "assets/icons/artifacts/maid-peas.png",
+    "section_aliases": [
+      "af_peas"
+    ],
+    "artifact_class": "functional",
+    "perks": "PERK: Friend of the Night\n\n• Gives bleeding cure, speed and jump increase from 21 to 5 o'clock at any weather.\n\n• Slightly aids visibility at night.\n\n• Decreases sleepiness at night, increases sleepiness at day.\n\n• Stacks with multiple artefacts."
   },
   {
     "id": "XT-C1-CH1",
@@ -487,7 +542,7 @@
     "series": "CH2",
     "tier": "Tier 1",
     "name": "Sandstone",
-    "description": "This artefact forms on rare occasions in chemical anomalous fields. Provides better chemical protection than the kolobok, but also emits more radiation.",
+    "description": "An artefact sometimes formed in extreme temperature anomalies. To this day no one knows how it's possible, but Sandstone seems to possess some sort of intelligence that allows it to identify a user's weapon. Upon linking itself to it, the artefact will seek out an anomaly to interact with, infusing the most lethal elements with corresponding anomalous properties, making them much more damaging.",
     "stats": [
       "Chemical Protection: 15%",
       "Radiation output: 4500 mSv"
@@ -496,7 +551,12 @@
     "rarity": "rare",
     "weight_kg": 0.5,
     "cost": 12800,
-    "icon": "assets/icons/artifacts/maid-sandstone.png"
+    "icon": "assets/icons/artifacts/maid-sandstone.png",
+    "section_aliases": [
+      "af_sandstone"
+    ],
+    "artifact_class": "functional",
+    "perks": "PERK: Zone Infusion\n\n• Stepping into anomaly of various types infuses your active weapon.\n\n• Infused weapon loses 30% of its raw power but gains 70% of elemental damage power according to the anomaly type.\n\n• Only electric, thermal and chemical anomalies are valid for infusion.\n\n• Effect lasts for 3 minutes, the artefact must be equipped for the effect to work.\n\n• Does not stack.\n\n\nSPECIAL ABILITY: Infused Weaponry\n\n• Drag and drop the artefact onto the weapon in the inventory to infuse it directly with random effect.\n\n• The effect will last 10 minutes.\n\n• The artefact is consumed upon use."
   },
   {
     "id": "XT-C3-CH3",
@@ -504,7 +564,7 @@
     "series": "CH3",
     "tier": "Tier 1",
     "name": "Sourpuss",
-    "description": "A hollow, spherical artefact resembling a transparent parchment of some sorts, Covered with a thing layer of a substance that is soft to touch.",
+    "description": "A hollow spherical artefact resembling a transparent parchment of some sorts. Covered with a layer of film, it is pleasant to the touch. Sourpuss activates whenever it gets covered in warm blood, and utilising the user's energy produced from burning calories it starts excreting a stimulant that helps any bleeding wound to clot up and close much faster. This ability gained it a lot of popularity in the medical world, hence the nice price it fetches.",
     "stats": [
       "Chemical Protection: 25%",
       "Radiation output: 9000 mSv"
@@ -513,7 +573,12 @@
     "rarity": "very_rare",
     "weight_kg": 0.5,
     "cost": 19000,
-    "icon": "assets/icons/artifacts/maid-kislushka.png"
+    "icon": "assets/icons/artifacts/maid-kislushka.png",
+    "section_aliases": [
+      "af_kislushka"
+    ],
+    "artifact_class": "functional",
+    "perks": "PERK: What Colour Is Your Blood?\n\n• Greatly cures bleeding at the cost of satiety.\n\n• The more wounds, the better healing it provides.\n\n• Stacks with multiple artefacts."
   },
   {
     "id": "XT-C4-RA1",
@@ -521,7 +586,7 @@
     "series": "RA1",
     "tier": "Tier 1",
     "name": "Thistle/Thorn",
-    "description": "“Previously known as Thorn, this artefact has proved to be useful in eliminating radioactive particles from the body.”\n\nDespite their prickly appearance, Thistles/thorns are incapable of penetrating any flesh or damaging the body in any way.",
+    "description": "A common artefact spawned in gravitational anomalies. Despite their prickly appearances, Thistles seem incapable of penetrating flesh or damaging the body in any way. Recent experiments and observations confirmed them reacting with various heavy metals - property especially visible with lead. Various medical reports of wounded stalkers and soldiers show that the bullets shot by the user of this artefact shave some of the outer material to become serrated and sharp upon entering the body, creating smaller but much heavier bleeding wounds. To make matters worse, any bullet that was recently within vicinity of a Thistle will start twitching around upon contact with iron contained in human blood, causing the wound to be painful and hard to close up for a period of time.",
     "stats": [
       "Radiation absorption: 3400 mSv"
     ],
@@ -529,7 +594,12 @@
     "rarity": "uncommon",
     "weight_kg": 0.5,
     "cost": 4900,
-    "icon": "assets/icons/artifacts/maid-repei.png"
+    "icon": "assets/icons/artifacts/maid-repei.png",
+    "section_aliases": [
+      "af_repei"
+    ],
+    "artifact_class": "functional",
+    "perks": "PERK: Minor Laceration\n\n• Your weapon loses 50% of raw power but gains the ability to deal bleeding damage.\n\n• With each hit the enemy will receive a bleeding stack and start to slowly lose health proportionally to weapon raw power.\n\n• NPCs will panic in agony and pain, making them run sporadically.\n\n• NPCs will have more chance to fall in wounded state, where they beg for mercy and might give you valuable information, if you reach them before they die.\n\n• Stacks with multiple artefacts."
   },
   {
     "id": "XT-C5-RA2",
@@ -537,7 +607,7 @@
     "series": "RA2",
     "tier": "Tier 1",
     "name": "Black Angel",
-    "description": "Despite its name, the Black angel is not of black colour but rather green-ish, it is formed of anomalous minerals that twist in this peculiar form.",
+    "description": "An artefact of anomalous minerals that has been twisted into an ominous semi-symmetrical formation. Despite emitting no heat or radiation, it can condense water vapor in nearby air into steam. The artefact seems to have some sort of defense system. When hit by an incoming bullet, it is able to detect where the shot came from and redirect the potential damage back to the person shooting.",
     "stats": [
       "Radiation absorption: 7800 mSv"
     ],
@@ -545,7 +615,12 @@
     "rarity": "rare",
     "weight_kg": 0.45,
     "cost": 12400,
-    "icon": "assets/icons/artifacts/maid-black-angel.png"
+    "icon": "assets/icons/artifacts/maid-black-angel.png",
+    "section_aliases": [
+      "af_black_angel"
+    ],
+    "artifact_class": "functional",
+    "perks": "PERK: Dodge This\n\n• Has 25% chance to reflect 35% of bullet damage back.\n\n• Nullifies the damage of hit on reflection.\n\n• Stacks with multiple artefacts with diminishing returns. (max 70%)"
   },
   {
     "id": "XT-C6-RA3",
@@ -569,7 +644,7 @@
     "series": "M1",
     "tier": "Miscellaneous",
     "name": "Atom",
-    "description": "A rare and unusual artefact that resembles the old Bohr model of an atom, Not radioactive although it seems it attracts thermal anomalies to the user, Caution its advised.",
+    "description": "A rare and unusual artefact that resembles the old Bohr model of an atom. Not radioactive, but does produce a small amount of heat. It is very valuable to collectors and scientists both due to its shape and its properties. Stalkers suffering from being heavily irradiated due to an unfortunate exposure, when using this artefact, suddenly seem as if they regained their youth in terms of vitality. Over time the effect diminishes, but so does the radiation residing in their bodies.",
     "stats": [
       "Radiation absorption: 6000 mSv",
       "Thermal Protection: -6%"
@@ -578,7 +653,12 @@
     "rarity": "rare",
     "weight_kg": 0.75,
     "cost": 11400,
-    "icon": "assets/icons/artifacts/maid-atom.png"
+    "icon": "assets/icons/artifacts/maid-atom.png",
+    "section_aliases": [
+      "af_atom"
+    ],
+    "artifact_class": "functional",
+    "perks": "PERK: Arszi's Blessing\n\n• Converts radiation illness to stamina boost and gives light radiation cure.\n\n• Stacks with multiple artefacts."
   },
   {
     "id": "XT-C8-M2",
@@ -602,7 +682,7 @@
     "series": "M3",
     "tier": "Miscellaneous",
     "name": "Cell",
-    "description": "Formed in chemical anomalies, Its interior structure spins perpetually on its axis as long as it is not disturbed, curiously this artefact works in a different way of radiation absorption, as it \"transforms\" the radiation in conventional pain.",
+    "description": "An artefact formed in gravitational anomalies, likely due to intense localized magnetic fields. Its interior structure spins perpetually on its axis as long as it is not disturbed. Cell has one truly noteworthy to an average person property. Any very fast moving objects getting within its close proximity get partially disintegrated, releasing a hefty amount of radioactive particles in the process. Some stalkers use the artefact to their advantage, claiming that dealing with radiation sickness later beats getting hit with a bullet in the present.",
     "stats": [
       "Radiation absorption is effective up to 4000 mSv, it will be storing the radiation and the artefact will glow in a white colour, that is when the radiation absorbed will be transferred to the body of the bearer in some sort of pain. How much pain the bearer will feel will depend on how much radiation the bearer absorbed, in case it reaches 4000 mSv the artifact will do it automatically since it's not capable of storing more radiation."
     ],
@@ -610,7 +690,12 @@
     "rarity": "uncommon",
     "weight_kg": 0.45,
     "cost": 8000,
-    "icon": "assets/icons/artifacts/maid-cell.png"
+    "icon": "assets/icons/artifacts/maid-cell.png",
+    "section_aliases": [
+      "af_cell"
+    ],
+    "artifact_class": "functional",
+    "perks": "PERK: Disintegrator\n\n• Disintegrates part of the bullet coming to you. Unfortunately in the process a lot of radiation is emitted, making you ill.\n\n• Reduces bullet damage by 15%.\n\n• Reduced amount of damage is converted to radiation.\n\n• Stacks with multiple artefacts with diminishing returns. (max 65%)\n\n\nSPECIAL ABILITY: Disintegration Field\n\n• Throw the artefact to spawn a Disintegraiton Protection Field.\n\n• Disintegration Field reduces bullet damage by 60-100% in its vicinity with small radiation penalty.\n\n• The field lasts 1 minute.\n\n• Move the artefact to grenade slot manually or Right Click-Engage on it and then throw it like a grenade.\n\n• The artefact is consumed upon use."
   },
   {
     "id": "XT-C10-M4",
@@ -685,7 +770,7 @@
     "series": "WC1",
     "tier": "Tier 1",
     "name": "Fountain",
-    "description": "Formed in gravitational anomalies, Its bizarre shape makes it rather valuable by collectors even if it is not as rare as the lobster’s eyes or the bat.",
+    "description": "A common artefact formed in gravitational anomalies. Its bizarre shape makes it is very valued by collectors. Interestingly enough, there's not an insignificant amount of stalkers claiming that being in possession of this artefact helps them strike a better deal with the Zone's traders. Whether it's true or not remains to be confirmed, however the mentioned merchants would rather not speak of it.",
     "stats": [
       "Weight carry increased by 25KG and helps the user to jump slightly more than usual.",
       "Radiation output: 2800 mSv"
@@ -694,7 +779,12 @@
     "rarity": "uncommon",
     "weight_kg": 0.5,
     "cost": 8200,
-    "icon": "assets/icons/artifacts/maid-fountain.png"
+    "icon": "assets/icons/artifacts/maid-fountain.png",
+    "section_aliases": [
+      "af_fountain"
+    ],
+    "artifact_class": "functional",
+    "perks": "PERK: Letyshops Time\n\n• Receive 8% cashback on each buy.\n\n• Stacks with multiple artefacts."
   },
   {
     "id": "XT-G2-WC2",
@@ -841,7 +931,7 @@
     "series": "M4",
     "tier": "Miscellaneous",
     "name": "Phantom Star",
-    "description": "This artefact looks like a plasma-like substance suspended within a striated transparent shell.",
+    "description": "This artefact appears to be a plasma-like substance suspended within a striated transparent shell. Generates a weak gravitational field, making it difficult to hold still or balance. Phantom Star when active seems to be affecting minds of nearby living beings - its user suddenly stops being noticed until some sort of forceful interaction happens. The artefact manipulates the owner as well, preventing them from being able to engage in any sort of hostility.",
     "stats": [
       "Rupture protection: 18%",
       "Radiation output: 6000 mSv"
@@ -850,7 +940,12 @@
     "rarity": "rare",
     "weight_kg": 1.25,
     "cost": 12400,
-    "icon": "assets/icons/artifacts/maid-star-phantom.png"
+    "icon": "assets/icons/artifacts/maid-star-phantom.png",
+    "section_aliases": [
+      "af_star_phantom"
+    ],
+    "artifact_class": "functional",
+    "perks": "PERK: Phantom Pacifist\n\n• Become invisible to anybody for 5 minutes.\n\n• You can't draw a weapon, talk to anybody or interact with anything.\n\n• Stacks with multiple artefacts."
   },
   {
     "id": "XT-G11-M5",
@@ -858,7 +953,7 @@
     "series": "M5",
     "tier": "Miscellaneous",
     "name": "Spike",
-    "description": "A common artefact found in gravitational anomalies, that resembles petrified wood or bone.",
+    "description": "A common artefact formed in gravitational anomalies, that resembles petrified wood or bone. Stalkers that dared to use it on their belts say that the artefact calms them down and helps them focus in stressful combat situations, letting them hit their enemies in vital spots. Strangely enough, they also claim that the artefact gets 'angry at them' for missing their shots, which makes most folks avoid using it, fearing a permanent Zone-induced schizophrenia.",
     "stats": [
       "Explosive protection: 5%",
       "Radiation output: 1600 mSv"
@@ -867,7 +962,12 @@
     "rarity": "common",
     "weight_kg": 0.45,
     "cost": 4700,
-    "icon": "assets/icons/artifacts/maid-spaika.png"
+    "icon": "assets/icons/artifacts/maid-spaika.png",
+    "section_aliases": [
+      "af_spaika"
+    ],
+    "artifact_class": "functional",
+    "perks": "PERK: Critical Ascensi0n\n\n• Consecutive hits give 5% bonus to damage of your next shot.\n\n• Critical hits (headshots) give 15% bonus.\n\n• Restores psy-health on each hit with amount depending on stacks.\n\n• Missing the shot resets the bonus stack and gives psy damage penalty proportional to the stack you had.\n\n• Bonus can be stacked infinitely as long as you don't miss.\n\n• Stacks with multiple artefacts.\n\n• Unequipping all Spike artefacts will remove the stacks without penalties."
   },
   {
     "id": "XT-G12-M6",
@@ -875,7 +975,7 @@
     "series": "M6",
     "tier": "Miscellaneous",
     "name": "Lamp",
-    "description": "A glassy almost transparent artefact, gives a good amount of ballistic protection, but only that.",
+    "description": "This light, glassy artefact emits a modest amount of near-ultraviolet light. It reacts weirdly with certain radio waves, making sources of various transmissions glow. Stalkers tend to use this property to search for hidden stashes at night.",
     "stats": [
       "Bullet protection: 17%",
       "Radiation output: 4900 mSv"
@@ -884,7 +984,12 @@
     "rarity": "rare",
     "weight_kg": 0.65,
     "cost": 13000,
-    "icon": "assets/icons/artifacts/maid-fonar.png"
+    "icon": "assets/icons/artifacts/maid-fonar.png",
+    "section_aliases": [
+      "af_fonar"
+    ],
+    "artifact_class": "functional",
+    "perks": "PERK: Enlightening Kleptomania\n\n• The artefact catches frequencies of packages and sends energy to light them up.\n\n• Lights up stashes and items emitting signal to RF-receiver.\n\n• The light is very dim and hardly visible at day, so searching at night is advisable.\n\n• Does not stack."
   },
   {
     "id": "XT-G13-M7",

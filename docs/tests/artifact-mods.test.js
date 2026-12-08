@@ -1,0 +1,22 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {cleanItemText} from '../item-viewer.js';
+const read = name => JSON.parse(readFileSync(new URL(`../data/${name}`, import.meta.url)));
+const items = read('loot_tables.json').viewer_items.artifacts;
+const catalog = read('artifacts.json');
+test('mod artifacts merge into catalog entries and retain unique junk', () => {
+  const sandstone = catalog.find(item => item.id === 'XT-C2-CH2');
+  assert.deepEqual(sandstone.section_aliases, ['af_sandstone']);
+  assert.equal(sandstone.artifact_class, 'functional');
+  assert.match(sandstone.perks, /Zone Infusion/);
+  assert.equal(sandstone.cost, 12800);
+  assert.ok(sandstone.icon && sandstone.rarity && sandstone.anomaly_type && sandstone.weight_kg);
+  assert.ok(catalog.find(item => item.id === 'XT-C4-RA1').section_aliases.includes('af_repei'));
+  assert.equal(items.find(item => item.id === 'af_vaselisk').artifact_class, 'junk');
+  const aliases = catalog.flatMap(item => item.section_aliases || []);
+  assert.equal(new Set(aliases).size, aliases.length);
+  assert.ok(items.every(item => !aliases.includes(item.id)));
+  for (const item of [...items, ...catalog]) assert.doesNotMatch(`${item.description || ''} ${item.perks || ''}`, /%c\[/);
+  assert.equal(cleanItemText('%c[red]Hello\\nWorld%c[default]'), 'Hello\nWorld');
+});
