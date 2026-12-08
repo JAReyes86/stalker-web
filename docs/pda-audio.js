@@ -1,4 +1,5 @@
-const echoRecording = 'assets/sounds/detectors/echo.ogg';
+const echoRecording = 'assets/sounds/detectors/da-2-beep.ogg';
+const uiRecordings = {click:'assets/sounds/ui/menu-click.ogg', tab:'assets/sounds/ui/menu-scroll.ogg'};
 
 export class PdaAudio {
   constructor(host = globalThis) {
@@ -40,6 +41,7 @@ export class PdaAudio {
         const samples = this.noise.getChannelData(0);
         for (let i = 0; i < samples.length; i++) samples[i] = Math.random() * 2 - 1;
       }
+      this.loadUiClips();
       if (this.context.state === 'suspended' && (!this.resuming || this.bootPending)) {
         this.resuming = Promise.resolve(this.context.resume()).then(() => {
           this.resuming = null;
@@ -56,6 +58,16 @@ export class PdaAudio {
         this.play('boot');
       }
     } catch { /* Unsupported/restricted environments must never interrupt the UI. */ }
+  }
+
+  loadUiClips() {
+    if (this.host.location?.protocol === 'file:' || !this.host.fetch || !this.context.decodeAudioData || this.uiClips) return;
+    this.uiClips = {};
+    for (const [kind, path] of Object.entries(uiRecordings)) {
+      this.host.fetch(path).then(response => response.ok ? response.arrayBuffer() : null)
+        .then(bytes => bytes && this.context.decodeAudioData(bytes))
+        .then(buffer => { if (buffer) this.uiClips[kind] = buffer; }).catch(() => {});
+    }
   }
 
   requestBoot() {
@@ -216,6 +228,7 @@ export class PdaAudio {
       const last = kind === 'squelch' ? 'lastSquelch' : 'lastPlay';
       if (now - (this[last] ?? -1) < 0.045) return;
       this[last] = now;
+      if (this.uiClips?.[kind]) { this.echoSample(now, 0.32, this.uiClips[kind]); return; }
       const tick = (offset, gain = 0.12) => {
         this.voice(now + offset, 0.022, gain, 1100, true);
         this.voice(now + offset, 0.035, gain * 0.7, 135);

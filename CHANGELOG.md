@@ -12,6 +12,8 @@ Unreleased, then move them into a dated release or milestone when delivered.
 
 ### Changed
 
+- Added 39 base-atlas armor icons and 875 sourced item descriptions where records had none; unmatched records are listed in `ITEM_ASSET_AUDIT.md`.
+- PDA clicks, tab cues and Echo detection use attributed Classic SFX samples with synthesized fallbacks.
 - Cleaned Item Viewer food, document, mapkit and medical pack display names. Numbered anomaly maps retain neutral labels where their regions are unknown.
 - Item Viewer adds a Weapons-only category selector and a ready Junk Artifact tag style.
 - Renamed Trader Stock Tracker to **Trader Stock Manager (TSM)**. GMs can save a

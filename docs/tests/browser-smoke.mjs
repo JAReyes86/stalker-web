@@ -432,7 +432,7 @@ try{
           delete window.echoProbe;
         }};
         prototype.start = function (time, offset, duration) {
-          if (this.buffer?.duration > 0.075 && this.buffer.duration < 0.09) {
+          if (this.buffer?.duration > 0.13 && this.buffer.duration < 0.14) {
             nodes.add(this);
             echoProbe.ticks.push({time, offset, duration, sampleDuration: this.buffer.duration});
           }
@@ -465,7 +465,7 @@ try{
         const result = await evaluate(`(() => {
           const {ticks} = echoProbe;
           document.getElementById('roll-apps-back').click();
-          const path = new URL('assets/sounds/detectors/echo.ogg', location.href).href;
+          const path = new URL('assets/sounds/detectors/da-2-beep.ogg', location.href).href;
           return {
             ticks, stopped: echoProbe.stopped,
             status: performance.getEntriesByName(path, 'resource')[0]?.responseStatus

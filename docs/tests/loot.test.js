@@ -249,7 +249,7 @@ test('progression profiles and rank quality respond to settings', () => {
 
 test('armor defaults, rank, faction and scientific settings govern armor drops', () => {
   const armor = tables.viewer_items.armor;
-  assert.ok(armor.length > 100 && armor.every(item => ['common', 'uncommon', 'rare', 'very_rare', 'legendary'].includes(item.rarity) && (!item.icon || /^assets\/icons\/(armor|stalker2)\//.test(item.icon))));
+  assert.ok(armor.length > 100 && armor.every(item => ['common', 'uncommon', 'rare', 'very_rare', 'legendary'].includes(item.rarity) && (!item.icon || /^(?:assets\/icons\/(?:armor|stalker2)\/|assets\/items\/generated\/anomaly-)/.test(item.icon))));
   const data = {sources:{corpse:{label:'Body',roll_count:{min:1,max:1},category_weights:{armor:1}}, stash:{label:'Stash',roll_count:{min:1,max:1},category_weights:{armor:1}}}, items:{armor}};
   assert.equal(lootSpawnDefaults(data,'stash-1').armor,0);
   assert.ok(lootSpawnDefaults(data,'stash-2').armor < lootSpawnDefaults(data,'stash-3').armor);
@@ -367,4 +367,14 @@ test('item display names preserve IDs and distinguish food and medical variants'
   assert.equal(find('medical', 'medkit_ai2'), 'Medical Pack (Scientific)');
   assert.equal(find('medical', 'medkit_ai3'), 'Medical Pack (Army)');
   for (let n = 1; n <= 9; n++) assert.equal(find('tool', `itm_mapkit_${n}`), `Anomaly Map (${n})`);
+});
+
+test('sourced descriptions and armor icons are usable in the catalog', () => {
+  const find = (category, id) => tables.viewer_items[category].find(item => item.id === id);
+  assert.match(find('weapons', 'wpn_ak74').description, /AK-74/);
+  assert.match(find('armor', 'sheet_armor_95').description, /exoskeleton/i);
+  assert.equal(find('ammo', 'ammo_magnum_300').description, undefined);
+  const icon = find('armor', 'sheet_armor_95').icon;
+  assert.equal(icon, 'assets/items/generated/anomaly-exo_outfit.png');
+  assert.ok(readFileSync(new URL(`../${icon}`, import.meta.url)).length > 0);
 });

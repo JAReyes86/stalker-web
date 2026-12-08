@@ -38,6 +38,9 @@ Deferred by user: mutant weighting, North/South threat DCs and rare spawns; Ency
 
 ## Current update
 
+- Extracted 39 armor icons from the base equipment atlas and imported 875 missing descriptions from base and loose mod English strings. Existing descriptions and valid icons were retained. See `ITEM_ASSET_AUDIT.md` for mappings, 43 unmatched armor icons, missing descriptions, ambiguities and sound attribution.
+- Classic SFX menu click/scroll and DA-2 beep samples use existing sound settings; direct-file previews and failed loads use synthesized fallback.
+
 - Food suffixes, document titles and three medical pack names were cleaned up without changing IDs. Mapkits 1–9 have numbered anomaly map labels: their existing names, IDs and assets do not establish a region, so region assignments remain open pending evidence.
 
 - Removed `itm_actor_backpack`, `af_monolith`, `monolith_shard`, and `af_death_lamp_lead_box` from item pools and icon mappings; see `purged-items.txt`.
@@ -64,7 +67,7 @@ Deferred by user: mutant weighting, North/South threat DCs and rare spawns; Ency
 
 ## Verification
 
-- `npm test` in `docs`: 56 passed.
+- `npm test` in `docs`: 58 passed.
 - `python docs/build.py`: passed; offline bundle and packaged manifest regenerated.
 - `python -m unittest discover -s tests -q` in `stalker-bot`: 90 passed.
 - `node docs/tests/browser-smoke.mjs`: passed served, file, fallback, PDA and radio checks.

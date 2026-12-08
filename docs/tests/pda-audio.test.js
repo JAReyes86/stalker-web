@@ -120,7 +120,7 @@ test('Echo falls back on a bad recording and discards a canceled load', async ()
   host.AudioContext.prototype.decodeAudioData = () => new Promise((_, reject) => {
     finishDecode = reject;
   });
-  host.fetch = async () => ({ok:true,arrayBuffer:async () => new ArrayBuffer(0)});
+  host.fetch = async path => ({ok:path.includes('da-2-beep'),arrayBuffer:async () => new ArrayBuffer(0)});
   const audio = new PdaAudio(host);
   audio.playEcho('strong');
   audio.stopEcho();
@@ -202,4 +202,20 @@ test('sound categories persist independently without changing the master mute', 
   assert.equal(restored.enabled, true);
   restored.setEnabled(false); assert.equal(values.get('stalkerweb.sfx.v1'),'off');
   assert.equal(restored.categories.tab,true);
+});
+
+test('sampled UI sounds honor category, volume and mute settings', async () => {
+  const {host,sources} = environment();
+  host.fetch = async () => ({ok:true, arrayBuffer:async () => new ArrayBuffer(0)});
+  host.AudioContext.prototype.decodeAudioData = async () => ({});
+  const audio = new PdaAudio(host);
+  audio.unlock();
+  await new Promise(resolve => setImmediate(resolve));
+  audio.setVolume(.5); audio.play('click');
+  assert.equal(sources.length, 1);
+  assert.equal(audio.master.gain.value, .16);
+  audio.setCategory('tab', false); audio.play('tab');
+  assert.equal(sources.length, 1);
+  audio.setEnabled(false); audio.play('click');
+  assert.equal(sources.length, 1);
 });

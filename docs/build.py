@@ -13,9 +13,12 @@ for name in ("index.html", "styles.css", "bootstrap.js", "offline-app.js", "loot
              "item-viewer.js", "encyclopedia.js", "barkeep.js", "app.js", "pda-audio.js", "pda-feedback.js", "pda-radio.js",
              "pda-about.js", "engine.js", "sample-data.js", "roster.js"):
     shutil.copyfile(WEB / name, OUT / name)
+for sound in ("assets/sounds/detectors/echo.ogg", "assets/sounds/detectors/da-2-beep.ogg",
+              "assets/sounds/ui/menu-click.ogg", "assets/sounds/ui/menu-scroll.ogg"):
+    source = Path(sound)
+    (OUT / source).parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(WEB / source, OUT / source)
 echo_sound = Path("assets/sounds/detectors/echo.ogg")
-(OUT / echo_sound).parent.mkdir(parents=True, exist_ok=True)
-shutil.copyfile(WEB / echo_sound, OUT / echo_sound)
 (OUT / echo_sound.with_name("echo_holster.ogg")).unlink(missing_ok=True)
 (OUT / "data").mkdir(exist_ok=True)
 files = []
