@@ -38,6 +38,10 @@ Deferred by user: mutant weighting, North/South threat DCs and rare spawns; Ency
 
 ## Current update
 
+- Backfilled Warsaw Pact and NATO weapon badges. Requested **M72** has no catalog record. **M98** was matched to `wpn_m98b`; the WA 2000 and XM8 records have no rarity values, so their requested rarity qualifiers could not be verified and no rarity was changed.
+- Armor filters use spreadsheet `weight_class`, exact audited sheet-to-game matches, then base `kind` for restored outfits; IDs/names containing exo or nosorog are classified as Exo. Uncategorized suits: `ecolog_outfit_blue`, `ecolog_outfit_orange`, `ecolog_outfit_red`, `ecolog_outfit_white`, `ecolog_outfit_yello`, `scientific_outfit`. The 18 headgear records (`sheet_armor_121`, `sheet_armor_122`, `sheet_armor_123`, `sheet_armor_124`, `sheet_armor_125`, `sheet_armor_126`, `sheet_armor_127`, `sheet_armor_128`, `sheet_armor_129`, `sheet_armor_130`, `sheet_armor_131`, `sheet_armor_132`, `sheet_armor_133`, `sheet_armor_134`, `sheet_armor_135`, `sheet_armor_136`, `sheet_armor_137`, `sheet_armor_138`) have no requested armor subtype and remain under All.
+- Weapon Attachment filters classify suppressors/silencers, sights/scopes, and grenade-launcher attachments. Uncategorized: `wpn_binoc_inv` (Binoculars); it remains under All.
+
 - Imported source names for 75 weapon parts and conditional compatibility for 119 weapons, including the enabled MRAA Protecta override. Weapon details show named part icons; 17 pistol parts have only placeholder source descriptions and nine weapons have no verified mapping. Details and provenance are in `ITEM_ASSET_AUDIT.md`.
 
 - Crepis equipment atlas supplies 37 indexed armor/headgear icons, including 28 previously unmatched records; 15 armor icons remain unmatched. Added 28 descriptions, and clarified the two conflicted catalog descriptions without adopting unsupported effects. See `ITEM_ASSET_AUDIT.md` for grid coordinates and attribution.
@@ -48,7 +52,7 @@ Deferred by user: mutant weighting, North/South threat DCs and rare spawns; Ency
 - Food suffixes, document titles and three medical pack names were cleaned up without changing IDs. Mapkits 1–9 have numbered anomaly map labels: their existing names, IDs and assets do not establish a region, so region assignments remain open pending evidence.
 
 - Removed `itm_actor_backpack`, `af_monolith`, `monolith_shard`, and `af_death_lamp_lead_box` from item pools and icon mappings; see `purged-items.txt`.
-- Weapons have explicit category metadata and a Weapons-only selector. Junk Artifact badge support is available but is not assigned to existing items. Radio ten-second controls use aligned icons.
+- Weapons have explicit category metadata and a selector shared with Armor and Weapon Attachments. Junk Artifact badge support is available but is not assigned to existing items. Radio ten-second controls use aligned icons.
 
 ## Latest UI update
 
@@ -71,7 +75,7 @@ Deferred by user: mutant weighting, North/South threat DCs and rare spawns; Ency
 
 ## Verification
 
-- `npm test` in `docs`: 60 passed.
+- `npm test` in `docs`: 61 passed.
 - `python docs/build.py`: passed; offline bundle and packaged manifest regenerated.
 - `python -m unittest discover -s tests -q` in `stalker-bot`: 90 passed.
 - `node docs/tests/browser-smoke.mjs`: passed served, file, fallback, PDA and radio checks.

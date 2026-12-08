@@ -230,13 +230,26 @@ export function initItemViewer(items, icons, feedback, artifacts = [], additions
   showDirection();
   const weaponPanel = document.getElementById('weapon-categories');
   const weaponOptions = document.getElementById('weapon-category-options');
-  let weaponCategory = '';
-  for (const label of ['All', 'Pistol', 'SMG', 'Rifle', 'Shotgun', 'Sniper Rifle', 'Machine Gun', 'Launcher', 'Melee']) {
-    const button = itemElement('button', '', label);
-    button.type = 'button';
-    button.dataset.weaponCategory = label === 'All' ? '' : label;
-    button.addEventListener('click', () => { weaponCategory = button.dataset.weaponCategory; render(); });
-    weaponOptions.append(button);
+  let selectedSubcategory = '';
+  const categoryPanels = {
+    weapons: {title:'Weapon categories', field:'weapon_category', labels:['Pistol', 'SMG', 'Rifle', 'Shotgun', 'Sniper Rifle', 'Machine Gun', 'Launcher', 'Melee']},
+    armor: {title:'Armor categories', field:'armor_category', labels:['Light', 'Medium', 'Heavy', 'Exo']},
+    weapon_attachments: {title:'Weapon attachment categories', field:'attachment_category', labels:['Muzzle Attachments', 'Optics', 'Underbarrel Launchers']}
+  };
+  function updateCategoryPanel() {
+    const config = categoryPanels[category.value];
+    weaponPanel.hidden = !config;
+    weaponOptions.replaceChildren();
+    if (!config) return;
+    weaponPanel.setAttribute('aria-label', config.title);
+    weaponPanel.querySelector('strong').textContent = config.title;
+    for (const label of ['All', ...config.labels]) {
+      const button = itemElement('button', '', label);
+      button.type = 'button';
+      button.dataset.weaponCategory = label === 'All' ? '' : label;
+      button.addEventListener('click', () => { selectedSubcategory = button.dataset.weaponCategory; render(); });
+      weaponOptions.append(button);
+    }
   }
   const list = document.getElementById('item-list');
   const status = document.getElementById('item-count');
@@ -244,14 +257,13 @@ export function initItemViewer(items, icons, feedback, artifacts = [], additions
   for (const [key] of groups) category.add(new Option(categoryLabel(key), key));
 
   function render() {
-    weaponPanel.hidden = category.value !== 'weapons';
-    for (const button of weaponOptions.children) button.setAttribute('aria-pressed', String(button.dataset.weaponCategory === weaponCategory));
+    for (const button of weaponOptions.children) button.setAttribute('aria-pressed', String(button.dataset.weaponCategory === selectedSubcategory));
     const query = search.value.trim().toLowerCase();
     const fragment = document.createDocumentFragment();
     let count = 0;
     for (const [key, entries] of groups) {
       if (category.value && key !== category.value) continue;
-      const matches = entries.filter(item => (!weaponCategory || category.value !== 'weapons' || item.weapon_category === weaponCategory) && [item.name, item.id, item.summary, item.anomaly_type,
+      const matches = entries.filter(item => (!selectedSubcategory || !categoryPanels[key] || item[categoryPanels[key].field] === selectedSubcategory) && [item.name, item.id, item.summary, item.anomaly_type,
         item.rarity && rarityLabel(item.rarity), item.tier]
         .some(value => typeof value === 'string' && value.toLowerCase().includes(query)));
       if (!matches.length) continue;
@@ -272,8 +284,9 @@ export function initItemViewer(items, icons, feedback, artifacts = [], additions
 
   sortKey.addEventListener('change', () => { saveSort(); render(); });
   sortDirection.addEventListener('click', () => { descending = !descending; showDirection(); saveSort(); render(); });
-  category.addEventListener('change', () => { weaponCategory = ''; render(); });
+  category.addEventListener('change', () => { selectedSubcategory = ''; updateCategoryPanel(); render(); });
   search.addEventListener('input', render);
+  updateCategoryPanel();
   render();
 
   return {
@@ -290,7 +303,8 @@ export function initItemViewer(items, icons, feedback, artifacts = [], additions
       const target = itemIndex.get(id);
       if (!target) return;
       category.value = target.key;
-      weaponCategory = '';
+      selectedSubcategory = '';
+      updateCategoryPanel();
       search.value = '';
       render();
       const card = list.querySelector(`[data-item-id="${CSS.escape(id)}"]`);

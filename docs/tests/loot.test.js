@@ -407,3 +407,21 @@ test('weapon part names and compatibility follow the conditional parts list', ()
     assert.ok(readFileSync(new URL(`../${part.icon}`, import.meta.url)).length > 0);
   }
 });
+
+test('weapon blocs and armor and attachment categories cover identified catalog entries', () => {
+  const weapons = new Map(tables.viewer_items.weapons.map(item => [item.id, item]));
+  const warsaw = 'ash12 cz52 fort gsh18 kiparis mp443 mp412 mp133 mp153 oc33 pb pkp pmm bizon pp2000 ppsh41 rg-6 rpd rpg7 rpk rpk74 saiga12s vihr sv98 svt40 type63 vepr vityaz vsk94 vz61 fort500'.split(' ');
+  const nato = 'cz75 desert_eagle fn2000 fn57 fnp45 fnx45 scar fnc g3 g3sg1 g36 g36k galil ace21 usp hk416 hk417 l96a1 l96a1m m24 m60 m82 m98b mk14 mp5 mp5sd mp7 p90 sig220 sig550 sig552 spas12 sr25 aug trg walther wa2000 xm8'.split(' ');
+  for (const id of warsaw) assert.equal(weapons.get(`wpn_${id}`).bloc, 'Warsaw Pact', id);
+  for (const id of nato) assert.equal(weapons.get(`wpn_${id}`).bloc, 'NATO', id);
+  const armor = new Map(tables.viewer_items.armor.map(item => [item.id, item]));
+  assert.equal(armor.get('sheet_armor_14').armor_category, 'Light');
+  assert.equal(armor.get('sheet_armor_95').armor_category, 'Exo');
+  assert.equal(armor.get('sheet_armor_121').armor_category, undefined);
+  assert.equal(armor.get('bandit_novice_outfit_alt').armor_category, 'Light');
+  const attachments = new Map(tables.viewer_items.weapon_attachments.map(item => [item.id, item]));
+  assert.equal(attachments.get('wpn_sil_45').attachment_category, 'Muzzle Attachments');
+  assert.equal(attachments.get('1p29').attachment_category, 'Optics');
+  assert.equal(attachments.get('wpn_addon_grenade_launcher').attachment_category, 'Underbarrel Launchers');
+  assert.equal(attachments.get('wpn_binoc_inv').attachment_category, undefined);
+});
