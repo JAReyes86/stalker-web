@@ -840,6 +840,41 @@ function itemDetails(fields) {
 
 const isVeryWornAmmo = item => /very\s+worn/i.test(item?.name || '') || /_verybad$/i.test(item?.id || '');
 
+// Attachment notes are authored as bullet lists in weapon descriptions.
+function parseWeaponAttachments(description) {
+  const match = /\bATTACHMENTS\s*:/i.exec(typeof description === 'string' ? description : '');
+  if (!match) return {description, groups: []};
+  const groups = new Map();
+  for (const line of description.slice(match.index + match[0].length).split(/[\r\n]+/)) {
+    const text = line.replace(/^\s*[•*\-]\s*/, '').trim();
+    if (!text || /^none\b/i.test(text)) continue;
+    const type = /suppressor|silencer|\bpbs[- ]?\d/i.test(text) ? 'suppressors' :
+      /grenade launcher/i.test(text) ? 'launchers' : /scope|sight|optic/i.test(text) ? 'optics' : 'attachments';
+    if (!groups.has(type)) groups.set(type, []);
+    for (const part of text.split(/\s*,\s*/)) {
+      const name = part.trim().replace(/\.$/, '');
+      if (name) groups.get(type).push(name);
+    }
+  }
+  return {description: description.slice(0, match.index).trim(), groups: [...groups]};
+}
+
+const attachmentAliases = [
+  [/\b(?:ekp|kobra)\b/i, 'kobra'], [/\b1p29\b/i, '1p29'], [/\bpso[- ]?1m2[- ]?1\b/i, 'pso1m21'], [/\bpso[- ]?1\b/i, 'ps01'],
+  [/\bacog\b/i, 'acog'], [/\bac10632\b/i, 'ac10632'], [/\beotech\b/i, 'eot'], [/\bc-more\b/i, 'c-more'],
+  [/\bgp[- ]?25\b/i, 'wpn_addon_grenade_launcher'], [/\bm203\b/i, 'wpn_addon_grenade_launcher_m203'],
+  [/\bpbs[- ]?1\b/i, 'wpn_sil_pbs1'], [/\bpbs[- ]?4\b/i, 'wpn_sil_pbs4'], [/\btgp[- ]?a\b/i, 'wpn_sil_tgp-a'],
+  [/\batg\b/i, 'wpn_sil_atg'], [/\bkzrzp\b/i, 'wpn_sil_kzrzp'], [/\bgemtech\b/i, 'wpn_sil_gemtech'],
+  [/\b9a[- ]?91\/vsk[- ]?94\b/i, 'wpn_sil_9a91'], [/\baps\s+suppressor/i, 'wpn_sil_aps'], [/\b6p9\s+suppressor/i, 'wpn_sil_6p9'],
+  [/\bsr[- ]?25\s+(?:special\s+)?suppressor/i, 'wpn_sil_sr25'], [/\bsr[- ]?3m\s+suppressor/i, 'wpn_sil_vihr'],
+  [/\b5\.56x45 compatible suppressor/i, 'wpn_sil_nato'], [/\b9x19 compatible suppressor/i, 'wpn_sil_9mm'],
+  [/\.45 acp suppressor/i, 'wpn_sil_45'], [/\b5\.7x28 compatible suppressor/i, 'wpn_sil_57'],
+  [/\bpo\s*4x34\b/i, 'wpn_addon_scope_po4x34'], [/\bpu\s+(?:special\s+)?scope/i, 'wpn_addon_scope_pu'], [/\bgalil\s+4x\s+scope/i, 'wpn_addon_scope_galil']
+];
+function attachmentCatalogId(name) {
+  return attachmentAliases.find(([pattern]) => pattern.test(name))?.[1] || '';
+}
+
 const armorFactionNames = {LNR:'Free Stalkers', BND:'Bandits', DLG:'Duty', FRE:'Freedom', MIL:'Military', MRC:'Mercenary', CLS:'Clear Sky', ECO:'Ecologists', MLT:'Monolith', 'N/A':'Unaffiliated'};
 const armorFaction = item => armorFactionNames[item.faction] || item.faction;
 
@@ -955,6 +990,7 @@ function initItemViewer(items, icons, feedback, artifacts = [], additions = {}) 
     for (const path of [icon, ...(item.alternate_icons || [])]) {
       visuals.append(itemVisual(category, path, true));
     }
+    const attachmentInfo = category === 'weapons' ? parseWeaponAttachments(item.description) : null;
     const fields = [
       ['ID', item.id], ['Category', categoryLabel(category)], ['Rarity', item.rarity && rarityLabel(item.rarity)],
       ['Anomaly type', item.anomaly_type], ['Weight class', item.weight_class], ['Faction', category === 'armor' ? armorFaction(item) : item.faction], ['Bloc', item.bloc], ['Tier', item.tier], ['Series', item.series],
@@ -963,7 +999,7 @@ function initItemViewer(items, icons, feedback, artifacts = [], additions = {}) 
       ['Amount', item.amount && (item.amount.min === item.amount.max ? item.amount.min : `${item.amount.min}–${item.amount.max}`)],
       ['Tags', [item.tag, item.tags]], ['Notes', [item.note, item.notes]],
       ...Object.entries(gmFields).map(([key, label]) => [label,
-        isArtifactCategory(category) && key === 'stats' && Array.isArray(item.stats) ? item.stats.join('\n') : item[key]]),
+        isArtifactCategory(category) && key === 'stats' && Array.isArray(item.stats) ? item.stats.join('\n') : key === 'description' && attachmentInfo ? attachmentInfo.description : item[key]]),
       ['Field applications', item.applications]
     ];
     content.replaceChildren(visuals, itemDetails(fields));
@@ -980,6 +1016,19 @@ function initItemViewer(items, icons, feedback, artifacts = [], additions = {}) 
           list.append(compatibilityIcon(entry, 'weapon-compatibility-entry', 'ammo'));
         }
         if (!valid.length) list.append(itemElement('p', 'hint', empty));
+        section.append(list);
+        content.append(section);
+      }
+    }
+    if (attachmentInfo) {
+      for (const [type, names] of attachmentInfo.groups) {
+        const section = itemElement('section', 'weapon-compatibility');
+        section.append(itemElement('h3', '', `Compatible ${type}`));
+        const list = itemElement('div', 'weapon-compatibility-list');
+        for (const name of names) {
+          const id = attachmentCatalogId(name);
+          list.append(compatibilityIcon({id, name}, 'weapon-attachment', 'weapon_attachments'));
+        }
         section.append(list);
         content.append(section);
       }
