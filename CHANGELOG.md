@@ -7,6 +7,12 @@ Historical entries use dated milestones, newest first; milestones on the same da
 Dates follow the repository's Asia/Manila calendar. Add future changes under
 Unreleased, then move them into a dated release or milestone when delivered.
 
+## [Unreleased]
+
+### Fixed
+
+- Repaired invalid catalog JSON and regenerated the bundled Item Viewer data so recent armor edits appear. Psy helmets now display under Quest Items, and the viewer identifies a fallback catalog when live data fails to load.
+
 ## [1.0.0] - 2026-12-09
 
 ### Changed

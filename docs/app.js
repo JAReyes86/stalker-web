@@ -298,6 +298,7 @@ async function loadData(){
   return {names,loot,catalog,icons,artifacts,jobs,portraits};
 }
 const data=await loadData();
+$('item-data-warning').hidden = !data.loot.sample || location.protocol === 'file:';
 const itemViewer = initItemViewer(data.loot.data.items, data.icons.data, pdaFeedback,
   data.artifacts.data, data.loot.data.viewer_items, () => economy);
 const economySliders = $('economy-sliders');

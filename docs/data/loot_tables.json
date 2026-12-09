@@ -7757,7 +7757,7 @@
         "description": "An uncalibrated psy-helmet designed to fit under regular headgear. It was developed under the leadership of Sakharov at the research station near Yantar. The unique layout of the helmet, consisting of electrical artefacts together with the device’s mounted antennas operate on the principle of the shield. When activated, the helmet projects an invisible dome near the carrier, acting on the energised particles released by the Shell artefact, thanks to which most of the radiation is extinguished, then the remnants are reflected by the protection system built directly into the helmet’s body. The uniqueness of this Psy-helmet lies in its ability to withstand the unusual mind-altering psy-frequencies of the various DUGA emitters within the Chernobyl Exclusion Zone.",
         "economy_price": 44380,
         "armor_category": "Headgear",
-        "viewer_category": "armor"
+        "viewer_category": "quest_items"
       },
       {
         "id": "good_psy_helmet",
@@ -7766,7 +7766,7 @@
         "description": "A psy-helmet designed to fit under regular headgear. It was developed under the leadership of Sakharov at the research station near Yantar. The unique layout of the helmet, consisting of electrical artefacts together with the device’s mounted antennas operate on the principle of the shield. When activated, the helmet projects an invisible dome near the carrier, acting on the energised particles released by the Shell artefact, thanks to which most of the radiation is extinguished, then the remnants are reflected by the protection system built directly into the helmet’s body. The uniqueness of this Psy-helmet lies in its ability to withstand the unusual mind-altering psy-frequencies of the various DUGA emitters within the Chernobyl Exclusion Zone.",
         "economy_price": 64380,
         "armor_category": "Headgear",
-        "viewer_category": "armor"
+        "viewer_category": "quest_items"
       }
     ],
     "tool": [
@@ -16605,7 +16605,7 @@
         "cost": "Unknown",
         "sheet_armor": true,
         "sheet_armor_id": "sheet_armor_65",
-        "sheet_name": "Fenced PS5-M Universal Protection"
+        "sheet_name": "Fenced PS5-M Uni. Protection"
       },
       {
         "id": "bandit_scientific_dark_outfit",
@@ -17668,7 +17668,7 @@
       },
       {
         "id": "merc_wolven_outfit",
-        "name": "Mercnary STS-W Suit",
+        "name": "Mercenary STS-W Suit",
         "icon": "assets/icons/stalker2/merc_wolven_outfit.png",
         "rarity": "uncommon",
         "weight": 1,
@@ -18583,6 +18583,18 @@
         "economy_price": 60716,
         "sheet_armor_id": "sheet_armor_24",
         "sheet_name": "Heavy Overcoat"
+      },
+      {
+        "id": "trenchcoat_freedom_brown_outfit",
+        "name": "Freedom Trenchcoat",
+        "icon": "assets/icons/stalker2/trenchcoat_freedom_brown_outfit.png",
+        "rarity": "uncommon",
+        "weight": 1,
+        "armor_tier": 2,
+        "description": "A long, thick overcoat worn over a butchered scientist suit. Although the closed cycle system and several other features seem to have been stripped off for whatever reason, the end result still compares favourably to many basic stalker suits.",
+        "armor_category": "Medium",
+        "economy_price": 66844,
+        "faction": "FRE"
       },
       {
         "id": "trenchcoat_green_outfit",
@@ -19936,6 +19948,7 @@
       },
       {
         "id": "sheet_armor_97",
+        "section_aliases": ["dolg_heavy_outfit"],
 		"icon": "assets/icons/stalker2/dolg_heavy_outfit.png",
         "rarity": "very_rare",
         "weight": 1,
@@ -19965,7 +19978,7 @@
 		"description": "Developed by defence research institutes in Kiev, the first iteration of this Duty bodysuit began as a simple old set of Spetsnaz PSZ-9 body armour, modified for the Zone. Its design has since been continuously improved over the years, yet curiously never took on a new designation. These days, this armour's latest design is capable of stopping a rifle bullet, and boasts great protection against the Zone's myriad horrors in general. The main drawbacks are - naturally - both its bulkiness and its price. It is uncommon for armour as prized as this to be issued to any Dutyer who hasn't proven themselves in some significant manner.",
         "armor_category": "Heavy",
         "sheet_armor_id": "sheet_armor_97",
-        "sheet_name": "PNB Heavy Hunting Armor"
+        "sheet_name": "PNB Heavy Hunting Armor",
 		"economy_price": 297236
       },
       {
@@ -20030,6 +20043,68 @@
         "armor_category": "Heavy",
         "sheet_armor_id": "sheet_armor_107",
         "sheet_name": "Skat-9M Armored Suit"
+      },
+      {
+        "id": "sheet_armor_110",
+        "rarity": "very_rare",
+        "weight": 1,
+        "sheet_armor_created": true,
+        "name": "PSZ-7p Improvised Raid Armor",
+        "weight_class": "Heavy Armor",
+        "faction": "DLG",
+        "tier": "5A",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "5.7",
+          "Radiation Protection": "10%",
+          "Rupture Protection": "35%",
+          "Impact Protection": "55%",
+          "Burn Protection": "10%",
+          "Electrical Protection": "10%",
+          "Chemical Protection": "14%",
+          "Psi Protection": "0%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "weight_kg": 5.12,
+        "armor_tier": 5,
+        "corpse_factions": [
+          "duty"
+        ],
+        "armor_category": "Heavy",
+        "sheet_armor_id": "sheet_armor_110",
+        "sheet_name": "PSZ-7p Improvised Raid Armor"
+      },
+      {
+        "rarity": "common",
+        "weight": 1,
+        "weight_class": "Light Armor",
+        "faction": "MRC",
+        "tier": "1A",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "1.2",
+          "Radiation Protection": "0%",
+          "Rupture Protection": "10%",
+          "Impact Protection": "5%",
+          "Burn Protection": "10%",
+          "Electrical Protection": "8%",
+          "Chemical Protection": "12%",
+          "Psi Protection": "0%"
+        },
+        "cost": "Unknown",
+        "weight_kg": 2.5,
+        "armor_tier": 1,
+        "corpse_factions": [
+          "merc"
+        ],
+        "armor_category": "Light",
+        "id": "sheet_armor_12",
+        "name": "[MRC] Leather Jacket",
+        "sheet_armor": true,
+        "sheet_armor_created": true,
+        "sheet_armor_id": "sheet_armor_12",
+        "sheet_name": "[MRC] Leather Jacket"
       },
       {
         "id": "sheet_armor_121",

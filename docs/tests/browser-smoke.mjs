@@ -144,6 +144,12 @@ try{
       const armorFilter=!!document.querySelector('[data-item-id="exo_outfit"]') && !document.querySelector('[data-item-id="cs_light_novice_outfit"]');
       panel.querySelector('[data-weapon-category=""]').click();
       const armorReset=!!document.querySelector('[data-item-id="cs_light_novice_outfit"]');
+      for (const [id,name] of [['cs_light_novice_outfit','CS-1 Light Novice Outfit'],['cs_light_outfit','CS-2a Light Stalker Suit'],['dolg_exo_outfit','PNB Exoskeleton'],['trenchcoat_freedom_brown_outfit','Freedom Trenchcoat']]) {
+        if (!document.querySelector('[data-item-id="' + id + '"]')?.textContent.includes(name)) throw new Error('Incorrect armor name: ' + id);
+      }
+      category.value='quest_items'; category.dispatchEvent(new Event('change'));
+      if (!document.querySelector('[data-item-id="bad_psy_helmet"]') || !document.querySelector('[data-item-id="good_psy_helmet"]')) throw new Error('Psy helmets missing from Quest Items');
+      category.value='armor'; category.dispatchEvent(new Event('change'));
       const factionPanel=get('armor-factions'), factionOptions=get('armor-faction-options');
       const factionKeys=[...factionOptions.children].map(button=>button.dataset.armorFaction);
       const factionsVisible=!factionPanel.hidden && ['','LNR','DLG','MRC','MIL','ECO','FRE','CLS','BND','MLT','N/A','unknown'].every(key=>factionKeys.includes(key));
@@ -1519,7 +1525,7 @@ try{
       const get=id=>document.getElementById(id), category=get('item-category'), search=get('item-search');
       category.value='armor'; category.dispatchEvent(new Event('change'));
       document.querySelector('[data-weapon-category="Headgear"]').click();
-      const headgear=!!document.querySelector('[data-item-id="sheet_armor_121"]') && !!document.querySelector('[data-item-id="good_psy_helmet"]') && !document.querySelector('[data-item-id="cs_heavy_outfit"]');
+      const headgear=!!document.querySelector('[data-item-id="sheet_armor_121"]') && !document.querySelector('[data-item-id="good_psy_helmet"]') && !document.querySelector('[data-item-id="cs_heavy_outfit"]');
       document.querySelector('[data-weapon-category=""]').click();
       const cs=document.querySelector('[data-item-id="cs_heavy_outfit"]');
       const badge=cs?.querySelector('.armor-faction-badge')?.textContent;
@@ -1685,6 +1691,7 @@ try{
   await call('Page.navigate',{url:`http://127.0.0.1:${server.address().port}/`});
   for(let i=0;i<100;i++){if(await evaluate("document.getElementById('loot-source-status')?.textContent.includes('offline fallback')"))break;await new Promise(r=>setTimeout(r,50));}
   assert.ok(await evaluate("document.getElementById('loot-source-status').textContent.includes('offline fallback')"));
+  assert.equal(await evaluate("document.getElementById('item-data-warning').hidden"), false);
   assert.equal(await evaluate("document.getElementById('loot-type').options.length"),3);
   const unassignedPatch=await evaluate(`(async()=>{
     document.getElementById('tab-encyclopedia').click();

@@ -16,7 +16,7 @@ test('armor corrections retain identities, faction assignments, sheet stats and 
   for(const key of ['stats','weight_class','tier','weight_kg','armor_tier','armor_category']) assert.deepEqual(armor.get('cs_heavy_outfit')[key],armor.get('sheet_armor_35')[key]);
   assert.equal(armor.get('svoboda_exo_outfit').sheet_armor_id,'sheet_armor_114');
   for(const item of armor.values()) if(item.weight_class==='Helmets') assert.equal(item.armor_category,'Headgear');
-  for(const id of ['bad_psy_helmet','good_psy_helmet']) {const item=data.viewer_items.quest_items.find(i=>i.id===id);assert.equal(item.viewer_category,'armor');assert.equal(item.armor_category,'Headgear');}
+  for(const id of ['bad_psy_helmet','good_psy_helmet']) {const item=data.viewer_items.quest_items.find(i=>i.id===id);assert.equal(item.viewer_category,'quest_items');assert.equal(item.armor_category,'Headgear');}
 });
 
 test('Duty sheet matches preserve game icons and distinct variant stats',()=>{
@@ -27,4 +27,12 @@ test('Duty sheet matches preserve game icons and distinct variant stats',()=>{
   assert.ok(armor.has('sheet_armor_110'));
   for(const id of ['exo_dolg_outfit','exo_dolg_wood_outfit','exo_dolg_urban_outfit','exo_dolg_red_outfit']) assert.ok(armor.get(id).icon);
   assert.equal(armor.get('nbc_dolg_outfit').name,'PS5-NBC Environmental Protection');
+});
+
+test('recent armor names, factions and quest placement reach the catalog',()=>{
+  for(const [id,name] of [['cs_light_novice_outfit','CS-1 Light Novice Outfit'],['cs_light_outfit','CS-2a Light Stalker Suit'],['trenchcoat_freedom_brown_outfit','Freedom Trenchcoat']]) assert.equal(armor.get(id).name,name);
+  assert.equal(armor.get('trenchcoat_freedom_brown_outfit').faction,'FRE');
+  assert.ok(armor.get('sheet_armor_97').section_aliases.includes('dolg_heavy_outfit'));
+  assert.ok(armor.get('sheet_armor_12').stats);
+  for(const id of ['bad_psy_helmet','good_psy_helmet']) assert.equal(armor.has(id),false);
 });
