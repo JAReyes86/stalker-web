@@ -9786,9 +9786,68 @@
           }
         ]
       },
+	  {
+        "id": "wpn_bm16_full",
+        "name": "TOZ-66 Sawed Off",
+        "icon": "assets/icons/stalker2/wpn_bm16_full.png",
+        "summary": "Shotgun",
+        "weapon_category": "Shotgun",
+        "description": "A double-barreled shotgun in side-by-side configuration, meaning the two barrels are mounted one beside the other. While most of these guns have long since been converted to sawed-off shotguns, but hunters still have a few examples. Their long barrels offer increased power, accuracy, and range. The simple mechanism makes it a popular weapon in the hands of stalkers holding a gun for the first time.",
+        "compatible_parts": [
+          "prt_w_barrel_2",
+          "prt_w_trigger_components_6",
+          "prt_w_bolt_carrier_9",
+          "prt_w_bolt_12",
+          "prt_w_gas_tube_10"
+        ],
+        "economy_price": 16647,
+        "compatible_ammo": [
+          {
+            "id": "ammo_12x70_buck",
+            "name": "12×70 Buckshot"
+          },
+          {
+            "id": "ammo_12x70_buck_bad",
+            "name": "12×70 Buckshot (Worn)"
+          },
+          {
+            "id": "ammo_12x70_buck_verybad",
+            "name": "12×70 Buckshot (Very worn)"
+          },
+          {
+            "id": "ammo_12x76_zhekan",
+            "name": "12×76 Zhekan Slug"
+          },
+          {
+            "id": "ammo_12x76_zhekan_bad",
+            "name": "12×76 Zhekan Slug (Worn)"
+          },
+          {
+            "id": "ammo_12x76_zhekan_verybad",
+            "name": "12×76 Zhekan Slug (Very worn)"
+          },
+          {
+            "id": "ammo_12x76_dart",
+            "name": "12×76 Dart"
+          },
+          {
+            "id": "ammo_12x76_dart_bad",
+            "name": "12×76 Dart (Worn)"
+          },
+          {
+            "id": "ammo_12x76_dart_verybad",
+            "name": "12×76 Dart (Very worn)"
+          },
+          {
+            "id": "ammo_12x70_buck_self",
+            "name": "12×70 Hand-loaded Buckshot"
+          }
+        ],
+        "compatible_magazines": []
+      },
       {
         "id": "wpn_bm16",
-        "name": "BM-16",
+        "name": "TOZ-66 Sawed Off",
         "icon": "assets/icons/stalker2/wpn_bm16.png",
         "summary": "Shotgun",
         "weapon_category": "Shotgun",
