@@ -12427,7 +12427,7 @@
           }
         ],
         "compatible_magazines": [],
-        "economy_price": 26840
+        "economy_price": 126840
       },
       {
         "id": "wpn_m82",
@@ -13936,7 +13936,7 @@
           }
         ],
         "compatible_magazines": [],
-        "economy_price": 29800
+        "economy_price": 150000
       },
       {
         "id": "wpn_rpk",
