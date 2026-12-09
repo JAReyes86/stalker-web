@@ -13867,7 +13867,7 @@
           }
         ],
         "compatible_magazines": [],
-        "economy_price": 38850
+        "economy_price": 80850
       },
       {
         "id": "wpn_rpd",
@@ -15290,7 +15290,7 @@
         "magazine_ids": [
           "mag_vepr_12x70_default"
         ],
-        "weapon_category": "Rifle",
+        "weapon_category": "Shotgun",
         "description": "The Vepr-12 is a multi-purpose semi-automatic shotgun, created by Molot-Oruzhie Ltd. It is patterned after Kalashnikov rifles, and built on the heavy RPK light machine gun receiver. Like the Kalashnikov rifle, it is a rotating bolt, gas operated gun that feeds from a 10 round magazine.\n\n\r\nATTACHMENTS:\n\r\n•  EKP-8-02 Kobra, 1P29, PSO-1 scopes\n\r\n•  PBS-1 suppressor",
         "compatible_parts": [
           "prt_w_barrel_3",
