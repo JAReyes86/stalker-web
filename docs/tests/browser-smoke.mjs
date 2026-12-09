@@ -101,7 +101,7 @@ try{
   };
   await call('Runtime.enable');await call('Log.enable');await call('Page.enable');await call('Network.enable');
   await call('Page.addScriptToEvaluateOnNewDocument',{source:`{ const original = window.fetch; window.fetch = (url, options) => String(url).startsWith('https://stalkerbot-trader-proxy.janandreireyes86.workers.dev/') ? Promise.resolve(Response.json({error:'offline test'},{status:503})) : original(url, options); }`});
-  const loginGm = async () => { await evaluate(`(() => { const original=window.fetch; window.fetch=(url,options={}) => String(url).startsWith('https://stalkerbot-trader-proxy.janandreireyes86.workers.dev/') ? Promise.resolve(String(url).endsWith('/auth/verify') ? Response.json({ok:true,role:'Gamemaster',username:'Marx'}) : Response.json({error:'offline'},{status:503})) : original(url,options); const g=id=>document.getElementById(id); g('gm-login-open').click(); g('gm-login-name').value='Marx'; g('gm-login-form').requestSubmit(); g('gm-login-password').value='Marx-ChangeMe-2026'; g('gm-login-form').requestSubmit(); })()`); await waitFor("document.getElementById('gm-login-open').textContent.startsWith('GAMEMASTER')"); };
+  const loginGm = async (username = 'Marx') => { await evaluate(`(() => { const original=window.fetch; window.fetch=(url,options={}) => String(url).startsWith('https://stalkerbot-trader-proxy.janandreireyes86.workers.dev/') ? Promise.resolve(String(url).endsWith('/auth/verify') ? Response.json({ok:true,role:'Gamemaster',username:${JSON.stringify(username)}}) : Response.json({error:'offline'},{status:503})) : original(url,options); const g=id=>document.getElementById(id); g('gm-login-open').click(); g('gm-login-name').value=${JSON.stringify(username)}; g('gm-login-form').requestSubmit(); g('gm-login-password').value='Marx-ChangeMe-2026'; g('gm-login-form').requestSubmit(); })()`); await waitFor("document.getElementById('gm-login-open').textContent.startsWith('GAMEMASTER')"); };
   await call('Emulation.setFocusEmulationEnabled',{enabled:true});
   for(const url of [`http://127.0.0.1:${server.address().port}/`,pathToFileURL(join(root,'index.html')).href]){
     await call('Page.navigate',{url});
@@ -1906,7 +1906,7 @@ try{
   assert.equal(await evaluate('testYouTube.index'),1);
   assert.equal(await evaluate(skipToast),true);
   assert.deepEqual(await evaluate(measureRadio),radioBaseline);
-  assert.ok(await evaluate("JSON.parse(localStorage.getItem('stalkerweb.radio.progress.v1')).stations['test-playlist'].playlistIndex === 1"));
+  assert.ok(await evaluate("JSON.parse(localStorage.getItem('stalkerweb.radio.progress.v1.standard')).stations['test-playlist'].playlistIndex === 1"));
   await evaluate('testYouTube.time=1; testYouTube.state(1)');
   assert.equal(await evaluate(radioStatus),'ON AIR');
   await evaluate('testYouTube.fail(100)');
@@ -2067,6 +2067,18 @@ try{
   assert.ok(requested.includes(customUrl));
   assert.equal(await evaluate("document.querySelectorAll('#radio-custom-grid button').length"), 1);
   const savedId=await evaluate("document.querySelector('#radio-station').value");
+  assert.match(await evaluate("document.querySelector('#radio-status').parentElement.textContent"), /SAVED LOCALLY/);
+  await loginGm();
+  assert.equal(await evaluate("document.querySelectorAll('#radio-custom-grid button').length"), 0);
+  await evaluate("document.querySelector('#radio-add').click()");
+  assert.equal(await saveStation(customUrl), false);
+  assert.equal(await evaluate("document.querySelectorAll('#radio-custom-grid button').length"), 1);
+  await evaluate("document.getElementById('gm-login-open').click()");
+  assert.equal(await evaluate("document.querySelectorAll('#radio-custom-grid button').length"), 1);
+  assert.equal(await evaluate("document.querySelector('#radio-station').value"), savedId);
+  await loginGm();
+  assert.equal(await evaluate("document.querySelectorAll('#radio-custom-grid button').length"), 1);
+  await evaluate("document.getElementById('gm-login-open').click()");
   const reloadWithStationCount = async count => {
     const previousPage = await evaluate('performance.timeOrigin');
     const loaded=new Promise(resolve=>{

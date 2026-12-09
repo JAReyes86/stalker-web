@@ -115,7 +115,7 @@ settingsForm.addEventListener('submit',event=>{event.preventDefault();const json
 const zoneTime = date => new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',second:'2-digit',timeZone:'Europe/Kyiv'}).format(date);
 function clock(){ $('clock').textContent=zoneTime(new Date()); $('clock').title='Zone clock · Europe/Kyiv · live real time'; }
 clock();setInterval(clock,1000);
-initPdaRadio(pdaFeedback, toast);
+initPdaRadio(pdaFeedback, toast, gmSession);
 initPdaAbout();
 const titles={loot:'FIELD RECOVERY',dice:'TACTICAL UTILITIES',roster:'STALKER DATABASE',items:'ITEM VIEWER',encyclopedia:'ZONE ENCYCLOPEDIA',settings:'BOT SETTINGS',radio:'PDA RADIO'};
 const tabs=[...document.querySelectorAll('nav[aria-label="PDA modules"] [role=tab]')];

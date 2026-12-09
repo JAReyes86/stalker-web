@@ -18,3 +18,13 @@ test('armor corrections retain identities, faction assignments, sheet stats and 
   for(const item of armor.values()) if(item.weight_class==='Helmets') assert.equal(item.armor_category,'Headgear');
   for(const id of ['bad_psy_helmet','good_psy_helmet']) {const item=data.viewer_items.quest_items.find(i=>i.id===id);assert.equal(item.viewer_category,'armor');assert.equal(item.armor_category,'Headgear');}
 });
+
+test('Duty sheet matches preserve game icons and distinct variant stats',()=>{
+  for (const [id, sheet] of [['dolg_pantsir_outfit','sheet_armor_104'],['dolg_heavy_proto_exo_outfit','sheet_armor_103'],['dolg_exo_outfit','sheet_armor_112'],['exo_dolg_wood_outfit','sheet_armor_105']]) {
+    const item=armor.get(id); assert.equal(item.sheet_armor_id,sheet); assert.ok(item.icon); assert.ok(item.stats); assert.ok(item.weight_kg);
+  }
+  assert.equal(armor.has('sheet_armor_103'),false); assert.equal(armor.has('sheet_armor_112'),false);
+  assert.ok(armor.has('sheet_armor_110'));
+  for(const id of ['exo_dolg_outfit','exo_dolg_wood_outfit','exo_dolg_urban_outfit','exo_dolg_red_outfit']) assert.ok(armor.get(id).icon);
+  assert.equal(armor.get('nbc_dolg_outfit').name,'PS5-NBC Environmental Protection');
+});

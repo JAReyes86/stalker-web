@@ -190,7 +190,7 @@
     "40": {
       "outfit_id": "nbc_dolg_outfit",
       "method": "Reviewed section, localization, or explicit variant correspondence",
-      "sheet_name": "PS5-NBC Enrionmental Protection",
+      "sheet_name": "PS5-NBC Environmental Protection",
       "anomaly_name": "PS5-Md NBC suit"
     },
     "41": {
@@ -606,6 +606,18 @@
       "method": "User requested Warden of Freedom mapping",
       "sheet_name": "Warden of Freedom [ Exo]",
       "anomaly_name": "Svoboda Exo Suit"
+    },
+    "103": {
+      "outfit_id": "dolg_heavy_proto_exo_outfit",
+      "method": "User requested association",
+      "sheet_name": "PSZ-9d Command Armor",
+      "anomaly_name": "Dolg Heavy Proto Exo Suit"
+    },
+    "112": {
+      "outfit_id": "dolg_exo_outfit",
+      "method": "User requested association",
+      "sheet_name": "PNB Exoskeleton",
+      "anomaly_name": "Dolg Exo Suit"
     }
   },
   "notes": [

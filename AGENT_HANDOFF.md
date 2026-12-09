@@ -56,6 +56,10 @@ Deferred by user: mutant weighting, North/South threat DCs and rare spawns; Ency
 
 ## Current update
 
+- Verification: `python docs/build.py`, the armor update tests, and served/file/fallback browser smoke with Standard, Marx and Kiri switching passed. `npm test` had 90 passes and the three previously documented loot failures.
+- PDA Radio scopes custom channels, playback progress and volume/loop/shuffle preferences to Standard or the authenticated GM username. Legacy radio data is imported into Standard. The Worker has no persistent per-user radio endpoint; the UI reports local storage and does not claim cross-device sync. The shared GM key is not individual authentication.
+- Updated requested armor names/factions; sheet 112 is merged into `dolg_exo_outfit`, and the manual sheet 103 merge was repaired and completed. Sheet 110 is a distinct Raid variant with different stats; Duty exosuit variants retain their IDs and icons. Psy helmets were already in Quest Items. The previously uncommitted armor edits in `loot_tables.json` were incorporated.
+
 - Item Viewer presents magazines separately from ammo while keeping the underlying loot pool and ammo economy modifier. Imported 109 Redux magazine costs; two conflicting definitions remain unpriced, documented in `ITEM_ASSET_AUDIT.md`. Reimport with `scripts/import_magazine_prices.py`.
 
 - CS-3c (`sheet_armor_35`) reuses the CS-3a Crepis icon; 13 armor records remain without a valid catalog icon.

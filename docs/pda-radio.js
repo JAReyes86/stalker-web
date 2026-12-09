@@ -156,7 +156,7 @@ function radioStatic(context, volume) {
   return {source, filter, gain};
 }
 
-export function initPdaRadio(feedback, toast) {
+export function initPdaRadio(feedback, toast, session = {}) {
   const get = id => document.getElementById(`radio-${id}`);
   const select = get('station');
   const play = get('play');
@@ -196,17 +196,26 @@ export function initPdaRadio(feedback, toast) {
     shuffleButton.title = shuffleLabel + (unsupported ? ' — controlled in Spotify' : '');
     attempt?.setModes?.(loopMode, shuffle);
   };
-  loopButton.addEventListener('click', () => { loopMode = ({off:'playlist',playlist:'track',track:'off'})[loopMode]; renderModes(); });
-  shuffleButton.addEventListener('click', () => { shuffle = !shuffle; renderModes(); });
+  loopButton.addEventListener('click', () => { loopMode = ({off:'playlist',playlist:'track',track:'off'})[loopMode]; renderModes(); savePreferences(); });
+  shuffleButton.addEventListener('click', () => { shuffle = !shuffle; renderModes(); savePreferences(); });
   let custom = [];
   let attempt;
   let staticContext;
+  let account = "standard";
+  const scoped = key => `${key}.${encodeURIComponent(account)}`;
   let progress = {activeId: null, stations: {}};
+  function savePreferences() { try { localStorage.setItem(scoped("stalkerweb.radio.preferences.v1"), JSON.stringify({volume: volume.value, loopMode, shuffle})); } catch {} }
+  function loadAccount() {
+    let prefs = {}; try { prefs = JSON.parse(localStorage.getItem(scoped("stalkerweb.radio.preferences.v1"))) || {}; } catch {}
+    volume.value = String(Number.isFinite(Number(prefs.volume)) && prefs.volume != null ? Math.max(0, Math.min(100, Number(prefs.volume))) : 50);
+    loopMode = ["off", "playlist", "track"].includes(prefs.loopMode) ? prefs.loopMode : "off"; shuffle = prefs.shuffle === true;
+    progress = {activeId: null, stations: {}}; custom = [];
   try {
-    const saved = JSON.parse(localStorage.getItem(progressKey));
+    const saved = JSON.parse(localStorage.getItem(scoped(progressKey)) || (account === "standard" ? localStorage.getItem(progressKey) : null));
     if (saved && typeof saved === 'object' && saved.stations && typeof saved.stations === 'object') progress = saved;
   } catch {}
-  const writeProgress = () => { try { localStorage.setItem(progressKey, JSON.stringify(progress)); } catch {} };
+  }
+  const writeProgress = () => { try { localStorage.setItem(scoped(progressKey), JSON.stringify(progress)); } catch {} };
   const savedFor = item => {
     const saved = progress.stations[item.id];
     if (!saved || saved.url !== item.url) return {playlistIndex: 0, positionSeconds: 0};
@@ -222,16 +231,20 @@ export function initPdaRadio(feedback, toast) {
     get('track').textContent = prefix + (title || station.name);
     get('track').title = get('track').textContent;
   }
+  function loadCustom() {
   try {
-    const saved = JSON.parse(localStorage.getItem(radioStorageKey));
+    const saved = JSON.parse(localStorage.getItem(scoped(radioStorageKey)) || (account === "standard" ? localStorage.getItem(radioStorageKey) : null));
     if (Array.isArray(saved)) {
       custom = saved.filter(item => item && typeof item.id === 'string' && item.id.startsWith('custom-') &&
         typeof item.name === 'string' && typeof item.freq === 'string' && radioStreamUrl(item.url));
     }
   } catch {}
 
+  }
+  loadAccount(); loadCustom();
+
   function saveFrequencies() {
-    try { localStorage.setItem(radioStorageKey, JSON.stringify(custom)); }
+    try { localStorage.setItem(scoped(radioStorageKey), JSON.stringify(custom)); }
     catch { toast('Browser storage unavailable. Frequency changes last until reload.'); }
   }
 
@@ -810,10 +823,10 @@ export function initPdaRadio(feedback, toast) {
     [...segments.children].forEach((button, index) => button.classList.toggle('active', Number(volume.value) >= (index + 1) * 10));
     attempt?.setVolume?.(level()); syncMeter();
   }
-  function setVolume(value) { volume.value = String(Math.max(0, Math.min(100, value))); syncVolume(); }
+  function setVolume(value) { volume.value = String(Math.max(0, Math.min(100, value))); syncVolume(); savePreferences(); }
   get('volume-down').addEventListener('click', () => setVolume(Number(volume.value) - 10));
   get('volume-up').addEventListener('click', () => setVolume(Number(volume.value) + 10));
-  volume.addEventListener('input', syncVolume);
+  volume.addEventListener('input', () => { syncVolume(); savePreferences(); });
   syncVolume();
   setInterval(() => { if (attempt?.playing) saveProgress(); }, 4000);
   document.addEventListener('visibilitychange', () => { if (document.hidden) saveProgress(); });
@@ -858,6 +871,12 @@ export function initPdaRadio(feedback, toast) {
   });
 
   const restoreStation = () => { const found = [...defaults, ...custom].find(item => item.id === progress.activeId); if (found && found !== station) tune(found); listStations(); };
+  window.addEventListener("stalkerweb-gm-change", () => {
+    saveProgress(); dispose();
+    account = session.username ? `gm:${session.username.trim().toLowerCase()}` : "standard";
+    loadAccount(); loadCustom(); station = deadFrequency;
+    restoreStation(); renderStation(); syncVolume(); renderModes();
+  });
   restoreStation();
   if (localFile) return;
   fetch('data/radio_stations.json').then(response => {

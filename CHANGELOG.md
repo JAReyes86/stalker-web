@@ -12,6 +12,9 @@ Unreleased, then move them into a dated release or milestone when delivered.
 
 ### Changed
 
+- PDA Radio stores custom channels, playback progress and preferences separately for each GM and Standard mode. The current Worker has no radio persistence, so channels remain local to the browser.
+- Updated the requested armor names, factions and sheet matches, retaining distinct Duty variants and moving matched PNB stats to its game item.
+
 - Updated the default GM roster and merged new default names into existing browser registries without overwriting custom entries.
 
 - TSM uses the Wispbyte trader proxy and revision-aware debounced sync after GM upload-key verification; offline and conflicting edits remain in local storage. The proxy source requires deployment and its upstream HTTP connection is unencrypted.

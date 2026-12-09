@@ -16513,7 +16513,7 @@
       },
       {
         "id": "trenchcoat_outfit",
-        "name": "Overcoat",
+        "name": "Black Trenchcoat",
         "icon": "assets/icons/stalker2/trenchcoat_outfit.png",
         "rarity": "common",
         "weight": 1,
@@ -16924,7 +16924,7 @@
       },
       {
         "id": "dolg_scientific_outfit",
-        "name": "Dolg Scientific Suit",
+        "name": "PS5-9Md Universal Science Suit",
         "icon": "assets/icons/stalker2/dolg_scientific_outfit.png",
         "rarity": "uncommon",
         "weight": 1,
@@ -16957,7 +16957,7 @@
       },
       {
         "id": "dolg_scientific_red_outfit",
-        "name": "Dolg Scientific Red Suit",
+        "name": "PS5-9Md Scientific Guard Suit",
         "icon": "assets/icons/stalker2/dolg_scientific_red_outfit.png",
         "rarity": "uncommon",
         "weight": 1,
@@ -16990,7 +16990,7 @@
       },
       {
         "id": "dolg_scientific_wood_outfit",
-        "name": "Dolg Scientific Wood Suit",
+        "name": "PS5-9Md Pathfinder",
         "icon": "assets/icons/stalker2/dolg_scientific_wood_outfit.png",
         "rarity": "uncommon",
         "weight": 1,
@@ -17038,7 +17038,7 @@
       },
       {
         "id": "dolg_voin_outfit",
-        "name": "Dolg Voin Suit",
+        "name": "PS6-V Warrior Suit",
         "icon": "assets/icons/stalker2/dolg_voin_outfit.png",
         "rarity": "uncommon",
         "weight": 1,
@@ -17338,7 +17338,7 @@
       },
       {
         "id": "hybrid_outfit",
-        "name": "Hybrid Suit",
+        "name": "Hybrid Armoured Suit",
         "icon": "assets/icons/stalker2/hybrid_outfit.png",
         "rarity": "uncommon",
         "weight": 1,
@@ -17360,7 +17360,7 @@
           "Psi Protection": "20%"
         },
         "weight_kg": 10.6,
-        "faction": "N/A",
+        "faction": "MLT",
         "cost": "Unknown",
         "sheet_armor": true,
         "sheet_armor_id": "sheet_armor_87",
@@ -17817,7 +17817,7 @@
       },
       {
         "id": "monolith_trenchcoat_outfit",
-        "name": "Monolith Trenchcoat Suit",
+        "name": "Monolith Trenchcoat",
         "icon": "assets/icons/stalker2/monolith_trenchcoat_outfit.png",
         "rarity": "uncommon",
         "weight": 1,
@@ -17827,11 +17827,12 @@
         ],
         "description": "A long, thick overcoat. The protection offered by this apparel can vary tremendously depending on the tailor, but as a general rule is only slightly less useless than the leather jacket. Still, many newer stalkers will swear by it simply because it looks so damn cool.",
         "armor_category": "Medium",
-        "economy_price": 83174
+        "economy_price": 83174,
+        "faction": "MLT"
       },
       {
         "id": "nbc_dolg_outfit",
-        "name": "Nbc Dolg Suit",
+        "name": "PS5-NBC Environmental Protection",
         "icon": "assets/icons/stalker2/nbc_dolg_outfit.png",
         "rarity": "uncommon",
         "weight": 1,
@@ -17860,7 +17861,7 @@
         "cost": "Unknown",
         "sheet_armor": true,
         "sheet_armor_id": "sheet_armor_40",
-        "sheet_name": "PS5-NBC Enrionmental Protection"
+        "sheet_name": "PS5-NBC Environmental Protection"
       },
       {
         "id": "nbc_freedom_outfit",
@@ -17929,13 +17930,13 @@
       },
       {
         "id": "nbc_outfit",
-        "name": "NBC Suit",
+        "name": "Stalker NBC Suit",
         "icon": "assets/icons/stalker2/nbc_outfit.png",
         "rarity": "uncommon",
         "weight": 1,
         "armor_tier": 2,
         "weight_class": "Medium Armor",
-        "faction": "N/A",
+        "faction": "LNR",
         "tier": "2",
         "stats": {
           "AC": "0",
@@ -18059,7 +18060,7 @@
       },
       {
         "id": "specops_dolg_outfit",
-        "name": "Specops Dolg Suit",
+        "name": "PS5-B Battle Armor",
         "icon": "assets/icons/stalker2/specops_dolg_outfit.png",
         "rarity": "uncommon",
         "weight": 1,
@@ -18555,7 +18556,7 @@
       },
       {
         "id": "trenchcoat_brown_outfit",
-        "name": "Heavy Overcoat",
+        "name": "Brown Trenchcoat",
         "icon": "assets/icons/stalker2/trenchcoat_brown_outfit.png",
         "rarity": "uncommon",
         "weight": 1,
@@ -18596,25 +18597,27 @@
       },
       {
         "id": "trenchcoat_freedom_brown_outfit",
-        "name": "Trenchcoat Freedom Brown Suit",
+        "name": "Freedom Trenchcoat",
         "icon": "assets/icons/stalker2/trenchcoat_freedom_brown_outfit.png",
         "rarity": "uncommon",
         "weight": 1,
         "armor_tier": 2,
         "description": "A long, thick overcoat worn over a butchered scientist suit. Although the closed cycle system and several other features seem to have been stripped off for whatever reason, the end result still compares favourably to many basic stalker suits.",
         "armor_category": "Medium",
-        "economy_price": 66844
+        "economy_price": 66844,
+        "faction": "FRE"
       },
       {
         "id": "trenchcoat_green_outfit",
-        "name": "Trenchcoat Green Suit",
+        "name": "Green Trenchcoat",
         "icon": "assets/icons/stalker2/trenchcoat_green_outfit.png",
         "rarity": "uncommon",
         "weight": 1,
         "armor_tier": 2,
         "description": "A long, thick green overcoat worn over a butchered scientist suit. Although the closed cycle system and several other features seem to have been stripped off for whatever reason, the end result still compares favourably to many basic stalker suits.",
         "armor_category": "Medium",
-        "economy_price": 60035
+        "economy_price": 60035,
+        "faction": "N/A"
       },
       {
         "id": "wastelander_outfit",
@@ -18824,17 +18827,36 @@
       },
       {
         "id": "dolg_exo_outfit",
-        "name": "Dolg Exo Suit",
+        "name": "PNB Exoskeleton",
         "icon": "assets/icons/stalker2/dolg_exo_outfit.png",
-        "rarity": "rare",
+        "rarity": "very_rare",
         "weight": 1,
-        "armor_tier": 3,
+        "armor_tier": 5,
         "corpse_factions": [
           "duty"
         ],
         "description": "Excellent high-tech armour. Domestically developed by one of the research institutes, specifically for the Duty faction. That said, this armour is slowly being phased out in favour of cheaper, more practical suits, and the few exosuits in active service tend to be in the hands of Duty's oldest veterans. Consists of a three-part exosuit (tactical helmet, tactical vest and a kevlar environmental jumpsuit) fitted with modern powered servos.",
         "armor_category": "Exo",
-        "economy_price": 658110
+        "economy_price": 658110,
+        "weight_class": "Heavy Armor",
+        "faction": "DLG",
+        "tier": "5A",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "5.7",
+          "Radiation Protection": "45%",
+          "Rupture Protection": "40%",
+          "Impact Protection": "80%",
+          "Burn Protection": "7%",
+          "Electrical Protection": "27%",
+          "Chemical Protection": "15%",
+          "Psi Protection": "24%"
+        },
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "weight_kg": 20.8,
+        "sheet_armor_id": "sheet_armor_112",
+        "sheet_name": "PNB Exoskeleton"
       },
       {
         "id": "dolg_exolight_outfit",
@@ -18866,17 +18888,36 @@
       },
       {
         "id": "dolg_heavy_proto_exo_outfit",
-        "name": "Dolg Heavy Proto Exo Suit",
-        "icon": "assets/icons/stalker2/dolg_heavy_proto_exo_outfit.png",
-        "rarity": "rare",
+        "rarity": "very_rare",
         "weight": 1,
-        "armor_tier": 3,
+        "name": "PSZ-9d Armored Proto-Exoskeleton",
+        "icon": "assets/icons/stalker2/dolg_heavy_proto_exo_outfit.png",
+        "weight_class": "Heavy Armor",
+        "faction": "DLG",
+        "tier": "5",
+        "stats": {
+          "AC": "0",
+          "Ballistic / Armor Rating": "5.3",
+          "Radiation Protection": "15%",
+          "Rupture Protection": "23%",
+          "Impact Protection": "80%",
+          "Burn Protection": "33%",
+          "Electrical Protection": "6%",
+          "Chemical Protection": "20%",
+          "Psi Protection": "0%"
+        },
+        "armor_tier": 5,
         "corpse_factions": [
           "duty"
         ],
         "description": "A PSZ-9d armoured suit that has been specially modified to fit with the servos and batteries of an exoskeleton, allowing the wearer to carry significantly more equipment than they could under any other circumstances. Compared to a full exoskeleton, it is similarly, if not more, protective in addition to being significantly more versatile on account of being able to change its headgear. That said, its servos are of an older mark, and thus are notably less efficient.",
-        "armor_category": "Exo",
-        "economy_price": 507818
+        "armor_category": "Heavy",
+        "sheet_armor_id": "sheet_armor_103",
+        "sheet_name": "PSZ-9d Command Armor",
+        "economy_price": 507818,
+        "cost": "Unknown",
+        "sheet_armor": true,
+        "weight_kg": 7.43
       },
       {
         "id": "dolg_heavy_redline_outfit",
@@ -18927,7 +18968,7 @@
       },
       {
         "id": "dolg_pantsir_outfit",
-        "name": "Dolg Pantsir Suit",
+        "name": "PSZ-7p Improvised Armor",
         "icon": "assets/icons/stalker2/dolg_pantsir_outfit.png",
         "rarity": "rare",
         "weight": 1,
@@ -18960,7 +19001,7 @@
       },
       {
         "id": "dolg_proto_exo_outfit",
-        "name": "Dolg Proto Exo Suit",
+        "name": "PS5-M Proto-Exoskeleton",
         "icon": "assets/icons/stalker2/dolg_proto_exo_outfit.png",
         "rarity": "rare",
         "weight": 1,
@@ -19037,7 +19078,7 @@
       },
       {
         "id": "exo_dolg_outfit",
-        "name": "Exo Dolg Suit",
+        "name": "Duty Exosuit",
         "icon": "assets/icons/stalker2/exo_dolg_outfit.png",
         "rarity": "rare",
         "weight": 1,
@@ -19048,7 +19089,7 @@
       },
       {
         "id": "exo_dolg_red_outfit",
-        "name": "Exo Dolg Red Suit",
+        "name": "Duty 'Red' Exosuit",
         "icon": "assets/icons/stalker2/exo_dolg_red_outfit.png",
         "rarity": "rare",
         "weight": 1,
@@ -19059,7 +19100,7 @@
       },
       {
         "id": "exo_dolg_urban_outfit",
-        "name": "Exo Dolg Urban Suit",
+        "name": "Duty Urban Exosuit",
         "icon": "assets/icons/stalker2/exo_dolg_urban_outfit.png",
         "rarity": "rare",
         "weight": 1,
@@ -19070,7 +19111,7 @@
       },
       {
         "id": "exo_dolg_wood_outfit",
-        "name": "Exo Dolg Wood Suit",
+        "name": "Duty Woodland Exosuit",
         "icon": "assets/icons/stalker2/exo_dolg_wood_outfit.png",
         "rarity": "rare",
         "weight": 1,
@@ -19180,7 +19221,7 @@
       },
       {
         "id": "exo_outfit",
-        "name": "Exo Suit",
+        "name": "Exoskeleton",
         "icon": "assets/icons/stalker2/exo_outfit.png",
         "rarity": "very_rare",
         "weight": 1,
@@ -19270,7 +19311,7 @@
       },
       {
         "id": "freedom_exo_vineleaf_outfit",
-        "name": "Freedom Exo Vineleaf Suit",
+        "name": "Freedom Exosuit",
         "icon": "assets/icons/stalker2/freedom_exo_vineleaf_outfit.png",
         "rarity": "rare",
         "weight": 1,
@@ -19280,7 +19321,8 @@
         ],
         "description": "The \"underwear\" of an exoskeleton, sometimes mistakenly known as the \"Radsuit\". This outfit provides almost all the protection one can expect from a full exoskeleton, but due to being stripped of its servos and batteries, it provides none of the strength enhancement. On the positive side, this means the suit is now easier to maintain and, unlike a full exoskeleton, does not prevent the wearer from sprinting. Quite light and comfortable for a suit of its class, it is also noticeably less protective against shrapnel or chemical weapons.",
         "armor_category": "Exo",
-        "economy_price": 547908
+        "economy_price": 547908,
+        "faction": "FRE"
       },
       {
         "id": "freedom_nosorog_outfit",
@@ -19317,7 +19359,7 @@
       },
       {
         "id": "light_dolg_outfit",
-        "name": "Light Dolg Suit",
+        "name": "Duty IBAz Universal Protection Suit",
         "icon": "assets/icons/stalker2/light_dolg_outfit.png",
         "rarity": "rare",
         "weight": 1,
@@ -19653,7 +19695,7 @@
       },
       {
         "id": "military_exolight_outfit",
-        "name": "Military Exolight Suit",
+        "name": "Military Exosuit",
         "icon": "assets/icons/stalker2/military_exolight_outfit.png",
         "rarity": "rare",
         "weight": 1,
@@ -19663,7 +19705,8 @@
         ],
         "description": "The \"underwear\" of an exoskeleton, sometimes mistakenly known as the \"Radsuit\". This outfit provides almost all the protection one can expect from a full exoskeleton, but due to being stripped of its servos and batteries, it provides none of the strength enhancement. On the positive side, this means the suit is now easier to maintain and, unlike a full exoskeleton, does not prevent the wearer from sprinting. Considered highly experimental by the Ukrainian government, these suits are never issued to any unit or individual. Thus soldiers - most often Military stalkers and the occasional old veterans - who wish to use such armour must always find and pay for it through their own means.",
         "armor_category": "Exo",
-        "economy_price": 514608
+        "economy_price": 514608,
+        "faction": "MIL"
       },
       {
         "id": "military_freedom_outfit",
@@ -20047,37 +20090,6 @@
         "sheet_name": "PNB Raid Outfit"
       },
       {
-        "id": "sheet_armor_103",
-        "rarity": "very_rare",
-        "weight": 1,
-        "sheet_armor_created": true,
-        "name": "PSZ-9d Command Armor",
-        "weight_class": "Heavy Armor",
-        "faction": "DLG",
-        "tier": "5",
-        "stats": {
-          "AC": "0",
-          "Ballistic / Armor Rating": "5.3",
-          "Radiation Protection": "15%",
-          "Rupture Protection": "23%",
-          "Impact Protection": "80%",
-          "Burn Protection": "33%",
-          "Electrical Protection": "6%",
-          "Chemical Protection": "20%",
-          "Psi Protection": "0%"
-        },
-        "cost": "Unknown",
-        "sheet_armor": true,
-        "weight_kg": 7.43,
-        "armor_tier": 5,
-        "corpse_factions": [
-          "duty"
-        ],
-        "armor_category": "Heavy",
-        "sheet_armor_id": "sheet_armor_103",
-        "sheet_name": "PSZ-9d Command Armor"
-      },
-      {
         "id": "sheet_armor_107",
         "icon": "assets/items/generated/crepis-military_outfit.png",
         "rarity": "very_rare",
@@ -20139,37 +20151,6 @@
         "armor_category": "Heavy",
         "sheet_armor_id": "sheet_armor_110",
         "sheet_name": "PSZ-7p Improvised Raid Armor"
-      },
-      {
-        "id": "sheet_armor_112",
-        "rarity": "very_rare",
-        "weight": 1,
-        "sheet_armor_created": true,
-        "name": "PNB Exoskeleton",
-        "weight_class": "Heavy Armor",
-        "faction": "DLG",
-        "tier": "5A",
-        "stats": {
-          "AC": "0",
-          "Ballistic / Armor Rating": "5.7",
-          "Radiation Protection": "45%",
-          "Rupture Protection": "40%",
-          "Impact Protection": "80%",
-          "Burn Protection": "7%",
-          "Electrical Protection": "27%",
-          "Chemical Protection": "15%",
-          "Psi Protection": "24%"
-        },
-        "cost": "Unknown",
-        "sheet_armor": true,
-        "weight_kg": 20.8,
-        "armor_tier": 5,
-        "corpse_factions": [
-          "duty"
-        ],
-        "armor_category": "Exo",
-        "sheet_armor_id": "sheet_armor_112",
-        "sheet_name": "PNB Exoskeleton"
       },
       {
         "id": "sheet_armor_121",
