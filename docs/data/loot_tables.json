@@ -13416,7 +13416,12 @@
             "name": "7.62×39 mm AP (Very worn)"
           }
         ],
-        "compatible_magazines": []
+        "compatible_magazines": [
+          {
+            "id": "mag_pkp_pkm_default",
+            "name": "100-round 7.62x54 PKM Box"
+          }
+        ]
       },
       {
         "id": "wpn_pmm",
