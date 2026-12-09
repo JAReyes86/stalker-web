@@ -1,5 +1,11 @@
 # Item asset and description audit
 
+## Magazine prices (2026-12-09)
+
+Scanned all `.ltx` files in the supplied Anomaly Magazines Redux addon. All 111 catalog magazine IDs match source sections; 109 had a single consistent cost and were imported into `economy_price`. No catalog or priced source magazine was unmatched. `scripts/import_magazine_prices.py` reproduces the import and preserves positive existing prices.
+
+Two source sections have conflicting costs and remain unpriced pending a choice of configuration: `mag_ak_5.56x45_modern` (1215 in `items/weapons/magazines2`, 1125 in `icon_override/magazines2`) and `mag_ak_7.62x39_modern` (1215 and 1465 respectively). Both files define full sections, so the active override cannot be established from these files alone.
+
 Base sources: `C:/ANOMALY/db/configs/configs.db0` and `C:/ANOMALY/db/textures/textures_ui.db0`, unpacked with the game converter; English string tables and loose MO2 configs/string tables were also scanned. Inventory grid cells use 50 pixels. Matches use exact game sections or unique English outfit names. The prior headgear mappings below were replaced by Crepis versions where noted; other valid icons and all custom descriptions were retained.
 
 ## Prior base armor icon mappings

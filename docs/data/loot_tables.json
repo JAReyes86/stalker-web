@@ -3694,7 +3694,8 @@
         "magazine_bonus": true,
         "tag": "Bonus magazine",
         "weight": 1,
-        "icon": "assets/icons/ammo/mag_frasier_11.43x23_default.png"
+        "icon": "assets/icons/ammo/mag_frasier_11.43x23_default.png",
+        "economy_price": 1852
       },
       {
         "id": "ammo_11.43x23_fmj",
@@ -3747,7 +3748,8 @@
         "magazine_bonus": true,
         "tag": "Bonus magazine",
         "weight": 3,
-        "icon": "assets/icons/ammo/mag_m82_12.7x55_default.png"
+        "icon": "assets/icons/ammo/mag_m82_12.7x55_default.png",
+        "economy_price": 2765
       },
       {
         "id": "mag_l96a1_7.62x51_default",
@@ -3758,7 +3760,8 @@
         "magazine_bonus": true,
         "tag": "Bonus magazine",
         "weight": 3,
-        "icon": "assets/icons/ammo/mag_l96a1_7.62x51_default.png"
+        "icon": "assets/icons/ammo/mag_l96a1_7.62x51_default.png",
+        "economy_price": 1775
       },
       {
         "id": "mag_stanag_7.62x51_short",
@@ -3769,7 +3772,8 @@
         "magazine_bonus": true,
         "tag": "Bonus magazine",
         "weight": 3,
-        "icon": "assets/icons/ammo/mag_stanag_7.62x51_short.png"
+        "icon": "assets/icons/ammo/mag_stanag_7.62x51_short.png",
+        "economy_price": 1825
       },
       {
         "id": "mag_vss_9x39_default",
@@ -3780,7 +3784,8 @@
         "magazine_bonus": true,
         "tag": "Bonus magazine",
         "weight": 3,
-        "icon": "assets/icons/ammo/mag_vss_9x39_default.png"
+        "icon": "assets/icons/ammo/mag_vss_9x39_default.png",
+        "economy_price": 1517
       },
       {
         "id": "mag_pkp_pkm_default",
@@ -3791,7 +3796,8 @@
         "magazine_bonus": true,
         "tag": "Bonus magazine",
         "weight": 3,
-        "icon": "assets/icons/ammo/mag_pkp_pkm_default.png"
+        "icon": "assets/icons/ammo/mag_pkp_pkm_default.png",
+        "economy_price": 4125
       },
       {
         "id": "ammo_12.7x55_ap",
@@ -3886,7 +3892,8 @@
         "magazine_bonus": true,
         "tag": "Bonus magazine",
         "weight": 3,
-        "icon": "assets/icons/ammo/mag_ots_9x39_default.png"
+        "icon": "assets/icons/ammo/mag_ots_9x39_default.png",
+        "economy_price": 2007
       },
       {
         "id": "mag_sig_5.56x45_sniper",
@@ -3897,7 +3904,8 @@
         "magazine_bonus": true,
         "tag": "Bonus magazine",
         "weight": 3,
-        "icon": "assets/icons/ammo/mag_sig_5.56x45_sniper.png"
+        "icon": "assets/icons/ammo/mag_sig_5.56x45_sniper.png",
+        "economy_price": 1765
       },
       {
         "id": "mag_svd_7.62x54_extended",
@@ -3908,7 +3916,8 @@
         "magazine_bonus": true,
         "tag": "Bonus magazine",
         "weight": 1,
-        "icon": "assets/icons/ammo/mag_svd_7.62x54_extended.png"
+        "icon": "assets/icons/ammo/mag_svd_7.62x54_extended.png",
+        "economy_price": 5475
       },
       {
         "id": "mag_val_9x39_default",
@@ -3919,7 +3928,8 @@
         "magazine_bonus": true,
         "tag": "Bonus magazine",
         "weight": 3,
-        "icon": "assets/icons/ammo/mag_val_9x39_default.png"
+        "icon": "assets/icons/ammo/mag_val_9x39_default.png",
+        "economy_price": 2365
       },
       {
         "id": "ammo_20x70_buck",
@@ -3950,7 +3960,8 @@
         "magazine_bonus": true,
         "tag": "Bonus magazine",
         "weight": 3,
-        "icon": "assets/icons/ammo/mag_vihr_9x39_default.png"
+        "icon": "assets/icons/ammo/mag_vihr_9x39_default.png",
+        "economy_price": 4365
       },
       {
         "id": "ammo_4.6x30_fmj",
@@ -4087,7 +4098,8 @@
         "magazine_bonus": true,
         "tag": "Bonus magazine",
         "weight": 1,
-        "icon": "assets/icons/ammo/mag_ak_5.45x39_extended.png"
+        "icon": "assets/icons/ammo/mag_ak_5.45x39_extended.png",
+        "economy_price": 6125
       },
       {
         "id": "mag_nato_5.56x45_casket",
@@ -4098,7 +4110,8 @@
         "magazine_bonus": true,
         "tag": "Bonus magazine",
         "weight": 3,
-        "icon": "assets/icons/ammo/mag_nato_5.56x45_casket.png"
+        "icon": "assets/icons/ammo/mag_nato_5.56x45_casket.png",
+        "economy_price": 6125
       },
       {
         "id": "ammo_7.62x25_p",
@@ -4387,7 +4400,8 @@
         "magazine_bonus": true,
         "tag": "Bonus magazine",
         "weight": 1,
-        "icon": "assets/icons/ammo/mag_vepr_12x70_compact.png"
+        "icon": "assets/icons/ammo/mag_vepr_12x70_compact.png",
+        "economy_price": 2125
       },
       {
         "id": "mag_ash_12.7x55_extended",
@@ -4398,7 +4412,8 @@
         "magazine_bonus": true,
         "tag": "Bonus magazine",
         "weight": 1,
-        "icon": "assets/icons/ammo/mag_ash_12.7x55_extended.png"
+        "icon": "assets/icons/ammo/mag_ash_12.7x55_extended.png",
+        "economy_price": 4365
       },
       {
         "id": "mag_saiga12s_12x70_extended",
@@ -4409,7 +4424,8 @@
         "magazine_bonus": true,
         "tag": "Bonus magazine",
         "weight": 1,
-        "icon": "assets/icons/ammo/mag_saiga12s_12x70_extended.png"
+        "icon": "assets/icons/ammo/mag_saiga12s_12x70_extended.png",
+        "economy_price": 5475
       },
       {
         "id": "mag_nato_5.56x45_extended",
@@ -4420,7 +4436,8 @@
         "magazine_bonus": true,
         "tag": "Bonus magazine",
         "weight": 1,
-        "icon": "assets/icons/ammo/mag_nato_5.56x45_extended.png"
+        "icon": "assets/icons/ammo/mag_nato_5.56x45_extended.png",
+        "economy_price": 4125
       },
       {
         "id": "mag_hinge_7.62x51_extended",
@@ -4431,7 +4448,8 @@
         "magazine_bonus": true,
         "tag": "Bonus magazine",
         "weight": 1,
-        "icon": "assets/icons/ammo/mag_hinge_7.62x51_extended.png"
+        "icon": "assets/icons/ammo/mag_hinge_7.62x51_extended.png",
+        "economy_price": 4125
       },
       {
         "id": "mag_stanag_7.62x51_extended",
@@ -4443,7 +4461,8 @@
         "tag": "Bonus magazine",
         "weight": 1,
         "icon": "assets/icons/ammo/mag_stanag_7.62x51_extended.png",
-        "description": "Extended STANAG-style Magazine for 7.62x51 NATO rounds. Used in the HK417, SCAR and SR-25. Holds 30 rounds."
+        "description": "Extended STANAG-style Magazine for 7.62x51 NATO rounds. Used in the HK417, SCAR and SR-25. Holds 30 rounds.",
+        "economy_price": 3375
       },
       {
         "id": "mag_ak_5.45x39_fast",
@@ -4454,7 +4473,8 @@
         "magazine_bonus": true,
         "tag": "Bonus magazine",
         "weight": 1,
-        "icon": "assets/icons/ammo/mag_ak_5.45x39_fast.png"
+        "icon": "assets/icons/ammo/mag_ak_5.45x39_fast.png",
+        "economy_price": 5475
       },
       {
         "id": "mag_nato_5.56x45_fast",
@@ -4465,7 +4485,8 @@
         "magazine_bonus": true,
         "tag": "Bonus magazine",
         "weight": 1,
-        "icon": "assets/icons/ammo/mag_nato_5.56x45_default.png"
+        "icon": "assets/icons/ammo/mag_nato_5.56x45_default.png",
+        "economy_price": 5475
       },
       {
         "id": "mag_ak_7.62x39_fast",
@@ -4476,7 +4497,8 @@
         "magazine_bonus": true,
         "tag": "Bonus magazine",
         "weight": 1,
-        "icon": "assets/icons/ammo/mag_ak_7.62x39_fast.png"
+        "icon": "assets/icons/ammo/mag_ak_7.62x39_fast.png",
+        "economy_price": 5475
       },
       {
         "id": "mag_stanag_7.62x51_fast",
@@ -4487,7 +4509,8 @@
         "magazine_bonus": true,
         "tag": "Bonus magazine",
         "weight": 1,
-        "icon": "assets/icons/ammo/mag_stanag_7.62x51_fast.png"
+        "icon": "assets/icons/ammo/mag_stanag_7.62x51_fast.png",
+        "economy_price": 4125
       },
       {
         "id": "ammo_gauss",
@@ -4526,7 +4549,8 @@
         "weight_kg": 0.5,
         "magazine_capacity": 10,
         "magazine_bonus": false,
-        "icon": "assets/icons/ammo/mag_l96a1_7.62x51_default.png"
+        "icon": "assets/icons/ammo/mag_l96a1_7.62x51_default.png",
+        "economy_price": 4125
       },
       {
         "id": "mag_nato_5.45x39_alt",
@@ -4535,7 +4559,8 @@
         "weight_kg": 0.19,
         "magazine_capacity": 30,
         "magazine_bonus": false,
-        "icon": "assets/icons/ammo/mag_nato_5.56x45_default.png"
+        "icon": "assets/icons/ammo/mag_nato_5.56x45_default.png",
+        "economy_price": 1505
       },
       {
         "id": "mag_rpk_5.56x45_default",
@@ -4545,7 +4570,8 @@
         "magazine_capacity": 45,
         "magazine_bonus": false,
         "icon": "assets/icons/ammo/mag_rpk_5.45x39_default.png",
-        "description": "Modified RPK magazine to fit 5.56 NATO rounds. Also compatible with the export AK-101 and AK-102."
+        "description": "Modified RPK magazine to fit 5.56 NATO rounds. Also compatible with the export AK-101 and AK-102.",
+        "economy_price": 3125
       },
       {
         "id": "mag_bizon_7.62x25_alt",
@@ -4555,7 +4581,8 @@
         "magazine_capacity": 64,
         "magazine_bonus": false,
         "icon": "assets/icons/ammo/mag_bizon_9x18_defalt.png",
-        "description": "Modified PP-19 magazine made to accept the 7.62x25 Tokarev round. Clearly the work of a wizard, considering the complexity of the Bizon's helical magazine."
+        "description": "Modified PP-19 magazine made to accept the 7.62x25 Tokarev round. Clearly the work of a wizard, considering the complexity of the Bizon's helical magazine.",
+        "economy_price": 1015
       },
       {
         "id": "mag_svt_7.62x39_alt",
@@ -4564,7 +4591,8 @@
         "weight_kg": 0.3,
         "magazine_capacity": 10,
         "magazine_bonus": false,
-        "icon": "assets/icons/ammo/mag_svt_7.62x54_default.png"
+        "icon": "assets/icons/ammo/mag_svt_7.62x54_default.png",
+        "economy_price": 1335
       },
       {
         "id": "mag_t63_7.62x54_alt",
@@ -4573,7 +4601,8 @@
         "weight_kg": 0.3,
         "magazine_capacity": 20,
         "magazine_bonus": false,
-        "icon": "assets/icons/ammo/mag_t63_7.62x39_default.png"
+        "icon": "assets/icons/ammo/mag_t63_7.62x39_default.png",
+        "economy_price": 1002
       },
       {
         "id": "mag_beretta_9x18_alt",
@@ -4582,7 +4611,8 @@
         "weight_kg": 0.06,
         "magazine_capacity": 15,
         "magazine_bonus": false,
-        "icon": "assets/icons/ammo/mag_beretta_9x19_default.png"
+        "icon": "assets/icons/ammo/mag_beretta_9x19_default.png",
+        "economy_price": 450
       },
       {
         "id": "mag_hpsa_9x18_alt",
@@ -4591,7 +4621,8 @@
         "weight_kg": 0.05,
         "magazine_capacity": 13,
         "magazine_bonus": false,
-        "icon": "assets/icons/ammo/mag_hpsa_9x19_default.png"
+        "icon": "assets/icons/ammo/mag_hpsa_9x19_default.png",
+        "economy_price": 314
       },
       {
         "id": "mag_cz75_9x18_alt",
@@ -4600,7 +4631,8 @@
         "weight_kg": 0.07,
         "magazine_capacity": 16,
         "magazine_bonus": false,
-        "icon": "assets/icons/ammo/mag_cz75_9x19_default.png"
+        "icon": "assets/icons/ammo/mag_cz75_9x19_default.png",
+        "economy_price": 350
       },
       {
         "id": "mag_glock_9x18_alt",
@@ -4609,7 +4641,8 @@
         "weight_kg": 0.09,
         "magazine_capacity": 17,
         "magazine_bonus": false,
-        "icon": "assets/icons/ammo/mag_glock_9x19_default.png"
+        "icon": "assets/icons/ammo/mag_glock_9x19_default.png",
+        "economy_price": 487
       },
       {
         "id": "mag_mp443_9x18_alt",
@@ -4618,7 +4651,8 @@
         "weight_kg": 0.1,
         "magazine_capacity": 18,
         "magazine_bonus": false,
-        "icon": "assets/icons/ammo/mag_mp443_9x19_default.png"
+        "icon": "assets/icons/ammo/mag_mp443_9x19_default.png",
+        "economy_price": 415
       },
       {
         "id": "mag_mp5_9x18_alt",
@@ -4627,7 +4661,8 @@
         "weight_kg": 0.17,
         "magazine_capacity": 30,
         "magazine_bonus": false,
-        "icon": "assets/icons/ammo/mag_frasier_11.43x23_default.png"
+        "icon": "assets/icons/ammo/mag_frasier_11.43x23_default.png",
+        "economy_price": 754
       },
       {
         "id": "mag_mp7_9x18_alt",
@@ -4636,7 +4671,8 @@
         "weight_kg": 0.25,
         "magazine_capacity": 40,
         "magazine_bonus": false,
-        "icon": "assets/icons/ammo/mag_mp7_9x19_default.png"
+        "icon": "assets/icons/ammo/mag_mp7_9x19_default.png",
+        "economy_price": 1754
       },
       {
         "id": "mag_pp2000_9x18_alt",
@@ -4645,7 +4681,8 @@
         "weight_kg": 0.15,
         "magazine_capacity": 30,
         "magazine_bonus": false,
-        "icon": "assets/icons/ammo/mag_pp2000_9x19_default.png"
+        "icon": "assets/icons/ammo/mag_pp2000_9x19_default.png",
+        "economy_price": 966
       },
       {
         "id": "mag_vityaz_9x18_alt",
@@ -4654,7 +4691,8 @@
         "weight_kg": 0.17,
         "magazine_capacity": 20,
         "magazine_bonus": false,
-        "icon": "assets/icons/ammo/mag_ump45_11.43x23_default.png"
+        "icon": "assets/icons/ammo/mag_ump45_11.43x23_default.png",
+        "economy_price": 852
       },
       {
         "id": "mag_vz61_9x18_alt",
@@ -4663,7 +4701,8 @@
         "weight_kg": 0.13,
         "magazine_capacity": 20,
         "magazine_bonus": false,
-        "icon": "assets/icons/ammo/mag_vz61_9x19_default.png"
+        "icon": "assets/icons/ammo/mag_vz61_9x19_default.png",
+        "economy_price": 561
       },
       {
         "id": "mag_aps_9x19_alt",
@@ -4672,7 +4711,8 @@
         "weight_kg": 0.04,
         "magazine_capacity": 20,
         "magazine_bonus": false,
-        "icon": "assets/icons/ammo/mag_aps_9x18_default.png"
+        "icon": "assets/icons/ammo/mag_aps_9x18_default.png",
+        "economy_price": 520
       },
       {
         "id": "mag_fort_9x19_alt",
@@ -4681,7 +4721,8 @@
         "weight_kg": 0.04,
         "magazine_capacity": 12,
         "magazine_bonus": false,
-        "icon": "assets/icons/ammo/mag_fort_9x18_default.png"
+        "icon": "assets/icons/ammo/mag_fort_9x18_default.png",
+        "economy_price": 311
       },
       {
         "id": "mag_kiparis_9x19_alt",
@@ -4691,7 +4732,8 @@
         "magazine_capacity": 30,
         "magazine_bonus": false,
         "icon": "assets/icons/ammo/mag_kiparis_9x18_default.png",
-        "description": "Modified 30-round Kiparis Magazine made to accept the 9x19 Parabellum round. The Kiparis is a cheap submachine gun that has its admirers amongst bandit and renegade clans."
+        "description": "Modified 30-round Kiparis Magazine made to accept the 9x19 Parabellum round. The Kiparis is a cheap submachine gun that has its admirers amongst bandit and renegade clans.",
+        "economy_price": 642
       },
       {
         "id": "mag_mp7_9x19_default",
@@ -4702,7 +4744,8 @@
         "magazine_bonus": true,
         "tag": "Bonus magazine",
         "weight": 3,
-        "icon": "assets/icons/ammo/mag_mp7_9x19_default.png"
+        "icon": "assets/icons/ammo/mag_mp7_9x19_default.png",
+        "economy_price": 1754
       },
       {
         "id": "mag_oc_9x19_alt",
@@ -4711,7 +4754,8 @@
         "weight_kg": 0.04,
         "magazine_capacity": 27,
         "magazine_bonus": false,
-        "icon": "assets/icons/ammo/mag_oc_9x18_default.png"
+        "icon": "assets/icons/ammo/mag_oc_9x18_default.png",
+        "economy_price": 712
       },
       {
         "id": "mag_pm_9x19_alt",
@@ -4720,7 +4764,8 @@
         "weight_kg": 0.04,
         "magazine_capacity": 8,
         "magazine_bonus": false,
-        "icon": "assets/icons/ammo/mag_pm_9x18_default.png"
+        "icon": "assets/icons/ammo/mag_pm_9x18_default.png",
+        "economy_price": 110
       },
       {
         "id": "mag_pmm_9x19_alt",
@@ -4729,7 +4774,8 @@
         "weight_kg": 0.04,
         "magazine_capacity": 12,
         "magazine_bonus": false,
-        "icon": "assets/icons/ammo/mag_pmm_9x18_default.png"
+        "icon": "assets/icons/ammo/mag_pmm_9x18_default.png",
+        "economy_price": 310
       },
       {
         "id": "mag_bizon_9x19_alt",
@@ -4738,7 +4784,8 @@
         "weight_kg": 0.5,
         "magazine_capacity": 64,
         "magazine_bonus": false,
-        "icon": "assets/icons/ammo/mag_bizon_9x18_defalt.png"
+        "icon": "assets/icons/ammo/mag_bizon_9x18_defalt.png",
+        "economy_price": 1015
       },
       {
         "id": "ammo_og-7b",
@@ -4779,7 +4826,8 @@
         "magazine_bonus": true,
         "tag": "Bonus magazine",
         "weight": 3,
-        "icon": "assets/icons/ammo/mag_m98b_300_default.png"
+        "icon": "assets/icons/ammo/mag_m98b_300_default.png",
+        "economy_price": 2015
       },
       {
         "id": "mag_bolt_300_default",
@@ -4790,7 +4838,8 @@
         "magazine_bonus": true,
         "tag": "Bonus magazine",
         "weight": 3,
-        "icon": "assets/icons/ammo/mag_bolt_300_default.png"
+        "icon": "assets/icons/ammo/mag_bolt_300_default.png",
+        "economy_price": 1415
       },
       {
         "id": "mag_deserteagal_default",
@@ -4801,7 +4850,8 @@
         "magazine_bonus": true,
         "tag": "Bonus magazine",
         "weight": 3,
-        "icon": "assets/icons/ammo/mag_deserteagal_default.png"
+        "icon": "assets/icons/ammo/mag_deserteagal_default.png",
+        "economy_price": 510
       },
       {
         "id": "mag_colt1911_default",
@@ -4812,7 +4862,8 @@
         "magazine_bonus": true,
         "tag": "Bonus magazine",
         "weight": 3,
-        "icon": "assets/icons/ammo/mag_colt1911_default.png"
+        "icon": "assets/icons/ammo/mag_colt1911_default.png",
+        "economy_price": 330
       },
       {
         "id": "mag_fnp45_default",
@@ -4823,7 +4874,8 @@
         "magazine_bonus": true,
         "tag": "Bonus magazine",
         "weight": 3,
-        "icon": "assets/icons/ammo/mag_fnp45_default.png"
+        "icon": "assets/icons/ammo/mag_fnp45_default.png",
+        "economy_price": 655
       },
       {
         "id": "mag_fnx45_default",
@@ -4834,7 +4886,8 @@
         "magazine_bonus": true,
         "tag": "Bonus magazine",
         "weight": 3,
-        "icon": "assets/icons/ammo/mag_fnx45_default.png"
+        "icon": "assets/icons/ammo/mag_fnx45_default.png",
+        "economy_price": 655
       },
       {
         "id": "mag_sig_11.43x23_default",
@@ -4845,7 +4898,8 @@
         "magazine_bonus": true,
         "tag": "Bonus magazine",
         "weight": 3,
-        "icon": "assets/icons/ammo/mag_sig_11.43x23_default.png"
+        "icon": "assets/icons/ammo/mag_sig_11.43x23_default.png",
+        "economy_price": 370
       },
       {
         "id": "mag_ump45_11.43x23_default",
@@ -4856,7 +4910,8 @@
         "magazine_bonus": true,
         "tag": "Bonus magazine",
         "weight": 3,
-        "icon": "assets/icons/ammo/mag_ump45_11.43x23_default.png"
+        "icon": "assets/icons/ammo/mag_ump45_11.43x23_default.png",
+        "economy_price": 774
       },
       {
         "id": "mag_usp_11.43x23_default",
@@ -4867,7 +4922,8 @@
         "magazine_bonus": true,
         "tag": "Bonus magazine",
         "weight": 3,
-        "icon": "assets/icons/ammo/mag_usp_11.43x23_default.png"
+        "icon": "assets/icons/ammo/mag_usp_11.43x23_default.png",
+        "economy_price": 455
       },
       {
         "id": "mag_ash_12.7x55_default",
@@ -4878,7 +4934,8 @@
         "magazine_bonus": true,
         "tag": "Bonus magazine",
         "weight": 3,
-        "icon": "assets/icons/ammo/mag_ash_12.7x55_default.png"
+        "icon": "assets/icons/ammo/mag_ash_12.7x55_default.png",
+        "economy_price": 2215
       },
       {
         "id": "mag_vsk_12.7x55_default",
@@ -4889,7 +4946,8 @@
         "magazine_bonus": true,
         "tag": "Bonus magazine",
         "weight": 3,
-        "icon": "assets/icons/ammo/mag_vsk_12.7x55_default.png"
+        "icon": "assets/icons/ammo/mag_vsk_12.7x55_default.png",
+        "economy_price": 1451
       },
       {
         "id": "mag_saiga12s_12x70_default",
@@ -4900,7 +4958,8 @@
         "magazine_bonus": true,
         "tag": "Bonus magazine",
         "weight": 3,
-        "icon": "assets/icons/ammo/mag_saiga12s_12x70_default.png"
+        "icon": "assets/icons/ammo/mag_saiga12s_12x70_default.png",
+        "economy_price": 1675
       },
       {
         "id": "mag_usas12_12x70_default",
@@ -4911,7 +4970,8 @@
         "magazine_bonus": true,
         "tag": "Bonus magazine",
         "weight": 3,
-        "icon": "assets/icons/ammo/mag_usas12_12x70_default.png"
+        "icon": "assets/icons/ammo/mag_usas12_12x70_default.png",
+        "economy_price": 4475
       },
       {
         "id": "mag_vepr_12x70_default",
@@ -4922,7 +4982,8 @@
         "magazine_bonus": true,
         "tag": "Bonus magazine",
         "weight": 3,
-        "icon": "assets/icons/ammo/mag_vepr_12x70_default.png"
+        "icon": "assets/icons/ammo/mag_vepr_12x70_default.png",
+        "economy_price": 2175
       },
       {
         "id": "mag_ak_5.45x39_default",
@@ -4933,7 +4994,8 @@
         "magazine_bonus": true,
         "tag": "Bonus magazine",
         "weight": 3,
-        "icon": "assets/icons/ammo/mag_ak_5.45x39_default.png"
+        "icon": "assets/icons/ammo/mag_ak_5.45x39_default.png",
+        "economy_price": 1015
       },
       {
         "id": "mag_ak_5.45x39_modern",
@@ -4944,7 +5006,8 @@
         "magazine_bonus": true,
         "tag": "Bonus magazine",
         "weight": 3,
-        "icon": "assets/icons/ammo/mag_ak_5.45x39_modern.png"
+        "icon": "assets/icons/ammo/mag_ak_5.45x39_modern.png",
+        "economy_price": 1215
       },
       {
         "id": "mag_rpk_5.45x39_default",
@@ -4955,7 +5018,8 @@
         "magazine_bonus": true,
         "tag": "Bonus magazine",
         "weight": 3,
-        "icon": "assets/icons/ammo/mag_rpk_5.45x39_default.png"
+        "icon": "assets/icons/ammo/mag_rpk_5.45x39_default.png",
+        "economy_price": 3125
       },
       {
         "id": "mag_ak_5.56x45_default",
@@ -4966,7 +5030,8 @@
         "magazine_bonus": true,
         "tag": "Bonus magazine",
         "weight": 3,
-        "icon": "assets/icons/ammo/mag_ak_5.56x45_default.png"
+        "icon": "assets/icons/ammo/mag_ak_5.56x45_default.png",
+        "economy_price": 1556
       },
       {
         "id": "mag_ak_5.56x45_modern",
@@ -4988,7 +5053,8 @@
         "magazine_bonus": true,
         "tag": "Bonus magazine",
         "weight": 3,
-        "icon": "assets/icons/ammo/mag_aug_5.56x45_default.png"
+        "icon": "assets/icons/ammo/mag_aug_5.56x45_default.png",
+        "economy_price": 1765
       },
       {
         "id": "mag_g36_5.56x45_default",
@@ -4999,7 +5065,8 @@
         "magazine_bonus": true,
         "tag": "Bonus magazine",
         "weight": 3,
-        "icon": "assets/icons/ammo/mag_g36_5.56x45_default.png"
+        "icon": "assets/icons/ammo/mag_g36_5.56x45_default.png",
+        "economy_price": 1854
       },
       {
         "id": "mag_ace21_5.56x45_default",
@@ -5010,7 +5077,8 @@
         "magazine_bonus": true,
         "tag": "Bonus magazine",
         "weight": 3,
-        "icon": "assets/icons/ammo/mag_ace21_5.56x45_default.png"
+        "icon": "assets/icons/ammo/mag_ace21_5.56x45_default.png",
+        "economy_price": 1125
       },
       {
         "id": "mag_m249_5.56x45_default",
@@ -5021,7 +5089,8 @@
         "magazine_bonus": true,
         "tag": "Bonus magazine",
         "weight": 3,
-        "icon": "assets/icons/ammo/mag_m249_5.56x45_default.png"
+        "icon": "assets/icons/ammo/mag_m249_5.56x45_default.png",
+        "economy_price": 4521
       },
       {
         "id": "mag_sig_5.56x45_default",
@@ -5032,7 +5101,8 @@
         "magazine_bonus": true,
         "tag": "Bonus magazine",
         "weight": 3,
-        "icon": "assets/icons/ammo/mag_sig_5.56x45_default.png"
+        "icon": "assets/icons/ammo/mag_sig_5.56x45_default.png",
+        "economy_price": 2001
       },
       {
         "id": "mag_nato_5.56x45_default",
@@ -5043,7 +5113,8 @@
         "magazine_bonus": true,
         "tag": "Bonus magazine",
         "weight": 3,
-        "icon": "assets/icons/ammo/mag_nato_5.56x45_default.png"
+        "icon": "assets/icons/ammo/mag_nato_5.56x45_default.png",
+        "economy_price": 1505
       },
       {
         "id": "mag_fn57_default",
@@ -5054,7 +5125,8 @@
         "magazine_bonus": true,
         "tag": "Bonus magazine",
         "weight": 3,
-        "icon": "assets/icons/ammo/mag_fn57_default.png"
+        "icon": "assets/icons/ammo/mag_fn57_default.png",
+        "economy_price": 570
       },
       {
         "id": "mag_p90_5.7x28_default",
@@ -5065,7 +5137,8 @@
         "magazine_bonus": true,
         "tag": "Bonus magazine",
         "weight": 3,
-        "icon": "assets/icons/ammo/mag_p90_5.7x28_default.png"
+        "icon": "assets/icons/ammo/mag_p90_5.7x28_default.png",
+        "economy_price": 2561
       },
       {
         "id": "mag_cz52_default",
@@ -5076,7 +5149,8 @@
         "magazine_bonus": true,
         "tag": "Bonus magazine",
         "weight": 3,
-        "icon": "assets/icons/ammo/mag_cz52_default.png"
+        "icon": "assets/icons/ammo/mag_cz52_default.png",
+        "economy_price": 210
       },
       {
         "id": "mag_tt33_7.62x25_default",
@@ -5087,7 +5161,8 @@
         "magazine_bonus": true,
         "tag": "Bonus magazine",
         "weight": 3,
-        "icon": "assets/icons/ammo/mag_tt33_7.62x25_default.png"
+        "icon": "assets/icons/ammo/mag_tt33_7.62x25_default.png",
+        "economy_price": 110
       },
       {
         "id": "mag_ak_7.62x39_modern",
@@ -5109,7 +5184,8 @@
         "magazine_bonus": true,
         "tag": "Bonus magazine",
         "weight": 3,
-        "icon": "assets/icons/ammo/mag_ak_7.62x39_default.png"
+        "icon": "assets/icons/ammo/mag_ak_7.62x39_default.png",
+        "economy_price": 1010
       },
       {
         "id": "mag_rpd_7.62x39_default",
@@ -5120,7 +5196,8 @@
         "magazine_bonus": true,
         "tag": "Bonus magazine",
         "weight": 3,
-        "icon": "assets/icons/ammo/mag_rpd_7.62x39_default.png"
+        "icon": "assets/icons/ammo/mag_rpd_7.62x39_default.png",
+        "economy_price": 3125
       },
       {
         "id": "mag_rpk_7.62x39_default",
@@ -5131,7 +5208,8 @@
         "magazine_bonus": true,
         "tag": "Bonus magazine",
         "weight": 3,
-        "icon": "assets/icons/ammo/mag_rpk_7.62x39_default.png"
+        "icon": "assets/icons/ammo/mag_rpk_7.62x39_default.png",
+        "economy_price": 1765
       },
       {
         "id": "mag_t63_7.62x39_default",
@@ -5142,7 +5220,8 @@
         "magazine_bonus": true,
         "tag": "Bonus magazine",
         "weight": 3,
-        "icon": "assets/icons/ammo/mag_t63_7.62x39_default.png"
+        "icon": "assets/icons/ammo/mag_t63_7.62x39_default.png",
+        "economy_price": 1002
       },
       {
         "id": "mag_galil_7.62x51_default",
@@ -5153,7 +5232,8 @@
         "magazine_bonus": true,
         "tag": "Bonus magazine",
         "weight": 3,
-        "icon": "assets/icons/ammo/mag_galil_7.62x51_default.png"
+        "icon": "assets/icons/ammo/mag_galil_7.62x51_default.png",
+        "economy_price": 2335
       },
       {
         "id": "mag_hinge_7.62x51_default",
@@ -5164,7 +5244,8 @@
         "magazine_bonus": true,
         "tag": "Bonus magazine",
         "weight": 3,
-        "icon": "assets/icons/ammo/mag_hinge_7.62x51_default.png"
+        "icon": "assets/icons/ammo/mag_hinge_7.62x51_default.png",
+        "economy_price": 1990
       },
       {
         "id": "mag_rem_7.62x51_default",
@@ -5175,7 +5256,8 @@
         "magazine_bonus": true,
         "tag": "Bonus magazine",
         "weight": 3,
-        "icon": "assets/icons/ammo/mag_rem_7.62x51_default.png"
+        "icon": "assets/icons/ammo/mag_rem_7.62x51_default.png",
+        "economy_price": 1552
       },
       {
         "id": "mag_stanag_7.62x51_default",
@@ -5186,7 +5268,8 @@
         "magazine_bonus": true,
         "tag": "Bonus magazine",
         "weight": 3,
-        "icon": "assets/icons/ammo/mag_stanag_7.62x51_default.png"
+        "icon": "assets/icons/ammo/mag_stanag_7.62x51_default.png",
+        "economy_price": 2375
       },
       {
         "id": "mag_sv98_7.62x54_default",
@@ -5197,7 +5280,8 @@
         "magazine_bonus": true,
         "tag": "Bonus magazine",
         "weight": 3,
-        "icon": "assets/icons/ammo/mag_sv98_7.62x54_default.png"
+        "icon": "assets/icons/ammo/mag_sv98_7.62x54_default.png",
+        "economy_price": 1870
       },
       {
         "id": "mag_svd_7.62x54_default",
@@ -5208,7 +5292,8 @@
         "magazine_bonus": true,
         "tag": "Bonus magazine",
         "weight": 3,
-        "icon": "assets/icons/ammo/mag_svd_7.62x54_default.png"
+        "icon": "assets/icons/ammo/mag_svd_7.62x54_default.png",
+        "economy_price": 1990
       },
       {
         "id": "mag_svt_7.62x54_default",
@@ -5219,7 +5304,8 @@
         "magazine_bonus": true,
         "tag": "Bonus magazine",
         "weight": 3,
-        "icon": "assets/icons/ammo/mag_svt_7.62x54_default.png"
+        "icon": "assets/icons/ammo/mag_svt_7.62x54_default.png",
+        "economy_price": 1335
       },
       {
         "id": "mag_g43_7.92x33_default",
@@ -5230,7 +5316,8 @@
         "magazine_bonus": true,
         "tag": "Bonus magazine",
         "weight": 3,
-        "icon": "assets/icons/ammo/mag_g43_7.92x33_default.png"
+        "icon": "assets/icons/ammo/mag_g43_7.92x33_default.png",
+        "economy_price": 1755
       },
       {
         "id": "mag_aps_9x18_default",
@@ -5241,7 +5328,8 @@
         "magazine_bonus": true,
         "tag": "Bonus magazine",
         "weight": 3,
-        "icon": "assets/icons/ammo/mag_aps_9x18_default.png"
+        "icon": "assets/icons/ammo/mag_aps_9x18_default.png",
+        "economy_price": 520
       },
       {
         "id": "mag_fort_9x18_default",
@@ -5252,7 +5340,8 @@
         "magazine_bonus": true,
         "tag": "Bonus magazine",
         "weight": 3,
-        "icon": "assets/icons/ammo/mag_fort_9x18_default.png"
+        "icon": "assets/icons/ammo/mag_fort_9x18_default.png",
+        "economy_price": 311
       },
       {
         "id": "mag_kiparis_9x18_default",
@@ -5263,7 +5352,8 @@
         "magazine_bonus": true,
         "tag": "Bonus magazine",
         "weight": 3,
-        "icon": "assets/icons/ammo/mag_kiparis_9x18_default.png"
+        "icon": "assets/icons/ammo/mag_kiparis_9x18_default.png",
+        "economy_price": 642
       },
       {
         "id": "mag_oc_9x18_default",
@@ -5274,7 +5364,8 @@
         "magazine_bonus": true,
         "tag": "Bonus magazine",
         "weight": 3,
-        "icon": "assets/icons/ammo/mag_oc_9x18_default.png"
+        "icon": "assets/icons/ammo/mag_oc_9x18_default.png",
+        "economy_price": 712
       },
       {
         "id": "mag_pm_9x18_default",
@@ -5285,7 +5376,8 @@
         "magazine_bonus": true,
         "tag": "Bonus magazine",
         "weight": 3,
-        "icon": "assets/icons/ammo/mag_pm_9x18_default.png"
+        "icon": "assets/icons/ammo/mag_pm_9x18_default.png",
+        "economy_price": 110
       },
       {
         "id": "mag_pmm_9x18_default",
@@ -5296,7 +5388,8 @@
         "magazine_bonus": true,
         "tag": "Bonus magazine",
         "weight": 3,
-        "icon": "assets/icons/ammo/mag_pmm_9x18_default.png"
+        "icon": "assets/icons/ammo/mag_pmm_9x18_default.png",
+        "economy_price": 310
       },
       {
         "id": "mag_bizon_9x18_defalt",
@@ -5307,7 +5400,8 @@
         "magazine_bonus": true,
         "tag": "Bonus magazine",
         "weight": 3,
-        "icon": "assets/icons/ammo/mag_bizon_9x18_defalt.png"
+        "icon": "assets/icons/ammo/mag_bizon_9x18_defalt.png",
+        "economy_price": 1015
       },
       {
         "id": "mag_beretta_9x19_default",
@@ -5318,7 +5412,8 @@
         "magazine_bonus": true,
         "tag": "Bonus magazine",
         "weight": 3,
-        "icon": "assets/icons/ammo/mag_beretta_9x19_default.png"
+        "icon": "assets/icons/ammo/mag_beretta_9x19_default.png",
+        "economy_price": 450
       },
       {
         "id": "mag_hpsa_9x19_default",
@@ -5329,7 +5424,8 @@
         "magazine_bonus": true,
         "tag": "Bonus magazine",
         "weight": 3,
-        "icon": "assets/icons/ammo/mag_hpsa_9x19_default.png"
+        "icon": "assets/icons/ammo/mag_hpsa_9x19_default.png",
+        "economy_price": 314
       },
       {
         "id": "mag_cz75_9x19_default",
@@ -5340,7 +5436,8 @@
         "magazine_bonus": true,
         "tag": "Bonus magazine",
         "weight": 3,
-        "icon": "assets/icons/ammo/mag_cz75_9x19_default.png"
+        "icon": "assets/icons/ammo/mag_cz75_9x19_default.png",
+        "economy_price": 350
       },
       {
         "id": "mag_glock_9x19_default",
@@ -5351,7 +5448,8 @@
         "magazine_bonus": true,
         "tag": "Bonus magazine",
         "weight": 3,
-        "icon": "assets/icons/ammo/mag_glock_9x19_default.png"
+        "icon": "assets/icons/ammo/mag_glock_9x19_default.png",
+        "economy_price": 487
       },
       {
         "id": "mag_gsh18_9x19_default",
@@ -5362,7 +5460,8 @@
         "magazine_bonus": true,
         "tag": "Bonus magazine",
         "weight": 3,
-        "icon": "assets/icons/ammo/mag_gsh18_9x19_default.png"
+        "icon": "assets/icons/ammo/mag_gsh18_9x19_default.png",
+        "economy_price": 487
       },
       {
         "id": "mag_mp443_9x19_default",
@@ -5373,7 +5472,8 @@
         "magazine_bonus": true,
         "tag": "Bonus magazine",
         "weight": 3,
-        "icon": "assets/icons/ammo/mag_mp443_9x19_default.png"
+        "icon": "assets/icons/ammo/mag_mp443_9x19_default.png",
+        "economy_price": 415
       },
       {
         "id": "mag_mp5_9x19_default",
@@ -5384,7 +5484,8 @@
         "magazine_bonus": true,
         "tag": "Bonus magazine",
         "weight": 3,
-        "icon": "assets/icons/ammo/mag_frasier_11.43x23_default.png"
+        "icon": "assets/icons/ammo/mag_frasier_11.43x23_default.png",
+        "economy_price": 754
       },
       {
         "id": "mag_pp2000_9x19_default",
@@ -5395,7 +5496,8 @@
         "magazine_bonus": true,
         "tag": "Bonus magazine",
         "weight": 3,
-        "icon": "assets/icons/ammo/mag_pp2000_9x19_default.png"
+        "icon": "assets/icons/ammo/mag_pp2000_9x19_default.png",
+        "economy_price": 966
       },
       {
         "id": "mag_usp_9x19_default",
@@ -5406,7 +5508,8 @@
         "magazine_bonus": true,
         "tag": "Bonus magazine",
         "weight": 3,
-        "icon": "assets/icons/ammo/mag_usp_9x19_default.png"
+        "icon": "assets/icons/ammo/mag_usp_9x19_default.png",
+        "economy_price": 455
       },
       {
         "id": "mag_vityaz_9x19_default",
@@ -5417,7 +5520,8 @@
         "magazine_bonus": true,
         "tag": "Bonus magazine",
         "weight": 3,
-        "icon": "assets/icons/ammo/mag_vityaz_9x19_default.png"
+        "icon": "assets/icons/ammo/mag_vityaz_9x19_default.png",
+        "economy_price": 852
       },
       {
         "id": "mag_vz61_9x19_default",
@@ -5428,7 +5532,8 @@
         "magazine_bonus": true,
         "tag": "Bonus magazine",
         "weight": 3,
-        "icon": "assets/icons/ammo/mag_vz61_9x19_default.png"
+        "icon": "assets/icons/ammo/mag_vz61_9x19_default.png",
+        "economy_price": 561
       },
       {
         "id": "mag_walther_9x19_default",
@@ -5439,7 +5544,8 @@
         "magazine_bonus": true,
         "tag": "Bonus magazine",
         "weight": 3,
-        "icon": "assets/icons/ammo/mag_walther_9x19_default.png"
+        "icon": "assets/icons/ammo/mag_walther_9x19_default.png",
+        "economy_price": 377
       },
       {
         "id": "mag_vsk_9x39_default",
@@ -5450,7 +5556,8 @@
         "magazine_bonus": true,
         "tag": "Bonus magazine",
         "weight": 3,
-        "icon": "assets/icons/ammo/mag_vsk_9x39_default.png"
+        "icon": "assets/icons/ammo/mag_vsk_9x39_default.png",
+        "economy_price": 2024
       },
       {
         "id": "mag_ppsh_7.62x25_default",
@@ -5461,7 +5568,8 @@
         "magazine_bonus": true,
         "tag": "Bonus magazine",
         "weight": 3,
-        "icon": "assets/icons/ammo/mag_ppsh_7.62x25_default.png"
+        "icon": "assets/icons/ammo/mag_ppsh_7.62x25_default.png",
+        "economy_price": 952
       },
       {
         "id": "mag_wa_7.62x51_default",
@@ -5472,7 +5580,8 @@
         "magazine_bonus": true,
         "tag": "Bonus magazine",
         "weight": 3,
-        "icon": "assets/icons/ammo/mag_wa_7.62x51_default.png"
+        "icon": "assets/icons/ammo/mag_wa_7.62x51_default.png",
+        "economy_price": 2625
       },
       {
         "id": "ammo_vog-25",
@@ -9780,7 +9889,7 @@
           }
         ]
       },
-	  {
+      {
         "id": "wpn_bm16_full",
         "name": "TOZ-66",
         "icon": "assets/icons/stalker2/wpn_bm16_full.png",

@@ -626,3 +626,13 @@ test('Ecologist SSP names match Anomaly localization in online and offline catal
     for (const [suffix, name] of Object.entries(names)) assert.equal(armor.get(`ecolog_outfit_${suffix}`).name, name);
   }
 });
+
+
+test('Redux magazine prices are imported only where source costs agree', () => {
+  const magazines = tables.viewer_items.ammo.filter(item => item.id.startsWith('mag_'));
+  assert.equal(magazines.length, 111);
+  assert.equal(magazines.find(item => item.id === 'mag_ak_5.45x39_default').economy_price, 1015);
+  assert.equal(magazines.filter(item => item.economy_price > 0).length, 109);
+  for (const id of ['mag_ak_5.56x45_modern', 'mag_ak_7.62x39_modern'])
+    assert.equal(magazines.find(item => item.id === id).economy_price, undefined);
+});

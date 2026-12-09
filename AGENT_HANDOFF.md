@@ -38,6 +38,8 @@ Deferred by user: mutant weighting, North/South threat DCs and rare spawns; Ency
 
 ## Current update
 
+- Item Viewer presents magazines separately from ammo while keeping the underlying loot pool and ammo economy modifier. Imported 109 Redux magazine costs; two conflicting definitions remain unpriced, documented in `ITEM_ASSET_AUDIT.md`. Reimport with `scripts/import_magazine_prices.py`.
+
 - CS-3c (`sheet_armor_35`) reuses the CS-3a Crepis icon; 13 armor records remain without a valid catalog icon.
 
 - Skat-9M (`sheet_armor_107`) reuses the Skat-9 Crepis icon; 13 armor records remain without a valid catalog icon.
@@ -90,7 +92,7 @@ Deferred by user: mutant weighting, North/South threat DCs and rare spawns; Ency
 
 ## Verification
 
-- `npm test` in `docs`: 70 passed.
+- `npm test` in `docs`: 78 passed, 3 failed. The same three failures occur at the baseline: missing `ammo_vog-30` and `wpn_bm16_full` present despite its purge listing (two tests).
 - `python docs/build.py`: passed; offline bundle and packaged manifest regenerated.
 - `python -m unittest discover -s tests -q` in `stalker-bot`: 90 passed.
 - `node docs/tests/browser-smoke.mjs`: passed served, file, fallback, PDA and radio checks.

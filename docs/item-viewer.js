@@ -19,7 +19,7 @@ export function formatItemPrice(value) {
 function adjustedPrices(item, category, economy) {
   const base = numericItemPrice(item.economy_price ?? item.cost);
   if (base === null || base === '') return null;
-  const modifier = economy.categories[category] ?? 1;
+  const modifier = economy.categories[category === 'magazines' ? 'ammo' : category] ?? 1;
   return {buy: formatItemPrice(Math.round(base * modifier * economy.buy)), sell: formatItemPrice(Math.round(base * modifier * economy.sell))};
 }
 
@@ -359,16 +359,21 @@ export function initItemViewer(items, icons, feedback, artifacts = [], additions
     feedback('click');
   }
   const groups = new Map(Object.keys(items).map(key => [key, []]));
+  for (const key of Object.keys(additions)) if (!groups.has(key)) groups.set(key, []);
+  if (groups.has('ammo')) groups.set('magazines', []);
+  const viewerDestination = (item, key) => {
+    const destination = groups.has(item.viewer_category) ? item.viewer_category : key;
+    return destination === 'ammo' && item.id?.startsWith('mag_') ? 'magazines' : destination;
+  };
   for (const [key, entries] of Object.entries(items)) {
     for (const item of entries) {
-      const destination = groups.has(item.viewer_category) ? item.viewer_category : key;
+      const destination = viewerDestination(item, key);
       if (destination !== 'ammo' || !isVeryWornAmmo(item)) groups.get(destination).push(item);
     }
   }
-  for (const key of Object.keys(additions)) if (!groups.has(key)) groups.set(key, []);
   for (const [key, entries] of Object.entries(additions)) {
     for (const item of entries) {
-      const destination = groups.has(item.viewer_category) ? item.viewer_category : key;
+      const destination = viewerDestination(item, key);
       if (destination !== 'ammo' || !isVeryWornAmmo(item)) groups.get(destination).push(item);
     }
   }

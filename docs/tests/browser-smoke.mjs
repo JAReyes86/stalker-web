@@ -118,6 +118,16 @@ try{
       const categories=JSON.parse(localStorage.getItem('stalkerweb.sfx-categories.v1'));
       click.click(); get('sfx-volume-segments').children[9].click();
       get('tab-items').click();
+      const categoryCheck=get('item-category'), searchCheck=get('item-search'), panelCheck=get('weapon-categories');
+      const selectCheck=value=>{categoryCheck.value=value;categoryCheck.dispatchEvent(new Event('change'));};
+      selectCheck('magazines');
+      const magCheck=!!document.querySelector('[data-item-id="mag_ak_5.45x39_default"]') && !document.querySelector('[data-item-id="ammo_5.45x39_fmj"]') && panelCheck.hidden && get('item-list').querySelector('h2')?.textContent==='Magazines' && document.querySelector('[data-item-id="mag_ak_5.45x39_default"] .item-price')?.textContent.includes('1,015');
+      searchCheck.value='mag_ak_5.45x39_default';searchCheck.dispatchEvent(new Event('input'));
+      const searchCheckResult=!!document.querySelector('[data-item-id="mag_ak_5.45x39_default"]') && !document.querySelector('[data-item-id="mag_pm_9x18_default"]');
+      searchCheck.value='';searchCheck.dispatchEvent(new Event('input'));selectCheck('ammo');
+      const ammoCheck=!!document.querySelector('[data-item-id="ammo_5.45x39_fmj"]') && !document.querySelector('[data-item-id="mag_ak_5.45x39_default"]') && panelCheck.hidden && get('item-list').querySelector('h2')?.textContent==='Ammo';
+      selectCheck('');
+      if (!magCheck || !ammoCheck || !searchCheckResult) throw new Error('Magazine separation failed: '+[magCheck, ammoCheck, searchCheckResult].join(', '));
       const category=get('item-category'); category.value='weapons'; category.dispatchEvent(new Event('change'));
       const panel=get('weapon-categories');
       const visible=!panel.hidden;
@@ -1452,7 +1462,7 @@ try{
       assert.ok(layout.scrolling);
       const catalog=url.startsWith('file:') ? tables : viewerTables;
       const categories=new Set([...Object.keys(catalog.items),...Object.keys(catalog.viewer_items)]);
-      const groups=new Set(['artifacts']);
+      const groups=new Set(['artifacts', 'magazines']);
       for (const [category, entries] of Object.entries(catalog.items)) {
         for (const item of entries) groups.add(categories.has(item.viewer_category) ? item.viewer_category : category);
       }

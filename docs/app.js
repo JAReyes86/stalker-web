@@ -202,7 +202,7 @@ const data=await loadData();
 const itemViewer = initItemViewer(data.loot.data.items, data.icons.data, pdaFeedback,
   data.artifacts.data, data.loot.data.viewer_items, () => economy);
 const economySliders = $('economy-sliders');
-const economyKeys = Object.keys(itemViewer.items);
+const economyKeys = Object.keys(itemViewer.items).filter(key => key !== 'magazines');
 economy.categories = Object.fromEntries(economyKeys.map(key => [key, economy.categories[key] ?? 1]));
 function saveEconomy() {
   try { localStorage.setItem('stalkerweb.economy.v1', JSON.stringify(economy)); } catch {}
@@ -248,7 +248,7 @@ $('loot-source-status').textContent=data.loot.sample?'Bundled loot tables (offli
 $('data-status').textContent=(data.names.sample||data.loot.sample)?'DATA / SAMPLE POOLS ACTIVE':'DATA / IMPORTED POOLS';
 function nameFor(faction){let p=data.names.data.factions[faction];const groups=Object.values(p.groups||{}).filter(g=>nonemptyStrings(g.first)&&nonemptyStrings(g.last));if(groups.length)p=pick(groups);if(nonemptyStrings(p.first)&&nonemptyStrings(p.last))return `${pick(p.first)} ${pick(p.last)}`;return pick(p.monikers);}
 const categoryLoot=validCategoryLoot(data.loot.data);
-const recoveryTables = {...data.loot.data, items: itemViewer.items};
+const recoveryTables = {...data.loot.data, items: {...itemViewer.items, ammo: [...(itemViewer.items.ammo || []), ...(itemViewer.items.magazines || [])]}};
 const spawnWeightsKey = 'stalkerweb.loot-spawn-weights.v1';
 let spawnWeights = {};
 try { spawnWeights = JSON.parse(localStorage.getItem(spawnWeightsKey)) ?? {}; } catch {}
