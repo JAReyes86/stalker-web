@@ -9788,7 +9788,7 @@
       },
 	  {
         "id": "wpn_bm16_full",
-        "name": "TOZ-66 Sawed Off",
+        "name": "TOZ-66",
         "icon": "assets/icons/stalker2/wpn_bm16_full.png",
         "summary": "Shotgun",
         "weapon_category": "Shotgun",
