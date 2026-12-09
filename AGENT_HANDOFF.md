@@ -19,6 +19,14 @@ Branch: `main`. See git status and log for the current push state.
 
 Use `git show --stat <hash>` for the authoritative modified-file lists.
 
+## Anomaly character import
+
+- Selected MO2 profile `12-05-26-Stable`: 178 enabled mods. `scripts/import_anomaly_characters.py` overlays the unpacked base configs, loose game files, then enabled mods in MO2 priority order. It imported 69 new Encyclopedia characters and attached source material to 8 existing curated characters; 67 PDA entries and 49 usable profile candidates were found. Existing curated prose and artwork were retained.
+- The audit in `ANOMALY_CHARACTER_AUDIT.md` records 133 placeholder/non-English profile bios, 140 missing or unresolved names/bios, 66 generic profiles, one ambiguous name (`psoglav`), 2,709 conflicting localization IDs, and 118 XML files the importer could not parse (mostly profile fragments/general definitions). These were not guessed, so the import is incomplete. Numeric game ranks and internal communities/classes are preserved as supplied, not translated into invented titles.
+- The base config cache used was `.tmp-web-check/anomaly-configs/configs`. To refresh it, unpack `C:/ANOMALY/db/configs/configs.db0` with `C:/ANOMALY/tools/converter.exe` as in `scripts/import_item_prices.py`; then run `python scripts/import_anomaly_characters.py [unpacked-configs]`. Unpack `db/textures/textures_ui.db0` into `.tmp-web-check/anomaly-ui`, then run `python scripts/import_anomaly_portraits.py [unpacked-textures]` with Pillow installed. The texture pass added 57 atlas portraits; unmatched characters are text-only. Run both steps together and regenerate with `python docs/build.py`.
+- Verification: `python docs/build.py`, three importer unit tests, the new Node dossier test, and served/file/fallback browser smoke checks passed. `npm test`: 79 passed, 3 pre-existing loot failures (launcher ammo, retired factions, unique weapons).
+- These character dossiers are public site content; no authentication or role-based protection has been added. Commit locally only; do not push without an explicit release instruction.
+
 ## Snapshot service
 
 `worker/snapshot-worker.mjs` implements authenticated upload and a latest pointer using server-side GitHub credentials. Configure and deploy it using `worker/README.md`; it has not been deployed and has not been exercised against a live GitHub repository. `GITHUB_TOKEN` and `GM_UPLOAD_KEY` are Worker secrets; `GITHUB_REPO`, `GITHUB_BRANCH` and `ALLOWED_ORIGIN` are Worker variables. The PDA stores the HTTPS Worker endpoint in `stalkerweb.snapshot-endpoint.v1`, the GM upload key in session-only `stalkerweb.snapshot-key.v1`, and the last loaded/downloaded export timestamp in `stalkerweb.snapshot-seen.v1`. Export downloads first and attempts upload if configured. Filename collisions within one minute are rejected; a failed latest-pointer update after the snapshot file is written requires manual repository repair or a later export.

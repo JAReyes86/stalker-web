@@ -45,7 +45,8 @@ export async function initEncyclopedia(feedback, itemViewer, openItem) {
   const entryTags = entry => Array.isArray(entry.tags) ? entry.tags : [];
   const searchQuery = () => search.value.trim().toLocaleLowerCase();
   function matchSearch(entry, query) {
-    return !query || [entry.title, entry.category, entry.subtitle, entry.summary, ...entryBody(entry), ...entryTags(entry)]
+    return !query || [entry.title, entry.category, entry.subtitle, entry.summary, entry.anomaly_pda_id,
+      ...(entry.anomaly_bio || []), ...(entry.anomaly_profiles || []).flatMap(profile => [profile.id, profile.community, profile.rank, profile.role, profile.bio]), ...entryBody(entry), ...entryTags(entry)]
       .join(' ').toLocaleLowerCase().includes(query);
   }
 
@@ -136,6 +137,16 @@ export async function initEncyclopedia(feedback, itemViewer, openItem) {
     const prose = proseRenderer(entry);
     if (entry.summary) detail.append(prose('encyclopedia-summary', entry.summary));
     for (const paragraph of entryBody(entry)) detail.append(prose('encyclopedia-paragraph', paragraph));
+    if (entry.anomaly_bio?.length) {
+      detail.append(node('h3', '', 'Anomaly PDA entry'));
+      for (const paragraph of entry.anomaly_bio) detail.append(prose('encyclopedia-paragraph', paragraph));
+    }
+    for (const profile of entry.anomaly_profiles || []) {
+      const metadata = [profile.id, profile.community && `Community: ${profile.community}`,
+        profile.rank && `Rank: ${profile.rank}`, profile.role && `Role: ${profile.role}`].filter(Boolean).join(' · ');
+      detail.append(node('p', 'hint', metadata));
+      if (profile.bio && !entry.anomaly_bio?.includes(profile.bio)) detail.append(prose('encyclopedia-paragraph', profile.bio));
+    }
     if (entryTags(entry).length) {
       const tags = node('div','encyclopedia-tags');
       for (const tag of entryTags(entry)) tags.append(node('span','faction-tag',tag));

@@ -62,6 +62,8 @@ Unreleased, then move them into a dated release or milestone when delivered.
 
 ### Added
 
+- Imported 69 Anomaly characters from PDA dossiers and gameplay profiles and added source entries to 8 existing curated characters, with 57 extracted portrait crops. The extraction audit records unresolved and ambiguous profiles.
+
 - An iTheon-inspired **PDA Taskboard** with nearby
   generated GM prompts, assignable rows and same-category task cycling.
   Monolith operatives are excluded as issuers.

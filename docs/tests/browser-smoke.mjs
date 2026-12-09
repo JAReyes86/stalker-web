@@ -930,14 +930,18 @@ try{
       img.src='data:image/png;base64,broken';
       await new Promise(r=>setTimeout(r,100));
       const fallback=!detail.querySelector('.encyclopedia-photo-fallback').hidden, after=frame.getBoundingClientRect().height;
-      const search=document.getElementById('encyclopedia-search'); search.value='Sakharov'; search.dispatchEvent(new Event('input'));
-      const textOnly=!detail.querySelector('figure') && detail.textContent.includes('Sakharov');
+      const search=document.getElementById('encyclopedia-search'); search.value='Garik'; search.dispatchEvent(new Event('input'));
+      [...document.querySelectorAll('.encyclopedia-entry')].find(button => button.textContent === 'Garik')?.click();
+      const textOnly=!detail.querySelector('figure') && detail.textContent.includes('Garik');
       const category=document.getElementById('encyclopedia-category'); category.value='Mutants'; category.dispatchEvent(new Event('change'));
       const empty=detail.textContent.includes('No matching entries'); search.value=''; search.dispatchEvent(new Event('input'));
       return {loaded,fallback,before,after,textOnly,empty,filtered:detail.textContent.includes('Blind dog'),order:[...document.querySelectorAll('nav[aria-label="PDA modules"] [role=tab]')].map(x=>x.id),outer:document.documentElement.scrollHeight>innerHeight||document.documentElement.scrollWidth>innerWidth};
     })()`);
     assert.ok(archive.loaded && archive.fallback && archive.before===archive.after && archive.textOnly && archive.empty && archive.filtered && !archive.outer, JSON.stringify(archive));
     assert.deepEqual(archive.order,['tab-loot','tab-dice','tab-roster','tab-items','tab-encyclopedia','tab-radio','tab-settings']);
+    const pdaSearch = await evaluate(`(() => { const category = document.getElementById('encyclopedia-category'); category.value = 'Characters'; category.dispatchEvent(new Event('change')); const search = document.getElementById('encyclopedia-search'); search.value = 'encyclopedia_characters_ashot'; search.dispatchEvent(new Event('input')); return document.getElementById('encyclopedia-detail').textContent; })()`);
+    assert.ok(pdaSearch.includes('Ashot') && pdaSearch.includes('Anomaly PDA entry'));
+
 
     for (const [width, height] of [[1240, 820], [360, 640]]) {
       await call('Emulation.setDeviceMetricsOverride', {width, height, deviceScaleFactor:1, mobile:false});
@@ -979,8 +983,9 @@ try{
           const img = detail.querySelector('img'), frame = detail.querySelector('figure');
           const before = frame?.getBoundingClientRect().height;
           if (img && !img.complete) await new Promise(resolve => { img.onload = resolve; img.onerror = resolve; });
-          if ((button.textContent !== 'Professor Sakharov' && !img?.naturalWidth) ||
-              (button.textContent === 'Professor Sakharov' && img) ||
+          const record = ${JSON.stringify(encyclopedia.entries.filter(entry => entry.category === 'Characters'))}.find(entry => entry.title === button.textContent);
+          if ((record?.image && !img?.naturalWidth) ||
+              (!record?.image && img) ||
               (frame && before !== frame.getBoundingClientRect().height) ||
               !detail.querySelector('.encyclopedia-paragraph') || button.querySelector('small')) failures.push(button.textContent);
         }
@@ -989,7 +994,7 @@ try{
           label:document.getElementById('tab-dice').textContent.trim(), heading:document.querySelector('#dice h1').textContent};
       })()`);
       assert.deepEqual(characters.names, encyclopedia.entries.filter(entry => entry.category === 'Characters').map(entry => entry.title));
-      assert.equal(characters.names.length, 9); assert.deepEqual(characters.failures, []);
+      assert.ok(characters.names.length > 9); assert.deepEqual(characters.failures, []);
       assert.equal(characters.outer, false); assert.equal(characters.label, '02 Applications'); assert.equal(characters.heading, 'Applications');
     }
     await call('Emulation.setDeviceMetricsOverride', {width:1240, height:820, deviceScaleFactor:1, mobile:false});

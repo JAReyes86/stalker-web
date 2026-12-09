@@ -18,7 +18,25 @@
         "“Neither a saint, nor a scoundrel. The Barkeep knows his worth and is respected by all stalkers. Rumor has it he is hiding in the Zone from some dark events in his past. After his encounter with an anomaly, he started limping slightly and decided to change jobs. He set up a bar for the Duty faction, and the place gradually turned into the meeting point for all the Zone's veterans. The Barkeep has numerous connections both in the Zone and in the outside world.",
         "A very successful trader and proprietor of the 100 Rads bar in Rostok, Barkeep enjoys respect and influence in the Zone. During the events of Shadow of Chernobyl, he cooperates with Sidorovich in a mutual bid to open the roads heading towards the center of the Zone. From his jobs, Barkeep appears to have the same or almost the same reputation as that of Sidorovich as he has artifact and business dealings with outside clients, including the Military. According to him, he used to own a restaurant back in Ukraine where he was constantly harassed by the mob for protection rackets in 1994. He has a personal vendetta against the same mob who previously extorted him, since they now have an operation in the Zone of selling artifacts to the outside world, and gives a mission to wipe them out.”"
       ],
-      "tags": []
+      "tags": [],
+      "anomaly_pda_id": "encyclopedia_characters_barkeep",
+      "anomaly_bio": [
+        "The Barkeep is the proprietor of the 100 Rads bar in Rostok.",
+        "Information",
+        "Due to Rostok's central location in the busier parts of the Zone, the Barkeep is a very important trader - a lifeline for stalkers preparing for or returning from expeditions.",
+        "Aside from the obvious functions of managing the bar, he rents rooms, pays out bribes, and supplies stalkers with plenty of equipment and work.",
+        "He is respected greatly by many stalkers even today as he was instrumental in the opening of roads leading toward the centre of the Zone."
+      ],
+      "anomaly_profiles": [
+        {
+          "id": "bar_visitors_barman_stalker_trader",
+          "community": "trader",
+          "rank": "18490",
+          "role": "bar_visitors_barman_stalker_trader",
+          "bio": "Neither a saint, nor a scoundrel. The Barkeep knows his worth and is respected by all stalkers. Rumour has it he is hiding in the Zone from some dark events in his past. After an encounter with the anomaly, he started limping slightly and decided to change jobs. He set up a bar by the Duty faction, and the place gradually turned into the meeting point for all the Zone's veterans. The Barkeep has numerous connections both in the Zone and in the outside world.",
+          "icon": "ui_inGame2_barman"
+        }
+      ]
     },
     {
       "id": "character-sidorovich",
@@ -32,7 +50,25 @@
         "Sidorovich is very mercantile, and primarily views the Zone as a business opportunity, to the point he views the center of the Zone as an opportunity to make even more money rather than being interested by the mysticism of the area as most stalkers are. He also describes himself as essential for the Zone's black market, in addition to being a peacemaker.",
         "He has a large number of clients both inside and outside the Zone, such as jewellers, the defense industry, the fur industry and clinics. He also employs a large number of stalkers, such as couriers and diggers, or simply regular stalkers to find items and fulfill his orders. Stalkers regularly trade with him for various goods such as artifacts. He also helps set up tourist expeditions into the Zone, by hiring stalkers to ensure the safety of the areas.”"
       ],
-      "tags": []
+      "tags": [],
+      "anomaly_pda_id": "encyclopedia_characters_sidorovich",
+      "anomaly_bio": [
+        "Sidorovich is a near-legendary smuggler who trades out of an old bunker near the rookie village.",
+        "Information",
+        "Despite his involvement in bootlegging, poaching, illegal tourism and other forms of smuggling, Sidorovich enjoys a reputation of being an honest businessman with a soft spot for rookies, while his wealth of contacts among both stalkers and the military allows him to maintain arterial smuggling routes that many of the Zone's traders benefit from.",
+        "However, some see him as greedy and tight-fisted; he is notorious for overcharging his goods while preventing others from undercutting him on his territory in Cordon. Those who try to disrupt his business, challenge his power or disgruntle him in general often find themselves on the wrong side of an assassination contract.",
+        "For better or worse, he is the economic lifeblood of the Zone, and stalkers who have the stomach for his dirtier deeds can easily earn a quick payday."
+      ],
+      "anomaly_profiles": [
+        {
+          "id": "esc_2_12_stalker_trader",
+          "community": "trader",
+          "rank": "18846",
+          "role": "trader",
+          "bio": "Has been making his living since childhood by trading. In kindergarten, he used to sell crayons. In high school, he took to selling chewing gum. At the Institute, he dealt in light drugs. As soon as the Zone came to be, he realized its money-making potential. Famous for being able to build strong trade relations with any kind of ill-sorted clients.",
+          "icon": "ui_inGame2_sid"
+        }
+      ]
     },
     {
       "id": "character-beard",
@@ -43,7 +79,15 @@
         "“He is the bartender on the Skadovsk and also runs an artifact trading business with clients outside the Zone. He was one of the first stalkers to arrive at Zaton, eventually establishing a camp and bar in the Skadovsk with the help of Grouse, among others.",
         "He has been involved in a conflict with the local Bandits leader, Sultan, who has been attempting to take over the Skadovsk and Beard's business for some time. In spite of this, Beard also welcomes Bandits aboard the ship, stating that not all of them are bad people. He also does not get along with Owl, partly because of the latter having relations with Sultan's bandits, but also because of Beard's monopoly on the artifact trade in Zaton.”"
       ],
-      "tags": []
+      "tags": [],
+      "anomaly_pda_id": "encyclopedia_characters_beard",
+      "anomaly_bio": [
+        "Beard is an artefact dealer and barkeeper aboard the Skadovsk.",
+        "Information",
+        "He is a very important figure near the centre of the Zone and effectively the leader of the stalkers in Zaton.",
+        "Though mainly interested in artefact recovery he offers a variety of work, and he always appears willing to do whatever he sees as in the best interests of his people.",
+        "His bar is one of the busiest in the Zone - second only to the 100 Rads - and is almost synonymous with the Skadovsk itself."
+      ]
     },
     {
       "id": "character-owl",
@@ -53,7 +97,15 @@
       "body": [
         "“Owl can be found at the upper level of the Skadovsk. He has the largest selection of goods out of any trader on the ship, as he sells a variety of armors, weapons, and ammunition. Initially, he does not deal with medical supplies but starts buying and selling them after completion of the mission Missing Stalkers. His wares and discounts depend on the player's stand in the Bandits/Loners faction war in Zaton.”"
       ],
-      "tags": []
+      "tags": [],
+      "anomaly_pda_id": "encyclopedia_characters_owl",
+      "anomaly_bio": [
+        "Owl is a blackmarket trader with questionable loyalties.",
+        "Information",
+        "An uncomfortable and rude person, of all the inhabitants aboard the Skadovsk he stands out as a bad character with a grumpy temper.",
+        "He has a rich assortment of weapons and ammunition, and very much appreciates any information which stalkers are willing to sell to him.",
+        "Because of his ties to Sultan, and both the manner of his speech and his appearance, many stalkers believe him to have once been a bandit."
+      ]
     },
     {
       "id": "character-sultan",
@@ -66,7 +118,28 @@
         "In general, Sultan's Bandits are less chaotic and aggressive, and are even open to negotiations. Sultan espouses his ideal of the Bandits being more than petty thieves and murderers, instead viewing them as enforcers for his peculiar brand of order. In his own words, the Bandits' main job is to watch over stalkers, especially those who severely underestimate the Zone's dangers.",
         "And since his arrival in Zaton, Sultan and his Bandits had been trying to take over the Skadovsk from Beard and his stalkers, using tactics ranging from shady dealings to outright violence.”"
       ],
-      "tags": []
+      "tags": [],
+      "anomaly_pda_id": "encyclopedia_characters_sultan",
+      "anomaly_bio": [
+        "Sultan was formerly the leader of the Bandits in Zaton, and is currently the Bandit king of Dark Valley.",
+        "Information",
+        "Considering his adoption of an eastern ruler's title for his name, many in the Zone consider Sultan to be a man who thinks very highly of himself.",
+        "His life has been one full of trouble; following the death of a close friend at the hands of substance abuse, Sultan killed the dealers responsible and was later imprisoned.",
+        "Following his release and his many other 'interactions' with the law, he eventually left for the Zone where he joined the bandits, climbed the career ladder among thieves, and began to run his gang.",
+        "Despite his enterprises being ruined in Zaton, he has nonetheless managed to impose his sense of order upon the Bandits of Dark Valley, who reluctantly conform to his worldview.",
+        "Trivia",
+        "• Sultan and Olivius are known to occasionally butt heads. In the end, however, nothing comes of it due to both of them needing each other in order to maintain the gangs at Dark Valley."
+      ],
+      "anomaly_profiles": [
+        {
+          "id": "zat_b7_bandit_boss_sultan",
+          "community": "bandit",
+          "rank": "15507",
+          "role": "zat_b7_bandit_boss_sultan",
+          "bio": "Îïûòíûé ñòàëêåð. Äåòàëüíàÿ èíôîðìàöèÿ îòñóòñòâóåò.",
+          "icon": "ui_inGame2_Sultan"
+        }
+      ]
     },
     {
       "id": "character-voronin",
@@ -77,7 +150,18 @@
         "“One of the Duty founders and their leading idea-monger. Responsible for the faction's sacred code. He recruited almost all of Duty key members. He is a strict and intolerant man with little time to waste, acting agitated and with little patience whenever interacting with the player.",
         "Voronin came into power after General Krylov. After becoming the leader of Duty, Voronin made a cease-fire pact with the Freedom faction, essentially an agreement to avoid open conflict. While some rogue elements of Duty disobey these orders, he takes no action against them. He most likely made the pact as Duty cannot hold both their territories and the Barrier at the same time. That being the case, the two factions struck a deal to preserve themselves.”"
       ],
-      "tags": []
+      "tags": [],
+      "anomaly_bio": [
+        "General Voronin is an ageing officer responsible for determining his faction's wider goals, principles and strategies.",
+        "Information",
+        "Although many stalkers see him as strict and intolerant, Voronin is actually considered moderate by Duty standards; less blindingly idealistic and fanatical than his predecessor, Krylov, but also less cynical and pragmatic than Duty's first leader, Tachenko.",
+        "He first took command of the faction as a whole in 2011 when Krylov was assassinated by mercs working for Freedom. Since then, he's kept a firm grip on Duty's purpose, reinforcing their identity as honourable soldiers living by a nearly sacred code.",
+        "Prior to his role in founding Duty, he was a young officer working for the military. His last official mission for them was in 2006, when he was placed under command of then-Captain Tachenko and ordered to demolish the Zone's centre by any means necessary.",
+        "This task would lead to humanity's first official contact with mutants and anomalies. Communications with HQ would soon break down after the First Large Emission, and from there forming their own group seemed like a matter of survival.",
+        "Although Voronin stays on civil terms with the Spetsnaz today due to his roots, this civility is a cold one when extended to the military as a whole; deep down, he believes the brass sent him and his comrades into the Zone blind... only to leave them all to die.",
+        "He is determined to prevent others from suffering the same fate... provided he doesn't suspect them of trying to spread what he sees as the Zone's \"evil\"."
+      ],
+      "anomaly_pda_id": "encyclopedia_characters_general_voronin"
     },
     {
       "id": "character-wolf",
@@ -89,18 +173,45 @@
         "Wolf takes care of rookie stalkers at the rookie village in the Cordon. He plans to get out of the Zone one day, but never makes it out since there is always something holding him back, such as an emission or a military raid. He has several right hand men, including Petruha. He also has a brother named Hound, who is also a stalker.",
         "He seems to despise mercenaries.”"
       ],
-      "tags": []
+      "tags": [],
+      "anomaly_pda_id": "encyclopedia_characters_wolf",
+      "anomaly_bio": [
+        "Wolf leads the defence of the rookie village.",
+        "Information",
+        "Tasking himself with protecting the village and the stalkers that live there from outside threats, Wolf uses a network of scouts and spies to keep track of unfriendly movements that occur within the Cordon.",
+        "Sharing information he learns with Sidorovich, they frequently send out raiding parties and opportunists to clean out encroaching bandits, mutants, and other threats to their mutual interest in the village's security.",
+        "Trivia",
+        "• Despite similarities in name, Wolf is of no relation to the ruthless Mercenary known as Wolfhound."
+      ],
+      "anomaly_profiles": [
+        {
+          "id": "esc_2_12_stalker_wolf",
+          "community": "stalker",
+          "rank": "17568",
+          "role": "esc_2_12_stalker_wolf",
+          "bio": "Personal guard of Nimble. An old stalker planning to be rich.",
+          "icon": "ui_inGame2_wolf"
+        }
+      ]
     },
     {
       "id": "sakharov",
       "category": "Characters",
       "title": "Professor Sakharov",
-      "image": "",
+      "image": "assets/encyclopedia/anomaly/encyclopedia_characters_professor_sakharov.png",
       "body": [
         "“Veteran researcher of the Zone. Participated in the first expeditions in 2007.",
         "Sakharov was giving lectures on genetics at an unspecified university before he eventually moved to the Zone, becoming the head of a scientific expedition established in the remains of Lake Yantar. He employs a number of stalkers for a variety of jobs, such as protection and field research, though he is also known to work with Duty and the military.”"
       ],
-      "tags": []
+      "tags": [],
+      "anomaly_pda_id": "encyclopedia_characters_professor_sakharov",
+      "anomaly_bio": [
+        "Professor Sakharov is one of the Zone's most veteran researchers.",
+        "Information",
+        "As the chief scientist at Yantar's mobile science lab, Sakharov is deeply involved in almost every scientific breakthrough to have originated from the Zone.",
+        "Although polite and professional, and despite his immense knowledge of many Zone phenomena, his sheltered position means he often underestimates the potential danger surrounding his field researchers.",
+        "However, because of the nature of his work - not to mention his personal success - he has an almost limitless supply of contracts to recover artefacts and mutant parts, making him a very popular employer among daring or foolhardy stalkers."
+      ]
     },
     {
       "id": "character-professor-hermann",
@@ -1273,6 +1384,1448 @@
       ],
       "tags": [
         "Applications"
+      ]
+    },
+    {
+      "id": "anomaly-army_degtyarev_jup",
+      "category": "Characters",
+      "title": "Alexander Degtyarev",
+      "body": [],
+      "tags": [],
+      "source": "anomaly-character-import",
+      "anomaly_bio": [
+        "Famous military stalker and a high-ranking member of the Security Service of Ukraine."
+      ],
+      "anomaly_profiles": [
+        {
+          "id": "army_degtyarev_jup",
+          "community": "army_npc",
+          "rank": "24000",
+          "role": "army_degtyarev_jup",
+          "bio": "Famous military stalker and a high-ranking member of the Security Service of Ukraine.",
+          "icon": "ui_inGame2_Hero"
+        }
+      ]
+    },
+    {
+      "id": "anomaly-encyclopedia_characters_arnie",
+      "category": "Characters",
+      "title": "Arnie",
+      "body": [],
+      "tags": [],
+      "source": "anomaly-character-import",
+      "anomaly_pda_id": "encyclopedia_characters_arnie",
+      "anomaly_bio": [
+        "Arnie is a former smuggler, although these days he's best known for being the long-time host of Rostok's arena.",
+        "Information",
+        "Arnie's arena is seen as a constant, if grim, source of entertainment in Rostok, intended to satisfy fighters and gamblers alike.",
+        "Most fights end in death, but that doesn't stop the glory-hungry or the desperate from dueling each other for fame or money.",
+        "Although Duty has mixed feelings towards Arnie's work, they have been known to supply the arena with fighting stock in the form of captured mutants and bandits, presumably in the hope of educating the public on how their common foes fight.",
+        "The arena has also been used on occasion to resolve community disputes, such as paying off immense debts, or settling any feuds caused by questions of reputation."
+      ],
+      "image": "assets/encyclopedia/anomaly/encyclopedia_characters_arnie.png"
+    },
+    {
+      "id": "anomaly-encyclopedia_characters_ashot",
+      "category": "Characters",
+      "title": "Ashot",
+      "body": [],
+      "tags": [],
+      "source": "anomaly-character-import",
+      "anomaly_pda_id": "encyclopedia_characters_ashot",
+      "anomaly_bio": [
+        "Ashot is Freedom's cheerful and optimistic trader at Yanov station.",
+        "Information",
+        "According to himself, because of his \"low prices and quality equipment\" he has supposedly been put on several hit-lists by black market traders.",
+        "He is a long-time buddy of an old stalker named Yar, and misses both him and the practical jokes they'd play on others greatly."
+      ],
+      "image": "assets/encyclopedia/anomaly/encyclopedia_characters_ashot.png"
+    },
+    {
+      "id": "anomaly-encyclopedia_characters_aslan",
+      "category": "Characters",
+      "title": "Aslan",
+      "body": [],
+      "tags": [],
+      "source": "anomaly-character-import",
+      "anomaly_pda_id": "encyclopedia_characters_aslan",
+      "anomaly_bio": [
+        "Aslan is a merchant who works with Dushman in Dead City.",
+        "Information",
+        "He works as the local Mercenary bartender at the Sports Centre. Aslan came to the Zone from Switzerland, the last place where he did hit jobs for a few clients.",
+        "He keeps secrets even from people who know him fairly well, as he offers high rewards for different faction patches and nobody has any idea why he collects them."
+      ],
+      "image": "assets/encyclopedia/anomaly/encyclopedia_characters_aslan.png"
+    },
+    {
+      "id": "anomaly-encyclopedia_characters_axel",
+      "category": "Characters",
+      "title": "Axel",
+      "body": [],
+      "tags": [],
+      "source": "anomaly-character-import",
+      "anomaly_pda_id": "encyclopedia_characters_axel",
+      "anomaly_bio": [
+        "Axel serves as a medic aboard the Skadovsk in Zaton.",
+        "Information",
+        "Very little is known about Axel as he isn't the most talkative of stalkers, though rumours in circulation would suggest he only came to the Zone to escape from his mother-in-law."
+      ],
+      "image": "assets/encyclopedia/anomaly/encyclopedia_characters_axel.png"
+    },
+    {
+      "id": "anomaly-encyclopedia_characters_butcher",
+      "category": "Characters",
+      "title": "Butcher",
+      "body": [],
+      "tags": [],
+      "source": "anomaly-character-import",
+      "anomaly_pda_id": "encyclopedia_characters_butcher",
+      "anomaly_bio": [
+        "Butcher is one of the most experienced mutant hunters in the Zone.",
+        "Information",
+        "Unlike the majority of stalkers, Butcher is completely apathetic about artefacts. He, along with his group, simply saw the Zone as a new opportunity to pursue their love of hunting.",
+        "Due to his famed skill at killing mutants, rookies occasionally gather at his shop to take advice or listen to his stories. Some say that he has killed at least one of every kind of mutant in the Zone.",
+        "Although now a trader settled at the Garbage, his passion for hunting still shines through - he tends to sell quality hunting gear much cheaper than most, and is willing to reward stalkers well for bringing him meat and trophies from the Zone's various horrors."
+      ],
+      "image": "assets/encyclopedia/anomaly/encyclopedia_characters_butcher.png"
+    },
+    {
+      "id": "anomaly-encyclopedia_characters_western_goods_oleksandr",
+      "category": "Characters",
+      "title": "Captain Oleksandr Chernenko",
+      "body": [],
+      "tags": [],
+      "source": "anomaly-character-import",
+      "anomaly_pda_id": "encyclopedia_characters_western_goods_oleksandr",
+      "anomaly_bio": [
+        "Captain Oleksandr Chernenko is a trader. He can be found at the Flea Market (Garbage).",
+        "Information",
+        "Captain Oleksandr Chernenko is a former Army soldier, turned Mercenary. He said he deserted when the army tasked him with a suicide mission, although little details are know about what this mission was, as he seems to not enjoy talking about it.",
+        "These days, he can be found in the basement of the Flea Market, at the Garbage. He offers packages of items, at a discount. The sale of these packages is usually limited in time.",
+        "Trivia",
+        "• This trader manages the Mercenary's flea market offerings;",
+        "• This trader can sometimes sell packages containing western goods."
+      ],
+      "anomaly_profiles": [
+        {
+          "id": "stalker_oleksandr_chernenko",
+          "community": "killer",
+          "rank": "27800",
+          "role": "stalker_oleksandr_chernenko",
+          "bio": "Rogue Ukrainian army soldier, turned mercenary. Manages Dushman's interest at the Flea Market, Garbage.",
+          "icon": "ui_npc_small_oleksandr_chernenko"
+        }
+      ]
+    },
+    {
+      "id": "anomaly-encyclopedia_characters_cardan",
+      "category": "Characters",
+      "title": "Cardan",
+      "body": [],
+      "tags": [],
+      "source": "anomaly-character-import",
+      "anomaly_pda_id": "encyclopedia_characters_cardan",
+      "anomaly_bio": [
+        "Cardan is an experienced technician and a recovering alcoholic.",
+        "Information",
+        "He came to the Zone with his two friends Joker and Barge, who after a fierce and booze-fuelled argument each decided to go their separate ways.",
+        "From here he took up residence at the Skadovsk where he proceeded to sink further into his alcoholism, only swearing off drinking when learning of his former friends' demise.",
+        "Prior to this he worked on the development of the so-called \"Project 62\", a prototype of the Gauss rifle, until its eventual closure in 2004."
+      ],
+      "image": "assets/encyclopedia/anomaly/encyclopedia_characters_cardan.png"
+    },
+    {
+      "id": "anomaly-osoznanie",
+      "category": "Characters",
+      "title": "C-Consciousness representative",
+      "body": [],
+      "tags": [],
+      "source": "anomaly-character-import",
+      "anomaly_bio": [
+        "The representative of the project \"Awareness\"."
+      ],
+      "anomaly_profiles": [
+        {
+          "id": "osoznanie",
+          "community": "trader",
+          "rank": "261",
+          "role": "trader",
+          "bio": "The representative of the project \"Awareness\".",
+          "icon": "ui_inGame2_sakharov_pepe"
+        }
+      ]
+    },
+    {
+      "id": "anomaly-warlab_pod_1_stalker",
+      "category": "Characters",
+      "title": "C-Consciousness volunteer",
+      "body": [],
+      "tags": [],
+      "source": "anomaly-character-import",
+      "anomaly_bio": [
+        "A volunteer of the project \"Awareness\"."
+      ],
+      "anomaly_profiles": [
+        {
+          "id": "warlab_pod_1_stalker",
+          "community": "trader",
+          "rank": "7244",
+          "role": "trader",
+          "bio": "A volunteer of the project \"Awareness\".",
+          "icon": "ui_inGame2_monolit_1"
+        },
+        {
+          "id": "warlab_pod_2_stalker",
+          "community": "trader",
+          "rank": "1375",
+          "role": "trader",
+          "bio": "A volunteer of the project \"Awareness\".",
+          "icon": "ui_inGame2_monolit_2"
+        },
+        {
+          "id": "warlab_pod_3_stalker",
+          "community": "trader",
+          "rank": "10333",
+          "role": "trader",
+          "bio": "A volunteer of the project \"Awareness\".",
+          "icon": "ui_inGame2_monolit_3"
+        },
+        {
+          "id": "warlab_pod_4_stalker",
+          "community": "trader",
+          "rank": "12549",
+          "role": "trader",
+          "bio": "A volunteer of the project \"Awareness\".",
+          "icon": "ui_inGame2_monolit_4"
+        },
+        {
+          "id": "warlab_pod_5_stalker",
+          "community": "trader",
+          "rank": "6306",
+          "role": "trader",
+          "bio": "A volunteer of the project \"Awareness\".",
+          "icon": "ui_inGame2_monolit_1"
+        },
+        {
+          "id": "warlab_pod_6_stalker",
+          "community": "trader",
+          "rank": "634",
+          "role": "trader",
+          "bio": "A volunteer of the project \"Awareness\".",
+          "icon": "ui_inGame2_monolit_2"
+        },
+        {
+          "id": "warlab_pod_7_stalker",
+          "community": "trader",
+          "rank": "8992",
+          "role": "trader",
+          "bio": "A volunteer of the project \"Awareness\".",
+          "icon": "ui_inGame2_monolit_3"
+        }
+      ]
+    },
+    {
+      "id": "anomaly-encyclopedia_characters_chernobog",
+      "category": "Characters",
+      "title": "Chernobog",
+      "body": [],
+      "tags": [],
+      "source": "anomaly-character-import",
+      "anomaly_pda_id": "encyclopedia_characters_chernobog",
+      "anomaly_bio": [
+        "Chernobog is the Grandmaster of Sin.",
+        "Information",
+        "Former death row inmate turned into a Controller-like mutant as a result of top secret experimentation. He quietly established Sin shortly after the Zone was created and, when the C-Consciousness was believed to be destroyed by Strelok, took it upon himself to continue their work.",
+        "A charismatic leader and a visionary, he believes that the Zone is the means to cleanse the world from sin. In reality, however, he is a mad fanatic who is more than willing to fight fire with fire to fulfil his dreams."
+      ],
+      "anomaly_profiles": [
+        {
+          "id": "gen_greh_sabaoth",
+          "community": "greh_npc",
+          "rank": "24556",
+          "role": "gen_greh_sabaoth",
+          "bio": "Former death row convict turned super-powered fanatic. Self-proclaimed leader of the Sin faction.",
+          "icon": "ui_inGame2_monolit_4"
+        },
+        {
+          "id": "kat_greh_sabaoth",
+          "community": "greh_npc",
+          "rank": "24556",
+          "role": "kat_greh_sabaoth",
+          "bio": "Former death row convict turned super-powered fanatic. Self-proclaimed leader of the Sin faction.",
+          "icon": "ui_inGame2_monolit_4"
+        },
+        {
+          "id": "sar_greh_sabaoth",
+          "community": "greh",
+          "rank": "24556",
+          "role": "sar_greh_sabaoth",
+          "bio": "Former death row convict turned super-powered fanatic. Self-proclaimed leader of the Sin faction.",
+          "icon": "ui_inGame2_monolit_4"
+        }
+      ],
+      "image": "assets/encyclopedia/anomaly/encyclopedia_characters_chernobog.png"
+    },
+    {
+      "id": "anomaly-encyclopedia_characters_cold",
+      "category": "Characters",
+      "title": "Cold",
+      "body": [],
+      "tags": [],
+      "source": "anomaly-character-import",
+      "anomaly_pda_id": "encyclopedia_characters_cold",
+      "anomaly_bio": [
+        "Cold helped restore and now leads the Clear Sky faction.",
+        "Information",
+        "Formerly just the barkeeper, Cold is one of few in the Zone to have fallen upwards, taking Clear Sky's reins after most of its key members either died or deserted.",
+        "Known by his comrades as a cheerful and good-natured person as well as a lover of vulgar jokes, he came to the Zone because he could not seem to find his place in the outside world.",
+        "There is little doubt that he made the right decision, restoring his faction to its former glory and now occupying an important seat of power in the Zone."
+      ],
+      "image": "assets/encyclopedia/anomaly/encyclopedia_characters_cold.png"
+    },
+    {
+      "id": "anomaly-encyclopedia_characters_degtyarev",
+      "category": "Characters",
+      "title": "Colonel Degtyarev",
+      "body": [],
+      "tags": [],
+      "source": "anomaly-character-import",
+      "anomaly_pda_id": "encyclopedia_characters_degtyarev",
+      "anomaly_bio": [
+        "Alexander Degtyarev is an agent of the Security Service of Ukraine and operates somewhat apart from the rest of the armed forces in the Zone.",
+        "Information",
+        "An experienced military stalker and undercover agent, he completed many secret missions in the Zone. Rather surprisingly, he has also established excellent reputation among ordinary stalkers for his tendency to help them out.",
+        "Now that a massive emission has drawn the attention of the United Nations and their armed agents, Colonel Degtyarev launches Operation Afterglow to ensure that some of the Zone's greatest mysteries are not weaponized by international politicians."
+      ],
+      "anomaly_profiles": [
+        {
+          "id": "army_degtyarev",
+          "community": "army_npc",
+          "rank": "24000",
+          "role": "army_degtyarev",
+          "bio": "Famous military stalker and a high-ranking member of the Security Service of Ukraine.",
+          "icon": "ui_inGame2_Hero"
+        }
+      ],
+      "image": "assets/encyclopedia/anomaly/encyclopedia_characters_degtyarev.png"
+    },
+    {
+      "id": "anomaly-encyclopedia_characters_major_kuznetsov",
+      "category": "Characters",
+      "title": "Colonel Kuznetsov",
+      "body": [],
+      "tags": [],
+      "source": "anomaly-character-import",
+      "anomaly_pda_id": "encyclopedia_characters_major_kuznetsov",
+      "anomaly_bio": [
+        "Colonel Kuznetsov is the de facto commander of all internal troops assigned to the Zone.",
+        "Information",
+        "Formerly the Major assigned to guarding Cordon, Colonel Kuznetsov was promoted following the debacle of Operation Fairway, and has since taken charge of Military operations both in and around the Zone.",
+        "The dubious nature of his promotion - rumoured to be the result of cronyism and backroom dealings - initially sparked great dissent among veteran officers. Once the most insubordinate were demoted, discharged or reassigned to the most dangerous parts of the Zone, however, Kuznetsov's leadership was cemented.",
+        "These days, despite evidence that he consistently subverts official policy for the sake of \"favours\" from other factions, few soldiers dare question their Colonel's will, even under their breath."
+      ],
+      "image": "assets/encyclopedia/anomaly/encyclopedia_characters_major_kuznetsov.png"
+    },
+    {
+      "id": "anomaly-encyclopedia_characters_colonel_petrenko",
+      "category": "Characters",
+      "title": "Colonel Petrenko",
+      "body": [],
+      "tags": [],
+      "source": "anomaly-character-import",
+      "anomaly_pda_id": "encyclopedia_characters_colonel_petrenko",
+      "anomaly_bio": [
+        "Colonel Petrenko is Duty's chief recruiter and General Voronin's most trusted officer.",
+        "Information",
+        "Considered by other Dutyers to be a general in all but name, Colonel Petrenko's roots can be traced back to the humble beginnings of a junior lieutenant in the military.",
+        "He was one of the first soldiers to be sent into the Zone in 2006, along with Voronin, Krylov and Tachenko. As one of the few survivors of their ill-fated expedition, he was there when Voronin helped found Duty, and has never left his General's side since.",
+        "Despite the many issues that plague his faction today, the Colonel seems to take it all in stride, seeming virtually unflappable to outside observers.",
+        "Some even joke that he is more machine than man; in addition to his role as a leader, recruiter and confidant, he also acts as his faction's chief of logistics and propaganda.",
+        "More than anyone else in Duty, except perhaps Voronin himself, Petrenko believes whole-heartedly in his faction's original mission and code. Few of his comrades can claim to be fiercer defenders and proponents of Duty's ideals."
+      ],
+      "image": "assets/encyclopedia/anomaly/encyclopedia_characters_colonel_petrenko.png"
+    },
+    {
+      "id": "anomaly-encyclopedia_characters_dazhbog",
+      "category": "Characters",
+      "title": "Dazhbog",
+      "body": [],
+      "tags": [],
+      "source": "anomaly-character-import",
+      "anomaly_pda_id": "encyclopedia_characters_dazhbog",
+      "anomaly_bio": [
+        "Dazhbog serves as the venerable technician of Sin.",
+        "Information",
+        "Once an engineer who helped construct the Generators in late 1990s, he remained in the Zone to maintain that complex, top-secret machinery throughout the years to come. As fate would have it, he was there still in June 2006 to witness the First Emission with his own eyes.",
+        "Confined to Laboratory X-2 with a dwindling supply of water and food, he was eventually found by Chernobog and his fledgling community of Sin. For his role in the advent of Vyraj, he was offered a special place among them.",
+        "Now, a dozen years later, he still makes good use of his mechanical skills by fixing and maintaining the gear his younger brothers require to spread the Zone further and further beyond."
+      ],
+      "image": "assets/encyclopedia/anomaly/encyclopedia_characters_dazhbog.png"
+    },
+    {
+      "id": "anomaly-encyclopedia_characters_doctor",
+      "category": "Characters",
+      "title": "Doctor",
+      "body": [],
+      "tags": [],
+      "source": "anomaly-character-import",
+      "anomaly_pda_id": "encyclopedia_characters_doctor",
+      "anomaly_bio": [
+        "The Doctor is one of the few surviving members of Strelok's group.",
+        "Information",
+        "According to popular legend the Doctor was one of the first stalkers to reach the Wish Granter, with the desire to treat any living creature in the Zone.",
+        "His wish was granted and he was given the gift of healing, but his ability to distinguish between people and mutants was erased.",
+        "This is denied by the Doctor himself as just a story, saying that none of those who set out to find it have ever returned alive.",
+        "Trivia",
+        "• He is one of the few stalkers to have ever successfully tamed a pseudodog."
+      ],
+      "image": "assets/encyclopedia/anomaly/encyclopedia_characters_doctor.png"
+    },
+    {
+      "id": "anomaly-encyclopedia_characters_drekavac",
+      "category": "Characters",
+      "title": "Drekavac",
+      "body": [],
+      "tags": [],
+      "source": "anomaly-character-import",
+      "anomaly_pda_id": "encyclopedia_characters_drekavac",
+      "anomaly_bio": [
+        "Drekavac is one of the founding members of Sin.",
+        "Information",
+        "Among the many human test subjects experimented upon even before the Zone's creation, he is one of the few who survived. In an attempt to create human beings more attuned to the noosphere, he was granted minor psionic powers.",
+        "Owing to his background and his ability to link and coordinate the collective wills of his brothers, Drekavac was appointed by Chernobog as one of Sin's Castigators: half spiritual leader, half platoon commander.",
+        "Now that the dark crusade of Sin is in full swing, Drekavac valiantly leads his younger brothers in an endeavour to pave the way for Vyraj with the skulls of infidels."
+      ],
+      "image": "assets/encyclopedia/anomaly/encyclopedia_characters_drekavac.png"
+    },
+    {
+      "id": "anomaly-encyclopedia_characters_eidolon",
+      "category": "Characters",
+      "title": "Eidolon",
+      "body": [],
+      "tags": [],
+      "source": "anomaly-character-import",
+      "anomaly_pda_id": "encyclopedia_characters_eidolon",
+      "anomaly_bio": [
+        "Eidolon is a notorious champion of the Monolith.",
+        "Information",
+        "While most soldiers of the Monolith are expendable pawns, the one known as Eidolon is an infamous one-man-army who reactivated the Brain Scorcher, once again cutting off easy access to the heart of the Zone.",
+        "Legends say he silently stalks the streets of Pripyat, or spends his time in prayer, and that all stalkers who try to reach the Wish Granter are stopped short by his unerring intervention. His name comes from his legendary disregard for his own wounds, as well as his ability to appear from seemingly nowhere."
+      ],
+      "anomaly_profiles": [
+        {
+          "id": "monolith_eidolon",
+          "community": "monolith",
+          "rank": "21256",
+          "role": "monolith_eidolon",
+          "bio": "Perhaps the most infamous Monolith warrior, the one personally responsible for reactivating the Brain Scorcher.",
+          "icon": "ui_inGame2_monolit_1"
+        }
+      ]
+    },
+    {
+      "id": "anomaly-encyclopedia_characters_fanatic",
+      "category": "Characters",
+      "title": "Fanatic",
+      "body": [],
+      "tags": [],
+      "source": "anomaly-character-import",
+      "anomaly_pda_id": "encyclopedia_characters_fanatic",
+      "anomaly_bio": [
+        "Fanatic earns his name from being a dedicated and aggressive stalker.",
+        "Information",
+        "Following Wolf's temporary departure for the Army Warehouses, Fanatic took charge of the rookie village, looking after new arrivals on his own until his friend's return.",
+        "Despite no longer being solely in charge he is still regarded as an authority, though he much prefers to be out fighting bandits and mutants than standing idly by."
+      ],
+      "anomaly_profiles": [
+        {
+          "id": "esc_2_12_stalker_fanat",
+          "community": "stalker",
+          "rank": "12103",
+          "role": "esc_2_12_stalker_fanat",
+          "bio": "Took over leadership at the rookie camp after Wolf. Full of purpose, aggressive, and has well-deserved authority over newcomers.",
+          "icon": "ui_inGame2_fanatic"
+        }
+      ],
+      "image": "assets/encyclopedia/anomaly/encyclopedia_characters_fanatic.png"
+    },
+    {
+      "id": "anomaly-bar_visitors_garik_stalker_guard",
+      "category": "Characters",
+      "title": "Garik",
+      "body": [],
+      "tags": [],
+      "source": "anomaly-character-import",
+      "anomaly_bio": [
+        "Bouncer at the bar. Or the Barkeep's bodyguard if you wish. Nothing is known about his present or his past."
+      ],
+      "anomaly_profiles": [
+        {
+          "id": "bar_visitors_garik_stalker_guard",
+          "community": "stalker",
+          "rank": "11327",
+          "role": "bar_visitors_garik_stalker_guard",
+          "bio": "Bouncer at the bar. Or the Barkeep's bodyguard if you wish. Nothing is known about his present or his past.",
+          "icon": "ui_inGame2_garik_guard"
+        }
+      ]
+    },
+    {
+      "id": "anomaly-encyclopedia_characters_gatekeeper",
+      "category": "Characters",
+      "title": "Gatekeeper",
+      "body": [],
+      "tags": [],
+      "source": "anomaly-character-import",
+      "anomaly_pda_id": "encyclopedia_characters_gatekeeper",
+      "anomaly_bio": [
+        "Gatekeeper is an experienced Loner who defends the Barrier from the Monolith.",
+        "Information",
+        "Following the deactivation of the Brain Scorcher in 2012, the stalker now known as Gatekeeper was one of the many who rushed to explore the heart of the Zone.",
+        "Years later he returned to the Army Warehouses, determined to hold the Barrier and protect the southern regions from the horrors he had witnessed there, as well as to stop the resurgent Monolith from expanding."
+      ],
+      "anomaly_profiles": [
+        {
+          "id": "stalker_gatekeeper",
+          "community": "stalker",
+          "rank": "13501",
+          "role": "stalker_gatekeeper",
+          "bio": "An experienced loner who defends the Barrier from the Monolith.",
+          "icon": "ui_inGame2_neutral_3"
+        }
+      ],
+      "image": "assets/encyclopedia/anomaly/encyclopedia_characters_gatekeeper.png"
+    },
+    {
+      "id": "anomaly-encyclopedia_characters_gonta",
+      "category": "Characters",
+      "title": "Gonta",
+      "body": [],
+      "tags": [],
+      "source": "anomaly-character-import",
+      "anomaly_pda_id": "encyclopedia_characters_gonta",
+      "anomaly_bio": [
+        "Gonta is a professional mutant hunter and a pupil of Trapper.",
+        "Information",
+        "On the orders of Trapper he arrived to Zaton with Garmata, Crab, and Danila, to destroy a chimera which had been terrorising stalkers in the vicinity.",
+        "Right from the beginning their venture was struck by bad luck, with Danila mysteriously disappearing and leaving them a man short, and Crab being left bedridden after suffering injuries.",
+        "They hired a stalker named Magpie to assist them who instead backed out at the last moment, stealing their gear and then fleeing for Yanov station.",
+        "With the help of a mysterious stalker, Gonta killed the chimera, uncovered Danila's fate, and discovered Magpie's whereabouts - delivering him justice soon after."
+      ],
+      "image": "assets/encyclopedia/anomaly/encyclopedia_characters_gonta.png"
+    },
+    {
+      "id": "anomaly-encyclopedia_characters_griffin",
+      "category": "Characters",
+      "title": "Griffin",
+      "body": [],
+      "tags": [],
+      "source": "anomaly-character-import",
+      "anomaly_pda_id": "encyclopedia_characters_griffin",
+      "anomaly_bio": [
+        "Griffin is the Syndicate's field officer on the Outskirts of Pripyat.",
+        "Information",
+        "Assigned by Dushman, Griffin was tasked to eliminate local threats and take control of the area for the Syndicate. He had made considerable progress before the Monolith troops began flooding from Pripyat in large numbers, forcing Griffin's team to retreat and take shelter in a book store."
+      ],
+      "image": "assets/encyclopedia/anomaly/encyclopedia_characters_griffin.png"
+    },
+    {
+      "id": "anomaly-encyclopedia_characters_hawaiian",
+      "category": "Characters",
+      "title": "Hawaiian",
+      "body": [],
+      "tags": [],
+      "source": "anomaly-character-import",
+      "anomaly_pda_id": "encyclopedia_characters_hawaiian",
+      "anomaly_bio": [
+        "Hawaiian is the laid-back keeper of Yanov Station, and was formerly its sole trader.",
+        "Information",
+        "Despite what his name would imply he isn't actually from Hawaii, but is nicknamed as such for often exclaiming \"Aloha!\" when greeting customers.",
+        "Almost all his time goes into manning the bar at the dining hall, formerly a ticket kiosk and waiting station respectively.",
+        "He has good relations with Freedom, and it is said his entire persona is to help keep the atmosphere light and friendly - both a necessity and a true challenge this close to Pripyat."
+      ],
+      "image": "assets/encyclopedia/anomaly/encyclopedia_characters_hawaiian.png"
+    },
+    {
+      "id": "anomaly-encyclopedia_characters_hip",
+      "category": "Characters",
+      "title": "Hip",
+      "body": [],
+      "tags": [],
+      "source": "anomaly-character-import",
+      "anomaly_pda_id": "encyclopedia_characters_hip",
+      "anomaly_bio": [
+        "Hip is a former Freedom member who took residence in the Rookie Village.",
+        "Information",
+        "Hip has been in the Zone since the early days, but has so far lead a stalking life remarkable only for how quiet and reserved it is, very rarely venturing deep into the Zone even after all these years. The average stalker barely sees her as any better than a rookie, despite being dependable within her abilities. Recently, she has looked towards making key connections in an effort to rise up in the world."
+      ],
+      "image": "assets/encyclopedia/anomaly/encyclopedia_characters_hip.png"
+    },
+    {
+      "id": "anomaly-encyclopedia_characters_kolin",
+      "category": "Characters",
+      "title": "Kolin",
+      "body": [],
+      "tags": [],
+      "source": "anomaly-character-import",
+      "anomaly_pda_id": "encyclopedia_characters_kolin",
+      "anomaly_bio": [
+        "Little is know about Kolin, aside from the fact he is a skilled technician who knows a few tricks of the trade.",
+        "Information Kolin moved to the Waste Processing Station in Zaton along with Vector to provide assistance to the local mercs."
+      ],
+      "image": "assets/encyclopedia/anomaly/encyclopedia_characters_kolin.png"
+    },
+    {
+      "id": "anomaly-encyclopedia_characters_leopard",
+      "category": "Characters",
+      "title": "Leopard",
+      "body": [],
+      "tags": [],
+      "source": "anomaly-character-import",
+      "anomaly_pda_id": "encyclopedia_characters_leopard",
+      "anomaly_bio": [
+        "Leopard is an experienced Mercenary guide in Dead City.",
+        "Information",
+        "Dead City was never safe, even for seasoned stalkers. Leopard is one of the very few who know the underground sewer network in Dead City. And for this reason, others rely on his knowledge to lead them safely within the city and beyond."
+      ],
+      "image": "assets/encyclopedia/anomaly/encyclopedia_characters_leopard.png"
+    },
+    {
+      "id": "anomaly-encyclopedia_characters_leshiy",
+      "category": "Characters",
+      "title": "Leshiy",
+      "body": [],
+      "tags": [],
+      "source": "anomaly-character-import",
+      "anomaly_pda_id": "encyclopedia_characters_leshiy",
+      "anomaly_bio": [
+        "Leshiy is a Freedom scout and part-time guide in Army Warehouses.",
+        "Information",
+        "Leshiy is an energetic old man. He used to work as a Mercenary several years ago, before he met Lukash and joined Freedom, gaining a lot of experience in the Zone. He leads Freedom members through safe passages in the Truck Cemetery, and sometimes other remote locations.",
+        "He earned a name for himself after saving his fellow Mercenaries from a space anomaly, and for being a cheerful person who guides rookies back to the Cordon."
+      ],
+      "image": "assets/encyclopedia/anomaly/encyclopedia_characters_leshiy.png"
+    },
+    {
+      "id": "anomaly-encyclopedia_characters_librarian",
+      "category": "Characters",
+      "title": "Librarian",
+      "body": [],
+      "tags": [],
+      "source": "anomaly-character-import",
+      "anomaly_pda_id": "encyclopedia_characters_librarian",
+      "anomaly_bio": [
+        "Librarian despite his name is actually Clear Sky's barkeeper.",
+        "Information",
+        "After the emission that cut the Swamps off from the rest of the Zone, Librarian found himself trapped with no easy way out.",
+        "Facing death at the hands of bandits or worse, he headed to the far southern reaches and joined Clear Sky, where he would later replace Cold as their barkeeper following the former's promotion to leader."
+      ],
+      "anomaly_profiles": [
+        {
+          "id": "mar_base_stalker_barmen",
+          "community": "csky",
+          "rank": "10140",
+          "role": "mar_base_stalker_barmen",
+          "bio": "Îïûòíûé ñòàëêåð. Äåòàëüíàÿ èíôîðìàöèÿ îòñóòñòâóåò.",
+          "icon": "ui_inGame2_librarian"
+        }
+      ],
+      "image": "assets/encyclopedia/anomaly/encyclopedia_characters_librarian.png"
+    },
+    {
+      "id": "anomaly-encyclopedia_characters_aspirin",
+      "category": "Characters",
+      "title": "Lieutenant \"Aspirin\" Sostradov",
+      "body": [],
+      "tags": [],
+      "source": "anomaly-character-import",
+      "anomaly_pda_id": "encyclopedia_characters_aspirin",
+      "anomaly_bio": [
+        "Lieutenant Sostradov, widely known as Aspirin among free stalkers, is a young Duty officer as well as Rostok's resident medic.",
+        "Information",
+        "With skilled medical personnel being a rarity in the Zone, Aspirin has taken it upon himself to service not only his faction, but any stalker who comes through Rostok's gates.",
+        "Although he shares Duty's vision of protecting the innocent from the Zone, he practices these ideals not through killing mutants, but rather through patching up those who survive them.",
+        "His work has saved many stalkers, helping them live to fight another day."
+      ],
+      "image": "assets/encyclopedia/anomaly/encyclopedia_characters_aspirin.png"
+    },
+    {
+      "id": "anomaly-encyclopedia_characters_lieutenant_rogovets",
+      "category": "Characters",
+      "title": "Lieutenant Rogovets",
+      "body": [],
+      "tags": [],
+      "source": "anomaly-character-import",
+      "anomaly_pda_id": "encyclopedia_characters_lieutenant_rogovets",
+      "anomaly_bio": [
+        "Lieutenant Rogovets is a troubled officer with a strong medical background.",
+        "Information",
+        "Rogovets is one of the few survivors of the failed Operation Fairway, a military project that was intended to pave the way for a government reclamation of Pripyat and Chernobyl.",
+        "In reality, the Spetsnaz teams assigned to this task were quickly scattered, killed by anomalies, zombified by emissions or worse. Lieutenant Rogovets himself was nearly killed and eaten by a Controller, a traumatic event that had him go on reserve for several years so that he could work in relatively-sane civilian hospitals.",
+        "He'd later return to active service in the Zone out of a sense of duty, doing his best to not only heal his fellow soldiers, but also to educate them so they don't make the same mistakes he did in Fairway.",
+        "Of course, few today believe his wild stories: modern grunts rarely encounter anything more dangerous than stray cats or dogs, and those who do find worse rarely make it back to apologize.",
+        "Although Rogovets is technically a well-trained medical professional on top of being a veteran Spetsnaz operator, his barely-veiled contempt for Colonel Kuznetsov has made promotion difficult."
+      ],
+      "image": "assets/encyclopedia/anomaly/encyclopedia_characters_lieutenant_rogovets.png"
+    },
+    {
+      "id": "anomaly-encyclopedia_characters_limpid",
+      "category": "Characters",
+      "title": "Limpid",
+      "body": [],
+      "tags": [],
+      "source": "anomaly-character-import",
+      "anomaly_pda_id": "encyclopedia_characters_limpid",
+      "anomaly_bio": [
+        "Limpid is a bandit and long-time technician.",
+        "Information",
+        "Previously working at a factory as a mechanical engineer, it is fair to say that he is well versed in technology.",
+        "However after being fired from his job following a drunken brawl, he fell into alcoholism and eventually lost both his wife and his home shortly after.",
+        "With nothing left in life he sought out the Zone to start over, soon after meeting bandits at the Garbage and finding work as their technician ever since."
+      ],
+      "image": "assets/encyclopedia/anomaly/encyclopedia_characters_limpid.png"
+    },
+    {
+      "id": "anomaly-encyclopedia_characters_loki",
+      "category": "Characters",
+      "title": "Loki",
+      "body": [],
+      "tags": [],
+      "source": "anomaly-character-import",
+      "anomaly_pda_id": "encyclopedia_characters_loki",
+      "anomaly_bio": [
+        "Loki is the leader of Freedom's garrison at Yanov station.",
+        "Information",
+        "When the Brain Scorcher was disabled and the rush to the centre of the Zone began, Loki was the man put in charge of Freedom's expedition.",
+        "Unlike other leaders in his faction he takes a more level-headed approach to their ideology, earning Freedom the respect of groups that may have otherwise been alienated."
+      ],
+      "image": "assets/encyclopedia/anomaly/encyclopedia_characters_loki.png"
+    },
+    {
+      "id": "anomaly-encyclopedia_characters_loris",
+      "category": "Characters",
+      "title": "Loris",
+      "body": [],
+      "tags": [],
+      "source": "anomaly-character-import",
+      "anomaly_pda_id": "encyclopedia_characters_loris",
+      "anomaly_bio": [
+        "Loris is a merchant who sells all kinds of equipment for rookies at the Northern Farm in Cordon.",
+        "Information",
+        "He took residence at the Farm with the help of a group of stalkers who succeeded in pushing bandits out of the area.",
+        "After settling his business with Sidorovich, Loris opened his supply shop shortly afterward. Since then, he's often used as a supply base by stalkers preparing to break into Garbage for the first time.",
+        "It is also rumoured he is one of the middlemen who helps facilitate trade between Clear Sky and the rest of the world, although such claims haven't been substantiated."
+      ],
+      "image": "assets/encyclopedia/anomaly/encyclopedia_characters_loris.png"
+    },
+    {
+      "id": "anomaly-encyclopedia_characters_major_zhurov",
+      "category": "Characters",
+      "title": "Major Zhurov",
+      "body": [],
+      "tags": [],
+      "source": "anomaly-character-import",
+      "anomaly_pda_id": "encyclopedia_characters_major_zhurov",
+      "anomaly_bio": [
+        "Major Zhurov is the officer responsible for keeping order in Cordon.",
+        "Information",
+        "Following Major Kuznetsov's promotion to Colonel, Quartermaster Zhurov was promoted to Major in order to fulfil the former's previous role as the warden of Cordon.",
+        "Compared to his predecessor, Zhurov is much more tight-fisted, and will always refuse direct bribes from common stalkers.",
+        "Just like his predecessor, however, he does little to disrupt local smuggling operations aside from making token displays of authority for outside observers. Some say it's because the smugglers give him a cut of the profits, but no one can say for sure.",
+        "All that is known is he is much better connected than he appears at first glance, as he's able to reliably set up fragile truces between his patrols and the stalkers they're supposed to apprehend."
+      ],
+      "image": "assets/encyclopedia/anomaly/encyclopedia_characters_major_zhurov.png"
+    },
+    {
+      "id": "anomaly-encyclopedia_characters_meeker",
+      "category": "Characters",
+      "title": "Meeker",
+      "body": [],
+      "tags": [],
+      "source": "anomaly-character-import",
+      "anomaly_pda_id": "encyclopedia_characters_meeker",
+      "anomaly_bio": [
+        "Meeker is a mercenary merchant who provides weapon supplies.",
+        "Information",
+        "Having many connections with the outside world, Meeker is capable of transporting supplies of high-quality weapons for mercenaries in the Zone. He agreed to join Griffin's task force in Outskirts to provide them with necessary equipment to help fulfil their mission.",
+        "Trivia",
+        "• Prior to joining Griffin, Meeker was known to be a member of Strider's group. Some of his supplies imply correspondence is still maintained."
+      ],
+      "image": "assets/encyclopedia/anomaly/encyclopedia_characters_meeker.png"
+    },
+    {
+      "id": "anomaly-encyclopedia_characters_navigator",
+      "category": "Characters",
+      "title": "Navigator",
+      "body": [],
+      "tags": [],
+      "source": "anomaly-character-import",
+      "anomaly_pda_id": "encyclopedia_characters_navigator",
+      "anomaly_bio": [
+        "Navigator is an experienced stalker who works as a guide.",
+        "Information",
+        "With Duty relaxing the entry requirements to visit Rostok, Navigator quickly established himself as a guide able to lead stalkers almost anywhere from the safe confines of the 100 Rads Bar."
+      ],
+      "image": "assets/encyclopedia/anomaly/encyclopedia_characters_navigator.png"
+    },
+    {
+      "id": "anomaly-encyclopedia_characters_nimble",
+      "category": "Characters",
+      "title": "Nimble",
+      "body": [],
+      "tags": [],
+      "source": "anomaly-character-import",
+      "anomaly_pda_id": "encyclopedia_characters_nimble",
+      "anomaly_bio": [
+        "Nimble is a profiteer who sells smuggled weapons and outfits.",
+        "Information",
+        "Starting out as a member of Clear Sky and then as a courier for Sidorovich, Nimble has assembled a list of important contacts allowing him to build his own smuggling business.",
+        "Unlike other traders in the Zone, he specialises in the sale of rare equipment and items that can be very difficult to obtain, as such he never knows what he'll get his hands on next.",
+        "He currently resides aboard the Skadovsk despite the resurging Monolith threat.",
+        "Trivia",
+        "• Aside from his contacts in Clear Sky, a great deal of his gear comes from failed UN expeditions."
+      ],
+      "image": "assets/encyclopedia/anomaly/encyclopedia_characters_nimble.png"
+    },
+    {
+      "id": "anomaly-encyclopedia_characters_novikov",
+      "category": "Characters",
+      "title": "Novikov",
+      "body": [],
+      "tags": [],
+      "source": "anomaly-character-import",
+      "anomaly_pda_id": "encyclopedia_characters_novikov",
+      "anomaly_bio": [
+        "Novikov, also known as Grey, is Clear Sky's veteran technician.",
+        "Information",
+        "A member of the faction since their earliest days, Novikov is described by his comrades as an expert in his field, with Cold joking that he can make a rifle out of an empty can with ammo to boot.",
+        "After Clear Sky's destruction he briefly left to take up contract work with the Ecologists at the mobile science lab in Jupiter, but later returned after discovering they had pulled through and rebuilt."
+      ],
+      "image": "assets/encyclopedia/anomaly/encyclopedia_characters_novikov.png"
+    },
+    {
+      "id": "anomaly-trader_monolith_kbo",
+      "category": "Characters",
+      "title": "Olivar",
+      "body": [],
+      "tags": [],
+      "source": "anomaly-character-import",
+      "anomaly_bio": [
+        "Monolith, supplying his brothers with equipment."
+      ],
+      "anomaly_profiles": [
+        {
+          "id": "trader_monolith_kbo",
+          "community": "monolith",
+          "rank": "4000",
+          "role": "trader_monolith_kbo",
+          "bio": "Monolith, supplying his brothers with equipment.",
+          "icon": "ui_inGame2_Olivar"
+        }
+      ]
+    },
+    {
+      "id": "anomaly-encyclopedia_characters_olivius",
+      "category": "Characters",
+      "title": "Olivius",
+      "body": [],
+      "tags": [],
+      "source": "anomaly-character-import",
+      "anomaly_pda_id": "encyclopedia_characters_olivius",
+      "anomaly_bio": [
+        "Olivius fences loot and other stolen goods for the bandits.",
+        "Information",
+        "Capitalising on the chaos following the assassination of Borov, the former bandit leader, he quickly entrenched his influence within the Dark Valley.",
+        "Though he loathes placing himself in the spotlight for long, there is little in the way of information, contracts, or trade involving the faction that Olivius doesn't have his hands in."
+      ],
+      "image": "assets/encyclopedia/anomaly/encyclopedia_characters_olivius.png"
+    },
+    {
+      "id": "anomaly-stalker_crew_member",
+      "category": "Characters",
+      "title": "Patrick \"Odysseus\" Dunbar",
+      "body": [],
+      "tags": [],
+      "source": "anomaly-character-import",
+      "anomaly_bio": [
+        "One of the members of the helicopter."
+      ],
+      "anomaly_profiles": [
+        {
+          "id": "stalker_crew_member",
+          "community": "trader",
+          "rank": "15540",
+          "role": "stalker_crew_member",
+          "bio": "One of the members of the helicopter.",
+          "icon": "ui_npc_u_stalker_militari_2"
+        }
+      ]
+    },
+    {
+      "id": "anomaly-encyclopedia_characters_peregrine",
+      "category": "Characters",
+      "title": "Peregrine",
+      "body": [],
+      "tags": [],
+      "source": "anomaly-character-import",
+      "anomaly_pda_id": "encyclopedia_characters_peregrine",
+      "anomaly_bio": [
+        "Peregrine is a military technician assigned to the Mobile Lab in Yantar.",
+        "Information",
+        "Despite originally being conscripted, Peregrine went on to become an experienced, if somewhat headstrong, soldier in the Zone. Three years ago, he earned great reputation after saving the lives of a team of scientists, who were jumped by snorks while studying the Claw anomaly in Agroprom.",
+        "Due to his considerable talent with technological equipment and anomaly detectors, Colonel Kuznetsov assigned him to the Mobile Lab in Yantar as per request from Professor Sakharov to assist the Ecologists and provide protection."
+      ],
+      "image": "assets/encyclopedia/anomaly/encyclopedia_characters_peregrine.png"
+    },
+    {
+      "id": "anomaly-encyclopedia_characters_professor_kalancha",
+      "category": "Characters",
+      "title": "Professor Kalancha",
+      "body": [],
+      "tags": [],
+      "source": "anomaly-character-import",
+      "anomaly_pda_id": "encyclopedia_characters_professor_kalancha",
+      "anomaly_bio": [
+        "Professor Kalancha is Clear Sky's head researcher and medic.",
+        "Information",
+        "One of the few remaining original members of Clear Sky, Kalancha spends his time conducting experiments on artefacts, studying mutant tissue samples and observing anomalies.",
+        "Described as a living encyclopedia and a calculator, he was forced into his position as a medic out of necessity rather than by choice. He is Clear Sky's most experienced medic following their near-collapse in late 2011."
+      ],
+      "image": "assets/encyclopedia/anomaly/encyclopedia_characters_professor_kalancha.png"
+    },
+    {
+      "id": "anomaly-encyclopedia_characters_professor_kruglov",
+      "category": "Characters",
+      "title": "Professor Kruglov",
+      "body": [],
+      "tags": [],
+      "source": "anomaly-character-import",
+      "anomaly_pda_id": "encyclopedia_characters_professor_kruglov",
+      "anomaly_bio": [
+        "Professor Kruglov is a doctor of biological sciences.",
+        "Information",
+        "Prior to arriving in the Zone, Kruglov studied pathogenic mutations in animals and their effects, so it was only a matter of time until his research brought him here.",
+        "For the last several years he has worked with his associate, Professor Sakharov, and claims to have made several major discoveries - though few stalkers actually know what he's talking about and usually just feign an understanding.",
+        "As of late he has taken to running his own research lab in a pod near the main bunker in Yantar, where he offers a variety of technical work to those who visit him.",
+        "Trivia",
+        "• Kruglov is one of the few Ecologists to have survived Wolfhound's massacre.",
+        "• Although a third-rate fighter, he's still notably more adept at fighting than most Ecologists, especially given that he is firstly a scientist rather than a guard or former stalker."
+      ],
+      "anomaly_profiles": [
+        {
+          "id": "yan_ecolog_kruglov",
+          "community": "ecolog",
+          "rank": "2071",
+          "role": "yan_ecolog_kruglov",
+          "bio": "Ph.D. in biology. Studied pathogenic mutations in animals outside the Zone. Came to the Zone to study blind dog mutations.",
+          "icon": "ui_inGame2_ecolog_green"
+        }
+      ],
+      "image": "assets/encyclopedia/anomaly/encyclopedia_characters_professor_kruglov.png"
+    },
+    {
+      "id": "anomaly-encyclopedia_characters_rogue",
+      "category": "Characters",
+      "title": "Rogue",
+      "body": [],
+      "tags": [],
+      "source": "anomaly-character-import",
+      "anomaly_pda_id": "encyclopedia_characters_rogue",
+      "anomaly_bio": [
+        "Rogue, a former soldier, is a tough-as-nails stalker.",
+        "Information",
+        "Disappointed with his assignment in the Zone while curious about its nature, Junior Sergeant Kovalenko eventually decided to abandon his outpost in Cordon to join the stalkers in the Rookie Village.",
+        "Having joined Strelok after years of accumulating experience in the Zone's centre, he provides heavy support in combat with his strict discipline, tactical acumen, and a light machine gun."
+      ],
+      "anomaly_profiles": [
+        {
+          "id": "stalker_rogue",
+          "community": "stalker",
+          "rank": "10288",
+          "role": "stalker_rogue",
+          "bio": "Former soldier and Strelok's companion. The team's brawn.",
+          "icon": "ui_inGame2_neutral_2_merc"
+        },
+        {
+          "id": "stalker_rogue_ms",
+          "community": "stalker",
+          "rank": "12288",
+          "role": "stalker_rogue_ms",
+          "bio": "Former soldier and Strelok's companion. The team's brawn.",
+          "icon": "ui_inGame2_neutral_2_merc"
+        },
+        {
+          "id": "stalker_rogue_oa",
+          "community": "stalker",
+          "rank": "12804",
+          "role": "stalker_rogue_oa",
+          "bio": "Former soldier and Strelok's companion. The team's brawn.",
+          "icon": "ui_inGame2_neutral_2_merc"
+        }
+      ],
+      "image": "assets/encyclopedia/anomaly/encyclopedia_characters_rogue.png"
+    },
+    {
+      "id": "anomaly-stalker_scope",
+      "category": "Characters",
+      "title": "Scope",
+      "body": [],
+      "tags": [],
+      "source": "anomaly-character-import",
+      "anomaly_bio": [
+        "Former soldier and Strelok's companion. The team's sniper."
+      ],
+      "anomaly_profiles": [
+        {
+          "id": "stalker_scope",
+          "community": "stalker",
+          "rank": "9422",
+          "role": "stalker_scope",
+          "bio": "Former soldier and Strelok's companion. The team's sniper.",
+          "icon": "ui_inGame2_neutral_2_merc"
+        }
+      ]
+    },
+    {
+      "id": "anomaly-encyclopedia_characters_lieutenant_kirilov",
+      "category": "Characters",
+      "title": "Senior Lieutenant Kirilov",
+      "body": [],
+      "tags": [],
+      "source": "anomaly-character-import",
+      "anomaly_pda_id": "encyclopedia_characters_lieutenant_kirilov",
+      "anomaly_bio": [
+        "Senior Lieutenant Kirilov is one of the military's most gifted technicians.",
+        "Information",
+        "Originally just a radio operator, Kirilov has always had a knack for taking things apart and putting them back together.",
+        "After the failure of Operation Fairway, he and his comrades took refuge in an old laundromat in Pripyat, where he harnessed his skills in repairing their equipment and weapons until their eventual evacuation.",
+        "Although his commander, Colonel Kovalsky, was thereafter court-martialed - and eventually honourably dismissed - due to the operation's failure, Kirilov himself went on to become stationed at Agroprom as the military's foremost technician."
+      ],
+      "image": "assets/encyclopedia/anomaly/encyclopedia_characters_lieutenant_kirilov.png"
+    },
+    {
+      "id": "anomaly-encyclopedia_characters_mangun",
+      "category": "Characters",
+      "title": "Senior Sergeant \"Mangun\" Potryko",
+      "body": [],
+      "tags": [],
+      "source": "anomaly-character-import",
+      "anomaly_pda_id": "encyclopedia_characters_mangun",
+      "anomaly_bio": [
+        "Senior Sergeant Potryko, informally known as Mangun, is a veteran Duty soldier who spends his days tinkering with weapons and armour.",
+        "Information",
+        "Before the Zone emerged, Mangun found work chiefly as a car mechanic, and he enlisted with the military soon after 2011 when he'd heard they were having trouble keeping their vehicles running in the Zone.",
+        "Like many of the other military groups before his, however, he quickly found himself in hot water, and would've died were it not for the intervention of a Duty patrol. Out of gratitude, he signed up with them once his tour was over, and quickly became known as a valorous soldier.",
+        "He'd always downplay this part of his past, however, as he preferred to be known for his mechanical expertise. As time went on, the years of fighting for Duty would wear him down until he became barely a step above a common drunk.",
+        "As a result, he's come close to being dishonourably discharged from his faction several times, but on each occasion this sentence would be overturned by General Voronin himself.",
+        "In the end, it was agreed to unofficially \"retire\" Mangun from the field, and keep him in the backline where his love for tools and machines could be pursued single-mindedly.",
+        "Although other Dutyers have some measure of respect for his past, as well as his technical skills, his poor conduct by faction standards has effectively barred him from any further promotion."
+      ],
+      "image": "assets/encyclopedia/anomaly/encyclopedia_characters_mangun.png"
+    },
+    {
+      "id": "anomaly-encyclopedia_characters_sergeant_spooner",
+      "category": "Characters",
+      "title": "Sergeant Spooner",
+      "body": [],
+      "tags": [],
+      "source": "anomaly-character-import",
+      "anomaly_pda_id": "encyclopedia_characters_sergeant_spooner",
+      "anomaly_bio": [
+        "Sergeant Spooner is an expert soldier and a cunning merchant.",
+        "Information",
+        "Throughout much of his life information has always played an important factor in his decision-making, choosing carefully what he shares and to whom he shares it with.",
+        "Naturally he found his place after joining the military where his skills are of great value, and now uses his position as a front for his personal trading and information broking business.",
+        "Very little information is otherwise known about him, least of all as to why he has such a peculiar nickname."
+      ],
+      "image": "assets/encyclopedia/anomaly/encyclopedia_characters_sergeant_spooner.png"
+    },
+    {
+      "id": "anomaly-encyclopedia_characters_skinflint",
+      "category": "Characters",
+      "title": "Skinflint",
+      "body": [],
+      "tags": [],
+      "source": "anomaly-character-import",
+      "anomaly_pda_id": "encyclopedia_characters_skinflint",
+      "anomaly_bio": [
+        "Skinflint is Freedom's long-time trader in the Army Warehouses.",
+        "Information",
+        "Quiet and reserved by Freedom standards, Skinflint has little patience for the slow-witted, refusing to suffer fools lightly.",
+        "This has caused some tension between him and the base's resident medic, who he barely hides his contempt for.",
+        "Despite his somewhat sour attitude, he is widely appreciated among his faction for his foresight, his logistics skills and his willingness to pay for just about anything his fellow Freedomers bring back from their excursions."
+      ],
+      "image": "assets/encyclopedia/anomaly/encyclopedia_characters_skinflint.png"
+    },
+    {
+      "id": "anomaly-encyclopedia_characters_snitch",
+      "category": "Characters",
+      "title": "Snitch",
+      "body": [],
+      "tags": [],
+      "source": "anomaly-character-import",
+      "anomaly_pda_id": "encyclopedia_characters_snitch",
+      "anomaly_bio": [
+        "Snitch received his name for being a mysterious know-it-all stalker. Trades information in the Bar.",
+        "Information",
+        "Taking a residence in the 100 Rads Bar, he sells all kind of information for stalkers who are willing to pay a high amount of cash."
+      ],
+      "image": "assets/encyclopedia/anomaly/encyclopedia_characters_snitch.png"
+    },
+    {
+      "id": "anomaly-encyclopedia_characters_solid",
+      "category": "Characters",
+      "title": "Solid",
+      "body": [],
+      "tags": [],
+      "source": "anomaly-character-import",
+      "anomaly_pda_id": "encyclopedia_characters_solid",
+      "anomaly_bio": [
+        "Solid is the Freedom medic in Army Warehouses.",
+        "Information",
+        "Solid is known for two things: he has got quick hands, and he can treat wounds well. On the other hand, he is addicted to alcohol and drugs.",
+        "According to him, they help him \"focus\". But that does not stop the occasional wounded Freedom member from getting scarred under his treatment."
+      ],
+      "image": "assets/encyclopedia/anomaly/encyclopedia_characters_solid.png"
+    },
+    {
+      "id": "anomaly-encyclopedia_characters_spirit",
+      "category": "Characters",
+      "title": "Spirit",
+      "body": [],
+      "tags": [],
+      "source": "anomaly-character-import",
+      "anomaly_pda_id": "encyclopedia_characters_spirit",
+      "anomaly_bio": [
+        "Spirit is a former stalker and the Ecologist's local cook at the Yantar Mobile Lab.",
+        "Information",
+        "Despite having served as part of the Iskra Scientific Research and Investigation Team for five years, he only became notable for making excellent omelettes. By 2018, he was moved to Yantar to become a part-time chef under Sakharov's request.",
+        "Since the Monolith resurgence, however, he developed a weakness for alcohol, with Nemiroff Vodka being one of his more particular vices. While a bias for vodka is normal amongst Zone dwellers, his exceptional affinity for it has effectively barred him from being deployed in the field ever again."
+      ],
+      "image": "assets/encyclopedia/anomaly/encyclopedia_characters_spirit.png"
+    },
+    {
+      "id": "anomaly-encyclopedia_characters_spore",
+      "category": "Characters",
+      "title": "Spore",
+      "body": [],
+      "tags": [],
+      "source": "anomaly-character-import",
+      "anomaly_pda_id": "encyclopedia_characters_spore",
+      "anomaly_bio": [
+        "Spore is Clear Sky's trader and Nimble's trusted ally.",
+        "Information",
+        "Like all stalkers before him Spore came to the Zone seeking his fortune, immediately setting to work smuggling goods and information to, from, and through the Zone.",
+        "Before long he caught the ears of Nimble who soon after requested a meet, and the two immediately realised the potency of combining their efforts.",
+        "Through Nimble's contacts within his former faction, Spore was soon installed as Clear Sky's trader, allowing them to secure smuggling routes through the marshes and quickly establish what would become a thriving business relationship."
+      ],
+      "anomaly_profiles": [
+        {
+          "id": "mar_base_owl_stalker_trader",
+          "community": "csky",
+          "rank": "16893",
+          "role": "mar_base_owl_stalker_trader",
+          "bio": "Îïûòíûé ñòàëêåð. Äåòàëüíàÿ èíôîðìàöèÿ îòñóòñòâóåò.",
+          "icon": "ui_inGame2_csky_trade"
+        }
+      ],
+      "image": "assets/encyclopedia/anomaly/encyclopedia_characters_spore.png"
+    },
+    {
+      "id": "anomaly-encyclopedia_characters_stitch",
+      "category": "Characters",
+      "title": "Stitch",
+      "body": [],
+      "tags": [],
+      "source": "anomaly-character-import",
+      "anomaly_pda_id": "encyclopedia_characters_stitch",
+      "anomaly_bio": [
+        "Stitch is an experienced stalker who doubles as a medic.",
+        "Information",
+        "Formerly a hospital nurse working in Kiev, the stories he'd hear from treating former stalkers would eventually convince Stitch to head to the Zone himself. It so happened that he later met Strelok not too far from Agroprom, and thus joined his new group.",
+        "Enthusiastic, cheerful, and laid-back, he helps his companions endure the harsh conditions of the Zone's centre with his sense of humour and medical proficiency."
+      ],
+      "anomaly_profiles": [
+        {
+          "id": "stalker_stitch",
+          "community": "stalker",
+          "rank": "6754",
+          "role": "stalker_stitch",
+          "bio": "An experienced loner and Strelok's companion. The team's medic.",
+          "icon": "ui_inGame2_neutral_2_mask"
+        },
+        {
+          "id": "stalker_stitch_ms",
+          "community": "stalker",
+          "rank": "8754",
+          "role": "stalker_stitch_ms",
+          "bio": "An experienced loner and Strelok's companion. The team's medic.",
+          "icon": "ui_inGame2_neutral_2_mask"
+        },
+        {
+          "id": "stalker_stitch_oa",
+          "community": "stalker",
+          "rank": "9254",
+          "role": "stalker_stitch_oa",
+          "bio": "An experienced loner and Strelok's companion. The team's medic.",
+          "icon": "ui_inGame2_neutral_2_mask"
+        }
+      ],
+      "image": "assets/encyclopedia/anomaly/encyclopedia_characters_stitch.png"
+    },
+    {
+      "id": "anomaly-encyclopedia_characters_strelok",
+      "category": "Characters",
+      "title": "Strelok",
+      "body": [],
+      "tags": [],
+      "source": "anomaly-character-import",
+      "anomaly_pda_id": "encyclopedia_characters_strelok",
+      "anomaly_bio": [
+        "Strelok, also known as the Marked One, is a resourceful veteran stalker.",
+        "Information",
+        "One of the most experienced and capable stalkers, Strelok is one of the few people who managed to reach the CNPP and live to tell the tale. He was also the one responsible for disabling the Brain Scorcher and opening the path to the heart of the Zone back in 2012.",
+        "Following a period of time spent as an official research advisor, he eventually abandoned his position and evidently returned to the Zone to undertake yet another dangerous journey."
+      ],
+      "anomaly_profiles": [
+        {
+          "id": "lost_stalker_strelok",
+          "community": "stalker",
+          "rank": "30056",
+          "role": "lost_stalker_strelok",
+          "bio": "One of the most famous, or infamous, stalkers in the whole Zone.",
+          "icon": "ui_inGame2_strelok_ico"
+        },
+        {
+          "id": "stalker_strelok_hb",
+          "community": "stalker",
+          "rank": "31556",
+          "role": "stalker_strelok_hb",
+          "bio": "One of the most famous, or infamous, stalkers in the whole Zone.",
+          "icon": "ui_inGame2_strelok_ico"
+        },
+        {
+          "id": "stalker_strelok_oa",
+          "community": "stalker",
+          "rank": "31556",
+          "role": "stalker_strelok_oa",
+          "bio": "One of the most famous, or infamous, stalkers in the whole Zone.",
+          "icon": "ui_inGame2_strelok_ico"
+        }
+      ],
+      "image": "assets/encyclopedia/anomaly/encyclopedia_characters_strelok.png"
+    },
+    {
+      "id": "anomaly-encyclopedia_characters_stribog",
+      "category": "Characters",
+      "title": "Stribog",
+      "body": [],
+      "tags": [],
+      "source": "anomaly-character-import",
+      "anomaly_pda_id": "encyclopedia_characters_stribog",
+      "anomaly_bio": [
+        "Stribog is the quartermaster of Sin.",
+        "Information",
+        "Former bandit, captured and converted by Sin a few years ago. Owing to his background and a new perspective on life, he proves to be of great use to his community.",
+        "Not only does he collect equipment appropriated from fallen stalkers and military personnel, but has also established contacts with several traders willing to do business with a \"cult of dangerous fanatics\" as long as it pays well.",
+        "As an enlightened man who serves a higher cause, he is more than willing to trade what he now perceives as useless trinkets to obtain the tools necessary for his brothers to further that very cause."
+      ],
+      "image": "assets/encyclopedia/anomaly/encyclopedia_characters_stribog.png"
+    },
+    {
+      "id": "anomaly-encyclopedia_characters_surgeon",
+      "category": "Characters",
+      "title": "Surgeon",
+      "body": [],
+      "tags": [],
+      "source": "anomaly-character-import",
+      "anomaly_pda_id": "encyclopedia_characters_surgeon",
+      "anomaly_bio": [
+        "As his name suggests, Surgeon works as a Mercenary medic in Dead City.",
+        "Information",
+        "A quiet man, he was formerly part of Black's mercenary team. Although an undercover military agent managed to wipe out his old squad almost single-handedly, Surgeon himself quietly escaped and thus survived.",
+        "After spending a few years as a lone scavenger, he eventually restored his reputation by saving a band of mercenaries from a Monolith ambush in Limansk - keeping them medically stable and out of enemy fire until reinforcements could arrive. This act got him recommended for work with Dushman, and he's been living as the outfit's resident medic ever since."
+      ],
+      "image": "assets/encyclopedia/anomaly/encyclopedia_characters_surgeon.png"
+    },
+    {
+      "id": "anomaly-encyclopedia_characters_trunk",
+      "category": "Characters",
+      "title": "Trunk",
+      "body": [],
+      "tags": [],
+      "source": "anomaly-character-import",
+      "anomaly_pda_id": "encyclopedia_characters_trunk",
+      "anomaly_bio": [
+        "Trunk is the Griffin team's technician on the Outskirts of Pripyat.",
+        "Information",
+        "Trunk worked as a security guard for Triple Canopy in the USA a long time ago, before moving into the Zone. The Syndicate hired him for his long-term experience in the field and military equipment.",
+        "He is a part of Griffin's team. He carries out repairs and maintains supplies with the help of Meeker."
+      ],
+      "image": "assets/encyclopedia/anomaly/encyclopedia_characters_trunk.png"
+    },
+    {
+      "id": "anomaly-encyclopedia_characters_vector",
+      "category": "Characters",
+      "title": "Vector",
+      "body": [],
+      "tags": [],
+      "source": "anomaly-character-import",
+      "anomaly_pda_id": "encyclopedia_characters_vector",
+      "anomaly_bio": [
+        "His friends refer to him as \"that one angry merc\". Vector is both a scout and a supplier at Waste Processing Station in Zaton.",
+        "Information",
+        "Vector is known for his bad attitude in general. Despite that, he is an experienced mercenary who offers a wide variety of weapons and guidance from Zaton to the Dead City. He and Leopard know the underground network in Dead City, and can lead their clients safely."
+      ],
+      "image": "assets/encyclopedia/anomaly/encyclopedia_characters_vector.png"
+    },
+    {
+      "id": "anomaly-encyclopedia_characters_vodnik",
+      "category": "Characters",
+      "title": "Vodnik",
+      "body": [],
+      "tags": [],
+      "source": "anomaly-character-import",
+      "anomaly_pda_id": "encyclopedia_characters_vodnik",
+      "anomaly_bio": [
+        "Vodnik serves as one of the many envoys of Sin.",
+        "Information",
+        "Long ago, he was an ordinary member of Freedom, drawn to the Zone by curiosity. One fateful day whilst on a patrol on the outskirts of the Red Forest, he encountered a group of tall, hooded stalkers wearing dark trench coats.",
+        "Already fascinated by its many unique, strange phenomena, he would soon become one of the Zone's most ardent defenders and preachers.",
+        "Nowadays, Vodnik attempts to persuade common stalkers to join the ranks of Sin, so that one day they might walk the peaceful expanse of an Earth-wide Vyraj."
+      ],
+      "anomaly_profiles": [
+        {
+          "id": "greh_envoy",
+          "community": "greh_npc",
+          "rank": "7200",
+          "role": "greh_envoy",
+          "bio": "An envoy sent by a mysterious faction.",
+          "icon": "ui_inGame2_bandit_4"
+        }
+      ],
+      "image": "assets/encyclopedia/anomaly/encyclopedia_characters_vodnik.png"
+    },
+    {
+      "id": "anomaly-warlab_invisible_stalker",
+      "category": "Characters",
+      "title": "Warlab Entity",
+      "body": [],
+      "tags": [],
+      "source": "anomaly-character-import",
+      "anomaly_bio": [
+        "Unexpected side effect of the project \"Awareness\"."
+      ],
+      "anomaly_profiles": [
+        {
+          "id": "warlab_invisible_stalker",
+          "community": "trader",
+          "rank": "173",
+          "role": "trader",
+          "bio": "Unexpected side effect of the project \"Awareness\".",
+          "icon": "ui_inGame2_Hero"
+        }
+      ]
+    },
+    {
+      "id": "anomaly-stalker_wayfarer",
+      "category": "Characters",
+      "title": "Wayfarer",
+      "body": [],
+      "tags": [],
+      "source": "anomaly-character-import",
+      "anomaly_bio": [
+        "An experienced loner and Strelok's companion. The team's anomaly expert."
+      ],
+      "anomaly_profiles": [
+        {
+          "id": "stalker_wayfarer",
+          "community": "stalker",
+          "rank": "9967",
+          "role": "stalker_wayfarer",
+          "bio": "An experienced loner and Strelok's companion. The team's anomaly expert.",
+          "icon": "ui_inGame2_neutral_nauchniy"
+        }
+      ]
+    },
+    {
+      "id": "anomaly-encyclopedia_characters_western_goods_ashes",
+      "category": "Characters",
+      "title": "Williams \"Ashes\" Heades",
+      "body": [],
+      "tags": [],
+      "source": "anomaly-character-import",
+      "anomaly_pda_id": "encyclopedia_characters_western_goods_ashes",
+      "anomaly_bio": [
+        "Williams \"Ashes\" Heades is a trader. He hangs around at the Book Store (Pripyat Outskirts).",
+        "Information",
+        "Williams \"Ashes\" Heades is a member of the Mercenaries. Former UN soldier, he was sent to multiple theaters of war as part of UN task forces. He fought the civil war in the 2010 rebellion in Altis, Greece.",
+        "He was later sent to the Chornobyl exclusion zone as part of a special UNISG deployment. Not a lot is known about what he was tasked with, all that people know is he decided to stay and did not leave with the rest of the deployment.",
+        "Trivia",
+        "• This trader is the main importer for western goods in the Zone."
+      ],
+      "anomaly_profiles": [
+        {
+          "id": "stalker_western_goods_trader",
+          "community": "killer",
+          "rank": "15000",
+          "role": "stalker_western_goods_trader",
+          "bio": "Williams \"Ashes\" Heades is a member of the Mercenaries. Former UN soldier, he was sent to multiple theaters of war as part of UN task forces. He fought the civil war in the 2010 rebellion in Altis, Greece. He was later sent to the Chornobyl exclusion zone as part of a special UNISG deployment. Not a lot is known about what he was tasked with, all that people know is he decided to stay and did not leave with the rest of the deployment.",
+          "icon": "ui_npc_small_williams_heades"
+        }
+      ]
+    },
+    {
+      "id": "anomaly-encyclopedia_characters_xenotech",
+      "category": "Characters",
+      "title": "Xenotech",
+      "body": [],
+      "tags": [],
+      "source": "anomaly-character-import",
+      "anomaly_pda_id": "encyclopedia_characters_xenotech",
+      "anomaly_bio": [
+        "Xenotech is a technician who repairs gear mostly for newbie stalkers.",
+        "Information",
+        "Working out of the neutral base in the Cordon - situated about halfway between the ruined bridge and the \"High Hopes\" anomaly - Xenotech is a gifted technician whose efforts are of great value to stalkers new to the Zone."
+      ],
+      "image": "assets/encyclopedia/anomaly/encyclopedia_characters_xenotech.png"
+    },
+    {
+      "id": "anomaly-encyclopedia_characters_yar",
+      "category": "Characters",
+      "title": "Yar",
+      "body": [],
+      "tags": [],
+      "source": "anomaly-character-import",
+      "anomaly_pda_id": "encyclopedia_characters_yar",
+      "anomaly_bio": [
+        "Yar, also known as Uncle Yar, is a stalker with many talents.",
+        "Information",
+        "He is well-known in the Zone for being a brilliant technician, with jokes that he can make an anti-aircraft gun from a rusty rifle perhaps not being all that far from the truth.",
+        "Following the end of the Faction Wars and the rush towards the centre of the Zone, he travelled with Freedom's expedition to Yanov station, before very briefly working as a medic in the Outskirts.",
+        "He soon returned after the ceasefire with Duty broke down, where he decided yet again to change his profession and try his hand at becoming an information broker."
+      ],
+      "image": "assets/encyclopedia/anomaly/encyclopedia_characters_yar.png"
+    },
+    {
+      "id": "anomaly-bar_visitors_zhorik_stalker_guard2",
+      "category": "Characters",
+      "title": "Zhorik",
+      "body": [],
+      "tags": [],
+      "source": "anomaly-character-import",
+      "anomaly_bio": [
+        "Garik's twin brother. Bouncer at the bar. As close-mouthed as his brother."
+      ],
+      "anomaly_profiles": [
+        {
+          "id": "bar_visitors_zhorik_stalker_guard2",
+          "community": "stalker",
+          "rank": "10516",
+          "role": "bar_visitors_zhorik_stalker_guard2",
+          "bio": "Garik's twin brother. Bouncer at the bar. As close-mouthed as his brother.",
+          "icon": "ui_inGame2_zhorik_guard"
+        }
       ]
     }
   ]
