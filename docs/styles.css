@@ -956,3 +956,11 @@ button.weapon-compatibility-entry { cursor: pointer; }
 .armor-faction-badge[data-faction="BND"] { color:#efddc8; border-color:#b39679; background:#433326; }
 .armor-faction-badge[data-faction="MLT"] { color:#e5d6ff; border-color:#b499dc; background:#3e3152; }
 .armor-faction-badge[data-faction="N/A"] { color:#e0e3da; border-color:#a1a79b; background:#383d36; }
+
+/* Local role view */
+.standard-role .pin-actions button:last-child { display: none; }
+#gm-dialog { background: #1b241e; color: #c9d4a7; border: 1px solid #738653; max-width: min(90vw, 28rem); }
+#gm-dialog::backdrop { background: #000b; }
+#gm-dialog input { width: 100%; margin: .4rem 0; }
+.gm-row { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin: .5rem 0; }
+.gm-row strong { flex: 1; }

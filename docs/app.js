@@ -1,3 +1,4 @@
+import {defaultGms, findGm, verifyGm, makeGm, removeGm, validRegistry} from './gm-access.js';
 import {validCategoryLoot, mutantSpecies, generateCategoryLoot, formatLootReport, rarityLabel, categoryLabel, kg, lootItemNotes, defaultLootParameters, haulWeightLabel, lootSpawnDefaults} from './loot.js';
 import {bundledLoot, bundledItemIcons, bundledArtifacts, bundledJobs, bundledPortraits} from './loot-fallback.js';
 import {initItemViewer, itemDetails, itemVisual, validItemIcons, validArtifacts, validViewerItems} from './item-viewer.js';
@@ -116,7 +117,10 @@ initPdaRadio(pdaFeedback, toast);
 initPdaAbout();
 const titles={loot:'FIELD RECOVERY',dice:'TACTICAL UTILITIES',roster:'STALKER DATABASE',items:'ITEM VIEWER',encyclopedia:'ZONE ENCYCLOPEDIA',settings:'BOT SETTINGS',radio:'PDA RADIO'};
 const tabs=[...document.querySelectorAll('nav[aria-label="PDA modules"] [role=tab]')];
+let gmActive = false;
+const allowedTabs = new Set(['roster','items','encyclopedia','radio','settings']);
 function activate(tab, playTabSound = true) {
+  if (!gmActive && !allowedTabs.has(tab.getAttribute('aria-controls'))) return;
   if (tab.getAttribute('aria-controls') !== 'dice') pdaFeedback.stopEcho();
   if (playTabSound && tab.getAttribute('aria-selected') !== 'true') pdaFeedback('tab');
   for (const t of tabs) {
@@ -134,9 +138,10 @@ function revealTab(tab) {
   if (bounds.left < viewport.left) nav.scrollLeft += bounds.left - viewport.left;
   else if (bounds.right > viewport.right) nav.scrollLeft += bounds.right - viewport.right;
 }
-tabs.forEach((tab,index)=>{tab.addEventListener('click',()=>activate(tab));tab.addEventListener('keydown',event=>{let next;if(event.key==='ArrowRight')next=(index+1)%tabs.length;if(event.key==='ArrowLeft')next=(index+tabs.length-1)%tabs.length;if(event.key==='Home')next=0;if(event.key==='End')next=tabs.length-1;if(next!==undefined){event.preventDefault();const target=tabs[next];activate(target);target.focus({preventScroll:true});revealTab(target);}});});
+tabs.forEach((tab,index)=>{tab.addEventListener('click',()=>activate(tab));tab.addEventListener('keydown',event=>{let next;if(event.key==='ArrowRight')next=(index+1)%tabs.length;if(event.key==='ArrowLeft')next=(index+tabs.length-1)%tabs.length;if(event.key==='Home')next=0;if(event.key==='End')next=tabs.length-1;if(next!==undefined){event.preventDefault();let target=tabs[next]; if (target.hidden) { const visible=tabs.filter(t=>!t.hidden); const position=visible.indexOf(tab); target=event.key==='Home'?visible[0]:event.key==='End'?visible.at(-1):visible[(position+(event.key==='ArrowLeft'?-1:1)+visible.length)%visible.length]; } activate(target);target.focus({preventScroll:true});revealTab(target);}});});
 const settingsTabs = [...document.querySelectorAll('.settings-rail [role=tab]')];
 function activateSettings(tab) {
+  if (!gmActive && tab.id !== 'settings-tab-loot') return;
   if (tab.getAttribute('aria-selected') === 'true') return;
   for (const item of settingsTabs) {
     const active = item === tab;
@@ -157,11 +162,86 @@ settingsTabs.forEach((tab, index) => {
     if (event.key === 'End') next = settingsTabs.length - 1;
     if (next !== undefined) {
       event.preventDefault();
-      activateSettings(settingsTabs[next]);
-      settingsTabs[next].focus({preventScroll: true});
+      let target = settingsTabs[next];
+      if (target.hidden) { const visible = settingsTabs.filter(item => !item.hidden); const position = visible.indexOf(tab); target = event.key === 'Home' ? visible[0] : event.key === 'End' ? visible.at(-1) : visible[(position + (event.key === 'ArrowUp' ? -1 : 1) + visible.length) % visible.length]; }
+      activateSettings(target);
+      target.focus({preventScroll: true});
     }
   });
 });
+// This is a local view gate, not authorization for public files or APIs.
+const gmRegistryKey = 'stalkerweb.gm-registry.v1';
+let gmRegistry;
+try { gmRegistry = JSON.parse(localStorage.getItem(gmRegistryKey)); } catch {}
+if (!validRegistry(gmRegistry)) gmRegistry = structuredClone(defaultGms);
+const gmDialog = $('gm-dialog'), gmForm = $('gm-login-form'), gmStatus = $('gm-login-status');
+let gmCandidate = '';
+function saveGmRegistry(next) {
+  try { localStorage.setItem(gmRegistryKey, JSON.stringify(next)); gmRegistry = next; return true; }
+  catch { $('gm-management-status').textContent = 'Cannot save registry in this browser.'; return false; }
+}
+function renderGms() {
+  const list = $('gm-list'); list.replaceChildren();
+  for (const entry of gmRegistry) {
+    const row = make('div','gm-row'); const name = make('strong','',entry.username);
+    const passwordInput = make('input'); passwordInput.type = 'password'; passwordInput.placeholder = 'New password'; passwordInput.maxLength = 256; passwordInput.setAttribute('aria-label', `New password for ${entry.username}`);
+    const change = make('button','', 'Change password'); change.type = 'button';
+    change.addEventListener('click', async () => {
+      if (!gmActive) return;
+      const password = passwordInput.value;
+      try { const replacement = await makeGm(entry.username,password); if (saveGmRegistry(gmRegistry.map(item => item === entry ? replacement : item))) { renderGms(); $('gm-management-status').textContent = 'Password updated locally.'; } }
+      catch (error) { $('gm-management-status').textContent = error.message; }
+    });
+    const remove = make('button','', 'Remove'); remove.type = 'button'; remove.disabled = gmRegistry.length === 1;
+    remove.addEventListener('click', () => { if (!gmActive) return; try { const next = removeGm(gmRegistry,entry.username); if (saveGmRegistry(next)) { renderGms(); $('gm-management-status').textContent = 'GM removed locally.'; if (entry.username.toLowerCase() === gmCandidate.toLowerCase()) setGmRole(false); } } catch(error) { $('gm-management-status').textContent = error.message; } });
+    row.append(name,passwordInput,change,remove); list.append(row);
+  }
+}
+function setGmRole(active) {
+  gmActive = active;
+  document.body.classList.toggle('standard-role', !active);
+  $('gm-login-open').textContent = active ? 'GAMEMASTER / SWITCH TO STANDARD' : 'STANDARD / GM LOGIN';
+  for (const tab of tabs) tab.hidden = !active && !allowedTabs.has(tab.getAttribute('aria-controls'));
+  $('settings-tab-gm').hidden = !active;
+  $('settings-tab-dispatch').hidden = !active; $('settings-tab-economy').hidden = !active;
+  $('gm-loot-settings').hidden = !active;
+  $('settings-tab-loot').textContent = active ? 'Loot' : 'Interface Sound';
+  if (!active) { activate($('tab-roster'), false); activateSettings($('settings-tab-loot')); }
+  renderGms();
+}
+$('gm-login-open').addEventListener('click', () => {
+  if (gmActive) { setGmRole(false); return; }
+  gmForm.reset(); gmCandidate = ''; gmStatus.textContent = ''; $('gm-password-step').hidden = true; $('gm-login-next').textContent = 'Continue'; $('gm-login-name').readOnly = false; gmDialog.showModal();
+});
+$('gm-login-cancel').addEventListener('click', () => gmDialog.close());
+gmForm.addEventListener('submit', async event => {
+  event.preventDefault();
+  if (!gmCandidate) {
+    const entry = findGm(gmRegistry,$('gm-login-name').value);
+    if (!entry) { gmStatus.textContent = 'Username is not registered. Continue as Standard or try again.'; return; }
+    gmCandidate = entry.username; $('gm-login-name').readOnly = true; $('gm-password-step').hidden = false; $('gm-login-next').textContent = 'Log in'; gmStatus.textContent = ''; $('gm-login-password').focus(); return;
+  }
+  try {
+    if (!await verifyGm(gmRegistry,gmCandidate,$('gm-login-password').value)) { gmStatus.textContent = 'Incorrect password.'; return; }
+    gmDialog.close(); $('gm-login-password').value = ''; setGmRole(true);
+  } catch { gmStatus.textContent = 'Password verification requires Web Crypto in a secure browser context.'; }
+});
+$('gm-add-form').addEventListener('submit', async event => {
+  event.preventDefault(); if (!gmActive) return;
+  try { const name = $('gm-new-name').value.trim(); if (gmRegistry.length >= 100) throw Error('Registry is full.'); if (findGm(gmRegistry,name)) throw Error('That username is already registered.');
+    const entry = await makeGm(name,$('gm-new-password').value); if (saveGmRegistry([...gmRegistry,entry])) { event.target.reset(); renderGms(); $('gm-management-status').textContent = 'GM added locally.'; }
+  } catch (error) { $('gm-management-status').textContent = error.message; }
+});
+$('gm-export').addEventListener('click', () => { if (gmActive) copy(JSON.stringify(gmRegistry,null,2)); });
+// Capture programmatic clicks as well as normal interaction on hidden controls.
+function blockStandardAction(event) {
+  if (gmActive) return;
+  const target = event.target;
+  if (target.closest('#gm-loot-settings, #settings-dispatch, #settings-economy, #settings-gm, #loot, #dice') || target.closest('#tab-loot, #tab-dice, #settings-tab-dispatch, #settings-tab-economy, #settings-tab-gm') || target.closest('.pin-actions button:last-child')) { event.preventDefault(); event.stopImmediatePropagation(); }
+}
+for (const type of ['click','submit','input','change']) document.addEventListener(type, blockStandardAction, true);
+setGmRole(false);
+
 for(const select of document.querySelectorAll('.faction-select')) {if(select.dataset.all)select.add(new Option(select.dataset.all,''));for(const [key,name]of Object.entries(factions))select.add(new Option(name,key));}
 $('loot-faction').querySelector('option[value=""]').textContent = 'Unspecified faction';
 for(const [key,label] of [['merc','Mercenary'],['ecologists','Ecologist']])$('loot-faction').querySelector(`option[value="${key}"]`).textContent=label;

@@ -100,6 +100,7 @@ try{
     assert.fail(`Condition timed out (radio status ${status}): ${expression}`);
   };
   await call('Runtime.enable');await call('Log.enable');await call('Page.enable');await call('Network.enable');
+  const loginGm = async () => { await evaluate(`(() => { const g=id=>document.getElementById(id); g('gm-login-open').click(); g('gm-login-name').value='Marx'; g('gm-login-form').requestSubmit(); g('gm-login-password').value='Marx-ChangeMe-2026'; g('gm-login-form').requestSubmit(); })()`); await waitFor("document.getElementById('gm-login-open').textContent.startsWith('GAMEMASTER')"); };
   await call('Emulation.setFocusEmulationEnabled',{enabled:true});
   for(const url of [`http://127.0.0.1:${server.address().port}/`,pathToFileURL(join(root,'index.html')).href]){
     await call('Page.navigate',{url});
@@ -109,6 +110,7 @@ try{
     const startup=await evaluate(`(()=>{const b=document.getElementById('pda-boot'),s=document.querySelector('.screen'),r=b.getBoundingClientRect(),sr=s.getBoundingClientRect();return {visible:!b.hidden,quote:document.getElementById('boot-quote').textContent,inside:r.left>=sr.left&&r.right<=sr.right&&r.top>=sr.top&&r.bottom<=sr.bottom,scroll:document.documentElement.scrollHeight>innerHeight};})()`);
     assert.ok(startup.visible && startup.quote && startup.inside && !startup.scroll, JSON.stringify(startup));
     await waitFor("document.getElementById('pda-boot').hidden");
+    await loginGm();
     const preferences = await evaluate(`(async () => {
       const get=id=>document.getElementById(id);
       get('tab-settings').click();
@@ -763,6 +765,7 @@ try{
     await waitFor(`performance.timeOrigin !== ${migrationOrigin} && document.querySelector('#barkeep-inventory [data-item-id="medkit"]')`);
     assert.equal(await evaluate(`document.querySelector('#barkeep-inventory [data-item-id="medkit"] output').textContent`), '2 in stock');
     await waitFor("document.getElementById('pda-boot').hidden");
+    await loginGm();
     for (const [width, height] of [[1240, 820], [360, 640]]) {
       await call('Emulation.setDeviceMetricsOverride', {width, height, deviceScaleFactor:1, mobile:false});
       const trader = await evaluate(`(async () => {
@@ -907,6 +910,7 @@ try{
     await call('Page.reload'); await traderReload;
     await waitFor(`performance.timeOrigin !== ${priorPage} && document.querySelector('#barkeep-inventory [data-item-id="medkit"]')`);
     await waitFor("document.getElementById('pda-boot').hidden");
+    await loginGm();
     const persisted = await evaluate(`(() => {
       document.getElementById('tab-dice').click(); document.getElementById('barkeep-app').click();
       const count = document.querySelector('#barkeep-inventory [data-item-id="medkit"] output').textContent;

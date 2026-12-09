@@ -19,6 +19,14 @@ Branch: `main`. See git status and log for the current push state.
 
 Use `git show --stat <hash>` for the authoritative modified-file lists.
 
+## Local GM view gate (not security)
+
+- The site remains a public static application. The new two-step GM login and Standard/GM controls are **only a local view gate**: anyone can inspect or modify the browser code, hashes, public data, and requests. Do not use it to protect private data or authorize server actions. The existing snapshot Worker still uses its separate upload key; it has no username/password authentication endpoint and was not changed. A real secure deployment needs a server-enforced authorization service and private storage for GM-only data.
+- Initial local usernames/passwords: `Primary` / `Primary-ChangeMe-2026`, `Marx` / `Marx-ChangeMe-2026`, `Kriz` / `Kriz-ChangeMe-2026`. These are public defaults and must not be reused elsewhere. Each browser should change them in Settings → Gamemaster Access. PBKDF2-SHA-256 (210,000 iterations, random per-account salt) stores hashes, not plaintext passwords; public hashes remain subject to offline guessing.
+- The registry is stored independently in each browser under `stalkerweb.gm-registry.v1`; changing a password or adding/removing a GM does not update other browsers. Copy registry config exports the hash records; to make them the new defaults, replace `defaultGms` in `docs/gm-access.js` with the copied array and rebuild. Existing local registries are not overwritten. Resetting browser storage restores public defaults. Login lasts only until refresh or switching to Standard; file mode requires browser Web Crypto support.
+- No Worker proxy named `stalkerbot-trader-proxy` was found in this repository or the searched sibling projects. `worker/snapshot-worker.mjs` is the existing separate snapshot upload service. A separate candidate `worker/trader-kv-worker.mjs` was added concurrently and has a shared-key verification endpoint, not individual password authentication; it was not changed or integrated here.
+- Verification: `python docs/build.py`, `node docs/tests/gm-browser-smoke.mjs`, and `node docs/tests/browser-smoke.mjs` passed. `npm test` reported 82 passed and the same three pre-existing loot failures listed below.
+
 ## Anomaly character import
 
 - Selected MO2 profile `12-05-26-Stable`: 178 enabled mods. `scripts/import_anomaly_characters.py` overlays the unpacked base configs, loose game files, then enabled mods in MO2 priority order. It imported 69 new Encyclopedia characters and attached source material to 8 existing curated characters; 67 PDA entries and 49 usable profile candidates were found. Existing curated prose and artwork were retained.

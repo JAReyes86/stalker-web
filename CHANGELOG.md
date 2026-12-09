@@ -62,6 +62,8 @@ Unreleased, then move them into a dated release or milestone when delivered.
 
 ### Added
 
+- Added a two-step local GM view gate, Standard navigation and settings restrictions, and browser-local GM registry management. This is a convenience control only; public site code and data remain accessible and the snapshot Worker retains separate authentication.
+
 - Imported 69 Anomaly characters from PDA dossiers and gameplay profiles and added source entries to 8 existing curated characters, with 57 extracted portrait crops. The extraction audit records unresolved and ambiguous profiles.
 
 - An iTheon-inspired **PDA Taskboard** with nearby

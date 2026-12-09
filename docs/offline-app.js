@@ -749,6 +749,40 @@ const bundledEncyclopedia = {"categories":["RP Guide","Anomalies","Artifacts","M
 const bundledJobs = [{"category":"Combat","jobs":[{"title":"Armed Ecologist Escort","description":"Escorts Ecologists out into anomalous fields so they can conduct research safely."},{"title":"Hired Killer","description":"Guns for hire in the Zone are cheap ways to get somebody else to do the dirty work for you given you have the money to do so."},{"title":"Caravan Guard","description":"Protects supply runners and traders moving high-value cargo between major hubs like Rostok, Yanov, and the Skadovsk."},{"title":"Faction Mercenary","description":"Sells their rifle to the highest bidder during turf wars between Duty, Freedom, and other major Zone powers without pledging permanent loyalty."},{"title":"Perimeter Watchman","description":"Stands guard at base checkpoints and camp perimeters, fending off mutant packs and hostile raiders."},{"title":"Bounty Hunter","description":"Tracks down rogue stalkers, traitors, and wanted criminals across the Zone to collect rewards from faction leaders or grieving acquaintances."}]},{"category":"Exploration & Hunting","jobs":[{"title":"Pathfinder","description":"Braves dangerous, anomaly-blocked areas to find new, accessible paths for other stalkers."},{"title":"Mutant Hunter","description":"Hunts, kills, and harvests mutants for a living to provide a stable source of food and valuable biological parts to stalker bases and camps."},{"title":"Artifact Hunter","description":"Specializes in navigating lethal anomaly fields using detectors and bolts to extract rare, profitable artifacts."},{"title":"Zone Guide","description":"Leads rookies, tourists, and rich outsiders safely through the Zone's shifting hazards for a hefty fee."},{"title":"Deep-Zone Scout","description":"Ventures north past the Scorcher or into uncharted territories to map out new locations, factions, and threats before anyone else."}]},{"category":"Technical & Support","jobs":[{"title":"Technician / Mechanic","description":"Repairs, maintains, and upgrades worn-out firearms and battered protective suits using scavenged parts and specialized toolkits."},{"title":"Field Medic","description":"Patches up bullet wounds, treats radiation sickness, and supplies stimpaks and antirad drugs to injured stalkers."},{"title":"Electronics & Detector Specialist","description":"Modifies, repairs, and builds custom anomaly detectors, PDAs, and psy-protection headgear."},{"title":"Armorer","description":"Focuses specifically on reinforcing body armor, replacing ceramic plates, and weaving mutant hides into suits for better anomaly resistance."}]},{"category":"Economy & Logistics","jobs":[{"title":"Trader / Barkeep","description":"Runs local shops or bars, acting as the economic lifeblood of a camp by buying artifacts and selling ammo, food, and gear."},{"title":"Smuggler","description":"Bribes military patrols and navigates secret perimeter gaps to bring outside goods into the Zone and smuggle rare artifacts out."},{"title":"Scavenger / Scrapper","description":"Picks through abandoned Soviet factories, wrecked vehicles, and old battlefields to salvage usable electronics, tools, and scrap metal."},{"title":"Courier / Runner","description":"Delivers sensitive encrypted PDAs, small packages, and urgent messages quickly across dangerous territory, relying on speed over firepower."},{"title":"Fence","description":"Buys stolen goods, unmarked faction gear, and questionable loot with no questions asked, laundering it back into the Zone's economy."}]},{"category":"Underworld & Espionage","jobs":[{"title":"Bandit / Highwayman","description":"Ambushes lone stalkers and rookie squads at choke points to extort tolls or strip them of their hard-earned loot."},{"title":"Information Broker","description":"Collects, verifies, and sells secrets, stash coordinates, faction movements, and blackmail material from the safety of neutral hubs."},{"title":"Double Agent / Mole","description":"Infiltrates rival factions on behalf of Duty, Freedom, or the Military to sabotage operations and leak critical intelligence."}]},{"category":"Science & Occult","jobs":[{"title":"Freelance Researcher","description":"Works independently or on contract for the Ecologists to place scanners, take radiation readings, and observe anomalous phenomena."},{"title":"Anomaly Mapper","description":"Tracks the shifting locations of anomalies after every Emission, selling updated PDA map data so other stalkers don't walk into a Whirligig."}]}];
 const bundledPortraits = {"loner":[{"id":"stalker_neutral_stalker_neutral_1","label":"Leather jacket","image":"assets/portraits/3d/loner-stalker-neutral-1.png"},{"id":"stalker_neutral_stalker_neutral_2","label":"Sunrise suit","image":"assets/portraits/3d/loner-stalker-neutral-2.png"},{"id":"stalker_neutral_stalker_neutral_2_gp5","label":"Sunrise suit / GP-5","image":"assets/portraits/3d/loner-stalker-neutral-2-gp5.png"},{"id":"stalker_neutral_stalker_neutral_sunrise_mk2_3_gp10","label":"Sunrise Mk II / GP-10","image":"assets/portraits/3d/loner-stalker-neutral-sunrise-mk2-3-gp10.png"},{"id":"stalker_neutral_stalker_neutral2g_goggles_ghillieponcho","label":"Ghillie poncho / goggles","image":"assets/portraits/3d/loner-stalker-neutral2g-goggles-ghillieponcho.png"},{"id":"stalker_neutral_stalker_neutral_nauchniy","label":"SEVA suit","image":"assets/portraits/3d/loner-stalker-neutral-nauchniy.png"},{"id":"stalker_neutral_stalker_neutral_exolight_legend_2","label":"Exolight / Legend","image":"assets/portraits/3d/loner-stalker-neutral-exolight-legend-2.png"},{"id":"stalker_neutral_stalker_neutral4a","label":"Exoskeleton","image":"assets/portraits/3d/loner-stalker-neutral4a.png"}],"bandit":[{"id":"stalker_bandit_stalker_bandit_1","label":"Leather jacket","image":"assets/portraits/3d/bandit-stalker-bandit-1.png"},{"id":"stalker_bandit_stalker_bandit1b","label":"Leather jacket / alternate","image":"assets/portraits/3d/bandit-stalker-bandit1b.png"},{"id":"stalker_bandit_stalker_bandit_2a","label":"Sunrise suit","image":"assets/portraits/3d/bandit-stalker-bandit-2a.png"},{"id":"stalker_bandit_stalker_bandit_2a_gp5","label":"Sunrise suit / GP-5","image":"assets/portraits/3d/bandit-stalker-bandit-2a-gp5.png"},{"id":"stalker_bandit_stalker_bandit_seva1","label":"SEVA suit","image":"assets/portraits/3d/bandit-stalker-bandit-seva1.png"},{"id":"stalker_bandit_stalker_bandit_5_gasmask","label":"Armored trenchcoat / gas mask","image":"assets/portraits/3d/bandit-stalker-bandit-5-gasmask.png"}],"duty":[{"id":"stalker_dolg_stalker_dolg1a","label":"Leather jacket","image":"assets/portraits/3d/duty-stalker-dolg1a.png"},{"id":"stalker_dolg_stalker_dolg2a","label":"PSZ-5 suit","image":"assets/portraits/3d/duty-stalker-dolg2a.png"},{"id":"stalker_dolg_stalker_dolg_1_altyn","label":"Duty field kit / Altyn","image":"assets/portraits/3d/duty-stalker-dolg-1-altyn.png"},{"id":"stalker_dolg_stalker_dolg_berill_2ndgen_2","label":"Berill / second generation","image":"assets/portraits/3d/duty-stalker-dolg-berill-2ndgen-2.png"},{"id":"stalker_dolg_stalker_dolg_berill_2_altyn_1","label":"Berill / Altyn","image":"assets/portraits/3d/duty-stalker-dolg-berill-2-altyn-1.png"},{"id":"stalker_dolg_stalker_dolg_skat_gp21_altyn_1","label":"SKAT / GP-21 and Altyn","image":"assets/portraits/3d/duty-stalker-dolg-skat-gp21-altyn-1.png"},{"id":"stalker_dolg_stalker_dolg4nosorog","label":"Nosorog","image":"assets/portraits/3d/duty-stalker-dolg4nosorog.png"}],"freedom":[{"id":"stalker_freedom_stalker_freedom_0","label":"Leather jacket","image":"assets/portraits/3d/freedom-stalker-freedom-0.png"},{"id":"stalker_freedom_stalker_freedom_2","label":"Guardian suit","image":"assets/portraits/3d/freedom-stalker-freedom-2.png"},{"id":"stalker_freedom_stalker_freedom_2_custom_backpacker","label":"Guardian suit / field pack","image":"assets/portraits/3d/freedom-stalker-freedom-2-custom-backpacker.png"},{"id":"stalker_freedom_stalker_freedom_berill_ach7","label":"Berill / ACH-7","image":"assets/portraits/3d/freedom-stalker-freedom-berill-ach7.png"},{"id":"stalker_freedom_stalker_freedom_ps5m_flecktarn_6","label":"PS5-M / Flecktarn","image":"assets/portraits/3d/freedom-stalker-freedom-ps5m-flecktarn-6.png"},{"id":"stalker_freedom_stalker_freedom_skat9_fdcamo_largebackpack","label":"SKAT-9 / large field pack","image":"assets/portraits/3d/freedom-stalker-freedom-skat9-fdcamo-largebackpack.png"},{"id":"stalker_freedom_stalker_freedom4nosorog","label":"Nosorog","image":"assets/portraits/3d/freedom-stalker-freedom4nosorog.png"}],"military":[{"id":"stalker_soldier_light_voen","label":"Light military kit","image":"assets/portraits/3d/military-light-voen.png"},{"id":"stalker_soldier_stalker_soldier_sunrise_custom_9","label":"Sunrise suit / military","image":"assets/portraits/3d/military-stalker-soldier-sunrise-custom-9.png"},{"id":"stalker_soldier_stalker_soldier_ssu_berill_10","label":"Berill / SSU","image":"assets/portraits/3d/military-stalker-soldier-ssu-berill-10.png"},{"id":"stalker_soldier_stalker_soldier_2_altyn","label":"Military field kit / Altyn","image":"assets/portraits/3d/military-stalker-soldier-2-altyn.png"},{"id":"stalker_soldier_stalker_soldier_4_skat","label":"SKAT armor","image":"assets/portraits/3d/military-stalker-soldier-4-skat.png"},{"id":"stalker_soldier_stalker_soldier4nosorog","label":"Nosorog","image":"assets/portraits/3d/military-stalker-soldier4nosorog.png"}],"merc":[{"id":"stalker_merc_stalker_merc_sun1","label":"Sunrise suit","image":"assets/portraits/3d/merc-stalker-merc-sun1.png"},{"id":"stalker_merc_stalker_merc_ps5m_tactic_1","label":"PS5-M / tactical","image":"assets/portraits/3d/merc-stalker-merc-ps5m-tactic-1.png"},{"id":"stalker_merc_stalker_merc_skat_altyn_1","label":"SKAT / Altyn","image":"assets/portraits/3d/merc-stalker-merc-skat-altyn-1.png"},{"id":"stalker_merc_stalker_merc_seva_skat_armour_1","label":"SEVA / SKAT plates","image":"assets/portraits/3d/merc-stalker-merc-seva-skat-armour-1.png"},{"id":"stalker_merc_stalker_merc_exolight_dy_mask_1","label":"Exolight / respirator","image":"assets/portraits/3d/merc-stalker-merc-exolight-dy-mask-1.png"},{"id":"stalker_merc_stalker_merc4nosorog","label":"Nosorog","image":"assets/portraits/3d/merc-stalker-merc4nosorog.png"}],"clear_sky":[{"id":"stalker_nebo_stalker_nebo1b_dy_mask","label":"Light field suit / respirator","image":"assets/portraits/3d/clear_sky-stalker-nebo1b-dy-mask.png"},{"id":"stalker_nebo_stalker_nebo_s_gp5","label":"Field suit / GP-5","image":"assets/portraits/3d/clear_sky-stalker-nebo-s-gp5.png"},{"id":"stalker_nebo_stalker_nebo2b_altyn","label":"Clear Sky armor / Altyn","image":"assets/portraits/3d/clear_sky-stalker-nebo2b-altyn.png"},{"id":"stalker_nebo_stalker_nebo_skat_w_berill","label":"SKAT / Berill helmet","image":"assets/portraits/3d/clear_sky-stalker-nebo-skat-w-berill.png"},{"id":"stalker_nebo_stalker_nebo_seva_2","label":"SEVA suit","image":"assets/portraits/3d/clear_sky-stalker-nebo-seva-2.png"},{"id":"stalker_nebo_stalker_nebo_exo_m150","label":"Exoskeleton / M150","image":"assets/portraits/3d/clear_sky-stalker-nebo-exo-m150.png"}],"ecologists":[{"id":"stalker_ecologist_stalker_ecolog","label":"SSP / orange","image":"assets/portraits/3d/ecologists-stalker-ecolog.png"},{"id":"stalker_ecologist_stalker_ecolog_blue","label":"SSP / blue","image":"assets/portraits/3d/ecologists-stalker-ecolog-blue.png"},{"id":"stalker_ecologist_stalker_ecolog_red","label":"SSP / red","image":"assets/portraits/3d/ecologists-stalker-ecolog-red.png"},{"id":"stalker_ecologist_stalker_ecolog_s_b_pbf_backpack","label":"Science suit / PBF and field pack","image":"assets/portraits/3d/ecologists-stalker-ecolog-s-b-pbf-backpack.png"},{"id":"stalker_ecologist_stalker_ecolog_military","label":"Ecologist guard suit","image":"assets/portraits/3d/ecologists-stalker-ecolog-military.png"},{"id":"stalker_ecologist_stalker_ecologist_proto","label":"Prototype exoskeleton","image":"assets/portraits/3d/ecologists-stalker-ecologist-proto.png"}],"monolith":[{"id":"stalker_monolith_light_mono","label":"Light Monolith kit","image":"assets/portraits/3d/monolith-light-mono.png"},{"id":"stalker_monolith_light_mono_altyn","label":"Light Monolith kit / Altyn","image":"assets/portraits/3d/monolith-light-mono-altyn.png"},{"id":"stalker_monolith_stalker_monolith2_gp5","label":"Field suit / GP-5","image":"assets/portraits/3d/monolith-stalker-monolith2-gp5.png"},{"id":"stalker_monolith_stalker_monolith_2_longhauler_ppm","label":"Field suit / long-haul pack and PPM","image":"assets/portraits/3d/monolith-stalker-monolith-2-longhauler-ppm.png"},{"id":"stalker_monolith_stalker_monolith_nauchni3","label":"SEVA suit","image":"assets/portraits/3d/monolith-stalker-monolith-nauchni3.png"},{"id":"stalker_monolith_stalker_monolith4nosorog","label":"Nosorog","image":"assets/portraits/3d/monolith-stalker-monolith4nosorog.png"}]};
 
+// Local view preferences only: these hashes and all site code are public.
+const defaultGms = [
+  {username:'Primary',salt:'59dbc5f5886605117c4476972c1ec194',hash:'2a5e7d69dc042ef608080e02b1b5b423c41dab517986956aafd76ed04de81bf6'},
+  {username:'Marx',salt:'fe02b029d0a89feacecd85a2da78c819',hash:'247ff9898f42aedbc64e0820c4f84752d8444b7bceb27dd1241983a037cd5eaf'},
+  {username:'Kriz',salt:'af429314034901fec37fb3a268f06b62',hash:'5e31bae5fe227242f8bfc2ca89b9fc73a6a58c649be3d06a6c9246df8529f634'}
+];
+const gmName = value => String(value || '').trim().toLowerCase();
+const findGm = (registry, username) => registry.find(entry => gmName(entry.username) === gmName(username));
+const validGmName = name => /^[a-z0-9][a-z0-9 _-]{0,31}$/i.test(name);
+const hex = bytes => Array.from(bytes, b => b.toString(16).padStart(2,'0')).join('');
+const unhex = value => Uint8Array.from(value.match(/../g), byte => parseInt(byte,16));
+async function passwordHash(password, salt) {
+  const key = await crypto.subtle.importKey('raw',new TextEncoder().encode(password),'PBKDF2',false,['deriveBits']);
+  return hex(new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',salt:unhex(salt),iterations:210000,hash:'SHA-256'},key,256)));
+}
+async function verifyGm(registry, username, password) {
+  const entry = findGm(registry,username);
+  return !!entry && await passwordHash(password,entry.salt) === entry.hash;
+}
+async function makeGm(username, password) {
+  username = username.trim();
+  if (!validGmName(username) || typeof password !== 'string' || password.length < 8 || password.length > 256) throw Error('Use a valid username and a password of 8–256 characters.');
+  const salt = hex(crypto.getRandomValues(new Uint8Array(16)));
+  return {username,salt,hash:await passwordHash(password,salt)};
+}
+function removeGm(registry, username) {
+  if (!findGm(registry,username)) throw Error('GM not found.');
+  if (registry.length <= 1) throw Error('The last GM cannot be removed.');
+  return registry.filter(entry => gmName(entry.username) !== gmName(username));
+}
+function validRegistry(value) {
+  return Array.isArray(value) && value.length > 0 && value.length <= 100 && value.every(e => e && validGmName(e.username) && /^[a-f0-9]{32}$/.test(e.salt) && /^[a-f0-9]{64}$/.test(e.hash)) && new Set(value.map(e => gmName(e.username))).size === value.length;
+}
+
 
 const gmFields = {description:'Description', stats:'Stats', buffs:'Buffs', debuffs:'Debuffs'};
 
@@ -2873,6 +2907,7 @@ function initRoster({jobs, portraits, nameFor, read, save, copy, toast, feedback
 
 
 
+
 const pdaFeedback = initPdaFeedback();
 const boot = document.getElementById('pda-boot');
 const bootQuotes = [
@@ -2979,7 +3014,10 @@ initPdaRadio(pdaFeedback, toast);
 initPdaAbout();
 const titles={loot:'FIELD RECOVERY',dice:'TACTICAL UTILITIES',roster:'STALKER DATABASE',items:'ITEM VIEWER',encyclopedia:'ZONE ENCYCLOPEDIA',settings:'BOT SETTINGS',radio:'PDA RADIO'};
 const tabs=[...document.querySelectorAll('nav[aria-label="PDA modules"] [role=tab]')];
+let gmActive = false;
+const allowedTabs = new Set(['roster','items','encyclopedia','radio','settings']);
 function activate(tab, playTabSound = true) {
+  if (!gmActive && !allowedTabs.has(tab.getAttribute('aria-controls'))) return;
   if (tab.getAttribute('aria-controls') !== 'dice') pdaFeedback.stopEcho();
   if (playTabSound && tab.getAttribute('aria-selected') !== 'true') pdaFeedback('tab');
   for (const t of tabs) {
@@ -2997,9 +3035,10 @@ function revealTab(tab) {
   if (bounds.left < viewport.left) nav.scrollLeft += bounds.left - viewport.left;
   else if (bounds.right > viewport.right) nav.scrollLeft += bounds.right - viewport.right;
 }
-tabs.forEach((tab,index)=>{tab.addEventListener('click',()=>activate(tab));tab.addEventListener('keydown',event=>{let next;if(event.key==='ArrowRight')next=(index+1)%tabs.length;if(event.key==='ArrowLeft')next=(index+tabs.length-1)%tabs.length;if(event.key==='Home')next=0;if(event.key==='End')next=tabs.length-1;if(next!==undefined){event.preventDefault();const target=tabs[next];activate(target);target.focus({preventScroll:true});revealTab(target);}});});
+tabs.forEach((tab,index)=>{tab.addEventListener('click',()=>activate(tab));tab.addEventListener('keydown',event=>{let next;if(event.key==='ArrowRight')next=(index+1)%tabs.length;if(event.key==='ArrowLeft')next=(index+tabs.length-1)%tabs.length;if(event.key==='Home')next=0;if(event.key==='End')next=tabs.length-1;if(next!==undefined){event.preventDefault();let target=tabs[next]; if (target.hidden) { const visible=tabs.filter(t=>!t.hidden); const position=visible.indexOf(tab); target=event.key==='Home'?visible[0]:event.key==='End'?visible.at(-1):visible[(position+(event.key==='ArrowLeft'?-1:1)+visible.length)%visible.length]; } activate(target);target.focus({preventScroll:true});revealTab(target);}});});
 const settingsTabs = [...document.querySelectorAll('.settings-rail [role=tab]')];
 function activateSettings(tab) {
+  if (!gmActive && tab.id !== 'settings-tab-loot') return;
   if (tab.getAttribute('aria-selected') === 'true') return;
   for (const item of settingsTabs) {
     const active = item === tab;
@@ -3020,11 +3059,86 @@ settingsTabs.forEach((tab, index) => {
     if (event.key === 'End') next = settingsTabs.length - 1;
     if (next !== undefined) {
       event.preventDefault();
-      activateSettings(settingsTabs[next]);
-      settingsTabs[next].focus({preventScroll: true});
+      let target = settingsTabs[next];
+      if (target.hidden) { const visible = settingsTabs.filter(item => !item.hidden); const position = visible.indexOf(tab); target = event.key === 'Home' ? visible[0] : event.key === 'End' ? visible.at(-1) : visible[(position + (event.key === 'ArrowUp' ? -1 : 1) + visible.length) % visible.length]; }
+      activateSettings(target);
+      target.focus({preventScroll: true});
     }
   });
 });
+// This is a local view gate, not authorization for public files or APIs.
+const gmRegistryKey = 'stalkerweb.gm-registry.v1';
+let gmRegistry;
+try { gmRegistry = JSON.parse(localStorage.getItem(gmRegistryKey)); } catch {}
+if (!validRegistry(gmRegistry)) gmRegistry = structuredClone(defaultGms);
+const gmDialog = $('gm-dialog'), gmForm = $('gm-login-form'), gmStatus = $('gm-login-status');
+let gmCandidate = '';
+function saveGmRegistry(next) {
+  try { localStorage.setItem(gmRegistryKey, JSON.stringify(next)); gmRegistry = next; return true; }
+  catch { $('gm-management-status').textContent = 'Cannot save registry in this browser.'; return false; }
+}
+function renderGms() {
+  const list = $('gm-list'); list.replaceChildren();
+  for (const entry of gmRegistry) {
+    const row = make('div','gm-row'); const name = make('strong','',entry.username);
+    const passwordInput = make('input'); passwordInput.type = 'password'; passwordInput.placeholder = 'New password'; passwordInput.maxLength = 256; passwordInput.setAttribute('aria-label', `New password for ${entry.username}`);
+    const change = make('button','', 'Change password'); change.type = 'button';
+    change.addEventListener('click', async () => {
+      if (!gmActive) return;
+      const password = passwordInput.value;
+      try { const replacement = await makeGm(entry.username,password); if (saveGmRegistry(gmRegistry.map(item => item === entry ? replacement : item))) { renderGms(); $('gm-management-status').textContent = 'Password updated locally.'; } }
+      catch (error) { $('gm-management-status').textContent = error.message; }
+    });
+    const remove = make('button','', 'Remove'); remove.type = 'button'; remove.disabled = gmRegistry.length === 1;
+    remove.addEventListener('click', () => { if (!gmActive) return; try { const next = removeGm(gmRegistry,entry.username); if (saveGmRegistry(next)) { renderGms(); $('gm-management-status').textContent = 'GM removed locally.'; if (entry.username.toLowerCase() === gmCandidate.toLowerCase()) setGmRole(false); } } catch(error) { $('gm-management-status').textContent = error.message; } });
+    row.append(name,passwordInput,change,remove); list.append(row);
+  }
+}
+function setGmRole(active) {
+  gmActive = active;
+  document.body.classList.toggle('standard-role', !active);
+  $('gm-login-open').textContent = active ? 'GAMEMASTER / SWITCH TO STANDARD' : 'STANDARD / GM LOGIN';
+  for (const tab of tabs) tab.hidden = !active && !allowedTabs.has(tab.getAttribute('aria-controls'));
+  $('settings-tab-gm').hidden = !active;
+  $('settings-tab-dispatch').hidden = !active; $('settings-tab-economy').hidden = !active;
+  $('gm-loot-settings').hidden = !active;
+  $('settings-tab-loot').textContent = active ? 'Loot' : 'Interface Sound';
+  if (!active) { activate($('tab-roster'), false); activateSettings($('settings-tab-loot')); }
+  renderGms();
+}
+$('gm-login-open').addEventListener('click', () => {
+  if (gmActive) { setGmRole(false); return; }
+  gmForm.reset(); gmCandidate = ''; gmStatus.textContent = ''; $('gm-password-step').hidden = true; $('gm-login-next').textContent = 'Continue'; $('gm-login-name').readOnly = false; gmDialog.showModal();
+});
+$('gm-login-cancel').addEventListener('click', () => gmDialog.close());
+gmForm.addEventListener('submit', async event => {
+  event.preventDefault();
+  if (!gmCandidate) {
+    const entry = findGm(gmRegistry,$('gm-login-name').value);
+    if (!entry) { gmStatus.textContent = 'Username is not registered. Continue as Standard or try again.'; return; }
+    gmCandidate = entry.username; $('gm-login-name').readOnly = true; $('gm-password-step').hidden = false; $('gm-login-next').textContent = 'Log in'; gmStatus.textContent = ''; $('gm-login-password').focus(); return;
+  }
+  try {
+    if (!await verifyGm(gmRegistry,gmCandidate,$('gm-login-password').value)) { gmStatus.textContent = 'Incorrect password.'; return; }
+    gmDialog.close(); $('gm-login-password').value = ''; setGmRole(true);
+  } catch { gmStatus.textContent = 'Password verification requires Web Crypto in a secure browser context.'; }
+});
+$('gm-add-form').addEventListener('submit', async event => {
+  event.preventDefault(); if (!gmActive) return;
+  try { const name = $('gm-new-name').value.trim(); if (gmRegistry.length >= 100) throw Error('Registry is full.'); if (findGm(gmRegistry,name)) throw Error('That username is already registered.');
+    const entry = await makeGm(name,$('gm-new-password').value); if (saveGmRegistry([...gmRegistry,entry])) { event.target.reset(); renderGms(); $('gm-management-status').textContent = 'GM added locally.'; }
+  } catch (error) { $('gm-management-status').textContent = error.message; }
+});
+$('gm-export').addEventListener('click', () => { if (gmActive) copy(JSON.stringify(gmRegistry,null,2)); });
+// Capture programmatic clicks as well as normal interaction on hidden controls.
+function blockStandardAction(event) {
+  if (gmActive) return;
+  const target = event.target;
+  if (target.closest('#gm-loot-settings, #settings-dispatch, #settings-economy, #settings-gm, #loot, #dice') || target.closest('#tab-loot, #tab-dice, #settings-tab-dispatch, #settings-tab-economy, #settings-tab-gm') || target.closest('.pin-actions button:last-child')) { event.preventDefault(); event.stopImmediatePropagation(); }
+}
+for (const type of ['click','submit','input','change']) document.addEventListener(type, blockStandardAction, true);
+setGmRole(false);
+
 for(const select of document.querySelectorAll('.faction-select')) {if(select.dataset.all)select.add(new Option(select.dataset.all,''));for(const [key,name]of Object.entries(factions))select.add(new Option(name,key));}
 $('loot-faction').querySelector('option[value=""]').textContent = 'Unspecified faction';
 for(const [key,label] of [['merc','Mercenary'],['ecologists','Ecologist']])$('loot-faction').querySelector(`option[value="${key}"]`).textContent=label;

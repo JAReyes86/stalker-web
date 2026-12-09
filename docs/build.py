@@ -10,7 +10,7 @@ OUT = WEB.parent / "dist"
 OUT.mkdir(exist_ok=True)
 build_offline()
 for name in ("index.html", "styles.css", "bootstrap.js", "offline-app.js", "loot.js", "loot-fallback.js",
-             "item-viewer.js", "encyclopedia.js", "barkeep.js", "app.js", "pda-audio.js", "pda-feedback.js", "pda-radio.js",
+             "gm-access.js", "item-viewer.js", "encyclopedia.js", "barkeep.js", "app.js", "pda-audio.js", "pda-feedback.js", "pda-radio.js",
              "pda-about.js", "engine.js", "sample-data.js", "roster.js"):
     shutil.copyfile(WEB / name, OUT / name)
 for sound in ("assets/sounds/detectors/echo.ogg", "assets/sounds/detectors/da-2-beep.ogg",
