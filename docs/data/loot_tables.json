@@ -5489,12 +5489,6 @@
         "icon": "assets/icons/stalker2/ammo_vog-25_bad.png",
         "description": "Regular fragmentation grenade for the GP-25 Kostyor underbarrel grenade launcher. This round has a 2.5 metre kill zone. The VOG-25 grenade is also used in the OC-14 Groza complex and RG6 / 6G30 revolver-type grenade launcher.\n\n•  Blast power: medium\n•  Blast radius: 3.6 m\n•  Fragments' radius: 20 m\n•  Av. number of fragments: 81 (small shrapnels)\n•  Explosion delay: none (explodes on impact)",
         "economy_price": 240
-      },
-      {
-        "id": "ammo_vog-30",
-        "low_qty": true,
-        "name": "VOG-30 Grenade",
-        "icon": "assets/icons/stalker2/ammo_vog-30.png"
       }
     ],
     "artifacts": [
