@@ -9720,12 +9720,7 @@
         "summary": "Melee weapon",
         "weapon_category": "Melee",
         "description": "An axe (or ax) is an implement that has been used for millennia to shape, split and cut wood, to harvest timber, as a weapon, and as a ceremonial or heraldic symbol. The axe has many forms but generally consists of an axe head with a handle, or helve. In the Zone, the axe can ensure your survival thanks to its versatility.\n\n\r\nPROPERTIES:\n\r\n•  melee weapon\n\r\n•  has greater reach compared to knives\n\r\n•  everyday item",
-        "compatible_ammo": [
-          {
-            "id": "ammo_knife",
-            "name": "KNIFE"
-          }
-        ],
+        "compatible_ammo": [],
         "compatible_magazines": [],
         "economy_price": 10550
       },
@@ -11636,12 +11631,7 @@
         "summary": "Melee weapon",
         "weapon_category": "Melee",
         "description": "Soviet-Polish bayonet first adopted in 1972 for use with AK rifles. Although highly durable, it is much better at thrusting than it is at chopping or slashing.\n\n\r\n•  unsuitable for chopping thick-skinned mutants",
-        "compatible_ammo": [
-          {
-            "id": "ammo_knife",
-            "name": "KNIFE"
-          }
-        ],
+        "compatible_ammo": [],
         "compatible_magazines": [],
         "economy_price": 2085
       },
