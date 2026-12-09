@@ -1,4 +1,4 @@
-import {defaultGms, findGm, makeGm, removeGm, validRegistry} from './gm-access.js';
+import {defaultGms, findGm, makeGm, removeGm, validRegistry, mergeDefaultGms} from './gm-access.js';
 import {validCategoryLoot, mutantSpecies, generateCategoryLoot, formatLootReport, rarityLabel, categoryLabel, kg, lootItemNotes, defaultLootParameters, haulWeightLabel, lootSpawnDefaults} from './loot.js';
 import {bundledLoot, bundledItemIcons, bundledArtifacts, bundledJobs, bundledPortraits} from './loot-fallback.js';
 import {initItemViewer, itemDetails, itemVisual, validItemIcons, validArtifacts, validViewerItems} from './item-viewer.js';
@@ -176,6 +176,16 @@ const gmRegistryKey = 'stalkerweb.gm-registry.v1';
 let gmRegistry;
 try { gmRegistry = JSON.parse(localStorage.getItem(gmRegistryKey)); } catch {}
 if (!validRegistry(gmRegistry)) gmRegistry = structuredClone(defaultGms);
+// Merge this release's additions once so later local removals remain meaningful.
+const gmRosterVersionKey = 'stalkerweb.gm-default-roster.v2';
+try {
+  if (localStorage.getItem(gmRosterVersionKey) !== '1') {
+    gmRegistry = mergeDefaultGms(gmRegistry);
+    localStorage.setItem(gmRegistryKey, JSON.stringify(gmRegistry));
+    localStorage.setItem(gmRosterVersionKey, '1');
+  }
+} catch { gmRegistry = mergeDefaultGms(gmRegistry); }
+
 const gmDialog = $('gm-dialog'), gmForm = $('gm-login-form'), gmStatus = $('gm-login-status');
 let gmCandidate = '';
 function saveGmRegistry(next) {

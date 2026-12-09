@@ -12,6 +12,8 @@ Unreleased, then move them into a dated release or milestone when delivered.
 
 ### Changed
 
+- Updated the default GM roster and merged new default names into existing browser registries without overwriting custom entries.
+
 - TSM uses the Wispbyte trader proxy and revision-aware debounced sync after GM upload-key verification; offline and conflicting edits remain in local storage. The proxy source requires deployment and its upstream HTTP connection is unencrypted.
 
 - Item Viewer separates Magazines from Ammo and displays 109 unambiguous magazine prices from Anomaly Magazines Redux; two conflicting source prices remain unassigned.

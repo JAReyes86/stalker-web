@@ -1,8 +1,15 @@
 // Local view preferences only: these hashes and all site code are public.
+// New names carry unusable legacy hash placeholders; login uses the Worker key.
 export const defaultGms = [
-  {username:'Primary',salt:'59dbc5f5886605117c4476972c1ec194',hash:'2a5e7d69dc042ef608080e02b1b5b423c41dab517986956aafd76ed04de81bf6'},
+  {username:'Kiri',salt:'f5da8259346b54271c851fa3bd6509de',hash:'8a683fbde3004129a9e3d36438bac342760a7b021181aca1baeb9c5ce5195a7d'},
   {username:'Marx',salt:'fe02b029d0a89feacecd85a2da78c819',hash:'247ff9898f42aedbc64e0820c4f84752d8444b7bceb27dd1241983a037cd5eaf'},
-  {username:'Kriz',salt:'af429314034901fec37fb3a268f06b62',hash:'5e31bae5fe227242f8bfc2ca89b9fc73a6a58c649be3d06a6c9246df8529f634'}
+  {username:'Kriz',salt:'af429314034901fec37fb3a268f06b62',hash:'5e31bae5fe227242f8bfc2ca89b9fc73a6a58c649be3d06a6c9246df8529f634'},
+  {username:'Nero',salt:'7bfa42b02385f193c7afa8b971ebd04f',hash:'8586ad5c98854ef6dd49c2dbcb4d206ae494905c67445b6e6c817a2b73f99b3e'},
+  {username:'Panzer',salt:'733b0bf62e0815616cd210529fbf2544',hash:'ca13bc8759cdd3700ba9d0451dd56ca55f75984ea33a65c970803f131098c2f8'},
+  {username:'Zep',salt:'901c4cd8d89a829f3d1568cc13578afb',hash:'a94b20cbf934563ee5f5a2906a1c5dfcffe5c947b8a07eca5df2c7486c35ff17'},
+  {username:'Vader',salt:'43dfd9d33cf484102bc078a7703cfc45',hash:'b3527dfc623eacb1658bec20d54f7482e526a970d348e61521770744f19b6818'},
+  {username:'Mich',salt:'8e6dba09a9021703cab5947c936f1d52',hash:'89bb24f4e36be1e42363d9ca5add0d7cb1e8176ae4696faec90c325fce5487d5'},
+  {username:'Roach',salt:'fc072695cf075c29342018cd7e6e06dc',hash:'cc8c5eda69c34f11f33e5deea12eb0ce23a021103f0080fbac76c608ba8dc763'}
 ];
 export const gmName = value => String(value || '').trim().toLowerCase();
 export const findGm = (registry, username) => registry.find(entry => gmName(entry.username) === gmName(username));
@@ -29,5 +36,12 @@ export function removeGm(registry, username) {
   return registry.filter(entry => gmName(entry.username) !== gmName(username));
 }
 export function validRegistry(value) {
-  return Array.isArray(value) && value.length > 0 && value.length <= 100 && value.every(e => e && validGmName(e.username) && /^[a-f0-9]{32}$/.test(e.salt) && /^[a-f0-9]{64}$/.test(e.hash)) && new Set(value.map(e => gmName(e.username))).size === value.length;
+  return Array.isArray(value) && value.length > 0 && value.every(e => e && validGmName(e.username) && /^[a-f0-9]{32}$/.test(e.salt) && /^[a-f0-9]{64}$/.test(e.hash)) && new Set(value.map(e => gmName(e.username))).size === value.length;
+}
+
+// Run once per roster version. Existing records, including custom users, win.
+export function mergeDefaultGms(registry) {
+  const merged = registry.slice();
+  for (const entry of defaultGms) if (!findGm(merged, entry.username)) merged.push({...entry});
+  return merged;
 }

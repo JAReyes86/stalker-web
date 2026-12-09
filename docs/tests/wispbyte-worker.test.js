@@ -26,3 +26,12 @@ test('blocks unsupported browser origins and paths',async()=>{
   assert.equal((await request('/unknown')).status,404);
   assert.equal((await request('/snapshot',{method:'OPTIONS',headers:{Origin:'http://localhost:8000'}})).status,204);
 });
+
+test('default roster authenticates every active GM and rejects old placeholder',async()=>{
+  for (const name of ['Kiri','Marx','Kriz','Nero','Panzer','Zep','Vader','Mich','Roach']) {
+    const response = await request('/auth/verify',{method:'POST',headers:{...headers,'X-GM-User':name.toLowerCase()}});
+    assert.equal(response.status,200,name);
+    assert.equal((await response.json()).username,name);
+  }
+  assert.equal((await request('/auth/verify',{method:'POST',headers:{...headers,'X-GM-User':'Primary'}})).status,401);
+});

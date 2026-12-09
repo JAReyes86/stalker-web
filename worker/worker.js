@@ -1,7 +1,7 @@
 // Cloudflare Worker: public HTTPS entry point for the Wispbyte trader API.
 // GM_UPLOAD_KEY and optional comma-separated GM_USERNAMES are Worker bindings.
 const UPSTREAM = 'http://stalkerbot-api.wispbyte.app:15160/api/traders';
-const DEFAULT_NAMES = 'Primary,Marx,Kriz';
+const DEFAULT_NAMES = 'Kiri,Marx,Kriz,Zep,Nero,Panzer,Mich,Vader,Roach';
 function originAllowed(origin) {
   if (origin === 'https://jareyes86.github.io') return true;
   try { const u = new URL(origin); return u.protocol === 'http:' && ['localhost','127.0.0.1','[::1]'].includes(u.hostname); } catch { return false; }
