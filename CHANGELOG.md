@@ -3,12 +3,11 @@
 All notable changes to StalkerBot and StalkerWeb are documented here, following
 the Keep a Changelog categories: Added, Changed, Removed, and Fixed.
 
-The repository has no version tags. Historical entries therefore use dated
-milestones, newest first; milestones on the same date follow commit order.
+Historical entries use dated milestones, newest first; milestones on the same date follow commit order.
 Dates follow the repository's Asia/Manila calendar. Add future changes under
 Unreleased, then move them into a dated release or milestone when delivered.
 
-## [Unreleased]
+## [1.0.0] - 2026-12-09
 
 ### Changed
 

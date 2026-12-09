@@ -1,6 +1,6 @@
 # Agent handoff
 
-Branch: `main`. See git status and log for the current push state.
+Branch: `main`. Version 1.0.0 is the first tagged release. See git status and log for the current push state.
 
 ## Recent commits
 
