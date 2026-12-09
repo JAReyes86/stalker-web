@@ -1,7 +1,3 @@
-# Candidate trader KV service
+# Superseded KV candidate
 
-`trader-kv-worker.mjs` is an undeployed candidate and is not connected to the PDA. It is not a drop-in replacement for the live proxy: its reads require the shared key, it uses its own KV key (`latest`), and its response and write contracts differ. Do not replace the live Worker until its existing storage, consumers and data migration have been checked.
-
-To configure a separate test Worker in the Cloudflare dashboard: create a Worker using this module, create a KV namespace, bind it to the Worker as `TRADER_KV`, and set the secret `GM_UPLOAD_KEY`. Optionally set `GM_USERNAMES` to a comma-separated allowlist; absent that setting the names are Primary, Marx and Kriz. Deploy the test Worker after adding these bindings. The allowlist and shared key apply to all three API endpoints; requests use `X-GM-Username` and `X-GM-Key`. The response to `GET /snapshot/latest` contains `traders`, an opaque `revision`, `updated_at`, and `updated_by`. `POST /snapshot` accepts `{"traders": {...}}`, and `POST /auth/verify` verifies those same headers.
-
-A shared key authenticates membership in the GM group, not a particular person: anyone holding it can claim any allowed username. The username is self-reported attribution. Rotating or removing an individual requires changing the shared key for all GMs. KV is eventually consistent and provides no compare-and-swap: concurrent editors can overwrite each other and stale reads are possible. Do not enable automatic pushes for multiple editors until conflicts and migration are addressed. A separate strongly consistent authority such as a Durable Object is needed to prevent lost updates. CORS is not an authorization boundary.
+The KV proposal is not used. See [README.md](README.md) for the Wispbyte proxy and the current deployment instructions. The historical `trader-kv-worker.mjs` is retained for reference and must not be deployed as the live trader service.

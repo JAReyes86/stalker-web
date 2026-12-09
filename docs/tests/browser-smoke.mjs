@@ -100,7 +100,8 @@ try{
     assert.fail(`Condition timed out (radio status ${status}): ${expression}`);
   };
   await call('Runtime.enable');await call('Log.enable');await call('Page.enable');await call('Network.enable');
-  const loginGm = async () => { await evaluate(`(() => { const g=id=>document.getElementById(id); g('gm-login-open').click(); g('gm-login-name').value='Marx'; g('gm-login-form').requestSubmit(); g('gm-login-password').value='Marx-ChangeMe-2026'; g('gm-login-form').requestSubmit(); })()`); await waitFor("document.getElementById('gm-login-open').textContent.startsWith('GAMEMASTER')"); };
+  await call('Page.addScriptToEvaluateOnNewDocument',{source:`{ const original = window.fetch; window.fetch = (url, options) => String(url).startsWith('https://stalkerbot-trader-proxy.janandreireyes86.workers.dev/') ? Promise.resolve(Response.json({error:'offline test'},{status:503})) : original(url, options); }`});
+  const loginGm = async () => { await evaluate(`(() => { const original=window.fetch; window.fetch=(url,options={}) => String(url).startsWith('https://stalkerbot-trader-proxy.janandreireyes86.workers.dev/') ? Promise.resolve(String(url).endsWith('/auth/verify') ? Response.json({ok:true,role:'Gamemaster',username:'Marx'}) : Response.json({error:'offline'},{status:503})) : original(url,options); const g=id=>document.getElementById(id); g('gm-login-open').click(); g('gm-login-name').value='Marx'; g('gm-login-form').requestSubmit(); g('gm-login-password').value='Marx-ChangeMe-2026'; g('gm-login-form').requestSubmit(); })()`); await waitFor("document.getElementById('gm-login-open').textContent.startsWith('GAMEMASTER')"); };
   await call('Emulation.setFocusEmulationEnabled',{enabled:true});
   for(const url of [`http://127.0.0.1:${server.address().port}/`,pathToFileURL(join(root,'index.html')).href]){
     await call('Page.navigate',{url});
@@ -855,7 +856,7 @@ try{
         URL.createObjectURL = create;
       }
     })()`);
-    assert.match(backup.name, /^trader_stock_gm_\d{2}-\d{2}-\d{2}_\d{4}\.json$/);
+    assert.match(backup.name, /^trader_stock_marx_\d{2}-\d{2}-\d{2}_\d{4}\.json$/);
     assert.equal(backup.payload.traders.barkeep.stock.medkit, 7);
     assert.equal(backup.payload.traders['character-sidorovich'].stock.bread, 5);
 

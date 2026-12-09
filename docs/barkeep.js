@@ -43,7 +43,7 @@ function importTraders(json) {
   return Object.fromEntries(records.map(([id, record]) => [id, traderRecord(record)]));
 }
 
-export function initBarkeep(viewer, encyclopedia, showEncyclopedia, toast) {
+export function initBarkeep(viewer, encyclopedia, showEncyclopedia, toast, sync = {}) {
   const get = id => document.getElementById(id);
   const tile = get('barkeep-app'), launcher = get('roll-apps'), workspace = get('barkeep-workspace');
   const inventory = get('barkeep-inventory'), rail = get('trader-list');
@@ -66,7 +66,9 @@ export function initBarkeep(viewer, encyclopedia, showEncyclopedia, toast) {
     const stock = cleanCounts(legacy);
     registry.barkeep = {defaults:{...barkeepDefaults}, stock:{...barkeepDefaults, ...stock}};
   }
-  const save = () => {
+  let scheduleSync = () => {};
+  const save = (localEdit = true) => {
+    if (localEdit) scheduleSync();
     try {
       localStorage.setItem(storageKey, JSON.stringify(registry));
       return true;
@@ -147,14 +149,20 @@ export function initBarkeep(viewer, encyclopedia, showEncyclopedia, toast) {
     }
     if (!container.children.length) container.append(node('p', 'hint', 'No items configured yet.'));
   }
-  tile.addEventListener('click', () => { launcher.hidden = true; workspace.hidden = false; inventory.scrollTop = 0; get('barkeep-title').focus({preventScroll:true}); checkLatest(); });
+  tile.addEventListener('click', () => { launcher.hidden = true; workspace.hidden = false; inventory.scrollTop = 0; get('barkeep-title').focus({preventScroll:true}); loadLatest(); });
   get('barkeep-back').addEventListener('click', () => { workspace.hidden = true; launcher.hidden = false; tile.focus({preventScroll:true}); });
   get('barkeep-lore').addEventListener('click', () => { showEncyclopedia(); archive.openById(selected); });
   get('barkeep-reset').addEventListener('click', () => { registry[selected].stock = {...registry[selected].stock, ...registry[selected].defaults}; save(); renderInventory(); });
   const snapshotStatus = get('trader-sync-status');
   const markerKey = 'stalkerweb.snapshot-seen.v1';
-  let latestSnapshot = null;
-  const endpoint = () => { try { const url = new URL(localStorage.getItem('stalkerweb.snapshot-endpoint.v1')); return url.protocol === 'https:' ? url.href : null; } catch { return null; } };
+  const syncKey = 'stalkerweb.trader-sync.v2';
+  const session = sync.session || {username:'', key:''};
+  const base = sync.proxyBase || 'https://stalkerbot-trader-proxy.janandreireyes86.workers.dev';
+  let persisted = {}; try { persisted = JSON.parse(localStorage.getItem(syncKey) || '{}'); } catch {}
+  let revision = Number.isSafeInteger(persisted.revision) ? persisted.revision : null;
+  let dirty = !!persisted.dirty || (!!saved && revision === null);
+  let conflict = false, timer, inflight = false, generation = 0, latestSnapshot = null;
+  const persistSync = () => { try { localStorage.setItem(syncKey,JSON.stringify({revision,dirty})); } catch {} };
   const seen = () => { try { return localStorage.getItem(markerKey) || ''; } catch { return ''; } };
   const markSeen = value => { try { localStorage.setItem(markerKey, value); } catch {} };
   function downloadSnapshot(filename, payload) {
@@ -162,42 +170,63 @@ export function initBarkeep(viewer, encyclopedia, showEncyclopedia, toast) {
     const link = node('a'); link.href = URL.createObjectURL(file); link.download = filename; link.click();
     setTimeout(() => URL.revokeObjectURL(link.href), 1000);
   }
+  const validSnapshot = result => Number.isSafeInteger(result?.revision) && result.revision >= 0 && validMap(result.traders);
   async function checkLatest() {
-    const url = endpoint(); latestSnapshot = null;
-    if (!url) { snapshotStatus.textContent = 'Snapshot service not configured.'; return; }
     snapshotStatus.textContent = 'Checking for snapshots…';
     try {
-      const response = await fetch(url, {cache:'no-store'});
-      if (response.status === 404) { snapshotStatus.textContent = 'No snapshot exists yet.'; return; }
-      if (!response.ok) throw Error('Snapshot service unavailable.');
+      const response = await fetch(base + '/snapshot/latest',{cache:'no-store'});
+      if (response.status === 404) { snapshotStatus.textContent = 'No snapshot exists yet; using local stock.'; return null; }
+      if (!response.ok) throw Error();
       const result = await response.json();
-      if (!/^trader_stock_[a-z0-9_]+_\d{2}-\d{2}-\d{2}_\d{4}\.json$/.test(result.filename) || !Number.isFinite(Date.parse(result.snapshot?.signature?.exported_at))) throw Error('Invalid snapshot response.');
-      importTraders(JSON.stringify(result.snapshot));
+      if (!validSnapshot(result)) throw Error();
+      importTraders(JSON.stringify(result));
       latestSnapshot = result;
-      const newer = Date.parse(result.snapshot.signature.exported_at) > (Date.parse(seen()) || 0);
-      snapshotStatus.textContent = newer ? 'Newer snapshot available.' : 'Latest snapshot is up to date.';
-    } catch { snapshotStatus.textContent = 'Offline or snapshot service unavailable.'; }
+      snapshotStatus.textContent = revision === result.revision ? 'Latest snapshot is up to date.' : 'Newer snapshot available.';
+      return result;
+    } catch { snapshotStatus.textContent = 'Offline or service unavailable; using local stock.'; return null; }
   }
+  async function loadLatest() {
+    const result = await checkLatest(); if (!result) return;
+    const incoming = importTraders(JSON.stringify(result));
+    if (dirty) {
+      if (revision === null && JSON.stringify(incoming) === JSON.stringify(registry)) { dirty = false; }
+      else { conflict = revision !== result.revision; snapshotStatus.textContent = conflict ? 'Local changes conflict with server; export a backup before resolving.' : 'Local changes pending sync.'; persistSync(); if (!conflict && session.key) scheduleSync(); return; }
+    }
+    registry = incoming; revision = result.revision; conflict = false; persistSync(); save(false);
+    if (!Object.hasOwn(registry, selected)) selected = 'barkeep';
+    if (archive) render();
+    snapshotStatus.textContent = 'Latest trader stock loaded.';
+  }
+  async function pushChanges() {
+    clearTimeout(timer);
+    if (!dirty || conflict || inflight || !session.key || !session.username) return;
+    if (revision === null) { snapshotStatus.textContent = 'Local changes need a server revision; export a backup before resolving.'; return; }
+    inflight = true; const started = generation;
+    const payload = JSON.stringify({traders:registry,revision});
+    snapshotStatus.textContent = 'Syncing trader stock…';
+    try {
+      const response = await fetch(base + '/snapshot',{method:'POST',headers:{'Content-Type':'application/json','X-GM-Key':session.key,'X-GM-User':session.username},body:payload});
+      if (response.status === 409) { conflict = true; snapshotStatus.textContent = 'Sync conflict: local changes retained. Export a backup and review the latest snapshot.'; return; }
+      if (!response.ok) throw Error();
+      const result = await response.json(); if (!validSnapshot(result)) throw Error();
+      revision = result.revision; dirty = generation !== started; persistSync();
+      snapshotStatus.textContent = dirty ? 'Local changes pending sync.' : 'Trader stock synced.';
+    } catch { snapshotStatus.textContent = 'Sync failed; local changes retained.'; }
+    finally { inflight = false; if (dirty && generation !== started && !conflict) timer = setTimeout(pushChanges,800); }
+  }
+  scheduleSync = () => { dirty = true; generation++; persistSync(); clearTimeout(timer); if (session.key && !conflict) timer = setTimeout(pushChanges,800); };
+  window.addEventListener('stalkerweb-gm-change', () => { clearTimeout(timer); if (session.key) loadLatest(); });
   get('trader-check').addEventListener('click', checkLatest);
   get('trader-latest').addEventListener('click', async () => {
-    await checkLatest(); if (!latestSnapshot) return;
-    downloadSnapshot(latestSnapshot.filename, latestSnapshot.snapshot);
-    markSeen(latestSnapshot.snapshot.signature.exported_at); snapshotStatus.textContent = 'Latest snapshot downloaded.';
+    const result = await checkLatest(); if (!result) return;
+    downloadSnapshot(snapshotFilename(session.username || 'gm'), result);
+    markSeen(result.updated_at || ''); snapshotStatus.textContent = 'Latest snapshot downloaded.';
   });
-  get('trader-export').addEventListener('click', async () => {
+  get('trader-export').addEventListener('click', () => {
     const now = new Date();
-    let username = ''; try { username = localStorage.getItem('stalkerweb.gm-username.v1') || ''; } catch {}
-    const signature = {exported_by:normalizeGmUsername(username), exported_at:now.toISOString(), format:'stalkerweb.trader-stock.v1'};
-    const snapshot = {signature, traders:registry}, filename = snapshotFilename(username, now);
-    downloadSnapshot(filename, snapshot); markSeen(signature.exported_at);
-    const url = endpoint(); let key = ''; try { key = sessionStorage.getItem('stalkerweb.snapshot-key.v1') || ''; } catch {}
-    if (!url || !key) { snapshotStatus.textContent = 'Downloaded locally. Configure the service and GM key to upload.'; return; }
-    snapshotStatus.textContent = 'Uploading snapshot…';
-    try {
-      const response = await fetch(url,{method:'POST',headers:{'Content-Type':'application/json','X-GM-Key':key},body:JSON.stringify({filename,snapshot})});
-      const result = await response.json(); if (!response.ok) throw Error(result.error || 'Upload failed');
-      snapshotStatus.textContent = 'Snapshot uploaded.';
-    } catch (error) { snapshotStatus.textContent = `Downloaded locally; upload failed: ${error.message}`; }
+    const signature = {exported_by:normalizeGmUsername(session.username || 'gm'), exported_at:now.toISOString(), format:'stalkerweb.trader-stock.v1'};
+    downloadSnapshot(snapshotFilename(session.username || 'gm', now), {signature, traders:registry});
+    markSeen(signature.exported_at); snapshotStatus.textContent = 'Local snapshot downloaded.';
   });
   const importButton = get('trader-import'), importFile = get('trader-import-file');
   importButton.addEventListener('click', () => importFile.click());
@@ -265,6 +294,6 @@ export function initBarkeep(viewer, encyclopedia, showEncyclopedia, toast) {
       for (const item of group) optgroup.append(new Option(item.name, item.id));
       select.append(optgroup);
     }
-    render(); tile.disabled = false;
+    render(); tile.disabled = false; loadLatest();
   });
 }

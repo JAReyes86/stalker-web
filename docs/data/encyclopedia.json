@@ -1332,7 +1332,7 @@
       "title": "Trader Stock Manager (TSM)",
       "summary": "Maintain trader inventories locally and export signed snapshots.",
       "body": [
-        "Configure an HTTPS snapshot Worker and a session GM key in Settings to upload on export. Download latest and check for newer snapshots from the trader panel. The Worker must be deployed and configured before synchronization works."
+        "Log in with a registered GM username and upload key to load the latest trader stock and sync edits through the Wispbyte proxy. Local edits remain available when the service is offline or reports a revision conflict."
       ],
       "tags": [
         "Applications"

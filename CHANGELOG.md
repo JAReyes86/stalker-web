@@ -12,6 +12,8 @@ Unreleased, then move them into a dated release or milestone when delivered.
 
 ### Changed
 
+- TSM uses the Wispbyte trader proxy and revision-aware debounced sync after GM upload-key verification; offline and conflicting edits remain in local storage. The proxy source requires deployment and its upstream HTTP connection is unencrypted.
+
 - Item Viewer separates Magazines from Ammo and displays 109 unambiguous magazine prices from Anomaly Magazines Redux; two conflicting source prices remain unassigned.
 
 - Added per-stash multiple-toolkit and multiple-weapon settings, higher-tier item stacks, and stronger Tier 3 rarity weights. Recovery rows now open Item Viewer details.

@@ -1,4 +1,4 @@
-import {defaultGms, findGm, verifyGm, makeGm, removeGm, validRegistry} from './gm-access.js';
+import {defaultGms, findGm, makeGm, removeGm, validRegistry} from './gm-access.js';
 import {validCategoryLoot, mutantSpecies, generateCategoryLoot, formatLootReport, rarityLabel, categoryLabel, kg, lootItemNotes, defaultLootParameters, haulWeightLabel, lootSpawnDefaults} from './loot.js';
 import {bundledLoot, bundledItemIcons, bundledArtifacts, bundledJobs, bundledPortraits} from './loot-fallback.js';
 import {initItemViewer, itemDetails, itemVisual, validItemIcons, validArtifacts, validViewerItems} from './item-viewer.js';
@@ -47,11 +47,13 @@ let toastTimer;
 function toast(text) { $('toast').textContent=text; $('toast').classList.add('visible'); clearTimeout(toastTimer); toastTimer=setTimeout(()=>$('toast').classList.remove('visible'),3500); }
 function read(key) { try { const value=JSON.parse(localStorage.getItem(key)||'[]'); return Array.isArray(value)?value:[]; } catch { return []; } }
 function save(key,value) { try { localStorage.setItem(key,JSON.stringify(value)); } catch { toast('Browser storage unavailable. Changes last until refresh.'); } }
+const proxyBase = 'https://stalkerbot-trader-proxy.janandreireyes86.workers.dev';
+const gmSession = {username:'', key:''};
 const gmUsername = $('gm-username');
 try { gmUsername.value = localStorage.getItem('stalkerweb.gm-username.v1') || ''; } catch {}
 gmUsername.addEventListener('change', () => { gmUsername.value = normalizeGmUsername(gmUsername.value); try { localStorage.setItem('stalkerweb.gm-username.v1', gmUsername.value); } catch { toast('Browser storage unavailable.'); } });
 const snapshotEndpoint = $('snapshot-endpoint'), snapshotKey = $('snapshot-key');
-try { snapshotEndpoint.value = localStorage.getItem('stalkerweb.snapshot-endpoint.v1') || ''; snapshotKey.value = sessionStorage.getItem('stalkerweb.snapshot-key.v1') || ''; } catch {}
+try { snapshotEndpoint.value = proxyBase; snapshotKey.value = ''; sessionStorage.removeItem('stalkerweb.snapshot-key.v1'); } catch {}
 snapshotEndpoint.addEventListener('change', () => {
   try { const url = new URL(snapshotEndpoint.value); if (url.protocol !== 'https:') throw Error(); snapshotEndpoint.value = url.href; localStorage.setItem('stalkerweb.snapshot-endpoint.v1', url.href); }
   catch { if (!snapshotEndpoint.value) { try { localStorage.removeItem('stalkerweb.snapshot-endpoint.v1'); } catch {} } else toast('Snapshot service must use HTTPS.'); }
@@ -184,12 +186,12 @@ function renderGms() {
   const list = $('gm-list'); list.replaceChildren();
   for (const entry of gmRegistry) {
     const row = make('div','gm-row'); const name = make('strong','',entry.username);
-    const passwordInput = make('input'); passwordInput.type = 'password'; passwordInput.placeholder = 'New password'; passwordInput.maxLength = 256; passwordInput.setAttribute('aria-label', `New password for ${entry.username}`);
+    const passwordInput = make('input'); passwordInput.type = 'password'; passwordInput.placeholder = 'Legacy local password'; passwordInput.maxLength = 256; passwordInput.setAttribute('aria-label', `New password for ${entry.username}`);
     const change = make('button','', 'Change password'); change.type = 'button';
     change.addEventListener('click', async () => {
       if (!gmActive) return;
       const password = passwordInput.value;
-      try { const replacement = await makeGm(entry.username,password); if (saveGmRegistry(gmRegistry.map(item => item === entry ? replacement : item))) { renderGms(); $('gm-management-status').textContent = 'Password updated locally.'; } }
+      try { const replacement = await makeGm(entry.username,password); if (saveGmRegistry(gmRegistry.map(item => item === entry ? replacement : item))) { renderGms(); $('gm-management-status').textContent = 'Legacy local record updated; the Worker key is unchanged.'; } }
       catch (error) { $('gm-management-status').textContent = error.message; }
     });
     const remove = make('button','', 'Remove'); remove.type = 'button'; remove.disabled = gmRegistry.length === 1;
@@ -199,6 +201,8 @@ function renderGms() {
 }
 function setGmRole(active) {
   gmActive = active;
+  if (!active) { gmSession.username = ''; gmSession.key = ''; }
+  window.dispatchEvent(new Event('stalkerweb-gm-change'));
   document.body.classList.toggle('standard-role', !active);
   $('gm-login-open').textContent = active ? 'GAMEMASTER / SWITCH TO STANDARD' : 'STANDARD / GM LOGIN';
   for (const tab of tabs) tab.hidden = !active && !allowedTabs.has(tab.getAttribute('aria-controls'));
@@ -222,14 +226,19 @@ gmForm.addEventListener('submit', async event => {
     gmCandidate = entry.username; $('gm-login-name').readOnly = true; $('gm-password-step').hidden = false; $('gm-login-next').textContent = 'Log in'; gmStatus.textContent = ''; $('gm-login-password').focus(); return;
   }
   try {
-    if (!await verifyGm(gmRegistry,gmCandidate,$('gm-login-password').value)) { gmStatus.textContent = 'Incorrect password.'; return; }
+    const key = $('gm-login-password').value;
+    const response = await fetch(proxyBase + '/auth/verify', {method:'POST', headers:{'X-GM-User':gmCandidate,'X-GM-Key':key}});
+    if (!response.ok) { gmStatus.textContent = response.status === 401 || response.status === 403 ? 'Username or upload key not accepted.' : 'GM service unavailable; continue as Standard.'; return; }
+    const result = await response.json();
+    if (result.ok !== true || result.role !== 'Gamemaster' || result.username?.toLowerCase() !== gmCandidate.toLowerCase()) throw Error('Invalid authentication response');
+    gmSession.username = result.username; gmSession.key = key; gmUsername.value = result.username;
     gmDialog.close(); $('gm-login-password').value = ''; setGmRole(true);
-  } catch { gmStatus.textContent = 'Password verification requires Web Crypto in a secure browser context.'; }
+  } catch { gmStatus.textContent = 'GM service unavailable; continue as Standard.'; }
 });
 $('gm-add-form').addEventListener('submit', async event => {
   event.preventDefault(); if (!gmActive) return;
   try { const name = $('gm-new-name').value.trim(); if (gmRegistry.length >= 100) throw Error('Registry is full.'); if (findGm(gmRegistry,name)) throw Error('That username is already registered.');
-    const entry = await makeGm(name,$('gm-new-password').value); if (saveGmRegistry([...gmRegistry,entry])) { event.target.reset(); renderGms(); $('gm-management-status').textContent = 'GM added locally.'; }
+    const entry = await makeGm(name,$('gm-new-password').value); if (saveGmRegistry([...gmRegistry,entry])) { event.target.reset(); renderGms(); $('gm-management-status').textContent = 'Name added locally. Add it to the Worker allowlist as well.'; }
   } catch (error) { $('gm-management-status').textContent = error.message; }
 });
 $('gm-export').addEventListener('click', () => { if (gmActive) copy(JSON.stringify(gmRegistry,null,2)); });
@@ -322,7 +331,7 @@ const encyclopedia = initEncyclopedia(pdaFeedback, itemViewer, id => {
   revealTab(tab);
   itemViewer.openById(id);
 });
-initBarkeep(itemViewer, encyclopedia, () => { const tab = $('tab-encyclopedia'); activate(tab, false); revealTab(tab); }, toast);
+initBarkeep(itemViewer, encyclopedia, () => { const tab = $('tab-encyclopedia'); activate(tab, false); revealTab(tab); }, toast, {proxyBase, session:gmSession});
 const catalog=Object.fromEntries(Object.entries(data.catalog.data).flatMap(([category,items])=>Object.entries(items).map(([key,value])=>[`${category}:${key}`,value])));
 $('loot-source-status').textContent=data.loot.sample?'Bundled loot tables (offline fallback)':'Loaded data/loot_tables.json';
 $('data-status').textContent=(data.names.sample||data.loot.sample)?'DATA / SAMPLE POOLS ACTIVE':'DATA / IMPORTED POOLS';

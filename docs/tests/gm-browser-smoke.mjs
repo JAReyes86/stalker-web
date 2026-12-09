@@ -100,11 +100,22 @@ try{
     assert.fail(`Condition timed out (radio status ${status}): ${expression}`);
   };
   await call('Runtime.enable');await call('Log.enable');await call('Page.enable');await call('Network.enable');
+  await call('Page.addScriptToEvaluateOnNewDocument',{source:`{ const original = window.fetch; window.fetch = (url, options) => String(url).startsWith('https://stalkerbot-trader-proxy.janandreireyes86.workers.dev/') ? Promise.resolve(Response.json({error:'offline test'},{status:503})) : original(url, options); }`});
   await call('Emulation.setFocusEmulationEnabled',{enabled:true});
   for (const url of [`http://127.0.0.1:${server.address().port}/`,pathToFileURL(join(root,'index.html')).href]) {
     await call('Page.navigate',{url});
     await waitFor("document.getElementById('loot-type')?.options.length === 3");
     await waitFor("document.getElementById('pda-boot').hidden");
+    await evaluate(`(() => {
+      const original = window.fetch; window.testTrader = {revision:0, traders:{barkeep:{defaults:{bread:3},stock:{bread:3}}}, posts:[]};
+      window.fetch = async (url,options={}) => {
+        if (!String(url).startsWith('https://stalkerbot-trader-proxy.janandreireyes86.workers.dev/')) return original(url,options);
+        if (window.testTrader.offline) throw Error('offline');
+        if (String(url).endsWith('/auth/verify')) return options.headers['X-GM-Key'] === 'test-shared-key' ? Response.json({ok:true,role:'Gamemaster',username:'Marx'}) : Response.json({error:'Unauthorized'},{status:401});
+        if (String(url).endsWith('/snapshot/latest')) return Response.json({traders:window.testTrader.traders,revision:window.testTrader.revision,updated_at:'2026-12-09T00:00:00Z'});
+        if (String(url).endsWith('/snapshot')) { const body=JSON.parse(options.body); window.testTrader.posts.push(body); if (body.revision !== window.testTrader.revision) return Response.json({error:'Conflict'},{status:409}); window.testTrader.traders=body.traders; window.testTrader.revision++; return Response.json({traders:body.traders,revision:window.testTrader.revision}); }
+      };
+    })()`);
     let standard = await evaluate(`(() => { const g=id=>document.getElementById(id); g('tab-loot').click(); g('tab-settings').click(); g('settings-tab-economy').click(); return {loot:g('tab-loot').hidden,dice:g('tab-dice').hidden,roster:g('tab-roster').hidden,lootPanel:g('loot').hidden,economy:g('settings-economy').hidden,gm:g('gm-loot-settings').hidden}; })()`);
     assert.deepEqual(standard,{loot:true,dice:true,roster:false,lootPanel:true,economy:true,gm:true});
     await evaluate(`(() => {const g=id=>document.getElementById(id);g('gm-login-open').click();g('gm-login-name').value='nobody';g('gm-login-form').requestSubmit();})()`);
@@ -112,16 +123,34 @@ try{
     await evaluate(`(() => {const g=id=>document.getElementById(id);g('gm-login-name').value='mArX';g('gm-login-form').requestSubmit();})()`);
     assert.equal(await evaluate("document.getElementById('gm-password-step').hidden"),false);
     await evaluate(`(() => {const g=id=>document.getElementById(id);g('gm-login-password').value='wrong';g('gm-login-form').requestSubmit();})()`);
-    await waitFor("document.getElementById('gm-login-status').textContent.includes('Incorrect')");
-    await evaluate(`(() => {const g=id=>document.getElementById(id);g('gm-login-password').value='Marx-ChangeMe-2026';g('gm-login-form').requestSubmit();})()`);
+    await waitFor("document.getElementById('gm-login-status').textContent.includes('not accepted')");
+    await evaluate(`(() => {const g=id=>document.getElementById(id);g('gm-login-password').value='test-shared-key';g('gm-login-form').requestSubmit();})()`);
     await waitFor("document.getElementById('gm-login-open').textContent.startsWith('GAMEMASTER')");
     assert.equal(await evaluate("document.getElementById('tab-loot').hidden"),false);
+    await waitFor("document.getElementById('trader-sync-status').textContent.includes('loaded')");
+    await evaluate(`(() => { document.getElementById('tab-dice').click(); document.getElementById('barkeep-app').click(); })()`);
+    await waitFor("document.querySelector('[data-item-id=bread] .barkeep-count')?.textContent.includes('3 in stock')");
+    await evaluate("document.querySelector('[data-item-id=bread] [aria-label=\"Increase stock of Bread\"]').click()");
+    await waitFor("window.testTrader.posts.length === 1");
+    assert.equal(await evaluate("window.testTrader.posts[0].revision"),0);
+    assert.equal(await evaluate("window.testTrader.posts[0].traders.barkeep.stock.bread"),4);
+    await waitFor("document.getElementById('trader-sync-status').textContent.includes('synced')");
+    await evaluate("window.testTrader.revision++");
+    await evaluate("document.querySelector('[data-item-id=bread] [aria-label=\"Increase stock of Bread\"]').click()");
+    await waitFor("document.getElementById('trader-sync-status').textContent.includes('conflict')");
+    assert.equal(await evaluate("document.querySelector('[data-item-id=bread] .barkeep-count').textContent"),'5 in stock');
+
+
     await evaluate(`(() => {const g=id=>document.getElementById(id);g('tab-settings').click();g('settings-tab-gm').click();g('gm-new-name').value='Test GM';g('gm-new-password').value='test-password';g('gm-add-form').requestSubmit();})()`);
     await waitFor("document.getElementById('gm-list').textContent.includes('Test GM')");
     await evaluate("[...document.querySelectorAll('#gm-list .gm-row')].find(x=>x.textContent.includes('Test GM')).querySelector('button:last-child').click()");
     assert.equal(await evaluate("document.getElementById('gm-list').textContent.includes('Test GM')"),false);
     await evaluate("document.getElementById('gm-login-open').click()");
     assert.equal(await evaluate("document.getElementById('tab-loot').hidden"),true);
+    await evaluate(`(() => {window.testTrader.offline = true; const g=id=>document.getElementById(id); g('gm-login-open').click(); g('gm-login-name').value='Marx'; g('gm-login-form').requestSubmit(); g('gm-login-password').value='test-shared-key'; g('gm-login-form').requestSubmit();})()`);
+    await waitFor("document.getElementById('gm-login-status').textContent.includes('unavailable')");
+    assert.equal(await evaluate("document.getElementById('tab-loot').hidden"),true);
+
   }
   assert.deepEqual(errors,[]);
   console.log('GM login and local role controls passed (served and file).');
