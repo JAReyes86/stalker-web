@@ -18996,7 +18996,7 @@
       },
       {
         "id": "ecolog_proto_exo_outfit",
-        "name": "Ecolog Proto Exo Suit",
+        "name": "SSP-99 Proto-Exoskeleton",
         "icon": "assets/icons/stalker2/ecolog_proto_exo_outfit.png",
         "rarity": "rare",
         "weight": 1,
@@ -19748,7 +19748,7 @@
       },
       {
         "id": "monolith_exolight_outfit",
-        "name": "Monolith Exolight Suit",
+        "name": "Monolith Exosuit",
         "icon": "assets/icons/stalker2/monolith_exolight_outfit.png",
         "rarity": "rare",
         "weight": 1,
@@ -19837,7 +19837,7 @@
       },
       {
         "id": "svoboda_exolight_outfit",
-        "name": "Svoboda Exolight Suit",
+        "name": "Warrior of Freedom",
         "icon": "assets/icons/stalker2/svoboda_exolight_outfit.png",
         "rarity": "rare",
         "weight": 1,
@@ -19916,37 +19916,6 @@
         "sheet_name": "CS-3c Body Armor"
       },
       {
-        "id": "sheet_armor_90",
-        "rarity": "very_rare",
-        "weight": 1,
-        "sheet_armor_created": true,
-        "name": "PSZ-5M Veteran Body Armor",
-        "weight_class": "Heavy Armor",
-        "faction": "DLG",
-        "tier": "4",
-        "stats": {
-          "AC": "0",
-          "Ballistic / Armor Rating": "4.4",
-          "Radiation Protection": "8%",
-          "Rupture Protection": "39%",
-          "Impact Protection": "55%",
-          "Burn Protection": "13%",
-          "Electrical Protection": "8%",
-          "Chemical Protection": "4%",
-          "Psi Protection": "0%"
-        },
-        "cost": "Unknown",
-        "sheet_armor": true,
-        "weight_kg": 3.85,
-        "armor_tier": 4,
-        "corpse_factions": [
-          "duty"
-        ],
-        "armor_category": "Heavy",
-        "sheet_armor_id": "sheet_armor_90",
-        "sheet_name": "PSZ-5M Veteran Body Armor"
-      },
-      {
         "id": "sheet_armor_97",
         "section_aliases": ["dolg_heavy_outfit"],
 		"icon": "assets/icons/stalker2/dolg_heavy_outfit.png",
@@ -19982,37 +19951,6 @@
 		"economy_price": 297236
       },
       {
-        "id": "sheet_armor_98",
-        "rarity": "very_rare",
-        "weight": 1,
-        "sheet_armor_created": true,
-        "name": "PNB Raid Outfit",
-        "weight_class": "Heavy Armor",
-        "faction": "DLG",
-        "tier": "5",
-        "stats": {
-          "AC": "0",
-          "Ballistic / Armor Rating": "5",
-          "Radiation Protection": "58%",
-          "Rupture Protection": "40%",
-          "Impact Protection": "70%",
-          "Burn Protection": "9%",
-          "Electrical Protection": "10%",
-          "Chemical Protection": "8%",
-          "Psi Protection": "16%"
-        },
-        "cost": "Unknown",
-        "sheet_armor": true,
-        "weight_kg": 10.43,
-        "armor_tier": 5,
-        "corpse_factions": [
-          "duty"
-        ],
-        "armor_category": "Heavy",
-        "sheet_armor_id": "sheet_armor_98",
-        "sheet_name": "PNB Raid Outfit"
-      },
-      {
         "id": "sheet_armor_107",
         "icon": "assets/items/generated/crepis-military_outfit.png",
         "rarity": "very_rare",
@@ -20043,68 +19981,6 @@
         "armor_category": "Heavy",
         "sheet_armor_id": "sheet_armor_107",
         "sheet_name": "Skat-9M Armored Suit"
-      },
-      {
-        "id": "sheet_armor_110",
-        "rarity": "very_rare",
-        "weight": 1,
-        "sheet_armor_created": true,
-        "name": "PSZ-7p Improvised Raid Armor",
-        "weight_class": "Heavy Armor",
-        "faction": "DLG",
-        "tier": "5A",
-        "stats": {
-          "AC": "0",
-          "Ballistic / Armor Rating": "5.7",
-          "Radiation Protection": "10%",
-          "Rupture Protection": "35%",
-          "Impact Protection": "55%",
-          "Burn Protection": "10%",
-          "Electrical Protection": "10%",
-          "Chemical Protection": "14%",
-          "Psi Protection": "0%"
-        },
-        "cost": "Unknown",
-        "sheet_armor": true,
-        "weight_kg": 5.12,
-        "armor_tier": 5,
-        "corpse_factions": [
-          "duty"
-        ],
-        "armor_category": "Heavy",
-        "sheet_armor_id": "sheet_armor_110",
-        "sheet_name": "PSZ-7p Improvised Raid Armor"
-      },
-      {
-        "rarity": "common",
-        "weight": 1,
-        "weight_class": "Light Armor",
-        "faction": "MRC",
-        "tier": "1A",
-        "stats": {
-          "AC": "0",
-          "Ballistic / Armor Rating": "1.2",
-          "Radiation Protection": "0%",
-          "Rupture Protection": "10%",
-          "Impact Protection": "5%",
-          "Burn Protection": "10%",
-          "Electrical Protection": "8%",
-          "Chemical Protection": "12%",
-          "Psi Protection": "0%"
-        },
-        "cost": "Unknown",
-        "weight_kg": 2.5,
-        "armor_tier": 1,
-        "corpse_factions": [
-          "merc"
-        ],
-        "armor_category": "Light",
-        "id": "sheet_armor_12",
-        "name": "[MRC] Leather Jacket",
-        "sheet_armor": true,
-        "sheet_armor_created": true,
-        "sheet_armor_id": "sheet_armor_12",
-        "sheet_name": "[MRC] Leather Jacket"
       },
       {
         "id": "sheet_armor_121",
